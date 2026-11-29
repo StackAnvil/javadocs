@@ -65,6 +65,7 @@ loadScripts(document, 'script');</script>
 <ol class="toc-list">
 <li><a href="#openPlayer(long)" tabindex="0">openPlayer(long)</a></li>
 <li><a href="#containerOpened(net.raphimc.viabedrock.api.model.container.Container)" tabindex="0">containerOpened(Container)</a></li>
+<li><a href="#awaitsPublication(long)" tabindex="0">awaitsPublication(long)</a></li>
 <li><a href="#closePlayer(long)" tabindex="0">closePlayer(long)</a></li>
 <li><a href="#model()" tabindex="0">model()</a></li>
 <li><a href="#preferences()" tabindex="0">preferences()</a></li>
@@ -128,39 +129,44 @@ loadScripts(document, 'script');</script>
 <div class="col-first even-row-color method-summary-table method-summary-table-tab2 method-summary-table-tab4"><code>boolean</code></div>
 <div class="col-second even-row-color method-summary-table method-summary-table-tab2 method-summary-table-tab4"><code><a href="#actionsEnabled()" class="member-name-link">actionsEnabled</a>()</code></div>
 <div class="col-last even-row-color method-summary-table method-summary-table-tab2 method-summary-table-tab4">&nbsp;</div>
-<div class="col-first odd-row-color method-summary-table method-summary-table-tab2 method-summary-table-tab4"><code>void</code></div>
-<div class="col-second odd-row-color method-summary-table method-summary-table-tab2 method-summary-table-tab4"><code><a href="#closePlayer(long)" class="member-name-link">closePlayer</a><wbr>(long&nbsp;opening)</code></div>
-<div class="col-last odd-row-color method-summary-table method-summary-table-tab2 method-summary-table-tab4">&nbsp;</div>
-<div class="col-first even-row-color method-summary-table method-summary-table-tab2 method-summary-table-tab4"><code>void</code></div>
-<div class="col-second even-row-color method-summary-table method-summary-table-tab2 method-summary-table-tab4"><code><a href="#containerOpened(net.raphimc.viabedrock.api.model.container.Container)" class="member-name-link">containerOpened</a><wbr>(<a href="../../api/model/container/Container.html" title="class in net.raphimc.viabedrock.api.model.container">Container</a>&nbsp;container)</code></div>
-<div class="col-last even-row-color method-summary-table method-summary-table-tab2 method-summary-table-tab4">&nbsp;</div>
 <div class="col-first odd-row-color method-summary-table method-summary-table-tab2 method-summary-table-tab4"><code>boolean</code></div>
-<div class="col-second odd-row-color method-summary-table method-summary-table-tab2 method-summary-table-tab4"><code><a href="#handleAction(net.raphimc.viabedrock.api.model.NativePlayerInventoryAction)" class="member-name-link">handleAction</a><wbr>(<a href="../../api/model/NativePlayerInventoryAction.html" title="class in net.raphimc.viabedrock.api.model">NativePlayerInventoryAction</a>&nbsp;action)</code></div>
+<div class="col-second odd-row-color method-summary-table method-summary-table-tab2 method-summary-table-tab4"><code><a href="#awaitsPublication(long)" class="member-name-link">awaitsPublication</a><wbr>(long&nbsp;opening)</code></div>
 <div class="col-last odd-row-color method-summary-table method-summary-table-tab2 method-summary-table-tab4">
-<div class="block">Refresh before admitting a command: an older preview cannot authorize a changed source or opening.</div>
+<div class="block">A deferred player screen waits for this opening's first publication while one can still be made.</div>
 </div>
-<div class="col-first even-row-color method-summary-table method-summary-table-tab2 method-summary-table-tab4"><code><a href="../../api/model/container/NativeBundleActionSession.Outcome.html" title="class in net.raphimc.viabedrock.api.model.container">NativeBundleActionSession.Outcome</a></code></div>
-<div class="col-second even-row-color method-summary-table method-summary-table-tab2 method-summary-table-tab4"><code><a href="#handleBundleAction(net.raphimc.viabedrock.api.model.NativeBundleAction)" class="member-name-link">handleBundleAction</a><wbr>(<a href="../../api/model/NativeBundleAction.html" title="class in net.raphimc.viabedrock.api.model">NativeBundleAction</a>&nbsp;action)</code></div>
+<div class="col-first even-row-color method-summary-table method-summary-table-tab2 method-summary-table-tab4"><code>void</code></div>
+<div class="col-second even-row-color method-summary-table method-summary-table-tab2 method-summary-table-tab4"><code><a href="#closePlayer(long)" class="member-name-link">closePlayer</a><wbr>(long&nbsp;opening)</code></div>
+<div class="col-last even-row-color method-summary-table method-summary-table-tab2 method-summary-table-tab4">&nbsp;</div>
+<div class="col-first odd-row-color method-summary-table method-summary-table-tab2 method-summary-table-tab4"><code>void</code></div>
+<div class="col-second odd-row-color method-summary-table method-summary-table-tab2 method-summary-table-tab4"><code><a href="#containerOpened(net.raphimc.viabedrock.api.model.container.Container)" class="member-name-link">containerOpened</a><wbr>(<a href="../../api/model/container/Container.html" title="class in net.raphimc.viabedrock.api.model.container">Container</a>&nbsp;container)</code></div>
+<div class="col-last odd-row-color method-summary-table method-summary-table-tab2 method-summary-table-tab4">&nbsp;</div>
+<div class="col-first even-row-color method-summary-table method-summary-table-tab2 method-summary-table-tab4"><code>boolean</code></div>
+<div class="col-second even-row-color method-summary-table method-summary-table-tab2 method-summary-table-tab4"><code><a href="#handleAction(net.raphimc.viabedrock.api.model.NativePlayerInventoryAction)" class="member-name-link">handleAction</a><wbr>(<a href="../../api/model/NativePlayerInventoryAction.html" title="class in net.raphimc.viabedrock.api.model">NativePlayerInventoryAction</a>&nbsp;action)</code></div>
 <div class="col-last even-row-color method-summary-table method-summary-table-tab2 method-summary-table-tab4">
 <div class="block">Refresh before admitting a command: an older preview cannot authorize a changed source or opening.</div>
 </div>
-<div class="col-first odd-row-color method-summary-table method-summary-table-tab2 method-summary-table-tab4"><code><a href="../model/PlayerRecipeModel.html" title="class in net.raphimc.viabedrock.protocol.model">PlayerRecipeModel</a></code></div>
-<div class="col-second odd-row-color method-summary-table method-summary-table-tab2 method-summary-table-tab4"><code><a href="#model()" class="member-name-link">model</a>()</code></div>
+<div class="col-first odd-row-color method-summary-table method-summary-table-tab2 method-summary-table-tab4"><code><a href="../../api/model/container/NativeBundleActionSession.Outcome.html" title="class in net.raphimc.viabedrock.api.model.container">NativeBundleActionSession.Outcome</a></code></div>
+<div class="col-second odd-row-color method-summary-table method-summary-table-tab2 method-summary-table-tab4"><code><a href="#handleBundleAction(net.raphimc.viabedrock.api.model.NativeBundleAction)" class="member-name-link">handleBundleAction</a><wbr>(<a href="../../api/model/NativeBundleAction.html" title="class in net.raphimc.viabedrock.api.model">NativeBundleAction</a>&nbsp;action)</code></div>
 <div class="col-last odd-row-color method-summary-table method-summary-table-tab2 method-summary-table-tab4">
+<div class="block">Refresh before admitting a command: an older preview cannot authorize a changed source or opening.</div>
+</div>
+<div class="col-first even-row-color method-summary-table method-summary-table-tab2 method-summary-table-tab4"><code><a href="../model/PlayerRecipeModel.html" title="class in net.raphimc.viabedrock.protocol.model">PlayerRecipeModel</a></code></div>
+<div class="col-second even-row-color method-summary-table method-summary-table-tab2 method-summary-table-tab4"><code><a href="#model()" class="member-name-link">model</a>()</code></div>
+<div class="col-last even-row-color method-summary-table method-summary-table-tab2 method-summary-table-tab4">
 <div class="block">Null means the presentation retired; it never means that an empty catalog was substituted.</div>
 </div>
-<div class="col-first even-row-color method-summary-table method-summary-table-tab2 method-summary-table-tab4"><code>void</code></div>
-<div class="col-second even-row-color method-summary-table method-summary-table-tab2 method-summary-table-tab4"><code><a href="#openPlayer(long)" class="member-name-link">openPlayer</a><wbr>(long&nbsp;opening)</code></div>
-<div class="col-last even-row-color method-summary-table method-summary-table-tab2 method-summary-table-tab4">&nbsp;</div>
-<div class="col-first odd-row-color method-summary-table method-summary-table-tab2 method-summary-table-tab4"><code><a href="../model/InventoryOptions.html" title="class in net.raphimc.viabedrock.protocol.model">InventoryOptions</a></code></div>
-<div class="col-second odd-row-color method-summary-table method-summary-table-tab2 method-summary-table-tab4"><code><a href="#preferences()" class="member-name-link">preferences</a>()</code></div>
-<div class="col-last odd-row-color method-summary-table method-summary-table-tab2 method-summary-table-tab4">&nbsp;</div>
-<div class="col-first even-row-color method-summary-table method-summary-table-tab2 method-summary-table-tab4"><code><a href="../../api/model/NativePlayerInventoryMessage.html" title="class in net.raphimc.viabedrock.api.model">NativePlayerInventoryMessage</a></code></div>
-<div class="col-second even-row-color method-summary-table method-summary-table-tab2 method-summary-table-tab4"><code><a href="#publication()" class="member-name-link">publication</a>()</code></div>
-<div class="col-last even-row-color method-summary-table method-summary-table-tab2 method-summary-table-tab4">&nbsp;</div>
 <div class="col-first odd-row-color method-summary-table method-summary-table-tab2 method-summary-table-tab4"><code>void</code></div>
-<div class="col-second odd-row-color method-summary-table method-summary-table-tab2 method-summary-table-tab4"><code><a href="#tick()" class="member-name-link">tick</a>()</code></div>
+<div class="col-second odd-row-color method-summary-table method-summary-table-tab2 method-summary-table-tab4"><code><a href="#openPlayer(long)" class="member-name-link">openPlayer</a><wbr>(long&nbsp;opening)</code></div>
 <div class="col-last odd-row-color method-summary-table method-summary-table-tab2 method-summary-table-tab4">&nbsp;</div>
+<div class="col-first even-row-color method-summary-table method-summary-table-tab2 method-summary-table-tab4"><code><a href="../model/InventoryOptions.html" title="class in net.raphimc.viabedrock.protocol.model">InventoryOptions</a></code></div>
+<div class="col-second even-row-color method-summary-table method-summary-table-tab2 method-summary-table-tab4"><code><a href="#preferences()" class="member-name-link">preferences</a>()</code></div>
+<div class="col-last even-row-color method-summary-table method-summary-table-tab2 method-summary-table-tab4">&nbsp;</div>
+<div class="col-first odd-row-color method-summary-table method-summary-table-tab2 method-summary-table-tab4"><code><a href="../../api/model/NativePlayerInventoryMessage.html" title="class in net.raphimc.viabedrock.api.model">NativePlayerInventoryMessage</a></code></div>
+<div class="col-second odd-row-color method-summary-table method-summary-table-tab2 method-summary-table-tab4"><code><a href="#publication()" class="member-name-link">publication</a>()</code></div>
+<div class="col-last odd-row-color method-summary-table method-summary-table-tab2 method-summary-table-tab4">&nbsp;</div>
+<div class="col-first even-row-color method-summary-table method-summary-table-tab2 method-summary-table-tab4"><code>void</code></div>
+<div class="col-second even-row-color method-summary-table method-summary-table-tab2 method-summary-table-tab4"><code><a href="#tick()" class="member-name-link">tick</a>()</code></div>
+<div class="col-last even-row-color method-summary-table method-summary-table-tab2 method-summary-table-tab4">&nbsp;</div>
 </div>
 </div>
 </div>
@@ -213,6 +219,15 @@ loadScripts(document, 'script');</script>
 <h3>containerOpened</h3>
 <div class="horizontal-scroll">
 <div class="member-signature"><span class="modifiers">public</span>&nbsp;<span class="return-type">void</span>&nbsp;<span class="element-name">containerOpened</span><wbr><span class="parameters">(<a href="../../api/model/container/Container.html" title="class in net.raphimc.viabedrock.api.model.container">Container</a>&nbsp;container)</span></div>
+</div>
+</section>
+</li>
+<li>
+<section class="detail" id="awaitsPublication(long)">
+<h3>awaitsPublication</h3>
+<div class="horizontal-scroll">
+<div class="member-signature"><span class="modifiers">public</span>&nbsp;<span class="return-type">boolean</span>&nbsp;<span class="element-name">awaitsPublication</span><wbr><span class="parameters">(long&nbsp;opening)</span></div>
+<div class="block">A deferred player screen waits for this opening's first publication while one can still be made.</div>
 </div>
 </section>
 </li>
