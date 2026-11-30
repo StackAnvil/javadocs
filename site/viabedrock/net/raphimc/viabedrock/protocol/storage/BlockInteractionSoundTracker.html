@@ -67,6 +67,7 @@ loadScripts(document, 'script');</script>
 <li><a href="#recordInteraction(com.viaversion.viaversion.api.minecraft.BlockPosition,net.raphimc.viabedrock.api.model.BlockState)" tabindex="0">recordInteraction(BlockPosition, BlockState)</a></li>
 <li><a href="#recordPlacement(com.viaversion.viaversion.api.minecraft.BlockPosition,com.viaversion.viaversion.api.minecraft.BlockPosition)" tabindex="0">recordPlacement(BlockPosition, BlockPosition)</a></li>
 <li><a href="#startMining(com.viaversion.viaversion.api.minecraft.BlockPosition)" tabindex="0">startMining(BlockPosition)</a></li>
+<li><a href="#takeMiningHit()" tabindex="0">takeMiningHit()</a></li>
 <li><a href="#stopMining(com.viaversion.viaversion.api.minecraft.BlockPosition)" tabindex="0">stopMining(BlockPosition)</a></li>
 <li><a href="#isLocallyPlayedMiningSound(java.lang.String,net.raphimc.viabedrock.protocol.model.Position3f,long,long)" tabindex="0">isLocallyPlayedMiningSound(String, Position3f, long, long)</a></li>
 <li><a href="#isDuplicateBreakSound(net.raphimc.viabedrock.protocol.model.Position3f,int,net.raphimc.viabedrock.protocol.storage.BlockInteractionSoundTracker.BreakSoundSource)" tabindex="0">isDuplicateBreakSound(Position3f, int, BlockInteractionSoundTracker.BreakSoundSource)</a></li>
@@ -170,6 +171,11 @@ implements com.viaversion.viaversion.api.connection.StorableObject</span></div>
 <div class="col-first odd-row-color method-summary-table method-summary-table-tab2 method-summary-table-tab4"><code>void</code></div>
 <div class="col-second odd-row-color method-summary-table method-summary-table-tab2 method-summary-table-tab4"><code><a href="#stopMining(com.viaversion.viaversion.api.minecraft.BlockPosition)" class="member-name-link">stopMining</a><wbr>(com.viaversion.viaversion.api.minecraft.BlockPosition&nbsp;position)</code></div>
 <div class="col-last odd-row-color method-summary-table method-summary-table-tab2 method-summary-table-tab4">&nbsp;</div>
+<div class="col-first even-row-color method-summary-table method-summary-table-tab2 method-summary-table-tab4"><code>boolean</code></div>
+<div class="col-second even-row-color method-summary-table method-summary-table-tab2 method-summary-table-tab4"><code><a href="#takeMiningHit()" class="member-name-link">takeMiningHit</a>()</code></div>
+<div class="col-last even-row-color method-summary-table method-summary-table-tab2 method-summary-table-tab4">
+<div class="block">Whether a continued mining tick sends the native Hit sound now.</div>
+</div>
 </div>
 </div>
 </div>
@@ -229,6 +235,17 @@ implements com.viaversion.viaversion.api.connection.StorableObject</span></div>
 <h3>startMining</h3>
 <div class="horizontal-scroll">
 <div class="member-signature"><span class="modifiers">public</span>&nbsp;<span class="return-type">void</span>&nbsp;<span class="element-name">startMining</span><wbr><span class="parameters">(com.viaversion.viaversion.api.minecraft.BlockPosition&nbsp;position)</span></div>
+</div>
+</section>
+</li>
+<li>
+<section class="detail" id="takeMiningHit()">
+<h3>takeMiningHit</h3>
+<div class="horizontal-scroll">
+<div class="member-signature"><span class="modifiers">public</span>&nbsp;<span class="return-type">boolean</span>&nbsp;<span class="element-name">takeMiningHit</span>()</div>
+<div class="block">Whether a continued mining tick sends the native Hit sound now. The native game mode keeps one 200 ms deadline
+for the player and sends only after it has passed. Aborting, changing the target, or finishing a block does not
+reset it, so the first continued tick of the next block can send at once.</div>
 </div>
 </section>
 </li>

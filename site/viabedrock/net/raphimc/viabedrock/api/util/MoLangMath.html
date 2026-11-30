@@ -58,6 +58,9 @@ loadScripts(document, 'script');</script>
 <li><a href="#method-detail" tabindex="0">Method Details</a>
 <ol class="toc-list">
 <li><a href="#extend(org.redlance.mocha.runtime.value.ObjectValue)" tabindex="0">extend(ObjectValue)</a></li>
+<li><a href="#sign(float)" tabindex="0">sign(float)</a></li>
+<li><a href="#clamp(float,float,float)" tabindex="0">clamp(float, float, float)</a></li>
+<li><a href="#randomInteger(float,float,long)" tabindex="0">randomInteger(float, float, long)</a></li>
 <li><a href="#minAngle(float)" tabindex="0">minAngle(float)</a></li>
 <li><a href="#lerpRotate(float,float,float)" tabindex="0">lerpRotate(float, float, float)</a></li>
 </ol>
@@ -93,20 +96,40 @@ loadScripts(document, 'script');</script>
 <div class="table-header col-first">Modifier and Type</div>
 <div class="table-header col-second">Method</div>
 <div class="table-header col-last">Description</div>
-<div class="col-first even-row-color method-summary-table method-summary-table-tab1 method-summary-table-tab4"><code>static org.redlance.mocha.runtime.value.ObjectValue</code></div>
-<div class="col-second even-row-color method-summary-table method-summary-table-tab1 method-summary-table-tab4"><code><a href="#extend(org.redlance.mocha.runtime.value.ObjectValue)" class="member-name-link">extend</a><wbr>(org.redlance.mocha.runtime.value.ObjectValue&nbsp;standard)</code></div>
-<div class="col-last even-row-color method-summary-table method-summary-table-tab1 method-summary-table-tab4">&nbsp;</div>
-<div class="col-first odd-row-color method-summary-table method-summary-table-tab1 method-summary-table-tab4"><code>static float</code></div>
-<div class="col-second odd-row-color method-summary-table method-summary-table-tab1 method-summary-table-tab4"><code><a href="#lerpRotate(float,float,float)" class="member-name-link">lerpRotate</a><wbr>(float&nbsp;start,
+<div class="col-first even-row-color method-summary-table method-summary-table-tab1 method-summary-table-tab4"><code>static float</code></div>
+<div class="col-second even-row-color method-summary-table method-summary-table-tab1 method-summary-table-tab4"><code><a href="#clamp(float,float,float)" class="member-name-link">clamp</a><wbr>(float&nbsp;value,
+ float&nbsp;min,
+ float&nbsp;max)</code></div>
+<div class="col-last even-row-color method-summary-table method-summary-table-tab1 method-summary-table-tab4">
+<div class="block">Native math.clamp applies the maximum last, so an inverted range answers the maximum.</div>
+</div>
+<div class="col-first odd-row-color method-summary-table method-summary-table-tab1 method-summary-table-tab4"><code>static org.redlance.mocha.runtime.value.ObjectValue</code></div>
+<div class="col-second odd-row-color method-summary-table method-summary-table-tab1 method-summary-table-tab4"><code><a href="#extend(org.redlance.mocha.runtime.value.ObjectValue)" class="member-name-link">extend</a><wbr>(org.redlance.mocha.runtime.value.ObjectValue&nbsp;standard)</code></div>
+<div class="col-last odd-row-color method-summary-table method-summary-table-tab1 method-summary-table-tab4">&nbsp;</div>
+<div class="col-first even-row-color method-summary-table method-summary-table-tab1 method-summary-table-tab4"><code>static float</code></div>
+<div class="col-second even-row-color method-summary-table method-summary-table-tab1 method-summary-table-tab4"><code><a href="#lerpRotate(float,float,float)" class="member-name-link">lerpRotate</a><wbr>(float&nbsp;start,
  float&nbsp;end,
  float&nbsp;progress)</code></div>
-<div class="col-last odd-row-color method-summary-table method-summary-table-tab1 method-summary-table-tab4">
+<div class="col-last even-row-color method-summary-table method-summary-table-tab1 method-summary-table-tab4">
 <div class="block">Preserve the authored start angle and interpolate its shortest directed delta.</div>
 </div>
-<div class="col-first even-row-color method-summary-table method-summary-table-tab1 method-summary-table-tab4"><code>static float</code></div>
-<div class="col-second even-row-color method-summary-table method-summary-table-tab1 method-summary-table-tab4"><code><a href="#minAngle(float)" class="member-name-link">minAngle</a><wbr>(float&nbsp;angle)</code></div>
-<div class="col-last even-row-color method-summary-table method-summary-table-tab1 method-summary-table-tab4">
+<div class="col-first odd-row-color method-summary-table method-summary-table-tab1 method-summary-table-tab4"><code>static float</code></div>
+<div class="col-second odd-row-color method-summary-table method-summary-table-tab1 method-summary-table-tab4"><code><a href="#minAngle(float)" class="member-name-link">minAngle</a><wbr>(float&nbsp;angle)</code></div>
+<div class="col-last odd-row-color method-summary-table method-summary-table-tab1 method-summary-table-tab4">
 <div class="block">Native reduction adds the half-turn before the remainder, including float rounding.</div>
+</div>
+<div class="col-first even-row-color method-summary-table method-summary-table-tab1 method-summary-table-tab4"><code>static float</code></div>
+<div class="col-second even-row-color method-summary-table method-summary-table-tab1 method-summary-table-tab4"><code><a href="#randomInteger(float,float,long)" class="member-name-link">randomInteger</a><wbr>(float&nbsp;low,
+ float&nbsp;high,
+ long&nbsp;drawn)</code></div>
+<div class="col-last even-row-color method-summary-table method-summary-table-tab1 method-summary-table-tab4">
+<div class="block">Native math.random_integer draws a whole number between the bounds rounded outward and clamps it to the bounds,
+so fractional bounds can be returned themselves.</div>
+</div>
+<div class="col-first odd-row-color method-summary-table method-summary-table-tab1 method-summary-table-tab4"><code>static float</code></div>
+<div class="col-second odd-row-color method-summary-table method-summary-table-tab1 method-summary-table-tab4"><code><a href="#sign(float)" class="member-name-link">sign</a><wbr>(float&nbsp;value)</code></div>
+<div class="col-last odd-row-color method-summary-table method-summary-table-tab1 method-summary-table-tab4">
+<div class="block">Native math.sign answers 1 for zero.</div>
 </div>
 </div>
 </div>
@@ -130,6 +153,38 @@ loadScripts(document, 'script');</script>
 <h3>extend</h3>
 <div class="horizontal-scroll">
 <div class="member-signature"><span class="modifiers">public static</span>&nbsp;<span class="return-type">org.redlance.mocha.runtime.value.ObjectValue</span>&nbsp;<span class="element-name">extend</span><wbr><span class="parameters">(org.redlance.mocha.runtime.value.ObjectValue&nbsp;standard)</span></div>
+</div>
+</section>
+</li>
+<li>
+<section class="detail" id="sign(float)">
+<h3>sign</h3>
+<div class="horizontal-scroll">
+<div class="member-signature"><span class="modifiers">public static</span>&nbsp;<span class="return-type">float</span>&nbsp;<span class="element-name">sign</span><wbr><span class="parameters">(float&nbsp;value)</span></div>
+<div class="block">Native math.sign answers 1 for zero.</div>
+</div>
+</section>
+</li>
+<li>
+<section class="detail" id="clamp(float,float,float)">
+<h3>clamp</h3>
+<div class="horizontal-scroll">
+<div class="member-signature"><span class="modifiers">public static</span>&nbsp;<span class="return-type">float</span>&nbsp;<span class="element-name">clamp</span><wbr><span class="parameters">(float&nbsp;value,
+ float&nbsp;min,
+ float&nbsp;max)</span></div>
+<div class="block">Native math.clamp applies the maximum last, so an inverted range answers the maximum.</div>
+</div>
+</section>
+</li>
+<li>
+<section class="detail" id="randomInteger(float,float,long)">
+<h3>randomInteger</h3>
+<div class="horizontal-scroll">
+<div class="member-signature"><span class="modifiers">public static</span>&nbsp;<span class="return-type">float</span>&nbsp;<span class="element-name">randomInteger</span><wbr><span class="parameters">(float&nbsp;low,
+ float&nbsp;high,
+ long&nbsp;drawn)</span></div>
+<div class="block">Native math.random_integer draws a whole number between the bounds rounded outward and clamps it to the bounds,
+so fractional bounds can be returned themselves.</div>
 </div>
 </section>
 </li>

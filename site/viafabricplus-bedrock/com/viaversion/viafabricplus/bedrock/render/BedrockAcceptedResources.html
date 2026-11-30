@@ -61,6 +61,7 @@ loadScripts(document, 'script');</script>
 <li><a href="#archive(net.minecraft.server.packs.resources.ResourceManager)" tabindex="0">archive(ResourceManager)</a></li>
 <li><a href="#archive(com.viaversion.viafabricplus.bedrock.render.BedrockAcceptedResources.Source)" tabindex="0">archive(BedrockAcceptedResources.Source)</a></li>
 <li><a href="#source(net.minecraft.server.packs.resources.ResourceManager)" tabindex="0">source(ResourceManager)</a></li>
+<li><a href="#converted(net.minecraft.server.packs.PackResources)" tabindex="0">converted(PackResources)</a></li>
 <li><a href="#clear()" tabindex="0">clear()</a></li>
 </ol>
 </li>
@@ -123,14 +124,19 @@ loadScripts(document, 'script');</script>
 <div class="col-first even-row-color method-summary-table method-summary-table-tab1 method-summary-table-tab4"><code>static void</code></div>
 <div class="col-second even-row-color method-summary-table method-summary-table-tab1 method-summary-table-tab4"><code><a href="#clear()" class="member-name-link">clear</a>()</code></div>
 <div class="col-last even-row-color method-summary-table method-summary-table-tab1 method-summary-table-tab4">&nbsp;</div>
-<div class="col-first odd-row-color method-summary-table method-summary-table-tab1 method-summary-table-tab4"><code>static <a href="https://docs.oracle.com/en/java/javase/25/docs/api/java.base/java/util/List.html" title="class or interface in java.util" class="external-link">List</a><wbr>&lt;net.raphimc.viabedrock.api.resourcepack.NativeActorLibrary.Layer&gt;</code></div>
-<div class="col-second odd-row-color method-summary-table method-summary-table-tab1 method-summary-table-tab4"><code><a href="#layers(net.minecraft.server.packs.resources.ResourceManager)" class="member-name-link">layers</a><wbr>(net.minecraft.server.packs.resources.ResourceManager&nbsp;resources)</code></div>
+<div class="col-first odd-row-color method-summary-table method-summary-table-tab1 method-summary-table-tab4"><code>static boolean</code></div>
+<div class="col-second odd-row-color method-summary-table method-summary-table-tab1 method-summary-table-tab4"><code><a href="#converted(net.minecraft.server.packs.PackResources)" class="member-name-link">converted</a><wbr>(net.minecraft.server.packs.PackResources&nbsp;pack)</code></div>
 <div class="col-last odd-row-color method-summary-table method-summary-table-tab1 method-summary-table-tab4">
+<div class="block">Whether this pack is a server pack converted from accepted Bedrock packs.</div>
+</div>
+<div class="col-first even-row-color method-summary-table method-summary-table-tab1 method-summary-table-tab4"><code>static <a href="https://docs.oracle.com/en/java/javase/25/docs/api/java.base/java/util/List.html" title="class or interface in java.util" class="external-link">List</a><wbr>&lt;net.raphimc.viabedrock.api.resourcepack.NativeActorLibrary.Layer&gt;</code></div>
+<div class="col-second even-row-color method-summary-table method-summary-table-tab1 method-summary-table-tab4"><code><a href="#layers(net.minecraft.server.packs.resources.ResourceManager)" class="member-name-link">layers</a><wbr>(net.minecraft.server.packs.resources.ResourceManager&nbsp;resources)</code></div>
+<div class="col-last even-row-color method-summary-table method-summary-table-tab1 method-summary-table-tab4">
 <div class="block">Decoding accepted assets never requests authentication or a direct Bedrock connection.</div>
 </div>
-<div class="col-first even-row-color method-summary-table method-summary-table-tab1 method-summary-table-tab4"><code>static <a href="BedrockAcceptedResources.Source.html" title="class in com.viaversion.viafabricplus.bedrock.render">BedrockAcceptedResources.Source</a></code></div>
-<div class="col-second even-row-color method-summary-table method-summary-table-tab1 method-summary-table-tab4"><code><a href="#source(net.minecraft.server.packs.resources.ResourceManager)" class="member-name-link">source</a><wbr>(net.minecraft.server.packs.resources.ResourceManager&nbsp;resources)</code></div>
-<div class="col-last even-row-color method-summary-table method-summary-table-tab1 method-summary-table-tab4">
+<div class="col-first odd-row-color method-summary-table method-summary-table-tab1 method-summary-table-tab4"><code>static <a href="BedrockAcceptedResources.Source.html" title="class in com.viaversion.viafabricplus.bedrock.render">BedrockAcceptedResources.Source</a></code></div>
+<div class="col-second odd-row-color method-summary-table method-summary-table-tab1 method-summary-table-tab4"><code><a href="#source(net.minecraft.server.packs.resources.ResourceManager)" class="member-name-link">source</a><wbr>(net.minecraft.server.packs.resources.ResourceManager&nbsp;resources)</code></div>
+<div class="col-last odd-row-color method-summary-table method-summary-table-tab1 method-summary-table-tab4">
 <div class="block">The highest server pack whose pack.mcmeta indexes accepted Bedrock packs, or null when none does.</div>
 </div>
 </div>
@@ -198,6 +204,20 @@ loadScripts(document, 'script');</script>
 <div class="member-signature"><span class="modifiers">public static</span>&nbsp;<span class="return-type"><a href="BedrockAcceptedResources.Source.html" title="class in com.viaversion.viafabricplus.bedrock.render">BedrockAcceptedResources.Source</a></span>&nbsp;<span class="element-name">source</span><wbr><span class="parameters">(net.minecraft.server.packs.resources.ResourceManager&nbsp;resources)</span>
                                               throws <span class="exceptions"><a href="https://docs.oracle.com/en/java/javase/25/docs/api/java.base/java/io/IOException.html" title="class or interface in java.io" class="external-link">IOException</a></span></div>
 <div class="block">The highest server pack whose pack.mcmeta indexes accepted Bedrock packs, or null when none does.</div>
+<dl class="notes">
+<dt>Throws:</dt>
+<dd><code><a href="https://docs.oracle.com/en/java/javase/25/docs/api/java.base/java/io/IOException.html" title="class or interface in java.io" class="external-link">IOException</a></code></dd>
+</dl>
+</div>
+</section>
+</li>
+<li>
+<section class="detail" id="converted(net.minecraft.server.packs.PackResources)">
+<h3>converted</h3>
+<div class="horizontal-scroll">
+<div class="member-signature"><span class="modifiers">public static</span>&nbsp;<span class="return-type">boolean</span>&nbsp;<span class="element-name">converted</span><wbr><span class="parameters">(net.minecraft.server.packs.PackResources&nbsp;pack)</span>
+                         throws <span class="exceptions"><a href="https://docs.oracle.com/en/java/javase/25/docs/api/java.base/java/io/IOException.html" title="class or interface in java.io" class="external-link">IOException</a></span></div>
+<div class="block">Whether this pack is a server pack converted from accepted Bedrock packs.</div>
 <dl class="notes">
 <dt>Throws:</dt>
 <dd><code><a href="https://docs.oracle.com/en/java/javase/25/docs/api/java.base/java/io/IOException.html" title="class or interface in java.io" class="external-link">IOException</a></code></dd>

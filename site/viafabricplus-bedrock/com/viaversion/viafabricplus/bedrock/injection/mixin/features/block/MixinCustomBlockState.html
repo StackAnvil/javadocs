@@ -60,6 +60,12 @@ loadScripts(document, 'script');</script>
 <li><a href="#%3Cinit%3E()" tabindex="0">MixinCustomBlockState()</a></li>
 </ol>
 </li>
+<li><a href="#method-detail" tabindex="0">Method Details</a>
+<ol class="toc-list">
+<li><a href="#viaFabricPlusBedrock$customVisual()" tabindex="0">viaFabricPlusBedrock$customVisual()</a></li>
+<li><a href="#viaFabricPlusBedrock$customVisual(com.viaversion.viafabricplus.bedrock.block.BedrockCustomBlocks.CachedVisual)" tabindex="0">viaFabricPlusBedrock$customVisual(BedrockCustomBlocks.CachedVisual)</a></li>
+</ol>
+</li>
 </ol>
 <button class="hide-sidebar"><span>Hide sidebar&nbsp;</span><img src="../../../../../../../../resource-files/left.svg" alt="Hide sidebar"></button><button class="show-sidebar"><img src="../../../../../../../../resource-files/right.svg" alt="Show sidebar"><span>&nbsp;Show sidebar</span></button></nav>
 <main role="main">
@@ -71,10 +77,17 @@ loadScripts(document, 'script');</script>
 <div class="inheritance">com.viaversion.viafabricplus.bedrock.injection.mixin.features.block.MixinCustomBlockState</div>
 </div>
 <section class="class-description" id="class-description">
+<dl class="notes">
+<dt>All Implemented Interfaces:</dt>
+<dd><code><a href="../../../../block/BedrockCustomBlocks.CachedState.html" title="interface in com.viaversion.viafabricplus.bedrock.block">BedrockCustomBlocks.CachedState</a></code></dd>
+</dl>
 <hr>
 <div class="horizontal-scroll">
 <div class="type-signature"><span class="modifiers">public abstract class </span><span class="element-name type-name-label">MixinCustomBlockState</span>
-<span class="extends-implements">extends <a href="https://docs.oracle.com/en/java/javase/25/docs/api/java.base/java/lang/Object.html" title="class or interface in java.lang" class="external-link">Object</a></span></div>
+<span class="extends-implements">extends <a href="https://docs.oracle.com/en/java/javase/25/docs/api/java.base/java/lang/Object.html" title="class or interface in java.lang" class="external-link">Object</a>
+implements <a href="../../../../block/BedrockCustomBlocks.CachedState.html" title="interface in com.viaversion.viafabricplus.bedrock.block">BedrockCustomBlocks.CachedState</a></span></div>
+<div class="block">Chunk meshing calls these accessors for every block face, so they replace the return value instead of using
+cancellable injections, which allocate a callback for each call. The vanilla bodies are cached field reads.</div>
 </div>
 </section>
 <section class="summary">
@@ -96,6 +109,22 @@ loadScripts(document, 'script');</script>
 <li>
 <section class="method-summary" id="method-summary">
 <h2>Method Summary</h2>
+<div id="method-summary-table">
+<div class="table-tabs" role="tablist" aria-orientation="horizontal"><button id="method-summary-table-tab0" role="tab" aria-selected="true" aria-controls="method-summary-table.tabpanel" tabindex="0" onkeydown="switchTab(event)" onclick="show('method-summary-table', 'method-summary-table', 3)" class="active-table-tab">All Methods</button><button id="method-summary-table-tab2" role="tab" aria-selected="false" aria-controls="method-summary-table.tabpanel" tabindex="-1" onkeydown="switchTab(event)" onclick="show('method-summary-table', 'method-summary-table-tab2', 3)" class="table-tab">Instance Methods</button><button id="method-summary-table-tab4" role="tab" aria-selected="false" aria-controls="method-summary-table.tabpanel" tabindex="-1" onkeydown="switchTab(event)" onclick="show('method-summary-table', 'method-summary-table-tab4', 3)" class="table-tab">Concrete Methods</button></div>
+<div id="method-summary-table.tabpanel" role="tabpanel" aria-labelledby="method-summary-table-tab0">
+<div class="summary-table three-column-summary">
+<div class="table-header col-first">Modifier and Type</div>
+<div class="table-header col-second">Method</div>
+<div class="table-header col-last">Description</div>
+<div class="col-first even-row-color method-summary-table method-summary-table-tab2 method-summary-table-tab4"><code><a href="../../../../block/BedrockCustomBlocks.CachedVisual.html" title="class in com.viaversion.viafabricplus.bedrock.block">BedrockCustomBlocks.CachedVisual</a></code></div>
+<div class="col-second even-row-color method-summary-table method-summary-table-tab2 method-summary-table-tab4"><code><a href="#viaFabricPlusBedrock$customVisual()" class="member-name-link">viaFabricPlusBedrock$customVisual</a>()</code></div>
+<div class="col-last even-row-color method-summary-table method-summary-table-tab2 method-summary-table-tab4">&nbsp;</div>
+<div class="col-first odd-row-color method-summary-table method-summary-table-tab2 method-summary-table-tab4"><code>void</code></div>
+<div class="col-second odd-row-color method-summary-table method-summary-table-tab2 method-summary-table-tab4"><code><a href="#viaFabricPlusBedrock$customVisual(com.viaversion.viafabricplus.bedrock.block.BedrockCustomBlocks.CachedVisual)" class="member-name-link">viaFabricPlusBedrock$customVisual</a><wbr>(<a href="../../../../block/BedrockCustomBlocks.CachedVisual.html" title="class in com.viaversion.viafabricplus.bedrock.block">BedrockCustomBlocks.CachedVisual</a>&nbsp;visual)</code></div>
+<div class="col-last odd-row-color method-summary-table method-summary-table-tab2 method-summary-table-tab4">&nbsp;</div>
+</div>
+</div>
+</div>
 <div class="inherited-list">
 <h3 id="methods-inherited-from-class-java.lang.Object">Methods inherited from class&nbsp;<a href="https://docs.oracle.com/en/java/javase/25/docs/api/java.base/java/lang/Object.html#method-summary" title="class or interface in java.lang" class="external-link">Object</a></h3>
 <code><a href="https://docs.oracle.com/en/java/javase/25/docs/api/java.base/java/lang/Object.html#clone()" title="class or interface in java.lang" class="external-link">clone</a>, <a href="https://docs.oracle.com/en/java/javase/25/docs/api/java.base/java/lang/Object.html#equals(java.lang.Object)" title="class or interface in java.lang" class="external-link">equals</a>, <a href="https://docs.oracle.com/en/java/javase/25/docs/api/java.base/java/lang/Object.html#finalize()" title="class or interface in java.lang" class="external-link">finalize</a>, <a href="https://docs.oracle.com/en/java/javase/25/docs/api/java.base/java/lang/Object.html#getClass()" title="class or interface in java.lang" class="external-link">getClass</a>, <a href="https://docs.oracle.com/en/java/javase/25/docs/api/java.base/java/lang/Object.html#hashCode()" title="class or interface in java.lang" class="external-link">hashCode</a>, <a href="https://docs.oracle.com/en/java/javase/25/docs/api/java.base/java/lang/Object.html#notify()" title="class or interface in java.lang" class="external-link">notify</a>, <a href="https://docs.oracle.com/en/java/javase/25/docs/api/java.base/java/lang/Object.html#notifyAll()" title="class or interface in java.lang" class="external-link">notifyAll</a>, <a href="https://docs.oracle.com/en/java/javase/25/docs/api/java.base/java/lang/Object.html#toString()" title="class or interface in java.lang" class="external-link">toString</a>, <a href="https://docs.oracle.com/en/java/javase/25/docs/api/java.base/java/lang/Object.html#wait()" title="class or interface in java.lang" class="external-link">wait</a>, <a href="https://docs.oracle.com/en/java/javase/25/docs/api/java.base/java/lang/Object.html#wait(long)" title="class or interface in java.lang" class="external-link">wait</a>, <a href="https://docs.oracle.com/en/java/javase/25/docs/api/java.base/java/lang/Object.html#wait(long,int)" title="class or interface in java.lang" class="external-link">wait</a></code></div>
@@ -115,6 +144,38 @@ loadScripts(document, 'script');</script>
 <h3>MixinCustomBlockState</h3>
 <div class="horizontal-scroll">
 <div class="member-signature"><span class="modifiers">public</span>&nbsp;<span class="element-name">MixinCustomBlockState</span>()</div>
+</div>
+</section>
+</li>
+</ul>
+</section>
+</li>
+<!-- ============ METHOD DETAIL ========== -->
+<li>
+<section class="method-details" id="method-detail">
+<h2>Method Details</h2>
+<ul class="member-list">
+<li>
+<section class="detail" id="viaFabricPlusBedrock$customVisual()">
+<h3>viaFabricPlusBedrock$customVisual</h3>
+<div class="horizontal-scroll">
+<div class="member-signature"><span class="modifiers">public</span>&nbsp;<span class="return-type"><a href="../../../../block/BedrockCustomBlocks.CachedVisual.html" title="class in com.viaversion.viafabricplus.bedrock.block">BedrockCustomBlocks.CachedVisual</a></span>&nbsp;<span class="element-name">viaFabricPlusBedrock$customVisual</span>()</div>
+<dl class="notes">
+<dt>Specified by:</dt>
+<dd><code><a href="../../../../block/BedrockCustomBlocks.CachedState.html#viaFabricPlusBedrock$customVisual()">viaFabricPlusBedrock$customVisual</a></code>&nbsp;in interface&nbsp;<code><a href="../../../../block/BedrockCustomBlocks.CachedState.html" title="interface in com.viaversion.viafabricplus.bedrock.block">BedrockCustomBlocks.CachedState</a></code></dd>
+</dl>
+</div>
+</section>
+</li>
+<li>
+<section class="detail" id="viaFabricPlusBedrock$customVisual(com.viaversion.viafabricplus.bedrock.block.BedrockCustomBlocks.CachedVisual)">
+<h3>viaFabricPlusBedrock$customVisual</h3>
+<div class="horizontal-scroll">
+<div class="member-signature"><span class="modifiers">public</span>&nbsp;<span class="return-type">void</span>&nbsp;<span class="element-name">viaFabricPlusBedrock$customVisual</span><wbr><span class="parameters">(<a href="../../../../block/BedrockCustomBlocks.CachedVisual.html" title="class in com.viaversion.viafabricplus.bedrock.block">BedrockCustomBlocks.CachedVisual</a>&nbsp;visual)</span></div>
+<dl class="notes">
+<dt>Specified by:</dt>
+<dd><code><a href="../../../../block/BedrockCustomBlocks.CachedState.html#viaFabricPlusBedrock$customVisual(com.viaversion.viafabricplus.bedrock.block.BedrockCustomBlocks.CachedVisual)">viaFabricPlusBedrock$customVisual</a></code>&nbsp;in interface&nbsp;<code><a href="../../../../block/BedrockCustomBlocks.CachedState.html" title="interface in com.viaversion.viafabricplus.bedrock.block">BedrockCustomBlocks.CachedState</a></code></dd>
+</dl>
 </div>
 </section>
 </li>

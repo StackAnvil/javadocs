@@ -58,6 +58,7 @@ loadScripts(document, 'script');</script>
 <li><a href="#method-detail" tabindex="0">Method Details</a>
 <ol class="toc-list">
 <li><a href="#presentBossBars(com.viaversion.viaversion.api.connection.UserConnection)" tabindex="0">presentBossBars(UserConnection)</a></li>
+<li><a href="#presentToast(com.viaversion.viaversion.api.connection.UserConnection,net.raphimc.viabedrock.protocol.storage.NativeToastQueue.Step)" tabindex="0">presentToast(UserConnection, NativeToastQueue.Step)</a></li>
 <li><a href="#register(net.raphimc.viabedrock.protocol.BedrockProtocol)" tabindex="0">register(BedrockProtocol)</a></li>
 </ol>
 </li>
@@ -97,8 +98,14 @@ loadScripts(document, 'script');</script>
 <div class="block">Native boss bars are rows of the HUD's boss_bars collection.</div>
 </div>
 <div class="col-first odd-row-color method-summary-table method-summary-table-tab1 method-summary-table-tab4"><code>static void</code></div>
-<div class="col-second odd-row-color method-summary-table method-summary-table-tab1 method-summary-table-tab4"><code><a href="#register(net.raphimc.viabedrock.protocol.BedrockProtocol)" class="member-name-link">register</a><wbr>(<a href="../BedrockProtocol.html" title="class in net.raphimc.viabedrock.protocol">BedrockProtocol</a>&nbsp;protocol)</code></div>
-<div class="col-last odd-row-color method-summary-table method-summary-table-tab1 method-summary-table-tab4">&nbsp;</div>
+<div class="col-second odd-row-color method-summary-table method-summary-table-tab1 method-summary-table-tab4"><code><a href="#presentToast(com.viaversion.viaversion.api.connection.UserConnection,net.raphimc.viabedrock.protocol.storage.NativeToastQueue.Step)" class="member-name-link">presentToast</a><wbr>(com.viaversion.viaversion.api.connection.UserConnection&nbsp;user,
+ <a href="../storage/NativeToastQueue.Step.html" title="class in net.raphimc.viabedrock.protocol.storage">NativeToastQueue.Step</a>&nbsp;step)</code></div>
+<div class="col-last odd-row-color method-summary-table method-summary-table-tab1 method-summary-table-tab4">
+<div class="block">Shows a toast phase through the native HUD frontend.</div>
+</div>
+<div class="col-first even-row-color method-summary-table method-summary-table-tab1 method-summary-table-tab4"><code>static void</code></div>
+<div class="col-second even-row-color method-summary-table method-summary-table-tab1 method-summary-table-tab4"><code><a href="#register(net.raphimc.viabedrock.protocol.BedrockProtocol)" class="member-name-link">register</a><wbr>(<a href="../BedrockProtocol.html" title="class in net.raphimc.viabedrock.protocol">BedrockProtocol</a>&nbsp;protocol)</code></div>
+<div class="col-last even-row-color method-summary-table method-summary-table-tab1 method-summary-table-tab4">&nbsp;</div>
 </div>
 </div>
 </div>
@@ -123,6 +130,17 @@ loadScripts(document, 'script');</script>
 <div class="member-signature"><span class="modifiers">public static</span>&nbsp;<span class="return-type">void</span>&nbsp;<span class="element-name">presentBossBars</span><wbr><span class="parameters">(com.viaversion.viaversion.api.connection.UserConnection&nbsp;user)</span></div>
 <div class="block">Native boss bars are rows of the HUD's boss_bars collection. An accepted HUD can present a row through
 its own controls and hide it from the native boss panel, so the Java bar follows that authored panel.</div>
+</div>
+</section>
+</li>
+<li>
+<section class="detail" id="presentToast(com.viaversion.viaversion.api.connection.UserConnection,net.raphimc.viabedrock.protocol.storage.NativeToastQueue.Step)">
+<h3>presentToast</h3>
+<div class="horizontal-scroll">
+<div class="member-signature"><span class="modifiers">public static</span>&nbsp;<span class="return-type">void</span>&nbsp;<span class="element-name">presentToast</span><wbr><span class="parameters">(com.viaversion.viaversion.api.connection.UserConnection&nbsp;user,
+ <a href="../storage/NativeToastQueue.Step.html" title="class in net.raphimc.viabedrock.protocol.storage">NativeToastQueue.Step</a>&nbsp;step)</span></div>
+<div class="block">Shows a toast phase through the native HUD frontend. Showing a toast plays random.toast at full volume and pitch,
+like the native toast manager's UI sound. A toast whose popup does not resolve is skipped.</div>
 </div>
 </section>
 </li>

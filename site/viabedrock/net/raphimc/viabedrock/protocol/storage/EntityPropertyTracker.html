@@ -66,6 +66,10 @@ loadScripts(document, 'script');</script>
 <li><a href="#addEntity(java.lang.String,net.raphimc.viabedrock.api.model.entity.properties.EntityPropertyList)" tabindex="0">addEntity(String, EntityPropertyList)</a></li>
 <li><a href="#addFromTag(com.viaversion.nbt.tag.Tag,java.lang.String)" tabindex="0">addFromTag(Tag, String)</a></li>
 <li><a href="#getEntityProperties(java.lang.String)" tabindex="0">getEntityProperties(String)</a></li>
+<li><a href="#setOverride(long,int,java.lang.Number)" tabindex="0">setOverride(long, int, Number)</a></li>
+<li><a href="#removeOverride(long,int)" tabindex="0">removeOverride(long, int)</a></li>
+<li><a href="#clearOverrides(long)" tabindex="0">clearOverrides(long)</a></li>
+<li><a href="#applyOverrides(long,net.raphimc.viabedrock.protocol.model.EntityProperties)" tabindex="0">applyOverrides(long, EntityProperties)</a></li>
 </ol>
 </li>
 </ol>
@@ -125,8 +129,26 @@ loadScripts(document, 'script');</script>
 <div class="col-second odd-row-color method-summary-table method-summary-table-tab2 method-summary-table-tab4"><code><a href="#addFromTag(com.viaversion.nbt.tag.Tag,java.lang.String)" class="member-name-link">addFromTag</a><wbr>(com.viaversion.nbt.tag.Tag&nbsp;tag,
  <a href="https://docs.oracle.com/en/java/javase/25/docs/api/java.base/java/lang/String.html" title="class or interface in java.lang" class="external-link">String</a>&nbsp;fallbackType)</code></div>
 <div class="col-last odd-row-color method-summary-table method-summary-table-tab2 method-summary-table-tab4">&nbsp;</div>
+<div class="col-first even-row-color method-summary-table method-summary-table-tab2 method-summary-table-tab4"><code><a href="../model/EntityProperties.html" title="class in net.raphimc.viabedrock.protocol.model">EntityProperties</a></code></div>
+<div class="col-second even-row-color method-summary-table method-summary-table-tab2 method-summary-table-tab4"><code><a href="#applyOverrides(long,net.raphimc.viabedrock.protocol.model.EntityProperties)" class="member-name-link">applyOverrides</a><wbr>(long&nbsp;uniqueId,
+ <a href="../model/EntityProperties.html" title="class in net.raphimc.viabedrock.protocol.model">EntityProperties</a>&nbsp;synced)</code></div>
+<div class="col-last even-row-color method-summary-table method-summary-table-tab2 method-summary-table-tab4">
+<div class="block">Substitutes this player's overrides into synced property values.</div>
+</div>
+<div class="col-first odd-row-color method-summary-table method-summary-table-tab2 method-summary-table-tab4"><code>void</code></div>
+<div class="col-second odd-row-color method-summary-table method-summary-table-tab2 method-summary-table-tab4"><code><a href="#clearOverrides(long)" class="member-name-link">clearOverrides</a><wbr>(long&nbsp;uniqueId)</code></div>
+<div class="col-last odd-row-color method-summary-table method-summary-table-tab2 method-summary-table-tab4">&nbsp;</div>
 <div class="col-first even-row-color method-summary-table method-summary-table-tab2 method-summary-table-tab4"><code><a href="../../api/model/entity/properties/EntityPropertyList.html" title="class in net.raphimc.viabedrock.api.model.entity.properties">EntityPropertyList</a></code></div>
 <div class="col-second even-row-color method-summary-table method-summary-table-tab2 method-summary-table-tab4"><code><a href="#getEntityProperties(java.lang.String)" class="member-name-link">getEntityProperties</a><wbr>(<a href="https://docs.oracle.com/en/java/javase/25/docs/api/java.base/java/lang/String.html" title="class or interface in java.lang" class="external-link">String</a>&nbsp;entityId)</code></div>
+<div class="col-last even-row-color method-summary-table method-summary-table-tab2 method-summary-table-tab4">&nbsp;</div>
+<div class="col-first odd-row-color method-summary-table method-summary-table-tab2 method-summary-table-tab4"><code>void</code></div>
+<div class="col-second odd-row-color method-summary-table method-summary-table-tab2 method-summary-table-tab4"><code><a href="#removeOverride(long,int)" class="member-name-link">removeOverride</a><wbr>(long&nbsp;uniqueId,
+ int&nbsp;propertyIndex)</code></div>
+<div class="col-last odd-row-color method-summary-table method-summary-table-tab2 method-summary-table-tab4">&nbsp;</div>
+<div class="col-first even-row-color method-summary-table method-summary-table-tab2 method-summary-table-tab4"><code>void</code></div>
+<div class="col-second even-row-color method-summary-table method-summary-table-tab2 method-summary-table-tab4"><code><a href="#setOverride(long,int,java.lang.Number)" class="member-name-link">setOverride</a><wbr>(long&nbsp;uniqueId,
+ int&nbsp;propertyIndex,
+ <a href="https://docs.oracle.com/en/java/javase/25/docs/api/java.base/java/lang/Number.html" title="class or interface in java.lang" class="external-link">Number</a>&nbsp;value)</code></div>
 <div class="col-last even-row-color method-summary-table method-summary-table-tab2 method-summary-table-tab4">&nbsp;</div>
 </div>
 </div>
@@ -190,6 +212,45 @@ loadScripts(document, 'script');</script>
 <h3>getEntityProperties</h3>
 <div class="horizontal-scroll">
 <div class="member-signature"><span class="modifiers">public</span>&nbsp;<span class="return-type"><a href="../../api/model/entity/properties/EntityPropertyList.html" title="class in net.raphimc.viabedrock.api.model.entity.properties">EntityPropertyList</a></span>&nbsp;<span class="element-name">getEntityProperties</span><wbr><span class="parameters">(<a href="https://docs.oracle.com/en/java/javase/25/docs/api/java.base/java/lang/String.html" title="class or interface in java.lang" class="external-link">String</a>&nbsp;entityId)</span></div>
+</div>
+</section>
+</li>
+<li>
+<section class="detail" id="setOverride(long,int,java.lang.Number)">
+<h3>setOverride</h3>
+<div class="horizontal-scroll">
+<div class="member-signature"><span class="modifiers">public</span>&nbsp;<span class="return-type">void</span>&nbsp;<span class="element-name">setOverride</span><wbr><span class="parameters">(long&nbsp;uniqueId,
+ int&nbsp;propertyIndex,
+ <a href="https://docs.oracle.com/en/java/javase/25/docs/api/java.base/java/lang/Number.html" title="class or interface in java.lang" class="external-link">Number</a>&nbsp;value)</span></div>
+</div>
+</section>
+</li>
+<li>
+<section class="detail" id="removeOverride(long,int)">
+<h3>removeOverride</h3>
+<div class="horizontal-scroll">
+<div class="member-signature"><span class="modifiers">public</span>&nbsp;<span class="return-type">void</span>&nbsp;<span class="element-name">removeOverride</span><wbr><span class="parameters">(long&nbsp;uniqueId,
+ int&nbsp;propertyIndex)</span></div>
+</div>
+</section>
+</li>
+<li>
+<section class="detail" id="clearOverrides(long)">
+<h3>clearOverrides</h3>
+<div class="horizontal-scroll">
+<div class="member-signature"><span class="modifiers">public</span>&nbsp;<span class="return-type">void</span>&nbsp;<span class="element-name">clearOverrides</span><wbr><span class="parameters">(long&nbsp;uniqueId)</span></div>
+</div>
+</section>
+</li>
+<li>
+<section class="detail" id="applyOverrides(long,net.raphimc.viabedrock.protocol.model.EntityProperties)">
+<h3>applyOverrides</h3>
+<div class="horizontal-scroll">
+<div class="member-signature"><span class="modifiers">public</span>&nbsp;<span class="return-type"><a href="../model/EntityProperties.html" title="class in net.raphimc.viabedrock.protocol.model">EntityProperties</a></span>&nbsp;<span class="element-name">applyOverrides</span><wbr><span class="parameters">(long&nbsp;uniqueId,
+ <a href="../model/EntityProperties.html" title="class in net.raphimc.viabedrock.protocol.model">EntityProperties</a>&nbsp;synced)</span></div>
+<div class="block">Substitutes this player's overrides into synced property values. Only properties present in the sync change,
+so a new or removed override shows when the server next syncs that property. An override of the other value
+kind does not apply; the native client fails its variant access in that case.</div>
 </div>
 </section>
 </li>

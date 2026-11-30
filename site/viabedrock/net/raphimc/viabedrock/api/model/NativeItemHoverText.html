@@ -66,6 +66,7 @@ loadScripts(document, 'script');</script>
 <ol class="toc-list">
 <li><a href="#custom(boolean,com.viaversion.nbt.tag.CompoundTag)" tabindex="0">custom(boolean, CompoundTag)</a></li>
 <li><a href="#custom(boolean,com.viaversion.nbt.tag.CompoundTag,net.raphimc.viabedrock.api.model.NativeItemHoverText.Description)" tabindex="0">custom(boolean, CompoundTag, NativeItemHoverText.Description)</a></li>
+<li><a href="#withBlockLists(java.lang.String,java.util.List,java.util.List,java.util.function.Function)" tabindex="0">withBlockLists(String, List, List, Function)</a></li>
 </ol>
 </li>
 </ol>
@@ -144,6 +145,14 @@ loadScripts(document, 'script');</script>
 <div class="col-last odd-row-color method-summary-table method-summary-table-tab1 method-summary-table-tab4">
 <div class="block">Additional stack fields are admitted only with their definition-owned description.</div>
 </div>
+<div class="col-first even-row-color method-summary-table method-summary-table-tab1 method-summary-table-tab4"><code>static <a href="https://docs.oracle.com/en/java/javase/25/docs/api/java.base/java/lang/String.html" title="class or interface in java.lang" class="external-link">String</a></code></div>
+<div class="col-second even-row-color method-summary-table method-summary-table-tab1 method-summary-table-tab4"><code><a href="#withBlockLists(java.lang.String,java.util.List,java.util.List,java.util.function.Function)" class="member-name-link">withBlockLists</a><wbr>(<a href="https://docs.oracle.com/en/java/javase/25/docs/api/java.base/java/lang/String.html" title="class or interface in java.lang" class="external-link">String</a>&nbsp;text,
+ <a href="https://docs.oracle.com/en/java/javase/25/docs/api/java.base/java/util/List.html" title="class or interface in java.util" class="external-link">List</a>&lt;<a href="https://docs.oracle.com/en/java/javase/25/docs/api/java.base/java/lang/String.html" title="class or interface in java.lang" class="external-link">String</a>&gt;&nbsp;canBreak,
+ <a href="https://docs.oracle.com/en/java/javase/25/docs/api/java.base/java/util/List.html" title="class or interface in java.util" class="external-link">List</a>&lt;<a href="https://docs.oracle.com/en/java/javase/25/docs/api/java.base/java/lang/String.html" title="class or interface in java.lang" class="external-link">String</a>&gt;&nbsp;canPlace,
+ <a href="https://docs.oracle.com/en/java/javase/25/docs/api/java.base/java/util/function/Function.html" title="class or interface in java.util.function" class="external-link">Function</a>&lt;<a href="https://docs.oracle.com/en/java/javase/25/docs/api/java.base/java/lang/String.html" title="class or interface in java.lang" class="external-link">String</a>,<wbr><a href="https://docs.oracle.com/en/java/javase/25/docs/api/java.base/java/lang/String.html" title="class or interface in java.lang" class="external-link">String</a>&gt;&nbsp;translate)</code></div>
+<div class="col-last even-row-color method-summary-table method-summary-table-tab1 method-summary-table-tab4">
+<div class="block">Appends the native adventure-mode sections that follow lore.</div>
+</div>
 </div>
 </div>
 </div>
@@ -203,6 +212,19 @@ loadScripts(document, 'script');</script>
  com.viaversion.nbt.tag.CompoundTag&nbsp;data,
  <a href="NativeItemHoverText.Description.html" title="class in net.raphimc.viabedrock.api.model">NativeItemHoverText.Description</a>&nbsp;description)</span></div>
 <div class="block">Additional stack fields are admitted only with their definition-owned description.</div>
+</div>
+</section>
+</li>
+<li>
+<section class="detail" id="withBlockLists(java.lang.String,java.util.List,java.util.List,java.util.function.Function)">
+<h3>withBlockLists</h3>
+<div class="horizontal-scroll">
+<div class="member-signature"><span class="modifiers">public static</span>&nbsp;<span class="return-type"><a href="https://docs.oracle.com/en/java/javase/25/docs/api/java.base/java/lang/String.html" title="class or interface in java.lang" class="external-link">String</a></span>&nbsp;<span class="element-name">withBlockLists</span><wbr><span class="parameters">(<a href="https://docs.oracle.com/en/java/javase/25/docs/api/java.base/java/lang/String.html" title="class or interface in java.lang" class="external-link">String</a>&nbsp;text,
+ <a href="https://docs.oracle.com/en/java/javase/25/docs/api/java.base/java/util/List.html" title="class or interface in java.util" class="external-link">List</a>&lt;<a href="https://docs.oracle.com/en/java/javase/25/docs/api/java.base/java/lang/String.html" title="class or interface in java.lang" class="external-link">String</a>&gt;&nbsp;canBreak,
+ <a href="https://docs.oracle.com/en/java/javase/25/docs/api/java.base/java/util/List.html" title="class or interface in java.util" class="external-link">List</a>&lt;<a href="https://docs.oracle.com/en/java/javase/25/docs/api/java.base/java/lang/String.html" title="class or interface in java.lang" class="external-link">String</a>&gt;&nbsp;canPlace,
+ <a href="https://docs.oracle.com/en/java/javase/25/docs/api/java.base/java/util/function/Function.html" title="class or interface in java.util.function" class="external-link">Function</a>&lt;<a href="https://docs.oracle.com/en/java/javase/25/docs/api/java.base/java/lang/String.html" title="class or interface in java.lang" class="external-link">String</a>,<wbr><a href="https://docs.oracle.com/en/java/javase/25/docs/api/java.base/java/lang/String.html" title="class or interface in java.lang" class="external-link">String</a>&gt;&nbsp;translate)</span></div>
+<div class="block">Appends the native adventure-mode sections that follow lore. Each list holds the compiled name keys of its
+resolved Blocks in native order. Null text stays unsupported and empty text stays empty.</div>
 </div>
 </section>
 </li>
