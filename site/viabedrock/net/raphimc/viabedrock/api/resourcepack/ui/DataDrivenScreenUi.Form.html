@@ -60,16 +60,19 @@ loadScripts(document, 'script');</script>
 <li><a href="#constructor-detail" tabindex="0">Constructor Details</a>
 <ol class="toc-list">
 <li><a href="#%3Cinit%3E(java.lang.String,java.util.List,net.raphimc.viabedrock.api.resourcepack.ui.DataDrivenScreenUi.Binding)" tabindex="0">Form(String, List, DataDrivenScreenUi.Binding)</a></li>
+<li><a href="#%3Cinit%3E(java.lang.String,java.util.List,net.raphimc.viabedrock.api.resourcepack.ui.DataDrivenScreenUi.Binding,java.lang.String)" tabindex="0">Form(String, List, DataDrivenScreenUi.Binding, String)</a></li>
 </ol>
 </li>
 <li><a href="#method-detail" tabindex="0">Method Details</a>
 <ol class="toc-list">
+<li><a href="#controls()" tabindex="0">controls()</a></li>
 <li><a href="#toString()" tabindex="0">toString()</a></li>
 <li><a href="#hashCode()" tabindex="0">hashCode()</a></li>
 <li><a href="#equals(java.lang.Object)" tabindex="0">equals(Object)</a></li>
 <li><a href="#title()" tabindex="0">title()</a></li>
 <li><a href="#elements()" tabindex="0">elements()</a></li>
 <li><a href="#close()" tabindex="0">close()</a></li>
+<li><a href="#colorMode()" tabindex="0">colorMode()</a></li>
 </ol>
 </li>
 </ol>
@@ -91,8 +94,10 @@ loadScripts(document, 'script');</script>
 </dl>
 <hr>
 <div class="horizontal-scroll">
-<div class="type-signature"><span class="modifiers">public static record </span><span class="element-name type-name-label">DataDrivenScreenUi.Form</span>(<a href="https://docs.oracle.com/en/java/javase/25/docs/api/java.base/java/lang/String.html" title="class or interface in java.lang" class="external-link">String</a>&nbsp;title, <a href="https://docs.oracle.com/en/java/javase/25/docs/api/java.base/java/util/List.html" title="class or interface in java.util" class="external-link">List</a>&lt;<a href="DataDrivenScreenUi.Element.html" title="interface in net.raphimc.viabedrock.api.resourcepack.ui">DataDrivenScreenUi.Element</a>&gt;&nbsp;elements, <a href="DataDrivenScreenUi.Binding.html" title="class in net.raphimc.viabedrock.api.resourcepack.ui">DataDrivenScreenUi.Binding</a>&nbsp;close)
+<div class="type-signature"><span class="modifiers">public static record </span><span class="element-name type-name-label">DataDrivenScreenUi.Form</span>(<a href="https://docs.oracle.com/en/java/javase/25/docs/api/java.base/java/lang/String.html" title="class or interface in java.lang" class="external-link">String</a>&nbsp;title, <a href="https://docs.oracle.com/en/java/javase/25/docs/api/java.base/java/util/List.html" title="class or interface in java.util" class="external-link">List</a>&lt;<a href="DataDrivenScreenUi.Element.html" title="interface in net.raphimc.viabedrock.api.resourcepack.ui">DataDrivenScreenUi.Element</a>&gt;&nbsp;elements, <a href="DataDrivenScreenUi.Binding.html" title="class in net.raphimc.viabedrock.api.resourcepack.ui">DataDrivenScreenUi.Binding</a>&nbsp;close, <a href="https://docs.oracle.com/en/java/javase/25/docs/api/java.base/java/lang/String.html" title="class or interface in java.lang" class="external-link">String</a>&nbsp;colorMode)
 <span class="extends-implements">extends <a href="https://docs.oracle.com/en/java/javase/25/docs/api/java.base/java/lang/Record.html" title="class or interface in java.lang" class="external-link">Record</a></span></div>
+<div class="block">The evaluated screen. <code>colorMode</code> is the Form.Panel theme class, empty for the default theme. Rows and scroll
+views keep their children so a native frontend can lay them out; <a href="#controls()"><code>controls()</code></a> lists them in reading order.</div>
 </div>
 </section>
 <section class="summary">
@@ -108,7 +113,12 @@ loadScripts(document, 'script');</script>
 <div class="col-constructor-name even-row-color"><code><a href="#%3Cinit%3E(java.lang.String,java.util.List,net.raphimc.viabedrock.api.resourcepack.ui.DataDrivenScreenUi.Binding)" class="member-name-link">Form</a><wbr>(<a href="https://docs.oracle.com/en/java/javase/25/docs/api/java.base/java/lang/String.html" title="class or interface in java.lang" class="external-link">String</a>&nbsp;title,
  <a href="https://docs.oracle.com/en/java/javase/25/docs/api/java.base/java/util/List.html" title="class or interface in java.util" class="external-link">List</a>&lt;<a href="DataDrivenScreenUi.Element.html" title="interface in net.raphimc.viabedrock.api.resourcepack.ui">DataDrivenScreenUi.Element</a>&gt;&nbsp;elements,
  <a href="DataDrivenScreenUi.Binding.html" title="class in net.raphimc.viabedrock.api.resourcepack.ui">DataDrivenScreenUi.Binding</a>&nbsp;close)</code></div>
-<div class="col-last even-row-color">
+<div class="col-last even-row-color">&nbsp;</div>
+<div class="col-constructor-name odd-row-color"><code><a href="#%3Cinit%3E(java.lang.String,java.util.List,net.raphimc.viabedrock.api.resourcepack.ui.DataDrivenScreenUi.Binding,java.lang.String)" class="member-name-link">Form</a><wbr>(<a href="https://docs.oracle.com/en/java/javase/25/docs/api/java.base/java/lang/String.html" title="class or interface in java.lang" class="external-link">String</a>&nbsp;title,
+ <a href="https://docs.oracle.com/en/java/javase/25/docs/api/java.base/java/util/List.html" title="class or interface in java.util" class="external-link">List</a>&lt;<a href="DataDrivenScreenUi.Element.html" title="interface in net.raphimc.viabedrock.api.resourcepack.ui">DataDrivenScreenUi.Element</a>&gt;&nbsp;elements,
+ <a href="DataDrivenScreenUi.Binding.html" title="class in net.raphimc.viabedrock.api.resourcepack.ui">DataDrivenScreenUi.Binding</a>&nbsp;close,
+ <a href="https://docs.oracle.com/en/java/javase/25/docs/api/java.base/java/lang/String.html" title="class or interface in java.lang" class="external-link">String</a>&nbsp;colorMode)</code></div>
+<div class="col-last odd-row-color">
 <div class="block">Creates an instance of a <code>Form</code> record class.</div>
 </div>
 </div>
@@ -129,6 +139,16 @@ loadScripts(document, 'script');</script>
 <div class="col-second even-row-color method-summary-table method-summary-table-tab2 method-summary-table-tab4"><code><a href="#close()" class="member-name-link">close</a>()</code></div>
 <div class="col-last even-row-color method-summary-table method-summary-table-tab2 method-summary-table-tab4">
 <div class="block">Returns the value of the <code>close</code> record component.</div>
+</div>
+<div class="col-first odd-row-color method-summary-table method-summary-table-tab2 method-summary-table-tab4"><code><a href="https://docs.oracle.com/en/java/javase/25/docs/api/java.base/java/lang/String.html" title="class or interface in java.lang" class="external-link">String</a></code></div>
+<div class="col-second odd-row-color method-summary-table method-summary-table-tab2 method-summary-table-tab4"><code><a href="#colorMode()" class="member-name-link">colorMode</a>()</code></div>
+<div class="col-last odd-row-color method-summary-table method-summary-table-tab2 method-summary-table-tab4">
+<div class="block">Returns the value of the <code>colorMode</code> record component.</div>
+</div>
+<div class="col-first even-row-color method-summary-table method-summary-table-tab2 method-summary-table-tab4"><code><a href="https://docs.oracle.com/en/java/javase/25/docs/api/java.base/java/util/List.html" title="class or interface in java.util" class="external-link">List</a><wbr>&lt;<a href="DataDrivenScreenUi.Element.html" title="interface in net.raphimc.viabedrock.api.resourcepack.ui">DataDrivenScreenUi.Element</a>&gt;</code></div>
+<div class="col-second even-row-color method-summary-table method-summary-table-tab2 method-summary-table-tab4"><code><a href="#controls()" class="member-name-link">controls</a>()</code></div>
+<div class="col-last even-row-color method-summary-table method-summary-table-tab2 method-summary-table-tab4">
+<div class="block">Every element in reading order, with rows and scroll views replaced by their children.</div>
 </div>
 <div class="col-first odd-row-color method-summary-table method-summary-table-tab2 method-summary-table-tab4"><code><a href="https://docs.oracle.com/en/java/javase/25/docs/api/java.base/java/util/List.html" title="class or interface in java.util" class="external-link">List</a><wbr>&lt;<a href="DataDrivenScreenUi.Element.html" title="interface in net.raphimc.viabedrock.api.resourcepack.ui">DataDrivenScreenUi.Element</a>&gt;</code></div>
 <div class="col-second odd-row-color method-summary-table method-summary-table-tab2 method-summary-table-tab4"><code><a href="#elements()" class="member-name-link">elements</a>()</code></div>
@@ -179,12 +199,24 @@ loadScripts(document, 'script');</script>
 <div class="member-signature"><span class="modifiers">public</span>&nbsp;<span class="element-name">Form</span><wbr><span class="parameters">(<a href="https://docs.oracle.com/en/java/javase/25/docs/api/java.base/java/lang/String.html" title="class or interface in java.lang" class="external-link">String</a>&nbsp;title,
  <a href="https://docs.oracle.com/en/java/javase/25/docs/api/java.base/java/util/List.html" title="class or interface in java.util" class="external-link">List</a>&lt;<a href="DataDrivenScreenUi.Element.html" title="interface in net.raphimc.viabedrock.api.resourcepack.ui">DataDrivenScreenUi.Element</a>&gt;&nbsp;elements,
  <a href="DataDrivenScreenUi.Binding.html" title="class in net.raphimc.viabedrock.api.resourcepack.ui">DataDrivenScreenUi.Binding</a>&nbsp;close)</span></div>
+</div>
+</section>
+</li>
+<li>
+<section class="detail" id="&lt;init&gt;(java.lang.String,java.util.List,net.raphimc.viabedrock.api.resourcepack.ui.DataDrivenScreenUi.Binding,java.lang.String)">
+<h3>Form</h3>
+<div class="horizontal-scroll">
+<div class="member-signature"><span class="modifiers">public</span>&nbsp;<span class="element-name">Form</span><wbr><span class="parameters">(<a href="https://docs.oracle.com/en/java/javase/25/docs/api/java.base/java/lang/String.html" title="class or interface in java.lang" class="external-link">String</a>&nbsp;title,
+ <a href="https://docs.oracle.com/en/java/javase/25/docs/api/java.base/java/util/List.html" title="class or interface in java.util" class="external-link">List</a>&lt;<a href="DataDrivenScreenUi.Element.html" title="interface in net.raphimc.viabedrock.api.resourcepack.ui">DataDrivenScreenUi.Element</a>&gt;&nbsp;elements,
+ <a href="DataDrivenScreenUi.Binding.html" title="class in net.raphimc.viabedrock.api.resourcepack.ui">DataDrivenScreenUi.Binding</a>&nbsp;close,
+ <a href="https://docs.oracle.com/en/java/javase/25/docs/api/java.base/java/lang/String.html" title="class or interface in java.lang" class="external-link">String</a>&nbsp;colorMode)</span></div>
 <div class="block">Creates an instance of a <code>Form</code> record class.</div>
 <dl class="notes">
 <dt>Parameters:</dt>
 <dd><code>title</code> - the value for the <code>title</code> record component</dd>
 <dd><code>elements</code> - the value for the <code>elements</code> record component</dd>
 <dd><code>close</code> - the value for the <code>close</code> record component</dd>
+<dd><code>colorMode</code> - the value for the <code>colorMode</code> record component</dd>
 </dl>
 </div>
 </section>
@@ -197,6 +229,15 @@ loadScripts(document, 'script');</script>
 <section class="method-details" id="method-detail">
 <h2>Method Details</h2>
 <ul class="member-list">
+<li>
+<section class="detail" id="controls()">
+<h3>controls</h3>
+<div class="horizontal-scroll">
+<div class="member-signature"><span class="modifiers">public</span>&nbsp;<span class="return-type"><a href="https://docs.oracle.com/en/java/javase/25/docs/api/java.base/java/util/List.html" title="class or interface in java.util" class="external-link">List</a>&lt;<a href="DataDrivenScreenUi.Element.html" title="interface in net.raphimc.viabedrock.api.resourcepack.ui">DataDrivenScreenUi.Element</a>&gt;</span>&nbsp;<span class="element-name">controls</span>()</div>
+<div class="block">Every element in reading order, with rows and scroll views replaced by their children.</div>
+</div>
+</section>
+</li>
 <li>
 <section class="detail" id="toString()">
 <h3>toString</h3>
@@ -279,6 +320,19 @@ loadScripts(document, 'script');</script>
 <dl class="notes">
 <dt>Returns:</dt>
 <dd>the value of the <code>close</code> record component</dd>
+</dl>
+</div>
+</section>
+</li>
+<li>
+<section class="detail" id="colorMode()">
+<h3>colorMode</h3>
+<div class="horizontal-scroll">
+<div class="member-signature"><span class="modifiers">public</span>&nbsp;<span class="return-type"><a href="https://docs.oracle.com/en/java/javase/25/docs/api/java.base/java/lang/String.html" title="class or interface in java.lang" class="external-link">String</a></span>&nbsp;<span class="element-name">colorMode</span>()</div>
+<div class="block">Returns the value of the <code>colorMode</code> record component.</div>
+<dl class="notes">
+<dt>Returns:</dt>
+<dd>the value of the <code>colorMode</code> record component</dd>
 </dl>
 </div>
 </section>

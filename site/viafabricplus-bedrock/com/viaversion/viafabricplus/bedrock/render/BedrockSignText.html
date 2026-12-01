@@ -63,7 +63,9 @@ loadScripts(document, 'script');</script>
 </li>
 <li><a href="#method-detail" tabindex="0">Method Details</a>
 <ol class="toc-list">
-<li><a href="#rows(net.minecraft.client.gui.Font,java.util.List,int,boolean)" tabindex="0">rows(Font, List, int, boolean)</a></li>
+<li><a href="#lightBetweenNeighbouringLevels(int)" tabindex="0">lightBetweenNeighbouringLevels(int)</a></li>
+<li><a href="#hyphenatesLanguage(java.lang.String)" tabindex="0">hyphenatesLanguage(String)</a></li>
+<li><a href="#rows(net.minecraft.client.gui.Font,java.util.List,int,boolean,boolean)" tabindex="0">rows(Font, List, int, boolean, boolean)</a></li>
 </ol>
 </li>
 </ol>
@@ -83,8 +85,9 @@ loadScripts(document, 'script');</script>
 <span class="extends-implements">extends <a href="https://docs.oracle.com/en/java/javase/25/docs/api/java.base/java/lang/Object.html" title="class or interface in java.lang" class="external-link">Object</a></span></div>
 <div class="block">Wraps sign text into rows like the Bedrock 1.26.60.5 client. The native layout (0x140e69dd0) breaks lines at spaces
 and line breaks, and all lines share one budget of four rows. A word wider than the row is broken with a hyphen
-(0x140e6b010). Java clips each line at the row width instead. Without PersistFormatting, the native client draws each
-row without the formatting of the rows before it, including the rows of a wrapped line (0x146a94fe0).</div>
+(0x140e6b010) unless the game language turns hyphens off. Java clips each line at the row width instead. Without
+PersistFormatting, the native client draws each row without the formatting of the rows before it, including the rows
+of a wrapped line (0x146a94fe0).</div>
 </div>
 </section>
 <section class="summary">
@@ -118,11 +121,22 @@ row without the formatting of the rows before it, including the rows of a wrappe
 <div class="table-header col-first">Modifier and Type</div>
 <div class="table-header col-second">Method</div>
 <div class="table-header col-last">Description</div>
+<div class="col-first even-row-color method-summary-table method-summary-table-tab1 method-summary-table-tab4"><code>static boolean</code></div>
+<div class="col-second even-row-color method-summary-table method-summary-table-tab1 method-summary-table-tab4"><code><a href="#hyphenatesLanguage(java.lang.String)" class="member-name-link">hyphenatesLanguage</a><wbr>(<a href="https://docs.oracle.com/en/java/javase/25/docs/api/java.base/java/lang/String.html" title="class or interface in java.lang" class="external-link">String</a>&nbsp;languageCode)</code></div>
+<div class="col-last even-row-color method-summary-table method-summary-table-tab1 method-summary-table-tab4">
+<div class="block">Whether the native client breaks long words with a hyphen in this language.</div>
+</div>
+<div class="col-first odd-row-color method-summary-table method-summary-table-tab1 method-summary-table-tab4"><code>static int</code></div>
+<div class="col-second odd-row-color method-summary-table method-summary-table-tab1 method-summary-table-tab4"><code><a href="#lightBetweenNeighbouringLevels(int)" class="member-name-link">lightBetweenNeighbouringLevels</a><wbr>(int&nbsp;light)</code></div>
+<div class="col-last odd-row-color method-summary-table method-summary-table-tab1 method-summary-table-tab4">
+<div class="block">Moves a packed light coordinate onto the boundary between its level and the level below.</div>
+</div>
 <div class="col-first even-row-color method-summary-table method-summary-table-tab1 method-summary-table-tab4"><code>static <a href="https://docs.oracle.com/en/java/javase/25/docs/api/java.base/java/util/function/Function.html" title="class or interface in java.util.function" class="external-link">Function</a><wbr>&lt;net.minecraft.network.chat.Component, net.minecraft.util.FormattedCharSequence&gt;</code></div>
-<div class="col-second even-row-color method-summary-table method-summary-table-tab1 method-summary-table-tab4"><code><a href="#rows(net.minecraft.client.gui.Font,java.util.List,int,boolean)" class="member-name-link">rows</a><wbr>(net.minecraft.client.gui.Font&nbsp;font,
+<div class="col-second even-row-color method-summary-table method-summary-table-tab1 method-summary-table-tab4"><code><a href="#rows(net.minecraft.client.gui.Font,java.util.List,int,boolean,boolean)" class="member-name-link">rows</a><wbr>(net.minecraft.client.gui.Font&nbsp;font,
  <a href="https://docs.oracle.com/en/java/javase/25/docs/api/java.base/java/util/List.html" title="class or interface in java.util" class="external-link">List</a>&lt;net.minecraft.network.chat.Component&gt;&nbsp;messages,
  int&nbsp;width,
- boolean&nbsp;persistFormatting)</code></div>
+ boolean&nbsp;persistFormatting,
+ boolean&nbsp;hyphenate)</code></div>
 <div class="col-last even-row-color method-summary-table method-summary-table-tab1 method-summary-table-tab4">
 <div class="block">Prepares the messages of one sign face for <code>SignText.getRenderMessages</code>, which caches the result.</div>
 </div>
@@ -184,13 +198,35 @@ row without the formatting of the rows before it, including the rows of a wrappe
 <h2>Method Details</h2>
 <ul class="member-list">
 <li>
-<section class="detail" id="rows(net.minecraft.client.gui.Font,java.util.List,int,boolean)">
+<section class="detail" id="lightBetweenNeighbouringLevels(int)">
+<h3>lightBetweenNeighbouringLevels</h3>
+<div class="horizontal-scroll">
+<div class="member-signature"><span class="modifiers">public static</span>&nbsp;<span class="return-type">int</span>&nbsp;<span class="element-name">lightBetweenNeighbouringLevels</span><wbr><span class="parameters">(int&nbsp;light)</span></div>
+<div class="block">Moves a packed light coordinate onto the boundary between its level and the level below. Native draw
+0x146a7f670 reads the packed light at 0x146a809c0, and the light sample at 0x146bf7610 blends the two
+neighbouring texels instead of reading the centre of level L. Java's lightmap reads the centre, so shifting by
+half a texel gives it the same L-1/L blend.</div>
+</div>
+</section>
+</li>
+<li>
+<section class="detail" id="hyphenatesLanguage(java.lang.String)">
+<h3>hyphenatesLanguage</h3>
+<div class="horizontal-scroll">
+<div class="member-signature"><span class="modifiers">public static</span>&nbsp;<span class="return-type">boolean</span>&nbsp;<span class="element-name">hyphenatesLanguage</span><wbr><span class="parameters">(<a href="https://docs.oracle.com/en/java/javase/25/docs/api/java.base/java/lang/String.html" title="class or interface in java.lang" class="external-link">String</a>&nbsp;languageCode)</span></div>
+<div class="block">Whether the native client breaks long words with a hyphen in this language.</div>
+</div>
+</section>
+</li>
+<li>
+<section class="detail" id="rows(net.minecraft.client.gui.Font,java.util.List,int,boolean,boolean)">
 <h3>rows</h3>
 <div class="horizontal-scroll">
 <div class="member-signature"><span class="modifiers">public static</span>&nbsp;<span class="return-type"><a href="https://docs.oracle.com/en/java/javase/25/docs/api/java.base/java/util/function/Function.html" title="class or interface in java.util.function" class="external-link">Function</a>&lt;net.minecraft.network.chat.Component, net.minecraft.util.FormattedCharSequence&gt;</span>&nbsp;<span class="element-name">rows</span><wbr><span class="parameters">(net.minecraft.client.gui.Font&nbsp;font,
  <a href="https://docs.oracle.com/en/java/javase/25/docs/api/java.base/java/util/List.html" title="class or interface in java.util" class="external-link">List</a>&lt;net.minecraft.network.chat.Component&gt;&nbsp;messages,
  int&nbsp;width,
- boolean&nbsp;persistFormatting)</span></div>
+ boolean&nbsp;persistFormatting,
+ boolean&nbsp;hyphenate)</span></div>
 <div class="block">Prepares the messages of one sign face for <code>SignText.getRenderMessages</code>, which caches the result. The
 first message lays out the whole face. Each call then returns the next row.</div>
 </div>

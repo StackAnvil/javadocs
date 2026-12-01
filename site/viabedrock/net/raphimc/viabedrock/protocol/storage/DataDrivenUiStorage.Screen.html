@@ -58,6 +58,11 @@ loadScripts(document, 'script');</script>
 <li><a href="#method-summary" tabindex="0">Method Summary</a></li>
 <li><a href="#method-detail" tabindex="0">Method Details</a>
 <ol class="toc-list">
+<li><a href="#sequence()" tabindex="0">sequence()</a></li>
+<li><a href="#nativeFrontend()" tabindex="0">nativeFrontend()</a></li>
+<li><a href="#nativeFrontend(boolean)" tabindex="0">nativeFrontend(boolean)</a></li>
+<li><a href="#acknowledged()" tabindex="0">acknowledged()</a></li>
+<li><a href="#acknowledge(long)" tabindex="0">acknowledge(long)</a></li>
 <li><a href="#screenId()" tabindex="0">screenId()</a></li>
 <li><a href="#formId()" tabindex="0">formId()</a></li>
 <li><a href="#dataInstanceId()" tabindex="0">dataInstanceId()</a></li>
@@ -101,11 +106,29 @@ loadScripts(document, 'script');</script>
 <div class="table-header col-first">Modifier and Type</div>
 <div class="table-header col-second">Method</div>
 <div class="table-header col-last">Description</div>
+<div class="col-first even-row-color method-summary-table method-summary-table-tab2 method-summary-table-tab4"><code>boolean</code></div>
+<div class="col-second even-row-color method-summary-table method-summary-table-tab2 method-summary-table-tab4"><code><a href="#acknowledge(long)" class="member-name-link">acknowledge</a><wbr>(long&nbsp;edit)</code></div>
+<div class="col-last even-row-color method-summary-table method-summary-table-tab2 method-summary-table-tab4">
+<div class="block">Returns false for an edit that is not newer than the last one.</div>
+</div>
+<div class="col-first odd-row-color method-summary-table method-summary-table-tab2 method-summary-table-tab4"><code>long</code></div>
+<div class="col-second odd-row-color method-summary-table method-summary-table-tab2 method-summary-table-tab4"><code><a href="#acknowledged()" class="member-name-link">acknowledged</a>()</code></div>
+<div class="col-last odd-row-color method-summary-table method-summary-table-tab2 method-summary-table-tab4">
+<div class="block">The last frontend edit applied to the data stores.</div>
+</div>
 <div class="col-first even-row-color method-summary-table method-summary-table-tab2 method-summary-table-tab4"><code><a href="https://docs.oracle.com/en/java/javase/25/docs/api/java.base/java/lang/Long.html" title="class or interface in java.lang" class="external-link">Long</a></code></div>
 <div class="col-second even-row-color method-summary-table method-summary-table-tab2 method-summary-table-tab4"><code><a href="#dataInstanceId()" class="member-name-link">dataInstanceId</a>()</code></div>
 <div class="col-last even-row-color method-summary-table method-summary-table-tab2 method-summary-table-tab4">&nbsp;</div>
 <div class="col-first odd-row-color method-summary-table method-summary-table-tab2 method-summary-table-tab4"><code>long</code></div>
 <div class="col-second odd-row-color method-summary-table method-summary-table-tab2 method-summary-table-tab4"><code><a href="#formId()" class="member-name-link">formId</a>()</code></div>
+<div class="col-last odd-row-color method-summary-table method-summary-table-tab2 method-summary-table-tab4">&nbsp;</div>
+<div class="col-first even-row-color method-summary-table method-summary-table-tab2 method-summary-table-tab4"><code>boolean</code></div>
+<div class="col-second even-row-color method-summary-table method-summary-table-tab2 method-summary-table-tab4"><code><a href="#nativeFrontend()" class="member-name-link">nativeFrontend</a>()</code></div>
+<div class="col-last even-row-color method-summary-table method-summary-table-tab2 method-summary-table-tab4">
+<div class="block">True when a frontend draws this screen itself instead of a Java dialog.</div>
+</div>
+<div class="col-first odd-row-color method-summary-table method-summary-table-tab2 method-summary-table-tab4"><code>void</code></div>
+<div class="col-second odd-row-color method-summary-table method-summary-table-tab2 method-summary-table-tab4"><code><a href="#nativeFrontend(boolean)" class="member-name-link">nativeFrontend</a><wbr>(boolean&nbsp;nativeFrontend)</code></div>
 <div class="col-last odd-row-color method-summary-table method-summary-table-tab2 method-summary-table-tab4">&nbsp;</div>
 <div class="col-first even-row-color method-summary-table method-summary-table-tab2 method-summary-table-tab4"><code>void</code></div>
 <div class="col-second even-row-color method-summary-table method-summary-table-tab2 method-summary-table-tab4"><code><a href="#present(net.raphimc.viabedrock.api.resourcepack.ui.DataDrivenScreenUi.Form)" class="member-name-link">present</a><wbr>(<a href="../../api/resourcepack/ui/DataDrivenScreenUi.Form.html" title="class in net.raphimc.viabedrock.api.resourcepack.ui">DataDrivenScreenUi.Form</a>&nbsp;form)</code></div>
@@ -119,6 +142,9 @@ loadScripts(document, 'script');</script>
 <div class="col-first odd-row-color method-summary-table method-summary-table-tab2 method-summary-table-tab4"><code><a href="https://docs.oracle.com/en/java/javase/25/docs/api/java.base/java/lang/String.html" title="class or interface in java.lang" class="external-link">String</a></code></div>
 <div class="col-second odd-row-color method-summary-table method-summary-table-tab2 method-summary-table-tab4"><code><a href="#screenId()" class="member-name-link">screenId</a>()</code></div>
 <div class="col-last odd-row-color method-summary-table method-summary-table-tab2 method-summary-table-tab4">&nbsp;</div>
+<div class="col-first even-row-color method-summary-table method-summary-table-tab2 method-summary-table-tab4"><code>int</code></div>
+<div class="col-second even-row-color method-summary-table method-summary-table-tab2 method-summary-table-tab4"><code><a href="#sequence()" class="member-name-link">sequence</a>()</code></div>
+<div class="col-last even-row-color method-summary-table method-summary-table-tab2 method-summary-table-tab4">&nbsp;</div>
 </div>
 </div>
 </div>
@@ -136,6 +162,49 @@ loadScripts(document, 'script');</script>
 <section class="method-details" id="method-detail">
 <h2>Method Details</h2>
 <ul class="member-list">
+<li>
+<section class="detail" id="sequence()">
+<h3>sequence</h3>
+<div class="horizontal-scroll">
+<div class="member-signature"><span class="modifiers">public</span>&nbsp;<span class="return-type">int</span>&nbsp;<span class="element-name">sequence</span>()</div>
+</div>
+</section>
+</li>
+<li>
+<section class="detail" id="nativeFrontend()">
+<h3>nativeFrontend</h3>
+<div class="horizontal-scroll">
+<div class="member-signature"><span class="modifiers">public</span>&nbsp;<span class="return-type">boolean</span>&nbsp;<span class="element-name">nativeFrontend</span>()</div>
+<div class="block">True when a frontend draws this screen itself instead of a Java dialog.</div>
+</div>
+</section>
+</li>
+<li>
+<section class="detail" id="nativeFrontend(boolean)">
+<h3>nativeFrontend</h3>
+<div class="horizontal-scroll">
+<div class="member-signature"><span class="modifiers">public</span>&nbsp;<span class="return-type">void</span>&nbsp;<span class="element-name">nativeFrontend</span><wbr><span class="parameters">(boolean&nbsp;nativeFrontend)</span></div>
+</div>
+</section>
+</li>
+<li>
+<section class="detail" id="acknowledged()">
+<h3>acknowledged</h3>
+<div class="horizontal-scroll">
+<div class="member-signature"><span class="modifiers">public</span>&nbsp;<span class="return-type">long</span>&nbsp;<span class="element-name">acknowledged</span>()</div>
+<div class="block">The last frontend edit applied to the data stores.</div>
+</div>
+</section>
+</li>
+<li>
+<section class="detail" id="acknowledge(long)">
+<h3>acknowledge</h3>
+<div class="horizontal-scroll">
+<div class="member-signature"><span class="modifiers">public</span>&nbsp;<span class="return-type">boolean</span>&nbsp;<span class="element-name">acknowledge</span><wbr><span class="parameters">(long&nbsp;edit)</span></div>
+<div class="block">Returns false for an edit that is not newer than the last one.</div>
+</div>
+</section>
+</li>
 <li>
 <section class="detail" id="screenId()">
 <h3>screenId</h3>

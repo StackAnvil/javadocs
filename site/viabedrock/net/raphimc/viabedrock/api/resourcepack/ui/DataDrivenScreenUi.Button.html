@@ -60,6 +60,7 @@ loadScripts(document, 'script');</script>
 <li><a href="#constructor-detail" tabindex="0">Constructor Details</a>
 <ol class="toc-list">
 <li><a href="#%3Cinit%3E(java.lang.String,java.lang.String,net.raphimc.viabedrock.api.resourcepack.ui.DataDrivenScreenUi.Binding,boolean,boolean)" tabindex="0">Button(String, String, DataDrivenScreenUi.Binding, boolean, boolean)</a></li>
+<li><a href="#%3Cinit%3E(java.lang.String,java.lang.String,net.raphimc.viabedrock.api.resourcepack.ui.DataDrivenScreenUi.Binding,boolean,boolean,java.lang.String,java.lang.String,boolean)" tabindex="0">Button(String, String, DataDrivenScreenUi.Binding, boolean, boolean, String, String, boolean)</a></li>
 </ol>
 </li>
 <li><a href="#method-detail" tabindex="0">Method Details</a>
@@ -72,6 +73,9 @@ loadScripts(document, 'script');</script>
 <li><a href="#action()" tabindex="0">action()</a></li>
 <li><a href="#closes()" tabindex="0">closes()</a></li>
 <li><a href="#disabled()" tabindex="0">disabled()</a></li>
+<li><a href="#imageSrc()" tabindex="0">imageSrc()</a></li>
+<li><a href="#imagePack()" tabindex="0">imagePack()</a></li>
+<li><a href="#horizontal()" tabindex="0">horizontal()</a></li>
 </ol>
 </li>
 </ol>
@@ -97,9 +101,11 @@ loadScripts(document, 'script');</script>
 </dl>
 <hr>
 <div class="horizontal-scroll">
-<div class="type-signature"><span class="modifiers">public static record </span><span class="element-name type-name-label">DataDrivenScreenUi.Button</span>(<a href="https://docs.oracle.com/en/java/javase/25/docs/api/java.base/java/lang/String.html" title="class or interface in java.lang" class="external-link">String</a>&nbsp;label, <a href="https://docs.oracle.com/en/java/javase/25/docs/api/java.base/java/lang/String.html" title="class or interface in java.lang" class="external-link">String</a>&nbsp;tooltip, <a href="DataDrivenScreenUi.Binding.html" title="class in net.raphimc.viabedrock.api.resourcepack.ui">DataDrivenScreenUi.Binding</a>&nbsp;action, boolean&nbsp;closes, boolean&nbsp;disabled)
+<div class="type-signature"><span class="modifiers">public static record </span><span class="element-name type-name-label">DataDrivenScreenUi.Button</span>(<a href="https://docs.oracle.com/en/java/javase/25/docs/api/java.base/java/lang/String.html" title="class or interface in java.lang" class="external-link">String</a>&nbsp;label, <a href="https://docs.oracle.com/en/java/javase/25/docs/api/java.base/java/lang/String.html" title="class or interface in java.lang" class="external-link">String</a>&nbsp;tooltip, <a href="DataDrivenScreenUi.Binding.html" title="class in net.raphimc.viabedrock.api.resourcepack.ui">DataDrivenScreenUi.Binding</a>&nbsp;action, boolean&nbsp;closes, boolean&nbsp;disabled, <a href="https://docs.oracle.com/en/java/javase/25/docs/api/java.base/java/lang/String.html" title="class or interface in java.lang" class="external-link">String</a>&nbsp;imageSrc, <a href="https://docs.oracle.com/en/java/javase/25/docs/api/java.base/java/lang/String.html" title="class or interface in java.lang" class="external-link">String</a>&nbsp;imagePack, boolean&nbsp;horizontal)
 <span class="extends-implements">extends <a href="https://docs.oracle.com/en/java/javase/25/docs/api/java.base/java/lang/Record.html" title="class or interface in java.lang" class="external-link">Record</a>
 implements <a href="DataDrivenScreenUi.Element.html" title="interface in net.raphimc.viabedrock.api.resourcepack.ui">DataDrivenScreenUi.Element</a></span></div>
+<div class="block">OreUI draws <code>imageSrc</code> only when the definition also names a non-empty <code>imagePack</code>. A horizontal button
+shares its row with its neighbors.</div>
 </div>
 </section>
 <section class="summary">
@@ -117,7 +123,16 @@ implements <a href="DataDrivenScreenUi.Element.html" title="interface in net.rap
  <a href="DataDrivenScreenUi.Binding.html" title="class in net.raphimc.viabedrock.api.resourcepack.ui">DataDrivenScreenUi.Binding</a>&nbsp;action,
  boolean&nbsp;closes,
  boolean&nbsp;disabled)</code></div>
-<div class="col-last even-row-color">
+<div class="col-last even-row-color">&nbsp;</div>
+<div class="col-constructor-name odd-row-color"><code><a href="#%3Cinit%3E(java.lang.String,java.lang.String,net.raphimc.viabedrock.api.resourcepack.ui.DataDrivenScreenUi.Binding,boolean,boolean,java.lang.String,java.lang.String,boolean)" class="member-name-link">Button</a><wbr>(<a href="https://docs.oracle.com/en/java/javase/25/docs/api/java.base/java/lang/String.html" title="class or interface in java.lang" class="external-link">String</a>&nbsp;label,
+ <a href="https://docs.oracle.com/en/java/javase/25/docs/api/java.base/java/lang/String.html" title="class or interface in java.lang" class="external-link">String</a>&nbsp;tooltip,
+ <a href="DataDrivenScreenUi.Binding.html" title="class in net.raphimc.viabedrock.api.resourcepack.ui">DataDrivenScreenUi.Binding</a>&nbsp;action,
+ boolean&nbsp;closes,
+ boolean&nbsp;disabled,
+ <a href="https://docs.oracle.com/en/java/javase/25/docs/api/java.base/java/lang/String.html" title="class or interface in java.lang" class="external-link">String</a>&nbsp;imageSrc,
+ <a href="https://docs.oracle.com/en/java/javase/25/docs/api/java.base/java/lang/String.html" title="class or interface in java.lang" class="external-link">String</a>&nbsp;imagePack,
+ boolean&nbsp;horizontal)</code></div>
+<div class="col-last odd-row-color">
 <div class="block">Creates an instance of a <code>Button</code> record class.</div>
 </div>
 </div>
@@ -159,19 +174,34 @@ implements <a href="DataDrivenScreenUi.Element.html" title="interface in net.rap
 <div class="col-last even-row-color method-summary-table method-summary-table-tab2 method-summary-table-tab4">
 <div class="block">Returns a hash code value for this object.</div>
 </div>
-<div class="col-first odd-row-color method-summary-table method-summary-table-tab2 method-summary-table-tab4"><code><a href="https://docs.oracle.com/en/java/javase/25/docs/api/java.base/java/lang/String.html" title="class or interface in java.lang" class="external-link">String</a></code></div>
-<div class="col-second odd-row-color method-summary-table method-summary-table-tab2 method-summary-table-tab4"><code><a href="#label()" class="member-name-link">label</a>()</code></div>
+<div class="col-first odd-row-color method-summary-table method-summary-table-tab2 method-summary-table-tab4"><code>boolean</code></div>
+<div class="col-second odd-row-color method-summary-table method-summary-table-tab2 method-summary-table-tab4"><code><a href="#horizontal()" class="member-name-link">horizontal</a>()</code></div>
 <div class="col-last odd-row-color method-summary-table method-summary-table-tab2 method-summary-table-tab4">
-<div class="block">Returns the value of the <code>label</code> record component.</div>
+<div class="block">Returns the value of the <code>horizontal</code> record component.</div>
 </div>
 <div class="col-first even-row-color method-summary-table method-summary-table-tab2 method-summary-table-tab4"><code><a href="https://docs.oracle.com/en/java/javase/25/docs/api/java.base/java/lang/String.html" title="class or interface in java.lang" class="external-link">String</a></code></div>
-<div class="col-second even-row-color method-summary-table method-summary-table-tab2 method-summary-table-tab4"><code><a href="#tooltip()" class="member-name-link">tooltip</a>()</code></div>
+<div class="col-second even-row-color method-summary-table method-summary-table-tab2 method-summary-table-tab4"><code><a href="#imagePack()" class="member-name-link">imagePack</a>()</code></div>
 <div class="col-last even-row-color method-summary-table method-summary-table-tab2 method-summary-table-tab4">
+<div class="block">Returns the value of the <code>imagePack</code> record component.</div>
+</div>
+<div class="col-first odd-row-color method-summary-table method-summary-table-tab2 method-summary-table-tab4"><code><a href="https://docs.oracle.com/en/java/javase/25/docs/api/java.base/java/lang/String.html" title="class or interface in java.lang" class="external-link">String</a></code></div>
+<div class="col-second odd-row-color method-summary-table method-summary-table-tab2 method-summary-table-tab4"><code><a href="#imageSrc()" class="member-name-link">imageSrc</a>()</code></div>
+<div class="col-last odd-row-color method-summary-table method-summary-table-tab2 method-summary-table-tab4">
+<div class="block">Returns the value of the <code>imageSrc</code> record component.</div>
+</div>
+<div class="col-first even-row-color method-summary-table method-summary-table-tab2 method-summary-table-tab4"><code><a href="https://docs.oracle.com/en/java/javase/25/docs/api/java.base/java/lang/String.html" title="class or interface in java.lang" class="external-link">String</a></code></div>
+<div class="col-second even-row-color method-summary-table method-summary-table-tab2 method-summary-table-tab4"><code><a href="#label()" class="member-name-link">label</a>()</code></div>
+<div class="col-last even-row-color method-summary-table method-summary-table-tab2 method-summary-table-tab4">
+<div class="block">Returns the value of the <code>label</code> record component.</div>
+</div>
+<div class="col-first odd-row-color method-summary-table method-summary-table-tab2 method-summary-table-tab4"><code><a href="https://docs.oracle.com/en/java/javase/25/docs/api/java.base/java/lang/String.html" title="class or interface in java.lang" class="external-link">String</a></code></div>
+<div class="col-second odd-row-color method-summary-table method-summary-table-tab2 method-summary-table-tab4"><code><a href="#tooltip()" class="member-name-link">tooltip</a>()</code></div>
+<div class="col-last odd-row-color method-summary-table method-summary-table-tab2 method-summary-table-tab4">
 <div class="block">Returns the value of the <code>tooltip</code> record component.</div>
 </div>
-<div class="col-first odd-row-color method-summary-table method-summary-table-tab2 method-summary-table-tab4"><code>final <a href="https://docs.oracle.com/en/java/javase/25/docs/api/java.base/java/lang/String.html" title="class or interface in java.lang" class="external-link">String</a></code></div>
-<div class="col-second odd-row-color method-summary-table method-summary-table-tab2 method-summary-table-tab4"><code><a href="#toString()" class="member-name-link">toString</a>()</code></div>
-<div class="col-last odd-row-color method-summary-table method-summary-table-tab2 method-summary-table-tab4">
+<div class="col-first even-row-color method-summary-table method-summary-table-tab2 method-summary-table-tab4"><code>final <a href="https://docs.oracle.com/en/java/javase/25/docs/api/java.base/java/lang/String.html" title="class or interface in java.lang" class="external-link">String</a></code></div>
+<div class="col-second even-row-color method-summary-table method-summary-table-tab2 method-summary-table-tab4"><code><a href="#toString()" class="member-name-link">toString</a>()</code></div>
+<div class="col-last even-row-color method-summary-table method-summary-table-tab2 method-summary-table-tab4">
 <div class="block">Returns a string representation of this record class.</div>
 </div>
 </div>
@@ -200,6 +230,21 @@ implements <a href="DataDrivenScreenUi.Element.html" title="interface in net.rap
  <a href="DataDrivenScreenUi.Binding.html" title="class in net.raphimc.viabedrock.api.resourcepack.ui">DataDrivenScreenUi.Binding</a>&nbsp;action,
  boolean&nbsp;closes,
  boolean&nbsp;disabled)</span></div>
+</div>
+</section>
+</li>
+<li>
+<section class="detail" id="&lt;init&gt;(java.lang.String,java.lang.String,net.raphimc.viabedrock.api.resourcepack.ui.DataDrivenScreenUi.Binding,boolean,boolean,java.lang.String,java.lang.String,boolean)">
+<h3>Button</h3>
+<div class="horizontal-scroll">
+<div class="member-signature"><span class="modifiers">public</span>&nbsp;<span class="element-name">Button</span><wbr><span class="parameters">(<a href="https://docs.oracle.com/en/java/javase/25/docs/api/java.base/java/lang/String.html" title="class or interface in java.lang" class="external-link">String</a>&nbsp;label,
+ <a href="https://docs.oracle.com/en/java/javase/25/docs/api/java.base/java/lang/String.html" title="class or interface in java.lang" class="external-link">String</a>&nbsp;tooltip,
+ <a href="DataDrivenScreenUi.Binding.html" title="class in net.raphimc.viabedrock.api.resourcepack.ui">DataDrivenScreenUi.Binding</a>&nbsp;action,
+ boolean&nbsp;closes,
+ boolean&nbsp;disabled,
+ <a href="https://docs.oracle.com/en/java/javase/25/docs/api/java.base/java/lang/String.html" title="class or interface in java.lang" class="external-link">String</a>&nbsp;imageSrc,
+ <a href="https://docs.oracle.com/en/java/javase/25/docs/api/java.base/java/lang/String.html" title="class or interface in java.lang" class="external-link">String</a>&nbsp;imagePack,
+ boolean&nbsp;horizontal)</span></div>
 <div class="block">Creates an instance of a <code>Button</code> record class.</div>
 <dl class="notes">
 <dt>Parameters:</dt>
@@ -208,6 +253,9 @@ implements <a href="DataDrivenScreenUi.Element.html" title="interface in net.rap
 <dd><code>action</code> - the value for the <code>action</code> record component</dd>
 <dd><code>closes</code> - the value for the <code>closes</code> record component</dd>
 <dd><code>disabled</code> - the value for the <code>disabled</code> record component</dd>
+<dd><code>imageSrc</code> - the value for the <code>imageSrc</code> record component</dd>
+<dd><code>imagePack</code> - the value for the <code>imagePack</code> record component</dd>
+<dd><code>horizontal</code> - the value for the <code>horizontal</code> record component</dd>
 </dl>
 </div>
 </section>
@@ -328,6 +376,45 @@ implements <a href="DataDrivenScreenUi.Element.html" title="interface in net.rap
 <dl class="notes">
 <dt>Returns:</dt>
 <dd>the value of the <code>disabled</code> record component</dd>
+</dl>
+</div>
+</section>
+</li>
+<li>
+<section class="detail" id="imageSrc()">
+<h3>imageSrc</h3>
+<div class="horizontal-scroll">
+<div class="member-signature"><span class="modifiers">public</span>&nbsp;<span class="return-type"><a href="https://docs.oracle.com/en/java/javase/25/docs/api/java.base/java/lang/String.html" title="class or interface in java.lang" class="external-link">String</a></span>&nbsp;<span class="element-name">imageSrc</span>()</div>
+<div class="block">Returns the value of the <code>imageSrc</code> record component.</div>
+<dl class="notes">
+<dt>Returns:</dt>
+<dd>the value of the <code>imageSrc</code> record component</dd>
+</dl>
+</div>
+</section>
+</li>
+<li>
+<section class="detail" id="imagePack()">
+<h3>imagePack</h3>
+<div class="horizontal-scroll">
+<div class="member-signature"><span class="modifiers">public</span>&nbsp;<span class="return-type"><a href="https://docs.oracle.com/en/java/javase/25/docs/api/java.base/java/lang/String.html" title="class or interface in java.lang" class="external-link">String</a></span>&nbsp;<span class="element-name">imagePack</span>()</div>
+<div class="block">Returns the value of the <code>imagePack</code> record component.</div>
+<dl class="notes">
+<dt>Returns:</dt>
+<dd>the value of the <code>imagePack</code> record component</dd>
+</dl>
+</div>
+</section>
+</li>
+<li>
+<section class="detail" id="horizontal()">
+<h3>horizontal</h3>
+<div class="horizontal-scroll">
+<div class="member-signature"><span class="modifiers">public</span>&nbsp;<span class="return-type">boolean</span>&nbsp;<span class="element-name">horizontal</span>()</div>
+<div class="block">Returns the value of the <code>horizontal</code> record component.</div>
+<dl class="notes">
+<dt>Returns:</dt>
+<dd>the value of the <code>horizontal</code> record component</dd>
 </dl>
 </div>
 </section>

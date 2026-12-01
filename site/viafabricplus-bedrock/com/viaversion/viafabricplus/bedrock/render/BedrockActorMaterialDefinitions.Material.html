@@ -69,6 +69,8 @@ loadScripts(document, 'script');</script>
 <li><a href="#%3Cinit%3E(boolean,boolean,boolean,boolean,boolean,boolean,com.viaversion.viafabricplus.bedrock.render.BedrockActorDepth,boolean,boolean)" tabindex="0">Material(boolean, boolean, boolean, boolean, boolean, boolean, BedrockActorDepth, boolean, boolean)</a></li>
 <li><a href="#%3Cinit%3E(boolean,boolean,boolean,boolean,boolean,boolean,com.viaversion.viafabricplus.bedrock.render.BedrockActorDepth,boolean,boolean,boolean)" tabindex="0">Material(boolean, boolean, boolean, boolean, boolean, boolean, BedrockActorDepth, boolean, boolean, boolean)</a></li>
 <li><a href="#%3Cinit%3E(boolean,boolean,boolean,boolean,boolean,boolean,com.viaversion.viafabricplus.bedrock.render.BedrockActorDepth,boolean,boolean,boolean,boolean)" tabindex="0">Material(boolean, boolean, boolean, boolean, boolean, boolean, BedrockActorDepth, boolean, boolean, boolean, boolean)</a></li>
+<li><a href="#%3Cinit%3E(boolean,boolean,boolean,boolean,boolean,boolean,com.viaversion.viafabricplus.bedrock.render.BedrockActorDepth,boolean,boolean,boolean,boolean,boolean,boolean)" tabindex="0">Material(boolean, boolean, boolean, boolean, boolean, boolean, BedrockActorDepth, boolean, boolean, boolean, boolean, boolean, boolean)</a></li>
+<li><a href="#%3Cinit%3E(boolean,boolean,boolean,boolean,boolean,boolean,com.viaversion.viafabricplus.bedrock.render.BedrockActorDepth,boolean,boolean,boolean,boolean,boolean,boolean,boolean,boolean,boolean)" tabindex="0">Material(boolean, boolean, boolean, boolean, boolean, boolean, BedrockActorDepth, boolean, boolean, boolean, boolean, boolean, boolean, boolean, boolean, boolean)</a></li>
 </ol>
 </li>
 <li><a href="#method-detail" tabindex="0">Method Details</a>
@@ -89,6 +91,11 @@ loadScripts(document, 'script');</script>
 <li><a href="#alphaWrite()" tabindex="0">alphaWrite()</a></li>
 <li><a href="#pattern()" tabindex="0">pattern()</a></li>
 <li><a href="#additive()" tabindex="0">additive()</a></li>
+<li><a href="#blend()" tabindex="0">blend()</a></li>
+<li><a href="#overlay()" tabindex="0">overlay()</a></li>
+<li><a href="#multitexture()" tabindex="0">multitexture()</a></li>
+<li><a href="#secondTexture()" tabindex="0">secondTexture()</a></li>
+<li><a href="#multiplicativeTint()" tabindex="0">multiplicativeTint()</a></li>
 </ol>
 </li>
 </ol>
@@ -110,7 +117,7 @@ loadScripts(document, 'script');</script>
 </dl>
 <hr>
 <div class="horizontal-scroll">
-<div class="type-signature"><span class="modifiers">public static record </span><span class="element-name type-name-label">BedrockActorMaterialDefinitions.Material</span>(boolean&nbsp;alphaTest, boolean&nbsp;cull, boolean&nbsp;emissive, boolean&nbsp;uvAnimation, boolean&nbsp;masked, boolean&nbsp;glint, <a href="BedrockActorDepth.html" title="class in com.viaversion.viafabricplus.bedrock.render">BedrockActorDepth</a>&nbsp;depth, boolean&nbsp;colorMask, boolean&nbsp;alphaWrite, boolean&nbsp;pattern, boolean&nbsp;additive)
+<div class="type-signature"><span class="modifiers">public static record </span><span class="element-name type-name-label">BedrockActorMaterialDefinitions.Material</span>(boolean&nbsp;alphaTest, boolean&nbsp;cull, boolean&nbsp;emissive, boolean&nbsp;uvAnimation, boolean&nbsp;masked, boolean&nbsp;glint, <a href="BedrockActorDepth.html" title="class in com.viaversion.viafabricplus.bedrock.render">BedrockActorDepth</a>&nbsp;depth, boolean&nbsp;colorMask, boolean&nbsp;alphaWrite, boolean&nbsp;pattern, boolean&nbsp;additive, boolean&nbsp;blend, boolean&nbsp;overlay, boolean&nbsp;multitexture, boolean&nbsp;secondTexture, boolean&nbsp;multiplicativeTint)
 <span class="extends-implements">extends <a href="https://docs.oracle.com/en/java/javase/25/docs/api/java.base/java/lang/Record.html" title="class or interface in java.lang" class="external-link">Record</a></span></div>
 </div>
 </section>
@@ -188,6 +195,37 @@ loadScripts(document, 'script');</script>
  boolean&nbsp;alphaWrite,
  boolean&nbsp;pattern,
  boolean&nbsp;additive)</code></div>
+<div class="col-last even-row-color">&nbsp;</div>
+<div class="col-constructor-name odd-row-color"><code><a href="#%3Cinit%3E(boolean,boolean,boolean,boolean,boolean,boolean,com.viaversion.viafabricplus.bedrock.render.BedrockActorDepth,boolean,boolean,boolean,boolean,boolean,boolean)" class="member-name-link">Material</a><wbr>(boolean&nbsp;alphaTest,
+ boolean&nbsp;cull,
+ boolean&nbsp;emissive,
+ boolean&nbsp;uvAnimation,
+ boolean&nbsp;masked,
+ boolean&nbsp;glint,
+ <a href="BedrockActorDepth.html" title="class in com.viaversion.viafabricplus.bedrock.render">BedrockActorDepth</a>&nbsp;depth,
+ boolean&nbsp;colorMask,
+ boolean&nbsp;alphaWrite,
+ boolean&nbsp;pattern,
+ boolean&nbsp;additive,
+ boolean&nbsp;blend,
+ boolean&nbsp;overlay)</code></div>
+<div class="col-last odd-row-color">&nbsp;</div>
+<div class="col-constructor-name even-row-color"><code><a href="#%3Cinit%3E(boolean,boolean,boolean,boolean,boolean,boolean,com.viaversion.viafabricplus.bedrock.render.BedrockActorDepth,boolean,boolean,boolean,boolean,boolean,boolean,boolean,boolean,boolean)" class="member-name-link">Material</a><wbr>(boolean&nbsp;alphaTest,
+ boolean&nbsp;cull,
+ boolean&nbsp;emissive,
+ boolean&nbsp;uvAnimation,
+ boolean&nbsp;masked,
+ boolean&nbsp;glint,
+ <a href="BedrockActorDepth.html" title="class in com.viaversion.viafabricplus.bedrock.render">BedrockActorDepth</a>&nbsp;depth,
+ boolean&nbsp;colorMask,
+ boolean&nbsp;alphaWrite,
+ boolean&nbsp;pattern,
+ boolean&nbsp;additive,
+ boolean&nbsp;blend,
+ boolean&nbsp;overlay,
+ boolean&nbsp;multitexture,
+ boolean&nbsp;secondTexture,
+ boolean&nbsp;multiplicativeTint)</code></div>
 <div class="col-last even-row-color">
 <div class="block">Creates an instance of a <code>Material</code> record class.</div>
 </div>
@@ -221,66 +259,91 @@ loadScripts(document, 'script');</script>
 <div class="block">Returns the value of the <code>alphaWrite</code> record component.</div>
 </div>
 <div class="col-first odd-row-color method-summary-table method-summary-table-tab2 method-summary-table-tab4"><code>boolean</code></div>
-<div class="col-second odd-row-color method-summary-table method-summary-table-tab2 method-summary-table-tab4"><code><a href="#colorMask()" class="member-name-link">colorMask</a>()</code></div>
+<div class="col-second odd-row-color method-summary-table method-summary-table-tab2 method-summary-table-tab4"><code><a href="#blend()" class="member-name-link">blend</a>()</code></div>
 <div class="col-last odd-row-color method-summary-table method-summary-table-tab2 method-summary-table-tab4">
+<div class="block">Returns the value of the <code>blend</code> record component.</div>
+</div>
+<div class="col-first even-row-color method-summary-table method-summary-table-tab2 method-summary-table-tab4"><code>boolean</code></div>
+<div class="col-second even-row-color method-summary-table method-summary-table-tab2 method-summary-table-tab4"><code><a href="#colorMask()" class="member-name-link">colorMask</a>()</code></div>
+<div class="col-last even-row-color method-summary-table method-summary-table-tab2 method-summary-table-tab4">
 <div class="block">Returns the value of the <code>colorMask</code> record component.</div>
 </div>
-<div class="col-first even-row-color method-summary-table method-summary-table-tab2 method-summary-table-tab4"><code>boolean</code></div>
-<div class="col-second even-row-color method-summary-table method-summary-table-tab2 method-summary-table-tab4"><code><a href="#cull()" class="member-name-link">cull</a>()</code></div>
-<div class="col-last even-row-color method-summary-table method-summary-table-tab2 method-summary-table-tab4">
+<div class="col-first odd-row-color method-summary-table method-summary-table-tab2 method-summary-table-tab4"><code>boolean</code></div>
+<div class="col-second odd-row-color method-summary-table method-summary-table-tab2 method-summary-table-tab4"><code><a href="#cull()" class="member-name-link">cull</a>()</code></div>
+<div class="col-last odd-row-color method-summary-table method-summary-table-tab2 method-summary-table-tab4">
 <div class="block">Returns the value of the <code>cull</code> record component.</div>
 </div>
-<div class="col-first odd-row-color method-summary-table method-summary-table-tab2 method-summary-table-tab4"><code><a href="BedrockActorDepth.html" title="class in com.viaversion.viafabricplus.bedrock.render">BedrockActorDepth</a></code></div>
-<div class="col-second odd-row-color method-summary-table method-summary-table-tab2 method-summary-table-tab4"><code><a href="#depth()" class="member-name-link">depth</a>()</code></div>
-<div class="col-last odd-row-color method-summary-table method-summary-table-tab2 method-summary-table-tab4">
+<div class="col-first even-row-color method-summary-table method-summary-table-tab2 method-summary-table-tab4"><code><a href="BedrockActorDepth.html" title="class in com.viaversion.viafabricplus.bedrock.render">BedrockActorDepth</a></code></div>
+<div class="col-second even-row-color method-summary-table method-summary-table-tab2 method-summary-table-tab4"><code><a href="#depth()" class="member-name-link">depth</a>()</code></div>
+<div class="col-last even-row-color method-summary-table method-summary-table-tab2 method-summary-table-tab4">
 <div class="block">Returns the value of the <code>depth</code> record component.</div>
 </div>
-<div class="col-first even-row-color method-summary-table method-summary-table-tab2 method-summary-table-tab4"><code>boolean</code></div>
-<div class="col-second even-row-color method-summary-table method-summary-table-tab2 method-summary-table-tab4"><code><a href="#emissive()" class="member-name-link">emissive</a>()</code></div>
-<div class="col-last even-row-color method-summary-table method-summary-table-tab2 method-summary-table-tab4">
+<div class="col-first odd-row-color method-summary-table method-summary-table-tab2 method-summary-table-tab4"><code>boolean</code></div>
+<div class="col-second odd-row-color method-summary-table method-summary-table-tab2 method-summary-table-tab4"><code><a href="#emissive()" class="member-name-link">emissive</a>()</code></div>
+<div class="col-last odd-row-color method-summary-table method-summary-table-tab2 method-summary-table-tab4">
 <div class="block">Returns the value of the <code>emissive</code> record component.</div>
 </div>
-<div class="col-first odd-row-color method-summary-table method-summary-table-tab2 method-summary-table-tab4"><code>final boolean</code></div>
-<div class="col-second odd-row-color method-summary-table method-summary-table-tab2 method-summary-table-tab4"><code><a href="#equals(java.lang.Object)" class="member-name-link">equals</a><wbr>(<a href="https://docs.oracle.com/en/java/javase/25/docs/api/java.base/java/lang/Object.html" title="class or interface in java.lang" class="external-link">Object</a>&nbsp;o)</code></div>
-<div class="col-last odd-row-color method-summary-table method-summary-table-tab2 method-summary-table-tab4">
+<div class="col-first even-row-color method-summary-table method-summary-table-tab2 method-summary-table-tab4"><code>final boolean</code></div>
+<div class="col-second even-row-color method-summary-table method-summary-table-tab2 method-summary-table-tab4"><code><a href="#equals(java.lang.Object)" class="member-name-link">equals</a><wbr>(<a href="https://docs.oracle.com/en/java/javase/25/docs/api/java.base/java/lang/Object.html" title="class or interface in java.lang" class="external-link">Object</a>&nbsp;o)</code></div>
+<div class="col-last even-row-color method-summary-table method-summary-table-tab2 method-summary-table-tab4">
 <div class="block">Indicates whether some other object is "equal to" this one.</div>
 </div>
-<div class="col-first even-row-color method-summary-table method-summary-table-tab2 method-summary-table-tab4"><code>boolean</code></div>
-<div class="col-second even-row-color method-summary-table method-summary-table-tab2 method-summary-table-tab4"><code><a href="#glint()" class="member-name-link">glint</a>()</code></div>
-<div class="col-last even-row-color method-summary-table method-summary-table-tab2 method-summary-table-tab4">
+<div class="col-first odd-row-color method-summary-table method-summary-table-tab2 method-summary-table-tab4"><code>boolean</code></div>
+<div class="col-second odd-row-color method-summary-table method-summary-table-tab2 method-summary-table-tab4"><code><a href="#glint()" class="member-name-link">glint</a>()</code></div>
+<div class="col-last odd-row-color method-summary-table method-summary-table-tab2 method-summary-table-tab4">
 <div class="block">Returns the value of the <code>glint</code> record component.</div>
 </div>
-<div class="col-first odd-row-color method-summary-table method-summary-table-tab2 method-summary-table-tab4"><code>final int</code></div>
-<div class="col-second odd-row-color method-summary-table method-summary-table-tab2 method-summary-table-tab4"><code><a href="#hashCode()" class="member-name-link">hashCode</a>()</code></div>
-<div class="col-last odd-row-color method-summary-table method-summary-table-tab2 method-summary-table-tab4">
+<div class="col-first even-row-color method-summary-table method-summary-table-tab2 method-summary-table-tab4"><code>final int</code></div>
+<div class="col-second even-row-color method-summary-table method-summary-table-tab2 method-summary-table-tab4"><code><a href="#hashCode()" class="member-name-link">hashCode</a>()</code></div>
+<div class="col-last even-row-color method-summary-table method-summary-table-tab2 method-summary-table-tab4">
 <div class="block">Returns a hash code value for this object.</div>
 </div>
-<div class="col-first even-row-color method-summary-table method-summary-table-tab2 method-summary-table-tab4"><code>boolean</code></div>
-<div class="col-second even-row-color method-summary-table method-summary-table-tab2 method-summary-table-tab4"><code><a href="#masked()" class="member-name-link">masked</a>()</code></div>
-<div class="col-last even-row-color method-summary-table method-summary-table-tab2 method-summary-table-tab4">
+<div class="col-first odd-row-color method-summary-table method-summary-table-tab2 method-summary-table-tab4"><code>boolean</code></div>
+<div class="col-second odd-row-color method-summary-table method-summary-table-tab2 method-summary-table-tab4"><code><a href="#masked()" class="member-name-link">masked</a>()</code></div>
+<div class="col-last odd-row-color method-summary-table method-summary-table-tab2 method-summary-table-tab4">
 <div class="block">Returns the value of the <code>masked</code> record component.</div>
+</div>
+<div class="col-first even-row-color method-summary-table method-summary-table-tab2 method-summary-table-tab4"><code>boolean</code></div>
+<div class="col-second even-row-color method-summary-table method-summary-table-tab2 method-summary-table-tab4"><code><a href="#multiplicativeTint()" class="member-name-link">multiplicativeTint</a>()</code></div>
+<div class="col-last even-row-color method-summary-table method-summary-table-tab2 method-summary-table-tab4">
+<div class="block">Returns the value of the <code>multiplicativeTint</code> record component.</div>
+</div>
+<div class="col-first odd-row-color method-summary-table method-summary-table-tab2 method-summary-table-tab4"><code>boolean</code></div>
+<div class="col-second odd-row-color method-summary-table method-summary-table-tab2 method-summary-table-tab4"><code><a href="#multitexture()" class="member-name-link">multitexture</a>()</code></div>
+<div class="col-last odd-row-color method-summary-table method-summary-table-tab2 method-summary-table-tab4">
+<div class="block">Returns the value of the <code>multitexture</code> record component.</div>
+</div>
+<div class="col-first even-row-color method-summary-table method-summary-table-tab2 method-summary-table-tab4"><code>boolean</code></div>
+<div class="col-second even-row-color method-summary-table method-summary-table-tab2 method-summary-table-tab4"><code><a href="#overlay()" class="member-name-link">overlay</a>()</code></div>
+<div class="col-last even-row-color method-summary-table method-summary-table-tab2 method-summary-table-tab4">
+<div class="block">Returns the value of the <code>overlay</code> record component.</div>
 </div>
 <div class="col-first odd-row-color method-summary-table method-summary-table-tab2 method-summary-table-tab4"><code>boolean</code></div>
 <div class="col-second odd-row-color method-summary-table method-summary-table-tab2 method-summary-table-tab4"><code><a href="#pattern()" class="member-name-link">pattern</a>()</code></div>
 <div class="col-last odd-row-color method-summary-table method-summary-table-tab2 method-summary-table-tab4">
 <div class="block">Returns the value of the <code>pattern</code> record component.</div>
 </div>
-<div class="col-first even-row-color method-summary-table method-summary-table-tab2 method-summary-table-tab4"><code>int</code></div>
-<div class="col-second even-row-color method-summary-table method-summary-table-tab2 method-summary-table-tab4"><code><a href="#textureCount()" class="member-name-link">textureCount</a>()</code></div>
-<div class="col-last even-row-color method-summary-table method-summary-table-tab2 method-summary-table-tab4">&nbsp;</div>
-<div class="col-first odd-row-color method-summary-table method-summary-table-tab2 method-summary-table-tab4"><code>final <a href="https://docs.oracle.com/en/java/javase/25/docs/api/java.base/java/lang/String.html" title="class or interface in java.lang" class="external-link">String</a></code></div>
-<div class="col-second odd-row-color method-summary-table method-summary-table-tab2 method-summary-table-tab4"><code><a href="#toString()" class="member-name-link">toString</a>()</code></div>
-<div class="col-last odd-row-color method-summary-table method-summary-table-tab2 method-summary-table-tab4">
+<div class="col-first even-row-color method-summary-table method-summary-table-tab2 method-summary-table-tab4"><code>boolean</code></div>
+<div class="col-second even-row-color method-summary-table method-summary-table-tab2 method-summary-table-tab4"><code><a href="#secondTexture()" class="member-name-link">secondTexture</a>()</code></div>
+<div class="col-last even-row-color method-summary-table method-summary-table-tab2 method-summary-table-tab4">
+<div class="block">Returns the value of the <code>secondTexture</code> record component.</div>
+</div>
+<div class="col-first odd-row-color method-summary-table method-summary-table-tab2 method-summary-table-tab4"><code>int</code></div>
+<div class="col-second odd-row-color method-summary-table method-summary-table-tab2 method-summary-table-tab4"><code><a href="#textureCount()" class="member-name-link">textureCount</a>()</code></div>
+<div class="col-last odd-row-color method-summary-table method-summary-table-tab2 method-summary-table-tab4">&nbsp;</div>
+<div class="col-first even-row-color method-summary-table method-summary-table-tab2 method-summary-table-tab4"><code>final <a href="https://docs.oracle.com/en/java/javase/25/docs/api/java.base/java/lang/String.html" title="class or interface in java.lang" class="external-link">String</a></code></div>
+<div class="col-second even-row-color method-summary-table method-summary-table-tab2 method-summary-table-tab4"><code><a href="#toString()" class="member-name-link">toString</a>()</code></div>
+<div class="col-last even-row-color method-summary-table method-summary-table-tab2 method-summary-table-tab4">
 <div class="block">Returns a string representation of this record class.</div>
 </div>
-<div class="col-first even-row-color method-summary-table method-summary-table-tab2 method-summary-table-tab4"><code>boolean</code></div>
-<div class="col-second even-row-color method-summary-table method-summary-table-tab2 method-summary-table-tab4"><code><a href="#uvAnimation()" class="member-name-link">uvAnimation</a>()</code></div>
-<div class="col-last even-row-color method-summary-table method-summary-table-tab2 method-summary-table-tab4">
+<div class="col-first odd-row-color method-summary-table method-summary-table-tab2 method-summary-table-tab4"><code>boolean</code></div>
+<div class="col-second odd-row-color method-summary-table method-summary-table-tab2 method-summary-table-tab4"><code><a href="#uvAnimation()" class="member-name-link">uvAnimation</a>()</code></div>
+<div class="col-last odd-row-color method-summary-table method-summary-table-tab2 method-summary-table-tab4">
 <div class="block">Returns the value of the <code>uvAnimation</code> record component.</div>
 </div>
-<div class="col-first odd-row-color method-summary-table method-summary-table-tab2 method-summary-table-tab4"><code><a href="BedrockActorMaterialDefinitions.Material.html" title="class in com.viaversion.viafabricplus.bedrock.render">BedrockActorMaterialDefinitions.Material</a></code></div>
-<div class="col-second odd-row-color method-summary-table method-summary-table-tab2 method-summary-table-tab4"><code><a href="#withoutEmission()" class="member-name-link">withoutEmission</a>()</code></div>
-<div class="col-last odd-row-color method-summary-table method-summary-table-tab2 method-summary-table-tab4">&nbsp;</div>
+<div class="col-first even-row-color method-summary-table method-summary-table-tab2 method-summary-table-tab4"><code><a href="BedrockActorMaterialDefinitions.Material.html" title="class in com.viaversion.viafabricplus.bedrock.render">BedrockActorMaterialDefinitions.Material</a></code></div>
+<div class="col-second even-row-color method-summary-table method-summary-table-tab2 method-summary-table-tab4"><code><a href="#withoutEmission()" class="member-name-link">withoutEmission</a>()</code></div>
+<div class="col-last even-row-color method-summary-table method-summary-table-tab2 method-summary-table-tab4">&nbsp;</div>
 </div>
 </div>
 </div>
@@ -391,6 +454,49 @@ loadScripts(document, 'script');</script>
  boolean&nbsp;alphaWrite,
  boolean&nbsp;pattern,
  boolean&nbsp;additive)</span></div>
+</div>
+</section>
+</li>
+<li>
+<section class="detail" id="&lt;init&gt;(boolean,boolean,boolean,boolean,boolean,boolean,com.viaversion.viafabricplus.bedrock.render.BedrockActorDepth,boolean,boolean,boolean,boolean,boolean,boolean)">
+<h3>Material</h3>
+<div class="horizontal-scroll">
+<div class="member-signature"><span class="modifiers">public</span>&nbsp;<span class="element-name">Material</span><wbr><span class="parameters">(boolean&nbsp;alphaTest,
+ boolean&nbsp;cull,
+ boolean&nbsp;emissive,
+ boolean&nbsp;uvAnimation,
+ boolean&nbsp;masked,
+ boolean&nbsp;glint,
+ <a href="BedrockActorDepth.html" title="class in com.viaversion.viafabricplus.bedrock.render">BedrockActorDepth</a>&nbsp;depth,
+ boolean&nbsp;colorMask,
+ boolean&nbsp;alphaWrite,
+ boolean&nbsp;pattern,
+ boolean&nbsp;additive,
+ boolean&nbsp;blend,
+ boolean&nbsp;overlay)</span></div>
+</div>
+</section>
+</li>
+<li>
+<section class="detail" id="&lt;init&gt;(boolean,boolean,boolean,boolean,boolean,boolean,com.viaversion.viafabricplus.bedrock.render.BedrockActorDepth,boolean,boolean,boolean,boolean,boolean,boolean,boolean,boolean,boolean)">
+<h3>Material</h3>
+<div class="horizontal-scroll">
+<div class="member-signature"><span class="modifiers">public</span>&nbsp;<span class="element-name">Material</span><wbr><span class="parameters">(boolean&nbsp;alphaTest,
+ boolean&nbsp;cull,
+ boolean&nbsp;emissive,
+ boolean&nbsp;uvAnimation,
+ boolean&nbsp;masked,
+ boolean&nbsp;glint,
+ <a href="BedrockActorDepth.html" title="class in com.viaversion.viafabricplus.bedrock.render">BedrockActorDepth</a>&nbsp;depth,
+ boolean&nbsp;colorMask,
+ boolean&nbsp;alphaWrite,
+ boolean&nbsp;pattern,
+ boolean&nbsp;additive,
+ boolean&nbsp;blend,
+ boolean&nbsp;overlay,
+ boolean&nbsp;multitexture,
+ boolean&nbsp;secondTexture,
+ boolean&nbsp;multiplicativeTint)</span></div>
 <div class="block">Creates an instance of a <code>Material</code> record class.</div>
 <dl class="notes">
 <dt>Parameters:</dt>
@@ -405,6 +511,11 @@ loadScripts(document, 'script');</script>
 <dd><code>alphaWrite</code> - the value for the <code>alphaWrite</code> record component</dd>
 <dd><code>pattern</code> - the value for the <code>pattern</code> record component</dd>
 <dd><code>additive</code> - the value for the <code>additive</code> record component</dd>
+<dd><code>blend</code> - the value for the <code>blend</code> record component</dd>
+<dd><code>overlay</code> - the value for the <code>overlay</code> record component</dd>
+<dd><code>multitexture</code> - the value for the <code>multitexture</code> record component</dd>
+<dd><code>secondTexture</code> - the value for the <code>secondTexture</code> record component</dd>
+<dd><code>multiplicativeTint</code> - the value for the <code>multiplicativeTint</code> record component</dd>
 </dl>
 </div>
 </section>
@@ -619,6 +730,71 @@ loadScripts(document, 'script');</script>
 <dl class="notes">
 <dt>Returns:</dt>
 <dd>the value of the <code>additive</code> record component</dd>
+</dl>
+</div>
+</section>
+</li>
+<li>
+<section class="detail" id="blend()">
+<h3>blend</h3>
+<div class="horizontal-scroll">
+<div class="member-signature"><span class="modifiers">public</span>&nbsp;<span class="return-type">boolean</span>&nbsp;<span class="element-name">blend</span>()</div>
+<div class="block">Returns the value of the <code>blend</code> record component.</div>
+<dl class="notes">
+<dt>Returns:</dt>
+<dd>the value of the <code>blend</code> record component</dd>
+</dl>
+</div>
+</section>
+</li>
+<li>
+<section class="detail" id="overlay()">
+<h3>overlay</h3>
+<div class="horizontal-scroll">
+<div class="member-signature"><span class="modifiers">public</span>&nbsp;<span class="return-type">boolean</span>&nbsp;<span class="element-name">overlay</span>()</div>
+<div class="block">Returns the value of the <code>overlay</code> record component.</div>
+<dl class="notes">
+<dt>Returns:</dt>
+<dd>the value of the <code>overlay</code> record component</dd>
+</dl>
+</div>
+</section>
+</li>
+<li>
+<section class="detail" id="multitexture()">
+<h3>multitexture</h3>
+<div class="horizontal-scroll">
+<div class="member-signature"><span class="modifiers">public</span>&nbsp;<span class="return-type">boolean</span>&nbsp;<span class="element-name">multitexture</span>()</div>
+<div class="block">Returns the value of the <code>multitexture</code> record component.</div>
+<dl class="notes">
+<dt>Returns:</dt>
+<dd>the value of the <code>multitexture</code> record component</dd>
+</dl>
+</div>
+</section>
+</li>
+<li>
+<section class="detail" id="secondTexture()">
+<h3>secondTexture</h3>
+<div class="horizontal-scroll">
+<div class="member-signature"><span class="modifiers">public</span>&nbsp;<span class="return-type">boolean</span>&nbsp;<span class="element-name">secondTexture</span>()</div>
+<div class="block">Returns the value of the <code>secondTexture</code> record component.</div>
+<dl class="notes">
+<dt>Returns:</dt>
+<dd>the value of the <code>secondTexture</code> record component</dd>
+</dl>
+</div>
+</section>
+</li>
+<li>
+<section class="detail" id="multiplicativeTint()">
+<h3>multiplicativeTint</h3>
+<div class="horizontal-scroll">
+<div class="member-signature"><span class="modifiers">public</span>&nbsp;<span class="return-type">boolean</span>&nbsp;<span class="element-name">multiplicativeTint</span>()</div>
+<div class="block">Returns the value of the <code>multiplicativeTint</code> record component.</div>
+<dl class="notes">
+<dt>Returns:</dt>
+<dd>the value of the <code>multiplicativeTint</code> record component</dd>
 </dl>
 </div>
 </section>

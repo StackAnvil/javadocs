@@ -68,6 +68,7 @@ loadScripts(document, 'script');</script>
 <li><a href="#updateDayCycle(long,int,boolean)" tabindex="0">updateDayCycle(long, int, boolean)</a></li>
 <li><a href="#readUpdates(com.viaversion.viaversion.api.protocol.packet.PacketWrapper)" tabindex="0">readUpdates(PacketWrapper)</a></li>
 <li><a href="#readUpdates(com.viaversion.viaversion.api.protocol.packet.PacketWrapper,int)" tabindex="0">readUpdates(PacketWrapper, int)</a></li>
+<li><a href="#overworldTime(long,int)" tabindex="0">overworldTime(long, int)</a></li>
 <li><a href="#currentClocks(int)" tabindex="0">currentClocks(int)</a></li>
 </ol>
 </li>
@@ -137,23 +138,29 @@ implements com.viaversion.viaversion.api.connection.StorableObject</span></div>
 <div class="col-first even-row-color method-summary-table method-summary-table-tab2 method-summary-table-tab4"><code><a href="https://docs.oracle.com/en/java/javase/25/docs/api/java.base/java/util/List.html" title="class or interface in java.util" class="external-link">List</a><wbr>&lt;<a href="WorldClockTracker.ClockUpdate.html" title="class in net.raphimc.viabedrock.protocol.storage">WorldClockTracker.ClockUpdate</a>&gt;</code></div>
 <div class="col-second even-row-color method-summary-table method-summary-table-tab2 method-summary-table-tab4"><code><a href="#currentClocks(int)" class="member-name-link">currentClocks</a><wbr>(int&nbsp;clientTick)</code></div>
 <div class="col-last even-row-color method-summary-table method-summary-table-tab2 method-summary-table-tab4">&nbsp;</div>
-<div class="col-first odd-row-color method-summary-table method-summary-table-tab2 method-summary-table-tab4"><code><a href="https://docs.oracle.com/en/java/javase/25/docs/api/java.base/java/util/List.html" title="class or interface in java.util" class="external-link">List</a><wbr>&lt;<a href="WorldClockTracker.ClockUpdate.html" title="class in net.raphimc.viabedrock.protocol.storage">WorldClockTracker.ClockUpdate</a>&gt;</code></div>
-<div class="col-second odd-row-color method-summary-table method-summary-table-tab2 method-summary-table-tab4"><code><a href="#readUpdates(com.viaversion.viaversion.api.protocol.packet.PacketWrapper)" class="member-name-link">readUpdates</a><wbr>(com.viaversion.viaversion.api.protocol.packet.PacketWrapper&nbsp;wrapper)</code></div>
-<div class="col-last odd-row-color method-summary-table method-summary-table-tab2 method-summary-table-tab4">&nbsp;</div>
-<div class="col-first even-row-color method-summary-table method-summary-table-tab2 method-summary-table-tab4"><code><a href="https://docs.oracle.com/en/java/javase/25/docs/api/java.base/java/util/List.html" title="class or interface in java.util" class="external-link">List</a><wbr>&lt;<a href="WorldClockTracker.ClockUpdate.html" title="class in net.raphimc.viabedrock.protocol.storage">WorldClockTracker.ClockUpdate</a>&gt;</code></div>
-<div class="col-second even-row-color method-summary-table method-summary-table-tab2 method-summary-table-tab4"><code><a href="#readUpdates(com.viaversion.viaversion.api.protocol.packet.PacketWrapper,int)" class="member-name-link">readUpdates</a><wbr>(com.viaversion.viaversion.api.protocol.packet.PacketWrapper&nbsp;wrapper,
+<div class="col-first odd-row-color method-summary-table method-summary-table-tab2 method-summary-table-tab4"><code><a href="https://docs.oracle.com/en/java/javase/25/docs/api/java.base/java/util/OptionalLong.html" title="class or interface in java.util" class="external-link">OptionalLong</a></code></div>
+<div class="col-second odd-row-color method-summary-table method-summary-table-tab2 method-summary-table-tab4"><code><a href="#overworldTime(long,int)" class="member-name-link">overworldTime</a><wbr>(long&nbsp;gameTime,
  int&nbsp;clientTick)</code></div>
+<div class="col-last odd-row-color method-summary-table method-summary-table-tab2 method-summary-table-tab4">
+<div class="block">The current Overworld time, from a legacy SetTime value or the explicit minecraft:overworld clock.</div>
+</div>
+<div class="col-first even-row-color method-summary-table method-summary-table-tab2 method-summary-table-tab4"><code><a href="https://docs.oracle.com/en/java/javase/25/docs/api/java.base/java/util/List.html" title="class or interface in java.util" class="external-link">List</a><wbr>&lt;<a href="WorldClockTracker.ClockUpdate.html" title="class in net.raphimc.viabedrock.protocol.storage">WorldClockTracker.ClockUpdate</a>&gt;</code></div>
+<div class="col-second even-row-color method-summary-table method-summary-table-tab2 method-summary-table-tab4"><code><a href="#readUpdates(com.viaversion.viaversion.api.protocol.packet.PacketWrapper)" class="member-name-link">readUpdates</a><wbr>(com.viaversion.viaversion.api.protocol.packet.PacketWrapper&nbsp;wrapper)</code></div>
 <div class="col-last even-row-color method-summary-table method-summary-table-tab2 method-summary-table-tab4">&nbsp;</div>
-<div class="col-first odd-row-color method-summary-table method-summary-table-tab2 method-summary-table-tab4"><code>void</code></div>
-<div class="col-second odd-row-color method-summary-table method-summary-table-tab2 method-summary-table-tab4"><code><a href="#setLegacyTime(long,long,boolean)" class="member-name-link">setLegacyTime</a><wbr>(long&nbsp;gameTime,
+<div class="col-first odd-row-color method-summary-table method-summary-table-tab2 method-summary-table-tab4"><code><a href="https://docs.oracle.com/en/java/javase/25/docs/api/java.base/java/util/List.html" title="class or interface in java.util" class="external-link">List</a><wbr>&lt;<a href="WorldClockTracker.ClockUpdate.html" title="class in net.raphimc.viabedrock.protocol.storage">WorldClockTracker.ClockUpdate</a>&gt;</code></div>
+<div class="col-second odd-row-color method-summary-table method-summary-table-tab2 method-summary-table-tab4"><code><a href="#readUpdates(com.viaversion.viaversion.api.protocol.packet.PacketWrapper,int)" class="member-name-link">readUpdates</a><wbr>(com.viaversion.viaversion.api.protocol.packet.PacketWrapper&nbsp;wrapper,
+ int&nbsp;clientTick)</code></div>
+<div class="col-last odd-row-color method-summary-table method-summary-table-tab2 method-summary-table-tab4">&nbsp;</div>
+<div class="col-first even-row-color method-summary-table method-summary-table-tab2 method-summary-table-tab4"><code>void</code></div>
+<div class="col-second even-row-color method-summary-table method-summary-table-tab2 method-summary-table-tab4"><code><a href="#setLegacyTime(long,long,boolean)" class="member-name-link">setLegacyTime</a><wbr>(long&nbsp;gameTime,
  long&nbsp;time,
  boolean&nbsp;running)</code></div>
-<div class="col-last odd-row-color method-summary-table method-summary-table-tab2 method-summary-table-tab4">&nbsp;</div>
-<div class="col-first even-row-color method-summary-table method-summary-table-tab2 method-summary-table-tab4"><code><a href="https://docs.oracle.com/en/java/javase/25/docs/api/java.base/java/util/Optional.html" title="class or interface in java.util" class="external-link">Optional</a><wbr>&lt;<a href="WorldClockTracker.ClockUpdate.html" title="class in net.raphimc.viabedrock.protocol.storage">WorldClockTracker.ClockUpdate</a>&gt;</code></div>
-<div class="col-second even-row-color method-summary-table method-summary-table-tab2 method-summary-table-tab4"><code><a href="#updateDayCycle(long,int,boolean)" class="member-name-link">updateDayCycle</a><wbr>(long&nbsp;gameTime,
+<div class="col-last even-row-color method-summary-table method-summary-table-tab2 method-summary-table-tab4">&nbsp;</div>
+<div class="col-first odd-row-color method-summary-table method-summary-table-tab2 method-summary-table-tab4"><code><a href="https://docs.oracle.com/en/java/javase/25/docs/api/java.base/java/util/Optional.html" title="class or interface in java.util" class="external-link">Optional</a><wbr>&lt;<a href="WorldClockTracker.ClockUpdate.html" title="class in net.raphimc.viabedrock.protocol.storage">WorldClockTracker.ClockUpdate</a>&gt;</code></div>
+<div class="col-second odd-row-color method-summary-table method-summary-table-tab2 method-summary-table-tab4"><code><a href="#updateDayCycle(long,int,boolean)" class="member-name-link">updateDayCycle</a><wbr>(long&nbsp;gameTime,
  int&nbsp;clientTick,
  boolean&nbsp;running)</code></div>
-<div class="col-last even-row-color method-summary-table method-summary-table-tab2 method-summary-table-tab4">&nbsp;</div>
+<div class="col-last odd-row-color method-summary-table method-summary-table-tab2 method-summary-table-tab4">&nbsp;</div>
 </div>
 </div>
 </div>
@@ -234,6 +241,16 @@ implements com.viaversion.viaversion.api.connection.StorableObject</span></div>
 <dt>Throws:</dt>
 <dd><code>com.viaversion.viaversion.exception.InformativeException</code></dd>
 </dl>
+</div>
+</section>
+</li>
+<li>
+<section class="detail" id="overworldTime(long,int)">
+<h3>overworldTime</h3>
+<div class="horizontal-scroll">
+<div class="member-signature"><span class="modifiers">public</span>&nbsp;<span class="return-type"><a href="https://docs.oracle.com/en/java/javase/25/docs/api/java.base/java/util/OptionalLong.html" title="class or interface in java.util" class="external-link">OptionalLong</a></span>&nbsp;<span class="element-name">overworldTime</span><wbr><span class="parameters">(long&nbsp;gameTime,
+ int&nbsp;clientTick)</span></div>
+<div class="block">The current Overworld time, from a legacy SetTime value or the explicit minecraft:overworld clock.</div>
 </div>
 </section>
 </li>

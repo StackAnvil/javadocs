@@ -58,7 +58,12 @@ loadScripts(document, 'script');</script>
 <ol class="toc-list">
 <li><a href="#sample(net.minecraft.world.entity.Entity,net.raphimc.viabedrock.api.model.NativeActorMessage.Snapshot,java.util.Map)" tabindex="0">sample(Entity, NativeActorMessage.Snapshot, Map)</a></li>
 <li><a href="#actorMotion(net.minecraft.world.entity.Entity,float)" tabindex="0">actorMotion(Entity, float)</a></li>
+<li><a href="#equine(net.minecraft.world.entity.Entity)" tabindex="0">equine(Entity)</a></li>
+<li><a href="#equineArmorIndex(net.minecraft.world.item.ItemStack)" tabindex="0">equineArmorIndex(ItemStack)</a></li>
+<li><a href="#nativeBodyEquipment(net.minecraft.world.entity.Entity,net.minecraft.world.item.ItemStack)" tabindex="0">nativeBodyEquipment(Entity, ItemStack)</a></li>
+<li><a href="#llamaDecorIndex(net.minecraft.world.item.ItemStack)" tabindex="0">llamaDecorIndex(ItemStack)</a></li>
 <li><a href="#equipmentAndVehicle(net.minecraft.world.entity.Entity)" tabindex="0">equipmentAndVehicle(Entity)</a></li>
+<li><a href="#actorState(net.minecraft.world.entity.Entity,net.raphimc.viabedrock.api.model.NativeActorMessage.Snapshot)" tabindex="0">actorState(Entity, NativeActorMessage.Snapshot)</a></li>
 <li><a href="#nativeState(net.raphimc.viabedrock.api.model.NativeActorMessage.Snapshot)" tabindex="0">nativeState(NativeActorMessage.Snapshot)</a></li>
 <li><a href="#isEmoting(java.util.UUID,net.raphimc.viabedrock.api.model.NativeActorMessage.Snapshot)" tabindex="0">isEmoting(UUID, NativeActorMessage.Snapshot)</a></li>
 <li><a href="#positionDelta(net.minecraft.world.entity.Entity)" tabindex="0">positionDelta(Entity)</a></li>
@@ -103,34 +108,61 @@ loadScripts(document, 'script');</script>
 <div class="block">Entity state that target 1.26.60.5 queries read from the actor itself.</div>
 </div>
 <div class="col-first odd-row-color method-summary-table method-summary-table-tab1 method-summary-table-tab4"><code>static <a href="https://docs.oracle.com/en/java/javase/25/docs/api/java.base/java/util/Map.html" title="class or interface in java.util" class="external-link">Map</a><wbr>&lt;<a href="https://docs.oracle.com/en/java/javase/25/docs/api/java.base/java/lang/String.html" title="class or interface in java.lang" class="external-link">String</a>,<wbr><a href="https://docs.oracle.com/en/java/javase/25/docs/api/java.base/java/lang/Object.html" title="class or interface in java.lang" class="external-link">Object</a>&gt;</code></div>
-<div class="col-second odd-row-color method-summary-table method-summary-table-tab1 method-summary-table-tab4"><code><a href="#equipmentAndVehicle(net.minecraft.world.entity.Entity)" class="member-name-link">equipmentAndVehicle</a><wbr>(net.minecraft.world.entity.Entity&nbsp;actor)</code></div>
-<div class="col-last odd-row-color method-summary-table method-summary-table-tab1 method-summary-table-tab4">
-<div class="block">Capture equipment and native vehicle identity without retaining entities in query closures.</div>
-</div>
-<div class="col-first even-row-color method-summary-table method-summary-table-tab1 method-summary-table-tab4"><code>static float</code></div>
-<div class="col-second even-row-color method-summary-table method-summary-table-tab1 method-summary-table-tab4"><code><a href="#groundSpeed(net.minecraft.world.phys.Vec3)" class="member-name-link">groundSpeed</a><wbr>(net.minecraft.world.phys.Vec3&nbsp;movement)</code></div>
-<div class="col-last even-row-color method-summary-table method-summary-table-tab1 method-summary-table-tab4">&nbsp;</div>
-<div class="col-first odd-row-color method-summary-table method-summary-table-tab1 method-summary-table-tab4"><code>static boolean</code></div>
-<div class="col-second odd-row-color method-summary-table method-summary-table-tab1 method-summary-table-tab4"><code><a href="#isEmoting(java.util.UUID,net.raphimc.viabedrock.api.model.NativeActorMessage.Snapshot)" class="member-name-link">isEmoting</a><wbr>(<a href="https://docs.oracle.com/en/java/javase/25/docs/api/java.base/java/util/UUID.html" title="class or interface in java.util" class="external-link">UUID</a>&nbsp;actor,
+<div class="col-second odd-row-color method-summary-table method-summary-table-tab1 method-summary-table-tab4"><code><a href="#actorState(net.minecraft.world.entity.Entity,net.raphimc.viabedrock.api.model.NativeActorMessage.Snapshot)" class="member-name-link">actorState</a><wbr>(net.minecraft.world.entity.Entity&nbsp;actor,
  net.raphimc.viabedrock.api.model.NativeActorMessage.Snapshot&nbsp;state)</code></div>
 <div class="col-last odd-row-color method-summary-table method-summary-table-tab1 method-summary-table-tab4">
+<div class="block">Queries that need both the Java actor and its native snapshot, and that native keeps as client-side actor state.</div>
+</div>
+<div class="col-first even-row-color method-summary-table method-summary-table-tab1 method-summary-table-tab4"><code>static boolean</code></div>
+<div class="col-second even-row-color method-summary-table method-summary-table-tab1 method-summary-table-tab4"><code><a href="#equine(net.minecraft.world.entity.Entity)" class="member-name-link">equine</a><wbr>(net.minecraft.world.entity.Entity&nbsp;actor)</code></div>
+<div class="col-last even-row-color method-summary-table method-summary-table-tab1 method-summary-table-tab4">
+<div class="block">Target 1.26.60.5 ActorType.EquineAnimal (0x205300) covers horses, donkeys and mules, not llamas or camels.</div>
+</div>
+<div class="col-first odd-row-color method-summary-table method-summary-table-tab1 method-summary-table-tab4"><code>static int</code></div>
+<div class="col-second odd-row-color method-summary-table method-summary-table-tab1 method-summary-table-tab4"><code><a href="#equineArmorIndex(net.minecraft.world.item.ItemStack)" class="member-name-link">equineArmorIndex</a><wbr>(net.minecraft.world.item.ItemStack&nbsp;body)</code></div>
+<div class="col-last odd-row-color method-summary-table method-summary-table-tab1 method-summary-table-tab4">
+<div class="block">Bedrock horse armor index: none, leather, iron, gold, diamond, copper, netherite; -1 for anything else.</div>
+</div>
+<div class="col-first even-row-color method-summary-table method-summary-table-tab1 method-summary-table-tab4"><code>static <a href="https://docs.oracle.com/en/java/javase/25/docs/api/java.base/java/util/Map.html" title="class or interface in java.util" class="external-link">Map</a><wbr>&lt;<a href="https://docs.oracle.com/en/java/javase/25/docs/api/java.base/java/lang/String.html" title="class or interface in java.lang" class="external-link">String</a>,<wbr><a href="https://docs.oracle.com/en/java/javase/25/docs/api/java.base/java/lang/Object.html" title="class or interface in java.lang" class="external-link">Object</a>&gt;</code></div>
+<div class="col-second even-row-color method-summary-table method-summary-table-tab1 method-summary-table-tab4"><code><a href="#equipmentAndVehicle(net.minecraft.world.entity.Entity)" class="member-name-link">equipmentAndVehicle</a><wbr>(net.minecraft.world.entity.Entity&nbsp;actor)</code></div>
+<div class="col-last even-row-color method-summary-table method-summary-table-tab1 method-summary-table-tab4">
+<div class="block">Capture equipment and native vehicle identity without retaining entities in query closures.</div>
+</div>
+<div class="col-first odd-row-color method-summary-table method-summary-table-tab1 method-summary-table-tab4"><code>static float</code></div>
+<div class="col-second odd-row-color method-summary-table method-summary-table-tab1 method-summary-table-tab4"><code><a href="#groundSpeed(net.minecraft.world.phys.Vec3)" class="member-name-link">groundSpeed</a><wbr>(net.minecraft.world.phys.Vec3&nbsp;movement)</code></div>
+<div class="col-last odd-row-color method-summary-table method-summary-table-tab1 method-summary-table-tab4">&nbsp;</div>
+<div class="col-first even-row-color method-summary-table method-summary-table-tab1 method-summary-table-tab4"><code>static boolean</code></div>
+<div class="col-second even-row-color method-summary-table method-summary-table-tab1 method-summary-table-tab4"><code><a href="#isEmoting(java.util.UUID,net.raphimc.viabedrock.api.model.NativeActorMessage.Snapshot)" class="member-name-link">isEmoting</a><wbr>(<a href="https://docs.oracle.com/en/java/javase/25/docs/api/java.base/java/util/UUID.html" title="class or interface in java.util" class="external-link">UUID</a>&nbsp;actor,
+ net.raphimc.viabedrock.api.model.NativeActorMessage.Snapshot&nbsp;state)</code></div>
+<div class="col-last even-row-color method-summary-table method-summary-table-tab1 method-summary-table-tab4">
 <div class="block">Native metadata and accepted emote playback both contribute current actor status.</div>
 </div>
-<div class="col-first even-row-color method-summary-table method-summary-table-tab1 method-summary-table-tab4"><code>static <a href="https://docs.oracle.com/en/java/javase/25/docs/api/java.base/java/util/Map.html" title="class or interface in java.util" class="external-link">Map</a><wbr>&lt;<a href="https://docs.oracle.com/en/java/javase/25/docs/api/java.base/java/lang/String.html" title="class or interface in java.lang" class="external-link">String</a>,<wbr><a href="https://docs.oracle.com/en/java/javase/25/docs/api/java.base/java/lang/Object.html" title="class or interface in java.lang" class="external-link">Object</a>&gt;</code></div>
-<div class="col-second even-row-color method-summary-table method-summary-table-tab1 method-summary-table-tab4"><code><a href="#nativeState(net.raphimc.viabedrock.api.model.NativeActorMessage.Snapshot)" class="member-name-link">nativeState</a><wbr>(net.raphimc.viabedrock.api.model.NativeActorMessage.Snapshot&nbsp;state)</code></div>
+<div class="col-first odd-row-color method-summary-table method-summary-table-tab1 method-summary-table-tab4"><code>static int</code></div>
+<div class="col-second odd-row-color method-summary-table method-summary-table-tab1 method-summary-table-tab4"><code><a href="#llamaDecorIndex(net.minecraft.world.item.ItemStack)" class="member-name-link">llamaDecorIndex</a><wbr>(net.minecraft.world.item.ItemStack&nbsp;body)</code></div>
+<div class="col-last odd-row-color method-summary-table method-summary-table-tab1 method-summary-table-tab4">
+<div class="block">Bedrock llama decor index: 0 for none, 1-16 in DyeColor order, -1 for a non-carpet body item.</div>
+</div>
+<div class="col-first even-row-color method-summary-table method-summary-table-tab1 method-summary-table-tab4"><code>static boolean</code></div>
+<div class="col-second even-row-color method-summary-table method-summary-table-tab1 method-summary-table-tab4"><code><a href="#nativeBodyEquipment(net.minecraft.world.entity.Entity,net.minecraft.world.item.ItemStack)" class="member-name-link">nativeBodyEquipment</a><wbr>(net.minecraft.world.entity.Entity&nbsp;actor,
+ net.minecraft.world.item.ItemStack&nbsp;body)</code></div>
 <div class="col-last even-row-color method-summary-table method-summary-table-tab1 method-summary-table-tab4">
+<div class="block">Whether the native controller draws this body item itself instead of through a Java equipment layer.</div>
+</div>
+<div class="col-first odd-row-color method-summary-table method-summary-table-tab1 method-summary-table-tab4"><code>static <a href="https://docs.oracle.com/en/java/javase/25/docs/api/java.base/java/util/Map.html" title="class or interface in java.util" class="external-link">Map</a><wbr>&lt;<a href="https://docs.oracle.com/en/java/javase/25/docs/api/java.base/java/lang/String.html" title="class or interface in java.lang" class="external-link">String</a>,<wbr><a href="https://docs.oracle.com/en/java/javase/25/docs/api/java.base/java/lang/Object.html" title="class or interface in java.lang" class="external-link">Object</a>&gt;</code></div>
+<div class="col-second odd-row-color method-summary-table method-summary-table-tab1 method-summary-table-tab4"><code><a href="#nativeState(net.raphimc.viabedrock.api.model.NativeActorMessage.Snapshot)" class="member-name-link">nativeState</a><wbr>(net.raphimc.viabedrock.api.model.NativeActorMessage.Snapshot&nbsp;state)</code></div>
+<div class="col-last odd-row-color method-summary-table method-summary-table-tab1 method-summary-table-tab4">
 <div class="block">Refresh native metadata even when the actor has not produced another render frame.</div>
 </div>
-<div class="col-first odd-row-color method-summary-table method-summary-table-tab1 method-summary-table-tab4"><code>static net.minecraft.world.phys.Vec3</code></div>
-<div class="col-second odd-row-color method-summary-table method-summary-table-tab1 method-summary-table-tab4"><code><a href="#positionDelta(net.minecraft.world.entity.Entity)" class="member-name-link">positionDelta</a><wbr>(net.minecraft.world.entity.Entity&nbsp;actor)</code></div>
-<div class="col-last odd-row-color method-summary-table method-summary-table-tab1 method-summary-table-tab4">
+<div class="col-first even-row-color method-summary-table method-summary-table-tab1 method-summary-table-tab4"><code>static net.minecraft.world.phys.Vec3</code></div>
+<div class="col-second even-row-color method-summary-table method-summary-table-tab1 method-summary-table-tab4"><code><a href="#positionDelta(net.minecraft.world.entity.Entity)" class="member-name-link">positionDelta</a><wbr>(net.minecraft.world.entity.Entity&nbsp;actor)</code></div>
+<div class="col-last even-row-color method-summary-table method-summary-table-tab1 method-summary-table-tab4">
 <div class="block">The per-tick position change.</div>
 </div>
-<div class="col-first even-row-color method-summary-table method-summary-table-tab1 method-summary-table-tab4"><code>static <a href="https://docs.oracle.com/en/java/javase/25/docs/api/java.base/java/util/Map.html" title="class or interface in java.util" class="external-link">Map</a><wbr>&lt;<a href="https://docs.oracle.com/en/java/javase/25/docs/api/java.base/java/lang/String.html" title="class or interface in java.lang" class="external-link">String</a>,<wbr><a href="https://docs.oracle.com/en/java/javase/25/docs/api/java.base/java/lang/Object.html" title="class or interface in java.lang" class="external-link">Object</a>&gt;</code></div>
-<div class="col-second even-row-color method-summary-table method-summary-table-tab1 method-summary-table-tab4"><code><a href="#sample(net.minecraft.world.entity.Entity,net.raphimc.viabedrock.api.model.NativeActorMessage.Snapshot,java.util.Map)" class="member-name-link">sample</a><wbr>(net.minecraft.world.entity.Entity&nbsp;actor,
+<div class="col-first odd-row-color method-summary-table method-summary-table-tab1 method-summary-table-tab4"><code>static <a href="https://docs.oracle.com/en/java/javase/25/docs/api/java.base/java/util/Map.html" title="class or interface in java.util" class="external-link">Map</a><wbr>&lt;<a href="https://docs.oracle.com/en/java/javase/25/docs/api/java.base/java/lang/String.html" title="class or interface in java.lang" class="external-link">String</a>,<wbr><a href="https://docs.oracle.com/en/java/javase/25/docs/api/java.base/java/lang/Object.html" title="class or interface in java.lang" class="external-link">Object</a>&gt;</code></div>
+<div class="col-second odd-row-color method-summary-table method-summary-table-tab1 method-summary-table-tab4"><code><a href="#sample(net.minecraft.world.entity.Entity,net.raphimc.viabedrock.api.model.NativeActorMessage.Snapshot,java.util.Map)" class="member-name-link">sample</a><wbr>(net.minecraft.world.entity.Entity&nbsp;actor,
  net.raphimc.viabedrock.api.model.NativeActorMessage.Snapshot&nbsp;state,
  <a href="https://docs.oracle.com/en/java/javase/25/docs/api/java.base/java/util/Map.html" title="class or interface in java.util" class="external-link">Map</a>&lt;<a href="https://docs.oracle.com/en/java/javase/25/docs/api/java.base/java/lang/String.html" title="class or interface in java.lang" class="external-link">String</a>,<wbr>?&gt;&nbsp;rendered)</code></div>
-<div class="col-last even-row-color method-summary-table method-summary-table-tab1 method-summary-table-tab4">&nbsp;</div>
+<div class="col-last odd-row-color method-summary-table method-summary-table-tab1 method-summary-table-tab4">&nbsp;</div>
 </div>
 </div>
 </div>
@@ -170,11 +202,59 @@ do not retain the entity.</div>
 </section>
 </li>
 <li>
+<section class="detail" id="equine(net.minecraft.world.entity.Entity)">
+<h3>equine</h3>
+<div class="horizontal-scroll">
+<div class="member-signature"><span class="modifiers">public static</span>&nbsp;<span class="return-type">boolean</span>&nbsp;<span class="element-name">equine</span><wbr><span class="parameters">(net.minecraft.world.entity.Entity&nbsp;actor)</span></div>
+<div class="block">Target 1.26.60.5 ActorType.EquineAnimal (0x205300) covers horses, donkeys and mules, not llamas or camels.</div>
+</div>
+</section>
+</li>
+<li>
+<section class="detail" id="equineArmorIndex(net.minecraft.world.item.ItemStack)">
+<h3>equineArmorIndex</h3>
+<div class="horizontal-scroll">
+<div class="member-signature"><span class="modifiers">public static</span>&nbsp;<span class="return-type">int</span>&nbsp;<span class="element-name">equineArmorIndex</span><wbr><span class="parameters">(net.minecraft.world.item.ItemStack&nbsp;body)</span></div>
+<div class="block">Bedrock horse armor index: none, leather, iron, gold, diamond, copper, netherite; -1 for anything else.</div>
+</div>
+</section>
+</li>
+<li>
+<section class="detail" id="nativeBodyEquipment(net.minecraft.world.entity.Entity,net.minecraft.world.item.ItemStack)">
+<h3>nativeBodyEquipment</h3>
+<div class="horizontal-scroll">
+<div class="member-signature"><span class="modifiers">public static</span>&nbsp;<span class="return-type">boolean</span>&nbsp;<span class="element-name">nativeBodyEquipment</span><wbr><span class="parameters">(net.minecraft.world.entity.Entity&nbsp;actor,
+ net.minecraft.world.item.ItemStack&nbsp;body)</span></div>
+<div class="block">Whether the native controller draws this body item itself instead of through a Java equipment layer.</div>
+</div>
+</section>
+</li>
+<li>
+<section class="detail" id="llamaDecorIndex(net.minecraft.world.item.ItemStack)">
+<h3>llamaDecorIndex</h3>
+<div class="horizontal-scroll">
+<div class="member-signature"><span class="modifiers">public static</span>&nbsp;<span class="return-type">int</span>&nbsp;<span class="element-name">llamaDecorIndex</span><wbr><span class="parameters">(net.minecraft.world.item.ItemStack&nbsp;body)</span></div>
+<div class="block">Bedrock llama decor index: 0 for none, 1-16 in DyeColor order, -1 for a non-carpet body item.</div>
+</div>
+</section>
+</li>
+<li>
 <section class="detail" id="equipmentAndVehicle(net.minecraft.world.entity.Entity)">
 <h3>equipmentAndVehicle</h3>
 <div class="horizontal-scroll">
 <div class="member-signature"><span class="modifiers">public static</span>&nbsp;<span class="return-type"><a href="https://docs.oracle.com/en/java/javase/25/docs/api/java.base/java/util/Map.html" title="class or interface in java.util" class="external-link">Map</a>&lt;<a href="https://docs.oracle.com/en/java/javase/25/docs/api/java.base/java/lang/String.html" title="class or interface in java.lang" class="external-link">String</a>,<wbr><a href="https://docs.oracle.com/en/java/javase/25/docs/api/java.base/java/lang/Object.html" title="class or interface in java.lang" class="external-link">Object</a>&gt;</span>&nbsp;<span class="element-name">equipmentAndVehicle</span><wbr><span class="parameters">(net.minecraft.world.entity.Entity&nbsp;actor)</span></div>
 <div class="block">Capture equipment and native vehicle identity without retaining entities in query closures.</div>
+</div>
+</section>
+</li>
+<li>
+<section class="detail" id="actorState(net.minecraft.world.entity.Entity,net.raphimc.viabedrock.api.model.NativeActorMessage.Snapshot)">
+<h3>actorState</h3>
+<div class="horizontal-scroll">
+<div class="member-signature"><span class="modifiers">public static</span>&nbsp;<span class="return-type"><a href="https://docs.oracle.com/en/java/javase/25/docs/api/java.base/java/util/Map.html" title="class or interface in java.util" class="external-link">Map</a>&lt;<a href="https://docs.oracle.com/en/java/javase/25/docs/api/java.base/java/lang/String.html" title="class or interface in java.lang" class="external-link">String</a>,<wbr><a href="https://docs.oracle.com/en/java/javase/25/docs/api/java.base/java/lang/Object.html" title="class or interface in java.lang" class="external-link">Object</a>&gt;</span>&nbsp;<span class="element-name">actorState</span><wbr><span class="parameters">(net.minecraft.world.entity.Entity&nbsp;actor,
+ net.raphimc.viabedrock.api.model.NativeActorMessage.Snapshot&nbsp;state)</span></div>
+<div class="block">Queries that need both the Java actor and its native snapshot, and that native keeps as client-side actor state.
+Natively drawn world actors and particle attachments both read them.</div>
 </div>
 </section>
 </li>

@@ -59,17 +59,19 @@ loadScripts(document, 'script');</script>
 <li><a href="#method-summary" tabindex="0">Method Summary</a></li>
 <li><a href="#constructor-detail" tabindex="0">Constructor Details</a>
 <ol class="toc-list">
-<li><a href="#%3Cinit%3E(net.raphimc.viabedrock.protocol.storage.NativeToastQueue.Toast,net.raphimc.viabedrock.api.resourcepack.ui.HudToastUi.Phase)" tabindex="0">Step(NativeToastQueue.Toast, HudToastUi.Phase)</a></li>
+<li><a href="#%3Cinit%3E(net.raphimc.viabedrock.protocol.storage.NativeToastQueue.Request,net.raphimc.viabedrock.api.resourcepack.ui.HudToastUi.Phase)" tabindex="0">Step(NativeToastQueue.Request, HudToastUi.Phase)</a></li>
+<li><a href="#%3Cinit%3E(net.raphimc.viabedrock.protocol.storage.NativeToastQueue.Request,net.raphimc.viabedrock.api.resourcepack.ui.HudToastUi.Phase,boolean,int)" tabindex="0">Step(NativeToastQueue.Request, HudToastUi.Phase, boolean, int)</a></li>
 </ol>
 </li>
 <li><a href="#method-detail" tabindex="0">Method Details</a>
 <ol class="toc-list">
-<li><a href="#ticks()" tabindex="0">ticks()</a></li>
 <li><a href="#toString()" tabindex="0">toString()</a></li>
 <li><a href="#hashCode()" tabindex="0">hashCode()</a></li>
 <li><a href="#equals(java.lang.Object)" tabindex="0">equals(Object)</a></li>
 <li><a href="#toast()" tabindex="0">toast()</a></li>
 <li><a href="#phase()" tabindex="0">phase()</a></li>
+<li><a href="#update()" tabindex="0">update()</a></li>
+<li><a href="#ticks()" tabindex="0">ticks()</a></li>
 </ol>
 </li>
 </ol>
@@ -91,8 +93,9 @@ loadScripts(document, 'script');</script>
 </dl>
 <hr>
 <div class="horizontal-scroll">
-<div class="type-signature"><span class="modifiers">public static record </span><span class="element-name type-name-label">NativeToastQueue.Step</span>(<a href="NativeToastQueue.Toast.html" title="class in net.raphimc.viabedrock.protocol.storage">NativeToastQueue.Toast</a>&nbsp;toast, <a href="../../api/resourcepack/ui/HudToastUi.Phase.html" title="enum class in net.raphimc.viabedrock.api.resourcepack.ui">HudToastUi.Phase</a>&nbsp;phase)
+<div class="type-signature"><span class="modifiers">public static record </span><span class="element-name type-name-label">NativeToastQueue.Step</span>(<a href="NativeToastQueue.Request.html" title="interface in net.raphimc.viabedrock.protocol.storage">NativeToastQueue.Request</a>&nbsp;toast, <a href="../../api/resourcepack/ui/HudToastUi.Phase.html" title="enum class in net.raphimc.viabedrock.api.resourcepack.ui">HudToastUi.Phase</a>&nbsp;phase, boolean&nbsp;update, int&nbsp;ticks)
 <span class="extends-implements">extends <a href="https://docs.oracle.com/en/java/javase/25/docs/api/java.base/java/lang/Record.html" title="class or interface in java.lang" class="external-link">Record</a></span></div>
+<div class="block">One scene to present. An update replaces the shown scene without restarting its slide-in.</div>
 </div>
 </section>
 <section class="summary">
@@ -105,9 +108,14 @@ loadScripts(document, 'script');</script>
 <div class="summary-table two-column-summary">
 <div class="table-header col-first">Constructor</div>
 <div class="table-header col-last">Description</div>
-<div class="col-constructor-name even-row-color"><code><a href="#%3Cinit%3E(net.raphimc.viabedrock.protocol.storage.NativeToastQueue.Toast,net.raphimc.viabedrock.api.resourcepack.ui.HudToastUi.Phase)" class="member-name-link">Step</a><wbr>(<a href="NativeToastQueue.Toast.html" title="class in net.raphimc.viabedrock.protocol.storage">NativeToastQueue.Toast</a>&nbsp;toast,
+<div class="col-constructor-name even-row-color"><code><a href="#%3Cinit%3E(net.raphimc.viabedrock.protocol.storage.NativeToastQueue.Request,net.raphimc.viabedrock.api.resourcepack.ui.HudToastUi.Phase)" class="member-name-link">Step</a><wbr>(<a href="NativeToastQueue.Request.html" title="interface in net.raphimc.viabedrock.protocol.storage">NativeToastQueue.Request</a>&nbsp;toast,
  <a href="../../api/resourcepack/ui/HudToastUi.Phase.html" title="enum class in net.raphimc.viabedrock.api.resourcepack.ui">HudToastUi.Phase</a>&nbsp;phase)</code></div>
-<div class="col-last even-row-color">
+<div class="col-last even-row-color">&nbsp;</div>
+<div class="col-constructor-name odd-row-color"><code><a href="#%3Cinit%3E(net.raphimc.viabedrock.protocol.storage.NativeToastQueue.Request,net.raphimc.viabedrock.api.resourcepack.ui.HudToastUi.Phase,boolean,int)" class="member-name-link">Step</a><wbr>(<a href="NativeToastQueue.Request.html" title="interface in net.raphimc.viabedrock.protocol.storage">NativeToastQueue.Request</a>&nbsp;toast,
+ <a href="../../api/resourcepack/ui/HudToastUi.Phase.html" title="enum class in net.raphimc.viabedrock.api.resourcepack.ui">HudToastUi.Phase</a>&nbsp;phase,
+ boolean&nbsp;update,
+ int&nbsp;ticks)</code></div>
+<div class="col-last odd-row-color">
 <div class="block">Creates an instance of a <code>Step</code> record class.</div>
 </div>
 </div>
@@ -142,9 +150,9 @@ loadScripts(document, 'script');</script>
 <div class="col-first odd-row-color method-summary-table method-summary-table-tab2 method-summary-table-tab4"><code>int</code></div>
 <div class="col-second odd-row-color method-summary-table method-summary-table-tab2 method-summary-table-tab4"><code><a href="#ticks()" class="member-name-link">ticks</a>()</code></div>
 <div class="col-last odd-row-color method-summary-table method-summary-table-tab2 method-summary-table-tab4">
-<div class="block">The frontend keeps a scene until core replaces it, so the slide-in scene outlives the deadline.</div>
+<div class="block">Returns the value of the <code>ticks</code> record component.</div>
 </div>
-<div class="col-first even-row-color method-summary-table method-summary-table-tab2 method-summary-table-tab4"><code><a href="NativeToastQueue.Toast.html" title="class in net.raphimc.viabedrock.protocol.storage">NativeToastQueue.Toast</a></code></div>
+<div class="col-first even-row-color method-summary-table method-summary-table-tab2 method-summary-table-tab4"><code><a href="NativeToastQueue.Request.html" title="interface in net.raphimc.viabedrock.protocol.storage">NativeToastQueue.Request</a></code></div>
 <div class="col-second even-row-color method-summary-table method-summary-table-tab2 method-summary-table-tab4"><code><a href="#toast()" class="member-name-link">toast</a>()</code></div>
 <div class="col-last even-row-color method-summary-table method-summary-table-tab2 method-summary-table-tab4">
 <div class="block">Returns the value of the <code>toast</code> record component.</div>
@@ -153,6 +161,11 @@ loadScripts(document, 'script');</script>
 <div class="col-second odd-row-color method-summary-table method-summary-table-tab2 method-summary-table-tab4"><code><a href="#toString()" class="member-name-link">toString</a>()</code></div>
 <div class="col-last odd-row-color method-summary-table method-summary-table-tab2 method-summary-table-tab4">
 <div class="block">Returns a string representation of this record class.</div>
+</div>
+<div class="col-first even-row-color method-summary-table method-summary-table-tab2 method-summary-table-tab4"><code>boolean</code></div>
+<div class="col-second even-row-color method-summary-table method-summary-table-tab2 method-summary-table-tab4"><code><a href="#update()" class="member-name-link">update</a>()</code></div>
+<div class="col-last even-row-color method-summary-table method-summary-table-tab2 method-summary-table-tab4">
+<div class="block">Returns the value of the <code>update</code> record component.</div>
 </div>
 </div>
 </div>
@@ -172,16 +185,29 @@ loadScripts(document, 'script');</script>
 <h2>Constructor Details</h2>
 <ul class="member-list">
 <li>
-<section class="detail" id="&lt;init&gt;(net.raphimc.viabedrock.protocol.storage.NativeToastQueue.Toast,net.raphimc.viabedrock.api.resourcepack.ui.HudToastUi.Phase)">
+<section class="detail" id="&lt;init&gt;(net.raphimc.viabedrock.protocol.storage.NativeToastQueue.Request,net.raphimc.viabedrock.api.resourcepack.ui.HudToastUi.Phase)">
 <h3>Step</h3>
 <div class="horizontal-scroll">
-<div class="member-signature"><span class="modifiers">public</span>&nbsp;<span class="element-name">Step</span><wbr><span class="parameters">(<a href="NativeToastQueue.Toast.html" title="class in net.raphimc.viabedrock.protocol.storage">NativeToastQueue.Toast</a>&nbsp;toast,
+<div class="member-signature"><span class="modifiers">public</span>&nbsp;<span class="element-name">Step</span><wbr><span class="parameters">(<a href="NativeToastQueue.Request.html" title="interface in net.raphimc.viabedrock.protocol.storage">NativeToastQueue.Request</a>&nbsp;toast,
  <a href="../../api/resourcepack/ui/HudToastUi.Phase.html" title="enum class in net.raphimc.viabedrock.api.resourcepack.ui">HudToastUi.Phase</a>&nbsp;phase)</span></div>
+</div>
+</section>
+</li>
+<li>
+<section class="detail" id="&lt;init&gt;(net.raphimc.viabedrock.protocol.storage.NativeToastQueue.Request,net.raphimc.viabedrock.api.resourcepack.ui.HudToastUi.Phase,boolean,int)">
+<h3>Step</h3>
+<div class="horizontal-scroll">
+<div class="member-signature"><span class="modifiers">public</span>&nbsp;<span class="element-name">Step</span><wbr><span class="parameters">(<a href="NativeToastQueue.Request.html" title="interface in net.raphimc.viabedrock.protocol.storage">NativeToastQueue.Request</a>&nbsp;toast,
+ <a href="../../api/resourcepack/ui/HudToastUi.Phase.html" title="enum class in net.raphimc.viabedrock.api.resourcepack.ui">HudToastUi.Phase</a>&nbsp;phase,
+ boolean&nbsp;update,
+ int&nbsp;ticks)</span></div>
 <div class="block">Creates an instance of a <code>Step</code> record class.</div>
 <dl class="notes">
 <dt>Parameters:</dt>
 <dd><code>toast</code> - the value for the <code>toast</code> record component</dd>
 <dd><code>phase</code> - the value for the <code>phase</code> record component</dd>
+<dd><code>update</code> - the value for the <code>update</code> record component</dd>
+<dd><code>ticks</code> - the value for the <code>ticks</code> record component</dd>
 </dl>
 </div>
 </section>
@@ -194,15 +220,6 @@ loadScripts(document, 'script');</script>
 <section class="method-details" id="method-detail">
 <h2>Method Details</h2>
 <ul class="member-list">
-<li>
-<section class="detail" id="ticks()">
-<h3>ticks</h3>
-<div class="horizontal-scroll">
-<div class="member-signature"><span class="modifiers">public</span>&nbsp;<span class="return-type">int</span>&nbsp;<span class="element-name">ticks</span>()</div>
-<div class="block">The frontend keeps a scene until core replaces it, so the slide-in scene outlives the deadline.</div>
-</div>
-</section>
-</li>
 <li>
 <section class="detail" id="toString()">
 <h3>toString</h3>
@@ -238,7 +255,7 @@ loadScripts(document, 'script');</script>
 <h3>equals</h3>
 <div class="horizontal-scroll">
 <div class="member-signature"><span class="modifiers">public final</span>&nbsp;<span class="return-type">boolean</span>&nbsp;<span class="element-name">equals</span><wbr><span class="parameters">(<a href="https://docs.oracle.com/en/java/javase/25/docs/api/java.base/java/lang/Object.html" title="class or interface in java.lang" class="external-link">Object</a>&nbsp;o)</span></div>
-<div class="block">Indicates whether some other object is "equal to" this one. The objects are equal if the other object is of the same class and if all the record components are equal. All components in this record class are compared with <a href="https://docs.oracle.com/en/java/javase/25/docs/api/java.base/java/util/Objects.html#equals(java.lang.Object,java.lang.Object)" title="class or interface in java.util" class="external-link"><code>Objects::equals(Object,Object)</code></a>.</div>
+<div class="block">Indicates whether some other object is "equal to" this one. The objects are equal if the other object is of the same class and if all the record components are equal. Reference components are compared with <a href="https://docs.oracle.com/en/java/javase/25/docs/api/java.base/java/util/Objects.html#equals(java.lang.Object,java.lang.Object)" title="class or interface in java.util" class="external-link"><code>Objects::equals(Object,Object)</code></a>; primitive components are compared with the <code>compare</code> method from their corresponding wrapper classes.</div>
 <dl class="notes">
 <dt>Specified by:</dt>
 <dd><code><a href="https://docs.oracle.com/en/java/javase/25/docs/api/java.base/java/lang/Record.html#equals(java.lang.Object)" title="class or interface in java.lang" class="external-link">equals</a></code>&nbsp;in class&nbsp;<code><a href="https://docs.oracle.com/en/java/javase/25/docs/api/java.base/java/lang/Record.html" title="class or interface in java.lang" class="external-link">Record</a></code></dd>
@@ -254,7 +271,7 @@ loadScripts(document, 'script');</script>
 <section class="detail" id="toast()">
 <h3>toast</h3>
 <div class="horizontal-scroll">
-<div class="member-signature"><span class="modifiers">public</span>&nbsp;<span class="return-type"><a href="NativeToastQueue.Toast.html" title="class in net.raphimc.viabedrock.protocol.storage">NativeToastQueue.Toast</a></span>&nbsp;<span class="element-name">toast</span>()</div>
+<div class="member-signature"><span class="modifiers">public</span>&nbsp;<span class="return-type"><a href="NativeToastQueue.Request.html" title="interface in net.raphimc.viabedrock.protocol.storage">NativeToastQueue.Request</a></span>&nbsp;<span class="element-name">toast</span>()</div>
 <div class="block">Returns the value of the <code>toast</code> record component.</div>
 <dl class="notes">
 <dt>Returns:</dt>
@@ -272,6 +289,32 @@ loadScripts(document, 'script');</script>
 <dl class="notes">
 <dt>Returns:</dt>
 <dd>the value of the <code>phase</code> record component</dd>
+</dl>
+</div>
+</section>
+</li>
+<li>
+<section class="detail" id="update()">
+<h3>update</h3>
+<div class="horizontal-scroll">
+<div class="member-signature"><span class="modifiers">public</span>&nbsp;<span class="return-type">boolean</span>&nbsp;<span class="element-name">update</span>()</div>
+<div class="block">Returns the value of the <code>update</code> record component.</div>
+<dl class="notes">
+<dt>Returns:</dt>
+<dd>the value of the <code>update</code> record component</dd>
+</dl>
+</div>
+</section>
+</li>
+<li>
+<section class="detail" id="ticks()">
+<h3>ticks</h3>
+<div class="horizontal-scroll">
+<div class="member-signature"><span class="modifiers">public</span>&nbsp;<span class="return-type">int</span>&nbsp;<span class="element-name">ticks</span>()</div>
+<div class="block">Returns the value of the <code>ticks</code> record component.</div>
+<dl class="notes">
+<dt>Returns:</dt>
+<dd>the value of the <code>ticks</code> record component</dd>
 </dl>
 </div>
 </section>

@@ -60,6 +60,7 @@ loadScripts(document, 'script');</script>
 <li><a href="#constructor-detail" tabindex="0">Constructor Details</a>
 <ol class="toc-list">
 <li><a href="#%3Cinit%3E(java.lang.String,java.lang.String,net.raphimc.viabedrock.api.resourcepack.ui.DataDrivenScreenUi.Binding,double,double,double,double,boolean)" tabindex="0">Slider(String, String, DataDrivenScreenUi.Binding, double, double, double, double, boolean)</a></li>
+<li><a href="#%3Cinit%3E(java.lang.String,java.lang.String,net.raphimc.viabedrock.api.resourcepack.ui.DataDrivenScreenUi.Binding,double,double,double,double,boolean,int)" tabindex="0">Slider(String, String, DataDrivenScreenUi.Binding, double, double, double, double, boolean, int)</a></li>
 </ol>
 </li>
 <li><a href="#method-detail" tabindex="0">Method Details</a>
@@ -75,6 +76,7 @@ loadScripts(document, 'script');</script>
 <li><a href="#max()" tabindex="0">max()</a></li>
 <li><a href="#step()" tabindex="0">step()</a></li>
 <li><a href="#disabled()" tabindex="0">disabled()</a></li>
+<li><a href="#fixedFormatDigits()" tabindex="0">fixedFormatDigits()</a></li>
 </ol>
 </li>
 </ol>
@@ -100,9 +102,10 @@ loadScripts(document, 'script');</script>
 </dl>
 <hr>
 <div class="horizontal-scroll">
-<div class="type-signature"><span class="modifiers">public static record </span><span class="element-name type-name-label">DataDrivenScreenUi.Slider</span>(<a href="https://docs.oracle.com/en/java/javase/25/docs/api/java.base/java/lang/String.html" title="class or interface in java.lang" class="external-link">String</a>&nbsp;label, <a href="https://docs.oracle.com/en/java/javase/25/docs/api/java.base/java/lang/String.html" title="class or interface in java.lang" class="external-link">String</a>&nbsp;description, <a href="DataDrivenScreenUi.Binding.html" title="class in net.raphimc.viabedrock.api.resourcepack.ui">DataDrivenScreenUi.Binding</a>&nbsp;binding, double&nbsp;value, double&nbsp;min, double&nbsp;max, double&nbsp;step, boolean&nbsp;disabled)
+<div class="type-signature"><span class="modifiers">public static record </span><span class="element-name type-name-label">DataDrivenScreenUi.Slider</span>(<a href="https://docs.oracle.com/en/java/javase/25/docs/api/java.base/java/lang/String.html" title="class or interface in java.lang" class="external-link">String</a>&nbsp;label, <a href="https://docs.oracle.com/en/java/javase/25/docs/api/java.base/java/lang/String.html" title="class or interface in java.lang" class="external-link">String</a>&nbsp;description, <a href="DataDrivenScreenUi.Binding.html" title="class in net.raphimc.viabedrock.api.resourcepack.ui">DataDrivenScreenUi.Binding</a>&nbsp;binding, double&nbsp;value, double&nbsp;min, double&nbsp;max, double&nbsp;step, boolean&nbsp;disabled, int&nbsp;fixedFormatDigits)
 <span class="extends-implements">extends <a href="https://docs.oracle.com/en/java/javase/25/docs/api/java.base/java/lang/Record.html" title="class or interface in java.lang" class="external-link">Record</a>
 implements <a href="DataDrivenScreenUi.Element.html" title="interface in net.raphimc.viabedrock.api.resourcepack.ui">DataDrivenScreenUi.Element</a></span></div>
+<div class="block"><code>fixedFormatDigits</code> is negative when the value text uses JavaScript number formatting.</div>
 </div>
 </section>
 <section class="summary">
@@ -123,7 +126,17 @@ implements <a href="DataDrivenScreenUi.Element.html" title="interface in net.rap
  double&nbsp;max,
  double&nbsp;step,
  boolean&nbsp;disabled)</code></div>
-<div class="col-last even-row-color">
+<div class="col-last even-row-color">&nbsp;</div>
+<div class="col-constructor-name odd-row-color"><code><a href="#%3Cinit%3E(java.lang.String,java.lang.String,net.raphimc.viabedrock.api.resourcepack.ui.DataDrivenScreenUi.Binding,double,double,double,double,boolean,int)" class="member-name-link">Slider</a><wbr>(<a href="https://docs.oracle.com/en/java/javase/25/docs/api/java.base/java/lang/String.html" title="class or interface in java.lang" class="external-link">String</a>&nbsp;label,
+ <a href="https://docs.oracle.com/en/java/javase/25/docs/api/java.base/java/lang/String.html" title="class or interface in java.lang" class="external-link">String</a>&nbsp;description,
+ <a href="DataDrivenScreenUi.Binding.html" title="class in net.raphimc.viabedrock.api.resourcepack.ui">DataDrivenScreenUi.Binding</a>&nbsp;binding,
+ double&nbsp;value,
+ double&nbsp;min,
+ double&nbsp;max,
+ double&nbsp;step,
+ boolean&nbsp;disabled,
+ int&nbsp;fixedFormatDigits)</code></div>
+<div class="col-last odd-row-color">
 <div class="block">Creates an instance of a <code>Slider</code> record class.</div>
 </div>
 </div>
@@ -160,39 +173,44 @@ implements <a href="DataDrivenScreenUi.Element.html" title="interface in net.rap
 <div class="col-last odd-row-color method-summary-table method-summary-table-tab2 method-summary-table-tab4">
 <div class="block">Indicates whether some other object is "equal to" this one.</div>
 </div>
-<div class="col-first even-row-color method-summary-table method-summary-table-tab2 method-summary-table-tab4"><code>final int</code></div>
-<div class="col-second even-row-color method-summary-table method-summary-table-tab2 method-summary-table-tab4"><code><a href="#hashCode()" class="member-name-link">hashCode</a>()</code></div>
+<div class="col-first even-row-color method-summary-table method-summary-table-tab2 method-summary-table-tab4"><code>int</code></div>
+<div class="col-second even-row-color method-summary-table method-summary-table-tab2 method-summary-table-tab4"><code><a href="#fixedFormatDigits()" class="member-name-link">fixedFormatDigits</a>()</code></div>
 <div class="col-last even-row-color method-summary-table method-summary-table-tab2 method-summary-table-tab4">
+<div class="block">Returns the value of the <code>fixedFormatDigits</code> record component.</div>
+</div>
+<div class="col-first odd-row-color method-summary-table method-summary-table-tab2 method-summary-table-tab4"><code>final int</code></div>
+<div class="col-second odd-row-color method-summary-table method-summary-table-tab2 method-summary-table-tab4"><code><a href="#hashCode()" class="member-name-link">hashCode</a>()</code></div>
+<div class="col-last odd-row-color method-summary-table method-summary-table-tab2 method-summary-table-tab4">
 <div class="block">Returns a hash code value for this object.</div>
 </div>
-<div class="col-first odd-row-color method-summary-table method-summary-table-tab2 method-summary-table-tab4"><code><a href="https://docs.oracle.com/en/java/javase/25/docs/api/java.base/java/lang/String.html" title="class or interface in java.lang" class="external-link">String</a></code></div>
-<div class="col-second odd-row-color method-summary-table method-summary-table-tab2 method-summary-table-tab4"><code><a href="#label()" class="member-name-link">label</a>()</code></div>
-<div class="col-last odd-row-color method-summary-table method-summary-table-tab2 method-summary-table-tab4">
+<div class="col-first even-row-color method-summary-table method-summary-table-tab2 method-summary-table-tab4"><code><a href="https://docs.oracle.com/en/java/javase/25/docs/api/java.base/java/lang/String.html" title="class or interface in java.lang" class="external-link">String</a></code></div>
+<div class="col-second even-row-color method-summary-table method-summary-table-tab2 method-summary-table-tab4"><code><a href="#label()" class="member-name-link">label</a>()</code></div>
+<div class="col-last even-row-color method-summary-table method-summary-table-tab2 method-summary-table-tab4">
 <div class="block">Returns the value of the <code>label</code> record component.</div>
 </div>
-<div class="col-first even-row-color method-summary-table method-summary-table-tab2 method-summary-table-tab4"><code>double</code></div>
-<div class="col-second even-row-color method-summary-table method-summary-table-tab2 method-summary-table-tab4"><code><a href="#max()" class="member-name-link">max</a>()</code></div>
-<div class="col-last even-row-color method-summary-table method-summary-table-tab2 method-summary-table-tab4">
+<div class="col-first odd-row-color method-summary-table method-summary-table-tab2 method-summary-table-tab4"><code>double</code></div>
+<div class="col-second odd-row-color method-summary-table method-summary-table-tab2 method-summary-table-tab4"><code><a href="#max()" class="member-name-link">max</a>()</code></div>
+<div class="col-last odd-row-color method-summary-table method-summary-table-tab2 method-summary-table-tab4">
 <div class="block">Returns the value of the <code>max</code> record component.</div>
 </div>
-<div class="col-first odd-row-color method-summary-table method-summary-table-tab2 method-summary-table-tab4"><code>double</code></div>
-<div class="col-second odd-row-color method-summary-table method-summary-table-tab2 method-summary-table-tab4"><code><a href="#min()" class="member-name-link">min</a>()</code></div>
-<div class="col-last odd-row-color method-summary-table method-summary-table-tab2 method-summary-table-tab4">
+<div class="col-first even-row-color method-summary-table method-summary-table-tab2 method-summary-table-tab4"><code>double</code></div>
+<div class="col-second even-row-color method-summary-table method-summary-table-tab2 method-summary-table-tab4"><code><a href="#min()" class="member-name-link">min</a>()</code></div>
+<div class="col-last even-row-color method-summary-table method-summary-table-tab2 method-summary-table-tab4">
 <div class="block">Returns the value of the <code>min</code> record component.</div>
 </div>
-<div class="col-first even-row-color method-summary-table method-summary-table-tab2 method-summary-table-tab4"><code>double</code></div>
-<div class="col-second even-row-color method-summary-table method-summary-table-tab2 method-summary-table-tab4"><code><a href="#step()" class="member-name-link">step</a>()</code></div>
-<div class="col-last even-row-color method-summary-table method-summary-table-tab2 method-summary-table-tab4">
+<div class="col-first odd-row-color method-summary-table method-summary-table-tab2 method-summary-table-tab4"><code>double</code></div>
+<div class="col-second odd-row-color method-summary-table method-summary-table-tab2 method-summary-table-tab4"><code><a href="#step()" class="member-name-link">step</a>()</code></div>
+<div class="col-last odd-row-color method-summary-table method-summary-table-tab2 method-summary-table-tab4">
 <div class="block">Returns the value of the <code>step</code> record component.</div>
 </div>
-<div class="col-first odd-row-color method-summary-table method-summary-table-tab2 method-summary-table-tab4"><code>final <a href="https://docs.oracle.com/en/java/javase/25/docs/api/java.base/java/lang/String.html" title="class or interface in java.lang" class="external-link">String</a></code></div>
-<div class="col-second odd-row-color method-summary-table method-summary-table-tab2 method-summary-table-tab4"><code><a href="#toString()" class="member-name-link">toString</a>()</code></div>
-<div class="col-last odd-row-color method-summary-table method-summary-table-tab2 method-summary-table-tab4">
+<div class="col-first even-row-color method-summary-table method-summary-table-tab2 method-summary-table-tab4"><code>final <a href="https://docs.oracle.com/en/java/javase/25/docs/api/java.base/java/lang/String.html" title="class or interface in java.lang" class="external-link">String</a></code></div>
+<div class="col-second even-row-color method-summary-table method-summary-table-tab2 method-summary-table-tab4"><code><a href="#toString()" class="member-name-link">toString</a>()</code></div>
+<div class="col-last even-row-color method-summary-table method-summary-table-tab2 method-summary-table-tab4">
 <div class="block">Returns a string representation of this record class.</div>
 </div>
-<div class="col-first even-row-color method-summary-table method-summary-table-tab2 method-summary-table-tab4"><code>double</code></div>
-<div class="col-second even-row-color method-summary-table method-summary-table-tab2 method-summary-table-tab4"><code><a href="#value()" class="member-name-link">value</a>()</code></div>
-<div class="col-last even-row-color method-summary-table method-summary-table-tab2 method-summary-table-tab4">
+<div class="col-first odd-row-color method-summary-table method-summary-table-tab2 method-summary-table-tab4"><code>double</code></div>
+<div class="col-second odd-row-color method-summary-table method-summary-table-tab2 method-summary-table-tab4"><code><a href="#value()" class="member-name-link">value</a>()</code></div>
+<div class="col-last odd-row-color method-summary-table method-summary-table-tab2 method-summary-table-tab4">
 <div class="block">Returns the value of the <code>value</code> record component.</div>
 </div>
 </div>
@@ -224,6 +242,22 @@ implements <a href="DataDrivenScreenUi.Element.html" title="interface in net.rap
  double&nbsp;max,
  double&nbsp;step,
  boolean&nbsp;disabled)</span></div>
+</div>
+</section>
+</li>
+<li>
+<section class="detail" id="&lt;init&gt;(java.lang.String,java.lang.String,net.raphimc.viabedrock.api.resourcepack.ui.DataDrivenScreenUi.Binding,double,double,double,double,boolean,int)">
+<h3>Slider</h3>
+<div class="horizontal-scroll">
+<div class="member-signature"><span class="modifiers">public</span>&nbsp;<span class="element-name">Slider</span><wbr><span class="parameters">(<a href="https://docs.oracle.com/en/java/javase/25/docs/api/java.base/java/lang/String.html" title="class or interface in java.lang" class="external-link">String</a>&nbsp;label,
+ <a href="https://docs.oracle.com/en/java/javase/25/docs/api/java.base/java/lang/String.html" title="class or interface in java.lang" class="external-link">String</a>&nbsp;description,
+ <a href="DataDrivenScreenUi.Binding.html" title="class in net.raphimc.viabedrock.api.resourcepack.ui">DataDrivenScreenUi.Binding</a>&nbsp;binding,
+ double&nbsp;value,
+ double&nbsp;min,
+ double&nbsp;max,
+ double&nbsp;step,
+ boolean&nbsp;disabled,
+ int&nbsp;fixedFormatDigits)</span></div>
 <div class="block">Creates an instance of a <code>Slider</code> record class.</div>
 <dl class="notes">
 <dt>Parameters:</dt>
@@ -235,6 +269,7 @@ implements <a href="DataDrivenScreenUi.Element.html" title="interface in net.rap
 <dd><code>max</code> - the value for the <code>max</code> record component</dd>
 <dd><code>step</code> - the value for the <code>step</code> record component</dd>
 <dd><code>disabled</code> - the value for the <code>disabled</code> record component</dd>
+<dd><code>fixedFormatDigits</code> - the value for the <code>fixedFormatDigits</code> record component</dd>
 </dl>
 </div>
 </section>
@@ -394,6 +429,19 @@ implements <a href="DataDrivenScreenUi.Element.html" title="interface in net.rap
 <dl class="notes">
 <dt>Returns:</dt>
 <dd>the value of the <code>disabled</code> record component</dd>
+</dl>
+</div>
+</section>
+</li>
+<li>
+<section class="detail" id="fixedFormatDigits()">
+<h3>fixedFormatDigits</h3>
+<div class="horizontal-scroll">
+<div class="member-signature"><span class="modifiers">public</span>&nbsp;<span class="return-type">int</span>&nbsp;<span class="element-name">fixedFormatDigits</span>()</div>
+<div class="block">Returns the value of the <code>fixedFormatDigits</code> record component.</div>
+<dl class="notes">
+<dt>Returns:</dt>
+<dd>the value of the <code>fixedFormatDigits</code> record component</dd>
 </dl>
 </div>
 </section>

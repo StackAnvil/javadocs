@@ -71,7 +71,7 @@ loadScripts(document, 'script');</script>
 </li>
 <li><a href="#method-detail" tabindex="0">Method Details</a>
 <ol class="toc-list">
-<li><a href="#add(net.raphimc.viabedrock.protocol.storage.NativeToastQueue.Toast)" tabindex="0">add(NativeToastQueue.Toast)</a></li>
+<li><a href="#add(net.raphimc.viabedrock.protocol.storage.NativeToastQueue.Request)" tabindex="0">add(NativeToastQueue.Request)</a></li>
 <li><a href="#tick()" tabindex="0">tick()</a></li>
 </ol>
 </li>
@@ -95,9 +95,9 @@ loadScripts(document, 'script');</script>
 <div class="type-signature"><span class="modifiers">public final class </span><span class="element-name type-name-label">NativeToastQueue</span>
 <span class="extends-implements">extends <a href="https://docs.oracle.com/en/java/javase/25/docs/api/java.base/java/lang/Object.html" title="class or interface in java.lang" class="external-link">Object</a>
 implements com.viaversion.viaversion.api.connection.StorableObject</span></div>
-<div class="block">Orders ToastRequest toasts like the 1.26.60.5 ToastManager: first in, first out, one popup at a time. A toast
-slides out once 3 s have passed since it started showing, the default toast duration including the slide-in,
-and the next toast starts after the 0.4 s slide-out ends.</div>
+<div class="block">Orders toasts like the 1.26.60.5 ToastManager: first in, first out, one popup at a time. A toast
+slides out once its display time has passed since it started showing, and the next toast starts after the
+0.4 s slide-out ends. A ToastRequest toast shows for the 3 s default duration including the slide-in.</div>
 </div>
 </section>
 <section class="summary">
@@ -111,9 +111,19 @@ and the next toast starts after the 0.4 s slide-out ends.</div>
 <div class="table-header col-first">Modifier and Type</div>
 <div class="table-header col-second">Class</div>
 <div class="table-header col-last">Description</div>
+<div class="col-first even-row-color"><code>static final class&nbsp;</code></div>
+<div class="col-second even-row-color"><code><a href="NativeToastQueue.RecipeUnlock.html" class="type-name-link" title="class in net.raphimc.viabedrock.protocol.storage">NativeToastQueue.RecipeUnlock</a></code></div>
+<div class="col-last even-row-color">
+<div class="block">A toast type 13 recipe toast.</div>
+</div>
+<div class="col-first odd-row-color"><code>static interface&nbsp;</code></div>
+<div class="col-second odd-row-color"><code><a href="NativeToastQueue.Request.html" class="type-name-link" title="interface in net.raphimc.viabedrock.protocol.storage">NativeToastQueue.Request</a></code></div>
+<div class="col-last odd-row-color">&nbsp;</div>
 <div class="col-first even-row-color"><code>static final record&nbsp;</code></div>
 <div class="col-second even-row-color"><code><a href="NativeToastQueue.Step.html" class="type-name-link" title="class in net.raphimc.viabedrock.protocol.storage">NativeToastQueue.Step</a></code></div>
-<div class="col-last even-row-color">&nbsp;</div>
+<div class="col-last even-row-color">
+<div class="block">One scene to present.</div>
+</div>
 <div class="col-first odd-row-color"><code>static final record&nbsp;</code></div>
 <div class="col-second odd-row-color"><code><a href="NativeToastQueue.Toast.html" class="type-name-link" title="class in net.raphimc.viabedrock.protocol.storage">NativeToastQueue.Toast</a></code></div>
 <div class="col-last odd-row-color">&nbsp;</div>
@@ -163,7 +173,7 @@ and the next toast starts after the 0.4 s slide-out ends.</div>
 <div class="table-header col-second">Method</div>
 <div class="table-header col-last">Description</div>
 <div class="col-first even-row-color method-summary-table method-summary-table-tab2 method-summary-table-tab4"><code><a href="NativeToastQueue.Step.html" title="class in net.raphimc.viabedrock.protocol.storage">NativeToastQueue.Step</a></code></div>
-<div class="col-second even-row-color method-summary-table method-summary-table-tab2 method-summary-table-tab4"><code><a href="#add(net.raphimc.viabedrock.protocol.storage.NativeToastQueue.Toast)" class="member-name-link">add</a><wbr>(<a href="NativeToastQueue.Toast.html" title="class in net.raphimc.viabedrock.protocol.storage">NativeToastQueue.Toast</a>&nbsp;toast)</code></div>
+<div class="col-second even-row-color method-summary-table method-summary-table-tab2 method-summary-table-tab4"><code><a href="#add(net.raphimc.viabedrock.protocol.storage.NativeToastQueue.Request)" class="member-name-link">add</a><wbr>(<a href="NativeToastQueue.Request.html" title="interface in net.raphimc.viabedrock.protocol.storage">NativeToastQueue.Request</a>&nbsp;request)</code></div>
 <div class="col-last even-row-color method-summary-table method-summary-table-tab2 method-summary-table-tab4">
 <div class="block">Queues a toast.</div>
 </div>
@@ -249,11 +259,11 @@ and the next toast starts after the 0.4 s slide-out ends.</div>
 <h2>Method Details</h2>
 <ul class="member-list">
 <li>
-<section class="detail" id="add(net.raphimc.viabedrock.protocol.storage.NativeToastQueue.Toast)">
+<section class="detail" id="add(net.raphimc.viabedrock.protocol.storage.NativeToastQueue.Request)">
 <h3>add</h3>
 <div class="horizontal-scroll">
-<div class="member-signature"><span class="modifiers">public</span>&nbsp;<span class="return-type"><a href="NativeToastQueue.Step.html" title="class in net.raphimc.viabedrock.protocol.storage">NativeToastQueue.Step</a></span>&nbsp;<span class="element-name">add</span><wbr><span class="parameters">(<a href="NativeToastQueue.Toast.html" title="class in net.raphimc.viabedrock.protocol.storage">NativeToastQueue.Toast</a>&nbsp;toast)</span></div>
-<div class="block">Queues a toast. Returns the toast to show now when no toast is on screen.</div>
+<div class="member-signature"><span class="modifiers">public</span>&nbsp;<span class="return-type"><a href="NativeToastQueue.Step.html" title="class in net.raphimc.viabedrock.protocol.storage">NativeToastQueue.Step</a></span>&nbsp;<span class="element-name">add</span><wbr><span class="parameters">(<a href="NativeToastQueue.Request.html" title="interface in net.raphimc.viabedrock.protocol.storage">NativeToastQueue.Request</a>&nbsp;request)</span></div>
+<div class="block">Queues a toast. Returns the toast to show now, or an update of the shown toast after a merge.</div>
 </div>
 </section>
 </li>
@@ -262,7 +272,7 @@ and the next toast starts after the 0.4 s slide-out ends.</div>
 <h3>tick</h3>
 <div class="horizontal-scroll">
 <div class="member-signature"><span class="modifiers">public</span>&nbsp;<span class="return-type"><a href="NativeToastQueue.Step.html" title="class in net.raphimc.viabedrock.protocol.storage">NativeToastQueue.Step</a></span>&nbsp;<span class="element-name">tick</span>()</div>
-<div class="block">Advances one tick. Returns the phase change to present, or null when the screen keeps its toast.</div>
+<div class="block">Advances one tick. Returns the change to present, or null when the screen keeps its toast.</div>
 </div>
 </section>
 </li>

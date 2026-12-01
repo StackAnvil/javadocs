@@ -69,6 +69,9 @@ loadScripts(document, 'script');</script>
 <li><a href="#method-detail" tabindex="0">Method Details</a>
 <ol class="toc-list">
 <li><a href="#palette(net.raphimc.viabedrock.api.model.NativeActorMessage.Colors)" tabindex="0">palette(NativeActorMessage.Colors)</a></li>
+<li><a href="#secondary(net.raphimc.viabedrock.api.model.NativeActorMessage.Colors)" tabindex="0">secondary(NativeActorMessage.Colors)</a></li>
+<li><a href="#combine(com.viaversion.viafabricplus.bedrock.render.BedrockActorTint,com.viaversion.viafabricplus.bedrock.render.BedrockActorTint)" tabindex="0">combine(BedrockActorTint, BedrockActorTint)</a></li>
+<li><a href="#apply(java.awt.image.BufferedImage)" tabindex="0">apply(BufferedImage)</a></li>
 <li><a href="#write(java.nio.ByteBuffer)" tabindex="0">write(ByteBuffer)</a></li>
 <li><a href="#toString()" tabindex="0">toString()</a></li>
 <li><a href="#hashCode()" tabindex="0">hashCode()</a></li>
@@ -155,10 +158,21 @@ implements net.minecraft.client.renderer.DynamicGpuDataStorage.DynamicGpuData</s
 <div class="col-last even-row-color method-summary-table method-summary-table-tab2 method-summary-table-tab4">
 <div class="block">Returns the value of the <code>alpha</code> record component.</div>
 </div>
-<div class="col-first odd-row-color method-summary-table method-summary-table-tab2 method-summary-table-tab4"><code>float</code></div>
-<div class="col-second odd-row-color method-summary-table method-summary-table-tab2 method-summary-table-tab4"><code><a href="#blue()" class="member-name-link">blue</a>()</code></div>
+<div class="col-first odd-row-color method-summary-table method-summary-table-tab2 method-summary-table-tab4"><code><a href="https://docs.oracle.com/en/java/javase/25/docs/api/java.desktop/java/awt/image/BufferedImage.html" title="class or interface in java.awt.image" class="external-link">BufferedImage</a></code></div>
+<div class="col-second odd-row-color method-summary-table method-summary-table-tab2 method-summary-table-tab4"><code><a href="#apply(java.awt.image.BufferedImage)" class="member-name-link">apply</a><wbr>(<a href="https://docs.oracle.com/en/java/javase/25/docs/api/java.desktop/java/awt/image/BufferedImage.html" title="class or interface in java.awt.image" class="external-link">BufferedImage</a>&nbsp;source)</code></div>
 <div class="col-last odd-row-color method-summary-table method-summary-table-tab2 method-summary-table-tab4">
+<div class="block">Multiplies a native mask image by this color so the draw samples the authored pattern tint.</div>
+</div>
+<div class="col-first even-row-color method-summary-table method-summary-table-tab2 method-summary-table-tab4"><code>float</code></div>
+<div class="col-second even-row-color method-summary-table method-summary-table-tab2 method-summary-table-tab4"><code><a href="#blue()" class="member-name-link">blue</a>()</code></div>
+<div class="col-last even-row-color method-summary-table method-summary-table-tab2 method-summary-table-tab4">
 <div class="block">Returns the value of the <code>blue</code> record component.</div>
+</div>
+<div class="col-first odd-row-color method-summary-table method-summary-table-tab1 method-summary-table-tab4"><code>static <a href="BedrockActorTint.html" title="class in com.viaversion.viafabricplus.bedrock.render">BedrockActorTint</a></code></div>
+<div class="col-second odd-row-color method-summary-table method-summary-table-tab1 method-summary-table-tab4"><code><a href="#combine(com.viaversion.viafabricplus.bedrock.render.BedrockActorTint,com.viaversion.viafabricplus.bedrock.render.BedrockActorTint)" class="member-name-link">combine</a><wbr>(<a href="BedrockActorTint.html" title="class in com.viaversion.viafabricplus.bedrock.render">BedrockActorTint</a>&nbsp;base,
+ <a href="BedrockActorTint.html" title="class in com.viaversion.viafabricplus.bedrock.render">BedrockActorTint</a>&nbsp;surface)</code></div>
+<div class="col-last odd-row-color method-summary-table method-summary-table-tab1 method-summary-table-tab4">
+<div class="block">Combines the actor palette with a render controller's surface color; the controller owns the alpha.</div>
 </div>
 <div class="col-first even-row-color method-summary-table method-summary-table-tab2 method-summary-table-tab4"><code>final boolean</code></div>
 <div class="col-second even-row-color method-summary-table method-summary-table-tab2 method-summary-table-tab4"><code><a href="#equals(java.lang.Object)" class="member-name-link">equals</a><wbr>(<a href="https://docs.oracle.com/en/java/javase/25/docs/api/java.base/java/lang/Object.html" title="class or interface in java.lang" class="external-link">Object</a>&nbsp;o)</code></div>
@@ -183,14 +197,19 @@ implements net.minecraft.client.renderer.DynamicGpuDataStorage.DynamicGpuData</s
 <div class="col-last even-row-color method-summary-table method-summary-table-tab2 method-summary-table-tab4">
 <div class="block">Returns the value of the <code>red</code> record component.</div>
 </div>
-<div class="col-first odd-row-color method-summary-table method-summary-table-tab2 method-summary-table-tab4"><code>final <a href="https://docs.oracle.com/en/java/javase/25/docs/api/java.base/java/lang/String.html" title="class or interface in java.lang" class="external-link">String</a></code></div>
-<div class="col-second odd-row-color method-summary-table method-summary-table-tab2 method-summary-table-tab4"><code><a href="#toString()" class="member-name-link">toString</a>()</code></div>
-<div class="col-last odd-row-color method-summary-table method-summary-table-tab2 method-summary-table-tab4">
+<div class="col-first odd-row-color method-summary-table method-summary-table-tab1 method-summary-table-tab4"><code>static <a href="https://docs.oracle.com/en/java/javase/25/docs/api/java.base/java/util/Optional.html" title="class or interface in java.util" class="external-link">Optional</a><wbr>&lt;<a href="BedrockActorTint.html" title="class in com.viaversion.viafabricplus.bedrock.render">BedrockActorTint</a>&gt;</code></div>
+<div class="col-second odd-row-color method-summary-table method-summary-table-tab1 method-summary-table-tab4"><code><a href="#secondary(net.raphimc.viabedrock.api.model.NativeActorMessage.Colors)" class="member-name-link">secondary</a><wbr>(net.raphimc.viabedrock.api.model.NativeActorMessage.Colors&nbsp;colors)</code></div>
+<div class="col-last odd-row-color method-summary-table method-summary-table-tab1 method-summary-table-tab4">
+<div class="block">Native tropical fish pattern layers use the secondary palette color as their tint.</div>
+</div>
+<div class="col-first even-row-color method-summary-table method-summary-table-tab2 method-summary-table-tab4"><code>final <a href="https://docs.oracle.com/en/java/javase/25/docs/api/java.base/java/lang/String.html" title="class or interface in java.lang" class="external-link">String</a></code></div>
+<div class="col-second even-row-color method-summary-table method-summary-table-tab2 method-summary-table-tab4"><code><a href="#toString()" class="member-name-link">toString</a>()</code></div>
+<div class="col-last even-row-color method-summary-table method-summary-table-tab2 method-summary-table-tab4">
 <div class="block">Returns a string representation of this record class.</div>
 </div>
-<div class="col-first even-row-color method-summary-table method-summary-table-tab2 method-summary-table-tab4"><code>void</code></div>
-<div class="col-second even-row-color method-summary-table method-summary-table-tab2 method-summary-table-tab4"><code><a href="#write(java.nio.ByteBuffer)" class="member-name-link">write</a><wbr>(<a href="https://docs.oracle.com/en/java/javase/25/docs/api/java.base/java/nio/ByteBuffer.html" title="class or interface in java.nio" class="external-link">ByteBuffer</a>&nbsp;buffer)</code></div>
-<div class="col-last even-row-color method-summary-table method-summary-table-tab2 method-summary-table-tab4">&nbsp;</div>
+<div class="col-first odd-row-color method-summary-table method-summary-table-tab2 method-summary-table-tab4"><code>void</code></div>
+<div class="col-second odd-row-color method-summary-table method-summary-table-tab2 method-summary-table-tab4"><code><a href="#write(java.nio.ByteBuffer)" class="member-name-link">write</a><wbr>(<a href="https://docs.oracle.com/en/java/javase/25/docs/api/java.base/java/nio/ByteBuffer.html" title="class or interface in java.nio" class="external-link">ByteBuffer</a>&nbsp;buffer)</code></div>
+<div class="col-last odd-row-color method-summary-table method-summary-table-tab2 method-summary-table-tab4">&nbsp;</div>
 </div>
 </div>
 </div>
@@ -264,6 +283,34 @@ implements net.minecraft.client.renderer.DynamicGpuDataStorage.DynamicGpuData</s
 <h3>palette</h3>
 <div class="horizontal-scroll">
 <div class="member-signature"><span class="modifiers">public static</span>&nbsp;<span class="return-type"><a href="https://docs.oracle.com/en/java/javase/25/docs/api/java.base/java/util/Optional.html" title="class or interface in java.util" class="external-link">Optional</a>&lt;<a href="BedrockActorTint.html" title="class in com.viaversion.viafabricplus.bedrock.render">BedrockActorTint</a>&gt;</span>&nbsp;<span class="element-name">palette</span><wbr><span class="parameters">(net.raphimc.viabedrock.api.model.NativeActorMessage.Colors&nbsp;colors)</span></div>
+</div>
+</section>
+</li>
+<li>
+<section class="detail" id="secondary(net.raphimc.viabedrock.api.model.NativeActorMessage.Colors)">
+<h3>secondary</h3>
+<div class="horizontal-scroll">
+<div class="member-signature"><span class="modifiers">public static</span>&nbsp;<span class="return-type"><a href="https://docs.oracle.com/en/java/javase/25/docs/api/java.base/java/util/Optional.html" title="class or interface in java.util" class="external-link">Optional</a>&lt;<a href="BedrockActorTint.html" title="class in com.viaversion.viafabricplus.bedrock.render">BedrockActorTint</a>&gt;</span>&nbsp;<span class="element-name">secondary</span><wbr><span class="parameters">(net.raphimc.viabedrock.api.model.NativeActorMessage.Colors&nbsp;colors)</span></div>
+<div class="block">Native tropical fish pattern layers use the secondary palette color as their tint.</div>
+</div>
+</section>
+</li>
+<li>
+<section class="detail" id="combine(com.viaversion.viafabricplus.bedrock.render.BedrockActorTint,com.viaversion.viafabricplus.bedrock.render.BedrockActorTint)">
+<h3>combine</h3>
+<div class="horizontal-scroll">
+<div class="member-signature"><span class="modifiers">public static</span>&nbsp;<span class="return-type"><a href="BedrockActorTint.html" title="class in com.viaversion.viafabricplus.bedrock.render">BedrockActorTint</a></span>&nbsp;<span class="element-name">combine</span><wbr><span class="parameters">(<a href="BedrockActorTint.html" title="class in com.viaversion.viafabricplus.bedrock.render">BedrockActorTint</a>&nbsp;base,
+ <a href="BedrockActorTint.html" title="class in com.viaversion.viafabricplus.bedrock.render">BedrockActorTint</a>&nbsp;surface)</span></div>
+<div class="block">Combines the actor palette with a render controller's surface color; the controller owns the alpha.</div>
+</div>
+</section>
+</li>
+<li>
+<section class="detail" id="apply(java.awt.image.BufferedImage)">
+<h3>apply</h3>
+<div class="horizontal-scroll">
+<div class="member-signature"><span class="modifiers">public</span>&nbsp;<span class="return-type"><a href="https://docs.oracle.com/en/java/javase/25/docs/api/java.desktop/java/awt/image/BufferedImage.html" title="class or interface in java.awt.image" class="external-link">BufferedImage</a></span>&nbsp;<span class="element-name">apply</span><wbr><span class="parameters">(<a href="https://docs.oracle.com/en/java/javase/25/docs/api/java.desktop/java/awt/image/BufferedImage.html" title="class or interface in java.awt.image" class="external-link">BufferedImage</a>&nbsp;source)</span></div>
+<div class="block">Multiplies a native mask image by this color so the draw samples the authored pattern tint.</div>
 </div>
 </section>
 </li>

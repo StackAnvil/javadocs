@@ -54,8 +54,18 @@ loadScripts(document, 'script');</script>
 <div class="toc-header">Contents&nbsp;<input type="text" class="filter-input" disabled placeholder="Filter contents (type .)" aria-label="Filter table of contents" autocomplete="off" spellcheck="false"><input type="reset" class="reset-filter" disabled tabindex="-1" value="Reset"></div>
 <ol class="toc-list" tabindex="-1">
 <li><a href="#" tabindex="0">Description</a></li>
+<li><a href="#field-summary" tabindex="0">Field Summary</a></li>
 <li><a href="#constructor-summary" tabindex="0">Constructor Summary</a></li>
 <li><a href="#method-summary" tabindex="0">Method Summary</a></li>
+<li><a href="#field-detail" tabindex="0">Field Details</a>
+<ol class="toc-list">
+<li><a href="#JAVA_MODES" tabindex="0">JAVA_MODES</a></li>
+<li><a href="#JAVA_MIRRORS" tabindex="0">JAVA_MIRRORS</a></li>
+<li><a href="#JAVA_ROTATIONS" tabindex="0">JAVA_ROTATIONS</a></li>
+<li><a href="#JAVA_MAX_OFFSET" tabindex="0">JAVA_MAX_OFFSET</a></li>
+<li><a href="#JAVA_MAX_SIZE" tabindex="0">JAVA_MAX_SIZE</a></li>
+</ol>
+</li>
 <li><a href="#constructor-detail" tabindex="0">Constructor Details</a>
 <ol class="toc-list">
 <li><a href="#%3Cinit%3E()" tabindex="0">StructureBlockBlockEntityRewriter()</a></li>
@@ -64,6 +74,11 @@ loadScripts(document, 'script');</script>
 <li><a href="#method-detail" tabindex="0">Method Details</a>
 <ol class="toc-list">
 <li><a href="#toJava(com.viaversion.viaversion.api.connection.UserConnection,net.raphimc.viabedrock.api.chunk.BedrockBlockEntity)" tabindex="0">toJava(UserConnection, BedrockBlockEntity)</a></li>
+<li><a href="#javaMode(int)" tabindex="0">javaMode(int)</a></li>
+<li><a href="#bedrockMode(int)" tabindex="0">bedrockMode(int)</a></li>
+<li><a href="#javaMirror(int)" tabindex="0">javaMirror(int)</a></li>
+<li><a href="#javaRotation(int)" tabindex="0">javaRotation(int)</a></li>
+<li><a href="#intValue(com.viaversion.nbt.tag.CompoundTag,java.lang.String,int)" tabindex="0">intValue(CompoundTag, String, int)</a></li>
 </ol>
 </li>
 </ol>
@@ -90,6 +105,39 @@ implements <a href="../BlockEntityRewriter.Rewriter.html" title="interface in ne
 </section>
 <section class="summary">
 <ul class="summary-list">
+<!-- =========== FIELD SUMMARY =========== -->
+<li>
+<section class="field-summary" id="field-summary">
+<h2>Field Summary</h2>
+<div class="caption"><span>Fields</span></div>
+<div class="summary-table three-column-summary">
+<div class="table-header col-first">Modifier and Type</div>
+<div class="table-header col-second">Field</div>
+<div class="table-header col-last">Description</div>
+<div class="col-first even-row-color"><code>static final int</code></div>
+<div class="col-second even-row-color"><code><a href="#JAVA_MAX_OFFSET" class="member-name-link">JAVA_MAX_OFFSET</a></code></div>
+<div class="col-last even-row-color">&nbsp;</div>
+<div class="col-first odd-row-color"><code>static final int</code></div>
+<div class="col-second odd-row-color"><code><a href="#JAVA_MAX_SIZE" class="member-name-link">JAVA_MAX_SIZE</a></code></div>
+<div class="col-last odd-row-color">&nbsp;</div>
+<div class="col-first even-row-color"><code>static final <a href="https://docs.oracle.com/en/java/javase/25/docs/api/java.base/java/lang/String.html" title="class or interface in java.lang" class="external-link">String</a>[]</code></div>
+<div class="col-second even-row-color"><code><a href="#JAVA_MIRRORS" class="member-name-link">JAVA_MIRRORS</a></code></div>
+<div class="col-last even-row-color">
+<div class="block">Java Mirror order: NONE, LEFT_RIGHT, FRONT_BACK.</div>
+</div>
+<div class="col-first odd-row-color"><code>static final <a href="https://docs.oracle.com/en/java/javase/25/docs/api/java.base/java/lang/String.html" title="class or interface in java.lang" class="external-link">String</a>[]</code></div>
+<div class="col-second odd-row-color"><code><a href="#JAVA_MODES" class="member-name-link">JAVA_MODES</a></code></div>
+<div class="col-last odd-row-color">
+<div class="block">Java StructureMode order: SAVE, LOAD, CORNER, DATA.</div>
+</div>
+<div class="col-first even-row-color"><code>static final <a href="https://docs.oracle.com/en/java/javase/25/docs/api/java.base/java/lang/String.html" title="class or interface in java.lang" class="external-link">String</a>[]</code></div>
+<div class="col-second even-row-color"><code><a href="#JAVA_ROTATIONS" class="member-name-link">JAVA_ROTATIONS</a></code></div>
+<div class="col-last even-row-color">
+<div class="block">Java Rotation order, which matches the Bedrock Rotation values 0 to 3.</div>
+</div>
+</div>
+</section>
+</li>
 <!-- ======== CONSTRUCTOR SUMMARY ======== -->
 <li>
 <section class="constructor-summary" id="constructor-summary">
@@ -108,16 +156,37 @@ implements <a href="../BlockEntityRewriter.Rewriter.html" title="interface in ne
 <section class="method-summary" id="method-summary">
 <h2>Method Summary</h2>
 <div id="method-summary-table">
-<div class="table-tabs" role="tablist" aria-orientation="horizontal"><button id="method-summary-table-tab0" role="tab" aria-selected="true" aria-controls="method-summary-table.tabpanel" tabindex="0" onkeydown="switchTab(event)" onclick="show('method-summary-table', 'method-summary-table', 3)" class="active-table-tab">All Methods</button><button id="method-summary-table-tab2" role="tab" aria-selected="false" aria-controls="method-summary-table.tabpanel" tabindex="-1" onkeydown="switchTab(event)" onclick="show('method-summary-table', 'method-summary-table-tab2', 3)" class="table-tab">Instance Methods</button><button id="method-summary-table-tab4" role="tab" aria-selected="false" aria-controls="method-summary-table.tabpanel" tabindex="-1" onkeydown="switchTab(event)" onclick="show('method-summary-table', 'method-summary-table-tab4', 3)" class="table-tab">Concrete Methods</button></div>
+<div class="table-tabs" role="tablist" aria-orientation="horizontal"><button id="method-summary-table-tab0" role="tab" aria-selected="true" aria-controls="method-summary-table.tabpanel" tabindex="0" onkeydown="switchTab(event)" onclick="show('method-summary-table', 'method-summary-table', 3)" class="active-table-tab">All Methods</button><button id="method-summary-table-tab1" role="tab" aria-selected="false" aria-controls="method-summary-table.tabpanel" tabindex="-1" onkeydown="switchTab(event)" onclick="show('method-summary-table', 'method-summary-table-tab1', 3)" class="table-tab">Static Methods</button><button id="method-summary-table-tab2" role="tab" aria-selected="false" aria-controls="method-summary-table.tabpanel" tabindex="-1" onkeydown="switchTab(event)" onclick="show('method-summary-table', 'method-summary-table-tab2', 3)" class="table-tab">Instance Methods</button><button id="method-summary-table-tab4" role="tab" aria-selected="false" aria-controls="method-summary-table.tabpanel" tabindex="-1" onkeydown="switchTab(event)" onclick="show('method-summary-table', 'method-summary-table-tab4', 3)" class="table-tab">Concrete Methods</button></div>
 <div id="method-summary-table.tabpanel" role="tabpanel" aria-labelledby="method-summary-table-tab0">
 <div class="summary-table three-column-summary">
 <div class="table-header col-first">Modifier and Type</div>
 <div class="table-header col-second">Method</div>
 <div class="table-header col-last">Description</div>
-<div class="col-first even-row-color method-summary-table method-summary-table-tab2 method-summary-table-tab4"><code>com.viaversion.viaversion.api.minecraft.blockentity.BlockEntity</code></div>
-<div class="col-second even-row-color method-summary-table method-summary-table-tab2 method-summary-table-tab4"><code><a href="#toJava(com.viaversion.viaversion.api.connection.UserConnection,net.raphimc.viabedrock.api.chunk.BedrockBlockEntity)" class="member-name-link">toJava</a><wbr>(com.viaversion.viaversion.api.connection.UserConnection&nbsp;user,
+<div class="col-first even-row-color method-summary-table method-summary-table-tab1 method-summary-table-tab4"><code>static int</code></div>
+<div class="col-second even-row-color method-summary-table method-summary-table-tab1 method-summary-table-tab4"><code><a href="#bedrockMode(int)" class="member-name-link">bedrockMode</a><wbr>(int&nbsp;javaMode)</code></div>
+<div class="col-last even-row-color method-summary-table method-summary-table-tab1 method-summary-table-tab4">&nbsp;</div>
+<div class="col-first odd-row-color method-summary-table method-summary-table-tab1 method-summary-table-tab4"><code>static int</code></div>
+<div class="col-second odd-row-color method-summary-table method-summary-table-tab1 method-summary-table-tab4"><code><a href="#intValue(com.viaversion.nbt.tag.CompoundTag,java.lang.String,int)" class="member-name-link">intValue</a><wbr>(com.viaversion.nbt.tag.CompoundTag&nbsp;tag,
+ <a href="https://docs.oracle.com/en/java/javase/25/docs/api/java.base/java/lang/String.html" title="class or interface in java.lang" class="external-link">String</a>&nbsp;key,
+ int&nbsp;fallback)</code></div>
+<div class="col-last odd-row-color method-summary-table method-summary-table-tab1 method-summary-table-tab4">&nbsp;</div>
+<div class="col-first even-row-color method-summary-table method-summary-table-tab1 method-summary-table-tab4"><code>static int</code></div>
+<div class="col-second even-row-color method-summary-table method-summary-table-tab1 method-summary-table-tab4"><code><a href="#javaMirror(int)" class="member-name-link">javaMirror</a><wbr>(int&nbsp;bedrockMirror)</code></div>
+<div class="col-last even-row-color method-summary-table method-summary-table-tab1 method-summary-table-tab4">
+<div class="block">Bedrock Mirror is a bit set of X (1) and Z (2).</div>
+</div>
+<div class="col-first odd-row-color method-summary-table method-summary-table-tab1 method-summary-table-tab4"><code>static int</code></div>
+<div class="col-second odd-row-color method-summary-table method-summary-table-tab1 method-summary-table-tab4"><code><a href="#javaMode(int)" class="member-name-link">javaMode</a><wbr>(int&nbsp;bedrockType)</code></div>
+<div class="col-last odd-row-color method-summary-table method-summary-table-tab1 method-summary-table-tab4">
+<div class="block">Maps a Bedrock StructureBlockType value to the Java StructureMode index.</div>
+</div>
+<div class="col-first even-row-color method-summary-table method-summary-table-tab1 method-summary-table-tab4"><code>static int</code></div>
+<div class="col-second even-row-color method-summary-table method-summary-table-tab1 method-summary-table-tab4"><code><a href="#javaRotation(int)" class="member-name-link">javaRotation</a><wbr>(int&nbsp;bedrockRotation)</code></div>
+<div class="col-last even-row-color method-summary-table method-summary-table-tab1 method-summary-table-tab4">&nbsp;</div>
+<div class="col-first odd-row-color method-summary-table method-summary-table-tab2 method-summary-table-tab4"><code>com.viaversion.viaversion.api.minecraft.blockentity.BlockEntity</code></div>
+<div class="col-second odd-row-color method-summary-table method-summary-table-tab2 method-summary-table-tab4"><code><a href="#toJava(com.viaversion.viaversion.api.connection.UserConnection,net.raphimc.viabedrock.api.chunk.BedrockBlockEntity)" class="member-name-link">toJava</a><wbr>(com.viaversion.viaversion.api.connection.UserConnection&nbsp;user,
  <a href="../../../api/chunk/BedrockBlockEntity.html" title="class in net.raphimc.viabedrock.api.chunk">BedrockBlockEntity</a>&nbsp;bedrockBlockEntity)</code></div>
-<div class="col-last even-row-color method-summary-table method-summary-table-tab2 method-summary-table-tab4">&nbsp;</div>
+<div class="col-last odd-row-color method-summary-table method-summary-table-tab2 method-summary-table-tab4">&nbsp;</div>
 </div>
 </div>
 </div>
@@ -133,6 +202,73 @@ implements <a href="../BlockEntityRewriter.Rewriter.html" title="interface in ne
 </section>
 <section class="details">
 <ul class="details-list">
+<!-- ============ FIELD DETAIL =========== -->
+<li>
+<section class="field-details" id="field-detail">
+<h2>Field Details</h2>
+<ul class="member-list">
+<li>
+<section class="detail" id="JAVA_MODES">
+<h3>JAVA_MODES</h3>
+<div class="horizontal-scroll">
+<div class="member-signature"><span class="modifiers">public static final</span>&nbsp;<span class="return-type"><a href="https://docs.oracle.com/en/java/javase/25/docs/api/java.base/java/lang/String.html" title="class or interface in java.lang" class="external-link">String</a>[]</span>&nbsp;<span class="element-name">JAVA_MODES</span></div>
+<div class="block">Java StructureMode order: SAVE, LOAD, CORNER, DATA.</div>
+</div>
+</section>
+</li>
+<li>
+<section class="detail" id="JAVA_MIRRORS">
+<h3>JAVA_MIRRORS</h3>
+<div class="horizontal-scroll">
+<div class="member-signature"><span class="modifiers">public static final</span>&nbsp;<span class="return-type"><a href="https://docs.oracle.com/en/java/javase/25/docs/api/java.base/java/lang/String.html" title="class or interface in java.lang" class="external-link">String</a>[]</span>&nbsp;<span class="element-name">JAVA_MIRRORS</span></div>
+<div class="block">Java Mirror order: NONE, LEFT_RIGHT, FRONT_BACK.</div>
+</div>
+</section>
+</li>
+<li>
+<section class="detail" id="JAVA_ROTATIONS">
+<h3>JAVA_ROTATIONS</h3>
+<div class="horizontal-scroll">
+<div class="member-signature"><span class="modifiers">public static final</span>&nbsp;<span class="return-type"><a href="https://docs.oracle.com/en/java/javase/25/docs/api/java.base/java/lang/String.html" title="class or interface in java.lang" class="external-link">String</a>[]</span>&nbsp;<span class="element-name">JAVA_ROTATIONS</span></div>
+<div class="block">Java Rotation order, which matches the Bedrock Rotation values 0 to 3.</div>
+</div>
+</section>
+</li>
+<li>
+<section class="detail" id="JAVA_MAX_OFFSET">
+<h3>JAVA_MAX_OFFSET</h3>
+<div class="horizontal-scroll">
+<div class="member-signature"><span class="modifiers">public static final</span>&nbsp;<span class="return-type">int</span>&nbsp;<span class="element-name">JAVA_MAX_OFFSET</span></div>
+<dl class="notes">
+<dt>See Also:</dt>
+<dd>
+<ul class="tag-list">
+<li><a href="../../../../../../constant-values.html#net.raphimc.viabedrock.protocol.rewriter.blockentity.StructureBlockBlockEntityRewriter.JAVA_MAX_OFFSET">Constant Field Values</a></li>
+</ul>
+</dd>
+</dl>
+</div>
+</section>
+</li>
+<li>
+<section class="detail" id="JAVA_MAX_SIZE">
+<h3>JAVA_MAX_SIZE</h3>
+<div class="horizontal-scroll">
+<div class="member-signature"><span class="modifiers">public static final</span>&nbsp;<span class="return-type">int</span>&nbsp;<span class="element-name">JAVA_MAX_SIZE</span></div>
+<dl class="notes">
+<dt>See Also:</dt>
+<dd>
+<ul class="tag-list">
+<li><a href="../../../../../../constant-values.html#net.raphimc.viabedrock.protocol.rewriter.blockentity.StructureBlockBlockEntityRewriter.JAVA_MAX_SIZE">Constant Field Values</a></li>
+</ul>
+</dd>
+</dl>
+</div>
+</section>
+</li>
+</ul>
+</section>
+</li>
 <!-- ========= CONSTRUCTOR DETAIL ======== -->
 <li>
 <section class="constructor-details" id="constructor-detail">
@@ -164,6 +300,51 @@ implements <a href="../BlockEntityRewriter.Rewriter.html" title="interface in ne
 <dt>Specified by:</dt>
 <dd><code><a href="../BlockEntityRewriter.Rewriter.html#toJava(com.viaversion.viaversion.api.connection.UserConnection,net.raphimc.viabedrock.api.chunk.BedrockBlockEntity)">toJava</a></code>&nbsp;in interface&nbsp;<code><a href="../BlockEntityRewriter.Rewriter.html" title="interface in net.raphimc.viabedrock.protocol.rewriter">BlockEntityRewriter.Rewriter</a></code></dd>
 </dl>
+</div>
+</section>
+</li>
+<li>
+<section class="detail" id="javaMode(int)">
+<h3>javaMode</h3>
+<div class="horizontal-scroll">
+<div class="member-signature"><span class="modifiers">public static</span>&nbsp;<span class="return-type">int</span>&nbsp;<span class="element-name">javaMode</span><wbr><span class="parameters">(int&nbsp;bedrockType)</span></div>
+<div class="block">Maps a Bedrock StructureBlockType value to the Java StructureMode index. Java has no 3D Export mode. The native
+1.26.60.5 editor shows Export as Save when 3D export is unavailable (0x1470a9020). Java treats unknown modes as DATA.</div>
+</div>
+</section>
+</li>
+<li>
+<section class="detail" id="bedrockMode(int)">
+<h3>bedrockMode</h3>
+<div class="horizontal-scroll">
+<div class="member-signature"><span class="modifiers">public static</span>&nbsp;<span class="return-type">int</span>&nbsp;<span class="element-name">bedrockMode</span><wbr><span class="parameters">(int&nbsp;javaMode)</span></div>
+</div>
+</section>
+</li>
+<li>
+<section class="detail" id="javaMirror(int)">
+<h3>javaMirror</h3>
+<div class="horizontal-scroll">
+<div class="member-signature"><span class="modifiers">public static</span>&nbsp;<span class="return-type">int</span>&nbsp;<span class="element-name">javaMirror</span><wbr><span class="parameters">(int&nbsp;bedrockMirror)</span></div>
+<div class="block">Bedrock Mirror is a bit set of X (1) and Z (2). Java cannot mirror both axes, so XZ shows as NONE.</div>
+</div>
+</section>
+</li>
+<li>
+<section class="detail" id="javaRotation(int)">
+<h3>javaRotation</h3>
+<div class="horizontal-scroll">
+<div class="member-signature"><span class="modifiers">public static</span>&nbsp;<span class="return-type">int</span>&nbsp;<span class="element-name">javaRotation</span><wbr><span class="parameters">(int&nbsp;bedrockRotation)</span></div>
+</div>
+</section>
+</li>
+<li>
+<section class="detail" id="intValue(com.viaversion.nbt.tag.CompoundTag,java.lang.String,int)">
+<h3>intValue</h3>
+<div class="horizontal-scroll">
+<div class="member-signature"><span class="modifiers">public static</span>&nbsp;<span class="return-type">int</span>&nbsp;<span class="element-name">intValue</span><wbr><span class="parameters">(com.viaversion.nbt.tag.CompoundTag&nbsp;tag,
+ <a href="https://docs.oracle.com/en/java/javase/25/docs/api/java.base/java/lang/String.html" title="class or interface in java.lang" class="external-link">String</a>&nbsp;key,
+ int&nbsp;fallback)</span></div>
 </div>
 </section>
 </li>

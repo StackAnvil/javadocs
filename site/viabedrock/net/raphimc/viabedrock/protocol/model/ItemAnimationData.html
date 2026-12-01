@@ -65,7 +65,7 @@ loadScripts(document, 'script');</script>
 </li>
 <li><a href="#constructor-detail" tabindex="0">Constructor Details</a>
 <ol class="toc-list">
-<li><a href="#%3Cinit%3E(java.lang.Integer,java.util.List,java.lang.Integer,net.raphimc.viabedrock.protocol.model.ItemAnimationData.KineticWeapon)" tabindex="0">ItemAnimationData(Integer, List, Integer, ItemAnimationData.KineticWeapon)</a></li>
+<li><a href="#%3Cinit%3E(java.lang.Integer,java.util.List,java.lang.Integer,net.raphimc.viabedrock.protocol.model.ItemAnimationData.KineticWeapon,boolean)" tabindex="0">ItemAnimationData(Integer, List, Integer, ItemAnimationData.KineticWeapon, boolean)</a></li>
 </ol>
 </li>
 <li><a href="#method-detail" tabindex="0">Method Details</a>
@@ -79,6 +79,7 @@ loadScripts(document, 'script');</script>
 <li><a href="#tags()" tabindex="0">tags()</a></li>
 <li><a href="#swingDurationTicks()" tabindex="0">swingDurationTicks()</a></li>
 <li><a href="#kineticWeapon()" tabindex="0">kineticWeapon()</a></li>
+<li><a href="#wearableArmor()" tabindex="0">wearableArmor()</a></li>
 </ol>
 </li>
 </ol>
@@ -96,7 +97,7 @@ loadScripts(document, 'script');</script>
 <section class="class-description" id="class-description">
 <hr>
 <div class="horizontal-scroll">
-<div class="type-signature"><span class="modifiers">public record </span><span class="element-name type-name-label">ItemAnimationData</span>(<a href="https://docs.oracle.com/en/java/javase/25/docs/api/java.base/java/lang/Integer.html" title="class or interface in java.lang" class="external-link">Integer</a>&nbsp;useDurationTicks, <a href="https://docs.oracle.com/en/java/javase/25/docs/api/java.base/java/util/List.html" title="class or interface in java.util" class="external-link">List</a>&lt;<a href="https://docs.oracle.com/en/java/javase/25/docs/api/java.base/java/lang/String.html" title="class or interface in java.lang" class="external-link">String</a>&gt;&nbsp;tags, <a href="https://docs.oracle.com/en/java/javase/25/docs/api/java.base/java/lang/Integer.html" title="class or interface in java.lang" class="external-link">Integer</a>&nbsp;swingDurationTicks, <a href="ItemAnimationData.KineticWeapon.html" title="class in net.raphimc.viabedrock.protocol.model">ItemAnimationData.KineticWeapon</a>&nbsp;kineticWeapon)
+<div class="type-signature"><span class="modifiers">public record </span><span class="element-name type-name-label">ItemAnimationData</span>(<a href="https://docs.oracle.com/en/java/javase/25/docs/api/java.base/java/lang/Integer.html" title="class or interface in java.lang" class="external-link">Integer</a>&nbsp;useDurationTicks, <a href="https://docs.oracle.com/en/java/javase/25/docs/api/java.base/java/util/List.html" title="class or interface in java.util" class="external-link">List</a>&lt;<a href="https://docs.oracle.com/en/java/javase/25/docs/api/java.base/java/lang/String.html" title="class or interface in java.lang" class="external-link">String</a>&gt;&nbsp;tags, <a href="https://docs.oracle.com/en/java/javase/25/docs/api/java.base/java/lang/Integer.html" title="class or interface in java.lang" class="external-link">Integer</a>&nbsp;swingDurationTicks, <a href="ItemAnimationData.KineticWeapon.html" title="class in net.raphimc.viabedrock.protocol.model">ItemAnimationData.KineticWeapon</a>&nbsp;kineticWeapon, boolean&nbsp;wearableArmor)
 <span class="extends-implements">extends <a href="https://docs.oracle.com/en/java/javase/25/docs/api/java.base/java/lang/Record.html" title="class or interface in java.lang" class="external-link">Record</a></span></div>
 <div class="block">Immutable native item context needed by client animation queries.</div>
 </div>
@@ -141,10 +142,11 @@ loadScripts(document, 'script');</script>
 <div class="summary-table two-column-summary">
 <div class="table-header col-first">Constructor</div>
 <div class="table-header col-last">Description</div>
-<div class="col-constructor-name even-row-color"><code><a href="#%3Cinit%3E(java.lang.Integer,java.util.List,java.lang.Integer,net.raphimc.viabedrock.protocol.model.ItemAnimationData.KineticWeapon)" class="member-name-link">ItemAnimationData</a><wbr>(<a href="https://docs.oracle.com/en/java/javase/25/docs/api/java.base/java/lang/Integer.html" title="class or interface in java.lang" class="external-link">Integer</a>&nbsp;useDurationTicks,
+<div class="col-constructor-name even-row-color"><code><a href="#%3Cinit%3E(java.lang.Integer,java.util.List,java.lang.Integer,net.raphimc.viabedrock.protocol.model.ItemAnimationData.KineticWeapon,boolean)" class="member-name-link">ItemAnimationData</a><wbr>(<a href="https://docs.oracle.com/en/java/javase/25/docs/api/java.base/java/lang/Integer.html" title="class or interface in java.lang" class="external-link">Integer</a>&nbsp;useDurationTicks,
  <a href="https://docs.oracle.com/en/java/javase/25/docs/api/java.base/java/util/List.html" title="class or interface in java.util" class="external-link">List</a>&lt;<a href="https://docs.oracle.com/en/java/javase/25/docs/api/java.base/java/lang/String.html" title="class or interface in java.lang" class="external-link">String</a>&gt;&nbsp;tags,
  <a href="https://docs.oracle.com/en/java/javase/25/docs/api/java.base/java/lang/Integer.html" title="class or interface in java.lang" class="external-link">Integer</a>&nbsp;swingDurationTicks,
- <a href="ItemAnimationData.KineticWeapon.html" title="class in net.raphimc.viabedrock.protocol.model">ItemAnimationData.KineticWeapon</a>&nbsp;kineticWeapon)</code></div>
+ <a href="ItemAnimationData.KineticWeapon.html" title="class in net.raphimc.viabedrock.protocol.model">ItemAnimationData.KineticWeapon</a>&nbsp;kineticWeapon,
+ boolean&nbsp;wearableArmor)</code></div>
 <div class="col-last even-row-color">
 <div class="block">Creates an instance of a <code>ItemAnimationData</code> record class.</div>
 </div>
@@ -203,6 +205,11 @@ loadScripts(document, 'script');</script>
 <div class="col-last even-row-color method-summary-table method-summary-table-tab2 method-summary-table-tab4">
 <div class="block">Returns the value of the <code>useDurationTicks</code> record component.</div>
 </div>
+<div class="col-first odd-row-color method-summary-table method-summary-table-tab2 method-summary-table-tab4"><code>boolean</code></div>
+<div class="col-second odd-row-color method-summary-table method-summary-table-tab2 method-summary-table-tab4"><code><a href="#wearableArmor()" class="member-name-link">wearableArmor</a>()</code></div>
+<div class="col-last odd-row-color method-summary-table method-summary-table-tab2 method-summary-table-tab4">
+<div class="block">Returns the value of the <code>wearableArmor</code> record component.</div>
+</div>
 </div>
 </div>
 </div>
@@ -237,13 +244,14 @@ loadScripts(document, 'script');</script>
 <h2>Constructor Details</h2>
 <ul class="member-list">
 <li>
-<section class="detail" id="&lt;init&gt;(java.lang.Integer,java.util.List,java.lang.Integer,net.raphimc.viabedrock.protocol.model.ItemAnimationData.KineticWeapon)">
+<section class="detail" id="&lt;init&gt;(java.lang.Integer,java.util.List,java.lang.Integer,net.raphimc.viabedrock.protocol.model.ItemAnimationData.KineticWeapon,boolean)">
 <h3>ItemAnimationData</h3>
 <div class="horizontal-scroll">
 <div class="member-signature"><span class="modifiers">public</span>&nbsp;<span class="element-name">ItemAnimationData</span><wbr><span class="parameters">(<a href="https://docs.oracle.com/en/java/javase/25/docs/api/java.base/java/lang/Integer.html" title="class or interface in java.lang" class="external-link">Integer</a>&nbsp;useDurationTicks,
  <a href="https://docs.oracle.com/en/java/javase/25/docs/api/java.base/java/util/List.html" title="class or interface in java.util" class="external-link">List</a>&lt;<a href="https://docs.oracle.com/en/java/javase/25/docs/api/java.base/java/lang/String.html" title="class or interface in java.lang" class="external-link">String</a>&gt;&nbsp;tags,
  <a href="https://docs.oracle.com/en/java/javase/25/docs/api/java.base/java/lang/Integer.html" title="class or interface in java.lang" class="external-link">Integer</a>&nbsp;swingDurationTicks,
- <a href="ItemAnimationData.KineticWeapon.html" title="class in net.raphimc.viabedrock.protocol.model">ItemAnimationData.KineticWeapon</a>&nbsp;kineticWeapon)</span></div>
+ <a href="ItemAnimationData.KineticWeapon.html" title="class in net.raphimc.viabedrock.protocol.model">ItemAnimationData.KineticWeapon</a>&nbsp;kineticWeapon,
+ boolean&nbsp;wearableArmor)</span></div>
 <div class="block">Creates an instance of a <code>ItemAnimationData</code> record class.</div>
 <dl class="notes">
 <dt>Parameters:</dt>
@@ -251,6 +259,7 @@ loadScripts(document, 'script');</script>
 <dd><code>tags</code> - the value for the <code>tags</code> record component</dd>
 <dd><code>swingDurationTicks</code> - the value for the <code>swingDurationTicks</code> record component</dd>
 <dd><code>kineticWeapon</code> - the value for the <code>kineticWeapon</code> record component</dd>
+<dd><code>wearableArmor</code> - the value for the <code>wearableArmor</code> record component</dd>
 </dl>
 </div>
 </section>
@@ -314,7 +323,7 @@ loadScripts(document, 'script');</script>
 <h3>equals</h3>
 <div class="horizontal-scroll">
 <div class="member-signature"><span class="modifiers">public final</span>&nbsp;<span class="return-type">boolean</span>&nbsp;<span class="element-name">equals</span><wbr><span class="parameters">(<a href="https://docs.oracle.com/en/java/javase/25/docs/api/java.base/java/lang/Object.html" title="class or interface in java.lang" class="external-link">Object</a>&nbsp;o)</span></div>
-<div class="block">Indicates whether some other object is "equal to" this one. The objects are equal if the other object is of the same class and if all the record components are equal. All components in this record class are compared with <a href="https://docs.oracle.com/en/java/javase/25/docs/api/java.base/java/util/Objects.html#equals(java.lang.Object,java.lang.Object)" title="class or interface in java.util" class="external-link"><code>Objects::equals(Object,Object)</code></a>.</div>
+<div class="block">Indicates whether some other object is "equal to" this one. The objects are equal if the other object is of the same class and if all the record components are equal. Reference components are compared with <a href="https://docs.oracle.com/en/java/javase/25/docs/api/java.base/java/util/Objects.html#equals(java.lang.Object,java.lang.Object)" title="class or interface in java.util" class="external-link"><code>Objects::equals(Object,Object)</code></a>; primitive components are compared with the <code>compare</code> method from their corresponding wrapper classes.</div>
 <dl class="notes">
 <dt>Specified by:</dt>
 <dd><code><a href="https://docs.oracle.com/en/java/javase/25/docs/api/java.base/java/lang/Record.html#equals(java.lang.Object)" title="class or interface in java.lang" class="external-link">equals</a></code>&nbsp;in class&nbsp;<code><a href="https://docs.oracle.com/en/java/javase/25/docs/api/java.base/java/lang/Record.html" title="class or interface in java.lang" class="external-link">Record</a></code></dd>
@@ -374,6 +383,19 @@ loadScripts(document, 'script');</script>
 <dl class="notes">
 <dt>Returns:</dt>
 <dd>the value of the <code>kineticWeapon</code> record component</dd>
+</dl>
+</div>
+</section>
+</li>
+<li>
+<section class="detail" id="wearableArmor()">
+<h3>wearableArmor</h3>
+<div class="horizontal-scroll">
+<div class="member-signature"><span class="modifiers">public</span>&nbsp;<span class="return-type">boolean</span>&nbsp;<span class="element-name">wearableArmor</span>()</div>
+<div class="block">Returns the value of the <code>wearableArmor</code> record component.</div>
+<dl class="notes">
+<dt>Returns:</dt>
+<dd>the value of the <code>wearableArmor</code> record component</dd>
 </dl>
 </div>
 </section>

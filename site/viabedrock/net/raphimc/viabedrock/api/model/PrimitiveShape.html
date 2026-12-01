@@ -65,7 +65,7 @@ loadScripts(document, 'script');</script>
 </li>
 <li><a href="#constructor-detail" tabindex="0">Constructor Details</a>
 <ol class="toc-list">
-<li><a href="#%3Cinit%3E(long,net.raphimc.viabedrock.protocol.data.enums.bedrock.generated.ScriptModuleMinecraft_ScriptPrimitiveShapeType,net.raphimc.viabedrock.protocol.model.Position3f,java.lang.Float,net.raphimc.viabedrock.protocol.model.Position3f,java.lang.Float,java.lang.Float,java.lang.Integer,java.lang.Integer,java.lang.Long,net.raphimc.viabedrock.api.model.PrimitiveShape.Text)" tabindex="0">PrimitiveShape(long, ScriptModuleMinecraft_ScriptPrimitiveShapeType, Position3f, Float, Position3f, Float, Float, Integer, Integer, Long, PrimitiveShape.Text)</a></li>
+<li><a href="#%3Cinit%3E(long,net.raphimc.viabedrock.protocol.data.enums.bedrock.generated.ScriptModuleMinecraft_ScriptPrimitiveShapeType,net.raphimc.viabedrock.protocol.model.Position3f,java.lang.Float,net.raphimc.viabedrock.protocol.model.Position3f,java.lang.Float,java.lang.Float,java.lang.Integer,java.lang.Integer,java.lang.Long,net.raphimc.viabedrock.api.model.PrimitiveShape.Data)" tabindex="0">PrimitiveShape(long, ScriptModuleMinecraft_ScriptPrimitiveShapeType, Position3f, Float, Position3f, Float, Float, Integer, Integer, Long, PrimitiveShape.Data)</a></li>
 </ol>
 </li>
 <li><a href="#method-detail" tabindex="0">Method Details</a>
@@ -73,6 +73,7 @@ loadScripts(document, 'script');</script>
 <li><a href="#readList(io.netty.buffer.ByteBuf)" tabindex="0">readList(ByteBuf)</a></li>
 <li><a href="#removal()" tabindex="0">removal()</a></li>
 <li><a href="#visibleIn(int)" tabindex="0">visibleIn(int)</a></li>
+<li><a href="#text()" tabindex="0">text()</a></li>
 <li><a href="#toString()" tabindex="0">toString()</a></li>
 <li><a href="#hashCode()" tabindex="0">hashCode()</a></li>
 <li><a href="#equals(java.lang.Object)" tabindex="0">equals(Object)</a></li>
@@ -86,7 +87,7 @@ loadScripts(document, 'script');</script>
 <li><a href="#color()" tabindex="0">color()</a></li>
 <li><a href="#dimension()" tabindex="0">dimension()</a></li>
 <li><a href="#attachedEntity()" tabindex="0">attachedEntity()</a></li>
-<li><a href="#text()" tabindex="0">text()</a></li>
+<li><a href="#data()" tabindex="0">data()</a></li>
 </ol>
 </li>
 </ol>
@@ -104,7 +105,7 @@ loadScripts(document, 'script');</script>
 <section class="class-description" id="class-description">
 <hr>
 <div class="horizontal-scroll">
-<div class="type-signature"><span class="modifiers">public record </span><span class="element-name type-name-label">PrimitiveShape</span>(long&nbsp;networkId, <a href="../../protocol/data/enums/bedrock/generated/ScriptModuleMinecraft_ScriptPrimitiveShapeType.html" title="enum class in net.raphimc.viabedrock.protocol.data.enums.bedrock.generated">ScriptModuleMinecraft_ScriptPrimitiveShapeType</a>&nbsp;type, <a href="../../protocol/model/Position3f.html" title="class in net.raphimc.viabedrock.protocol.model">Position3f</a>&nbsp;location, <a href="https://docs.oracle.com/en/java/javase/25/docs/api/java.base/java/lang/Float.html" title="class or interface in java.lang" class="external-link">Float</a>&nbsp;scale, <a href="../../protocol/model/Position3f.html" title="class in net.raphimc.viabedrock.protocol.model">Position3f</a>&nbsp;rotation, <a href="https://docs.oracle.com/en/java/javase/25/docs/api/java.base/java/lang/Float.html" title="class or interface in java.lang" class="external-link">Float</a>&nbsp;timeLeft, <a href="https://docs.oracle.com/en/java/javase/25/docs/api/java.base/java/lang/Float.html" title="class or interface in java.lang" class="external-link">Float</a>&nbsp;maxRenderDistance, <a href="https://docs.oracle.com/en/java/javase/25/docs/api/java.base/java/lang/Integer.html" title="class or interface in java.lang" class="external-link">Integer</a>&nbsp;color, <a href="https://docs.oracle.com/en/java/javase/25/docs/api/java.base/java/lang/Integer.html" title="class or interface in java.lang" class="external-link">Integer</a>&nbsp;dimension, <a href="https://docs.oracle.com/en/java/javase/25/docs/api/java.base/java/lang/Long.html" title="class or interface in java.lang" class="external-link">Long</a>&nbsp;attachedEntity, <a href="PrimitiveShape.Text.html" title="class in net.raphimc.viabedrock.api.model">PrimitiveShape.Text</a>&nbsp;text)
+<div class="type-signature"><span class="modifiers">public record </span><span class="element-name type-name-label">PrimitiveShape</span>(long&nbsp;networkId, <a href="../../protocol/data/enums/bedrock/generated/ScriptModuleMinecraft_ScriptPrimitiveShapeType.html" title="enum class in net.raphimc.viabedrock.protocol.data.enums.bedrock.generated">ScriptModuleMinecraft_ScriptPrimitiveShapeType</a>&nbsp;type, <a href="../../protocol/model/Position3f.html" title="class in net.raphimc.viabedrock.protocol.model">Position3f</a>&nbsp;location, <a href="https://docs.oracle.com/en/java/javase/25/docs/api/java.base/java/lang/Float.html" title="class or interface in java.lang" class="external-link">Float</a>&nbsp;scale, <a href="../../protocol/model/Position3f.html" title="class in net.raphimc.viabedrock.protocol.model">Position3f</a>&nbsp;rotation, <a href="https://docs.oracle.com/en/java/javase/25/docs/api/java.base/java/lang/Float.html" title="class or interface in java.lang" class="external-link">Float</a>&nbsp;timeLeft, <a href="https://docs.oracle.com/en/java/javase/25/docs/api/java.base/java/lang/Float.html" title="class or interface in java.lang" class="external-link">Float</a>&nbsp;maxRenderDistance, <a href="https://docs.oracle.com/en/java/javase/25/docs/api/java.base/java/lang/Integer.html" title="class or interface in java.lang" class="external-link">Integer</a>&nbsp;color, <a href="https://docs.oracle.com/en/java/javase/25/docs/api/java.base/java/lang/Integer.html" title="class or interface in java.lang" class="external-link">Integer</a>&nbsp;dimension, <a href="https://docs.oracle.com/en/java/javase/25/docs/api/java.base/java/lang/Long.html" title="class or interface in java.lang" class="external-link">Long</a>&nbsp;attachedEntity, <a href="PrimitiveShape.Data.html" title="interface in net.raphimc.viabedrock.api.model">PrimitiveShape.Data</a>&nbsp;data)
 <span class="extends-implements">extends <a href="https://docs.oracle.com/en/java/javase/25/docs/api/java.base/java/lang/Record.html" title="class or interface in java.lang" class="external-link">Record</a></span></div>
 <div class="block">One entry of a PrimitiveShapesPacket. Script debug shapes add, update and remove shapes by network id. A removal
 carries only the id, so every other field is optional on the wire.</div>
@@ -122,8 +123,43 @@ carries only the id, so every other field is optional on the wire.</div>
 <div class="table-header col-second">Class</div>
 <div class="table-header col-last">Description</div>
 <div class="col-first even-row-color"><code>static final record&nbsp;</code></div>
-<div class="col-second even-row-color"><code><a href="PrimitiveShape.Text.html" class="type-name-link" title="class in net.raphimc.viabedrock.api.model">PrimitiveShape.Text</a></code></div>
+<div class="col-second even-row-color"><code><a href="PrimitiveShape.Arrow.html" class="type-name-link" title="class in net.raphimc.viabedrock.api.model">PrimitiveShape.Arrow</a></code></div>
+<div class="col-last even-row-color">
+<div class="block">Head length, head radius and head segments are optional on the wire.</div>
+</div>
+<div class="col-first odd-row-color"><code>static final record&nbsp;</code></div>
+<div class="col-second odd-row-color"><code><a href="PrimitiveShape.Box.html" class="type-name-link" title="class in net.raphimc.viabedrock.api.model">PrimitiveShape.Box</a></code></div>
+<div class="col-last odd-row-color">&nbsp;</div>
+<div class="col-first even-row-color"><code>static final record&nbsp;</code></div>
+<div class="col-second even-row-color"><code><a href="PrimitiveShape.Cone.html" class="type-name-link" title="class in net.raphimc.viabedrock.api.model">PrimitiveShape.Cone</a></code></div>
 <div class="col-last even-row-color">&nbsp;</div>
+<div class="col-first odd-row-color"><code>static final record&nbsp;</code></div>
+<div class="col-second odd-row-color"><code><a href="PrimitiveShape.Cylinder.html" class="type-name-link" title="class in net.raphimc.viabedrock.api.model">PrimitiveShape.Cylinder</a></code></div>
+<div class="col-last odd-row-color">&nbsp;</div>
+<div class="col-first even-row-color"><code>static interface&nbsp;</code></div>
+<div class="col-second even-row-color"><code><a href="PrimitiveShape.Data.html" class="type-name-link" title="interface in net.raphimc.viabedrock.api.model">PrimitiveShape.Data</a></code></div>
+<div class="col-last even-row-color">
+<div class="block">The shape specific payload.</div>
+</div>
+<div class="col-first odd-row-color"><code>static final record&nbsp;</code></div>
+<div class="col-second odd-row-color"><code><a href="PrimitiveShape.Ellipsoid.html" class="type-name-link" title="class in net.raphimc.viabedrock.api.model">PrimitiveShape.Ellipsoid</a></code></div>
+<div class="col-last odd-row-color">&nbsp;</div>
+<div class="col-first even-row-color"><code>static final record&nbsp;</code></div>
+<div class="col-second even-row-color"><code><a href="PrimitiveShape.Line.html" class="type-name-link" title="class in net.raphimc.viabedrock.api.model">PrimitiveShape.Line</a></code></div>
+<div class="col-last even-row-color">&nbsp;</div>
+<div class="col-first odd-row-color"><code>static final record&nbsp;</code></div>
+<div class="col-second odd-row-color"><code><a href="PrimitiveShape.Pyramid.html" class="type-name-link" title="class in net.raphimc.viabedrock.api.model">PrimitiveShape.Pyramid</a></code></div>
+<div class="col-last odd-row-color">
+<div class="block">A missing depth uses the width.</div>
+</div>
+<div class="col-first even-row-color"><code>static final record&nbsp;</code></div>
+<div class="col-second even-row-color"><code><a href="PrimitiveShape.Segments.html" class="type-name-link" title="class in net.raphimc.viabedrock.api.model">PrimitiveShape.Segments</a></code></div>
+<div class="col-last even-row-color">
+<div class="block">The segment count of a sphere or a circle.</div>
+</div>
+<div class="col-first odd-row-color"><code>static final record&nbsp;</code></div>
+<div class="col-second odd-row-color"><code><a href="PrimitiveShape.Text.html" class="type-name-link" title="class in net.raphimc.viabedrock.api.model">PrimitiveShape.Text</a></code></div>
+<div class="col-last odd-row-color">&nbsp;</div>
 </div>
 </section>
 </li>
@@ -152,7 +188,7 @@ carries only the id, so every other field is optional on the wire.</div>
 <div class="summary-table two-column-summary">
 <div class="table-header col-first">Constructor</div>
 <div class="table-header col-last">Description</div>
-<div class="col-constructor-name even-row-color"><code><a href="#%3Cinit%3E(long,net.raphimc.viabedrock.protocol.data.enums.bedrock.generated.ScriptModuleMinecraft_ScriptPrimitiveShapeType,net.raphimc.viabedrock.protocol.model.Position3f,java.lang.Float,net.raphimc.viabedrock.protocol.model.Position3f,java.lang.Float,java.lang.Float,java.lang.Integer,java.lang.Integer,java.lang.Long,net.raphimc.viabedrock.api.model.PrimitiveShape.Text)" class="member-name-link">PrimitiveShape</a><wbr>(long&nbsp;networkId,
+<div class="col-constructor-name even-row-color"><code><a href="#%3Cinit%3E(long,net.raphimc.viabedrock.protocol.data.enums.bedrock.generated.ScriptModuleMinecraft_ScriptPrimitiveShapeType,net.raphimc.viabedrock.protocol.model.Position3f,java.lang.Float,net.raphimc.viabedrock.protocol.model.Position3f,java.lang.Float,java.lang.Float,java.lang.Integer,java.lang.Integer,java.lang.Long,net.raphimc.viabedrock.api.model.PrimitiveShape.Data)" class="member-name-link">PrimitiveShape</a><wbr>(long&nbsp;networkId,
  <a href="../../protocol/data/enums/bedrock/generated/ScriptModuleMinecraft_ScriptPrimitiveShapeType.html" title="enum class in net.raphimc.viabedrock.protocol.data.enums.bedrock.generated">ScriptModuleMinecraft_ScriptPrimitiveShapeType</a>&nbsp;type,
  <a href="../../protocol/model/Position3f.html" title="class in net.raphimc.viabedrock.protocol.model">Position3f</a>&nbsp;location,
  <a href="https://docs.oracle.com/en/java/javase/25/docs/api/java.base/java/lang/Float.html" title="class or interface in java.lang" class="external-link">Float</a>&nbsp;scale,
@@ -162,7 +198,7 @@ carries only the id, so every other field is optional on the wire.</div>
  <a href="https://docs.oracle.com/en/java/javase/25/docs/api/java.base/java/lang/Integer.html" title="class or interface in java.lang" class="external-link">Integer</a>&nbsp;color,
  <a href="https://docs.oracle.com/en/java/javase/25/docs/api/java.base/java/lang/Integer.html" title="class or interface in java.lang" class="external-link">Integer</a>&nbsp;dimension,
  <a href="https://docs.oracle.com/en/java/javase/25/docs/api/java.base/java/lang/Long.html" title="class or interface in java.lang" class="external-link">Long</a>&nbsp;attachedEntity,
- <a href="PrimitiveShape.Text.html" title="class in net.raphimc.viabedrock.api.model">PrimitiveShape.Text</a>&nbsp;text)</code></div>
+ <a href="PrimitiveShape.Data.html" title="interface in net.raphimc.viabedrock.api.model">PrimitiveShape.Data</a>&nbsp;data)</code></div>
 <div class="col-last even-row-color">
 <div class="block">Creates an instance of a <code>PrimitiveShape</code> record class.</div>
 </div>
@@ -190,75 +226,78 @@ carries only the id, so every other field is optional on the wire.</div>
 <div class="col-last odd-row-color method-summary-table method-summary-table-tab2 method-summary-table-tab4">
 <div class="block">Returns the value of the <code>color</code> record component.</div>
 </div>
-<div class="col-first even-row-color method-summary-table method-summary-table-tab2 method-summary-table-tab4"><code><a href="https://docs.oracle.com/en/java/javase/25/docs/api/java.base/java/lang/Integer.html" title="class or interface in java.lang" class="external-link">Integer</a></code></div>
-<div class="col-second even-row-color method-summary-table method-summary-table-tab2 method-summary-table-tab4"><code><a href="#dimension()" class="member-name-link">dimension</a>()</code></div>
+<div class="col-first even-row-color method-summary-table method-summary-table-tab2 method-summary-table-tab4"><code><a href="PrimitiveShape.Data.html" title="interface in net.raphimc.viabedrock.api.model">PrimitiveShape.Data</a></code></div>
+<div class="col-second even-row-color method-summary-table method-summary-table-tab2 method-summary-table-tab4"><code><a href="#data()" class="member-name-link">data</a>()</code></div>
 <div class="col-last even-row-color method-summary-table method-summary-table-tab2 method-summary-table-tab4">
+<div class="block">Returns the value of the <code>data</code> record component.</div>
+</div>
+<div class="col-first odd-row-color method-summary-table method-summary-table-tab2 method-summary-table-tab4"><code><a href="https://docs.oracle.com/en/java/javase/25/docs/api/java.base/java/lang/Integer.html" title="class or interface in java.lang" class="external-link">Integer</a></code></div>
+<div class="col-second odd-row-color method-summary-table method-summary-table-tab2 method-summary-table-tab4"><code><a href="#dimension()" class="member-name-link">dimension</a>()</code></div>
+<div class="col-last odd-row-color method-summary-table method-summary-table-tab2 method-summary-table-tab4">
 <div class="block">Returns the value of the <code>dimension</code> record component.</div>
 </div>
-<div class="col-first odd-row-color method-summary-table method-summary-table-tab2 method-summary-table-tab4"><code>final boolean</code></div>
-<div class="col-second odd-row-color method-summary-table method-summary-table-tab2 method-summary-table-tab4"><code><a href="#equals(java.lang.Object)" class="member-name-link">equals</a><wbr>(<a href="https://docs.oracle.com/en/java/javase/25/docs/api/java.base/java/lang/Object.html" title="class or interface in java.lang" class="external-link">Object</a>&nbsp;o)</code></div>
-<div class="col-last odd-row-color method-summary-table method-summary-table-tab2 method-summary-table-tab4">
+<div class="col-first even-row-color method-summary-table method-summary-table-tab2 method-summary-table-tab4"><code>final boolean</code></div>
+<div class="col-second even-row-color method-summary-table method-summary-table-tab2 method-summary-table-tab4"><code><a href="#equals(java.lang.Object)" class="member-name-link">equals</a><wbr>(<a href="https://docs.oracle.com/en/java/javase/25/docs/api/java.base/java/lang/Object.html" title="class or interface in java.lang" class="external-link">Object</a>&nbsp;o)</code></div>
+<div class="col-last even-row-color method-summary-table method-summary-table-tab2 method-summary-table-tab4">
 <div class="block">Indicates whether some other object is "equal to" this one.</div>
 </div>
-<div class="col-first even-row-color method-summary-table method-summary-table-tab2 method-summary-table-tab4"><code>final int</code></div>
-<div class="col-second even-row-color method-summary-table method-summary-table-tab2 method-summary-table-tab4"><code><a href="#hashCode()" class="member-name-link">hashCode</a>()</code></div>
-<div class="col-last even-row-color method-summary-table method-summary-table-tab2 method-summary-table-tab4">
+<div class="col-first odd-row-color method-summary-table method-summary-table-tab2 method-summary-table-tab4"><code>final int</code></div>
+<div class="col-second odd-row-color method-summary-table method-summary-table-tab2 method-summary-table-tab4"><code><a href="#hashCode()" class="member-name-link">hashCode</a>()</code></div>
+<div class="col-last odd-row-color method-summary-table method-summary-table-tab2 method-summary-table-tab4">
 <div class="block">Returns a hash code value for this object.</div>
 </div>
-<div class="col-first odd-row-color method-summary-table method-summary-table-tab2 method-summary-table-tab4"><code><a href="../../protocol/model/Position3f.html" title="class in net.raphimc.viabedrock.protocol.model">Position3f</a></code></div>
-<div class="col-second odd-row-color method-summary-table method-summary-table-tab2 method-summary-table-tab4"><code><a href="#location()" class="member-name-link">location</a>()</code></div>
-<div class="col-last odd-row-color method-summary-table method-summary-table-tab2 method-summary-table-tab4">
+<div class="col-first even-row-color method-summary-table method-summary-table-tab2 method-summary-table-tab4"><code><a href="../../protocol/model/Position3f.html" title="class in net.raphimc.viabedrock.protocol.model">Position3f</a></code></div>
+<div class="col-second even-row-color method-summary-table method-summary-table-tab2 method-summary-table-tab4"><code><a href="#location()" class="member-name-link">location</a>()</code></div>
+<div class="col-last even-row-color method-summary-table method-summary-table-tab2 method-summary-table-tab4">
 <div class="block">Returns the value of the <code>location</code> record component.</div>
 </div>
-<div class="col-first even-row-color method-summary-table method-summary-table-tab2 method-summary-table-tab4"><code><a href="https://docs.oracle.com/en/java/javase/25/docs/api/java.base/java/lang/Float.html" title="class or interface in java.lang" class="external-link">Float</a></code></div>
-<div class="col-second even-row-color method-summary-table method-summary-table-tab2 method-summary-table-tab4"><code><a href="#maxRenderDistance()" class="member-name-link">maxRenderDistance</a>()</code></div>
-<div class="col-last even-row-color method-summary-table method-summary-table-tab2 method-summary-table-tab4">
+<div class="col-first odd-row-color method-summary-table method-summary-table-tab2 method-summary-table-tab4"><code><a href="https://docs.oracle.com/en/java/javase/25/docs/api/java.base/java/lang/Float.html" title="class or interface in java.lang" class="external-link">Float</a></code></div>
+<div class="col-second odd-row-color method-summary-table method-summary-table-tab2 method-summary-table-tab4"><code><a href="#maxRenderDistance()" class="member-name-link">maxRenderDistance</a>()</code></div>
+<div class="col-last odd-row-color method-summary-table method-summary-table-tab2 method-summary-table-tab4">
 <div class="block">Returns the value of the <code>maxRenderDistance</code> record component.</div>
 </div>
-<div class="col-first odd-row-color method-summary-table method-summary-table-tab2 method-summary-table-tab4"><code>long</code></div>
-<div class="col-second odd-row-color method-summary-table method-summary-table-tab2 method-summary-table-tab4"><code><a href="#networkId()" class="member-name-link">networkId</a>()</code></div>
-<div class="col-last odd-row-color method-summary-table method-summary-table-tab2 method-summary-table-tab4">
+<div class="col-first even-row-color method-summary-table method-summary-table-tab2 method-summary-table-tab4"><code>long</code></div>
+<div class="col-second even-row-color method-summary-table method-summary-table-tab2 method-summary-table-tab4"><code><a href="#networkId()" class="member-name-link">networkId</a>()</code></div>
+<div class="col-last even-row-color method-summary-table method-summary-table-tab2 method-summary-table-tab4">
 <div class="block">Returns the value of the <code>networkId</code> record component.</div>
 </div>
-<div class="col-first even-row-color method-summary-table method-summary-table-tab1 method-summary-table-tab4"><code>static <a href="https://docs.oracle.com/en/java/javase/25/docs/api/java.base/java/util/List.html" title="class or interface in java.util" class="external-link">List</a><wbr>&lt;<a href="PrimitiveShape.html" title="class in net.raphimc.viabedrock.api.model">PrimitiveShape</a>&gt;</code></div>
-<div class="col-second even-row-color method-summary-table method-summary-table-tab1 method-summary-table-tab4"><code><a href="#readList(io.netty.buffer.ByteBuf)" class="member-name-link">readList</a><wbr>(io.netty.buffer.ByteBuf&nbsp;buffer)</code></div>
-<div class="col-last even-row-color method-summary-table method-summary-table-tab1 method-summary-table-tab4">&nbsp;</div>
-<div class="col-first odd-row-color method-summary-table method-summary-table-tab2 method-summary-table-tab4"><code>boolean</code></div>
-<div class="col-second odd-row-color method-summary-table method-summary-table-tab2 method-summary-table-tab4"><code><a href="#removal()" class="member-name-link">removal</a>()</code></div>
-<div class="col-last odd-row-color method-summary-table method-summary-table-tab2 method-summary-table-tab4">&nbsp;</div>
-<div class="col-first even-row-color method-summary-table method-summary-table-tab2 method-summary-table-tab4"><code><a href="../../protocol/model/Position3f.html" title="class in net.raphimc.viabedrock.protocol.model">Position3f</a></code></div>
-<div class="col-second even-row-color method-summary-table method-summary-table-tab2 method-summary-table-tab4"><code><a href="#rotation()" class="member-name-link">rotation</a>()</code></div>
-<div class="col-last even-row-color method-summary-table method-summary-table-tab2 method-summary-table-tab4">
+<div class="col-first odd-row-color method-summary-table method-summary-table-tab1 method-summary-table-tab4"><code>static <a href="https://docs.oracle.com/en/java/javase/25/docs/api/java.base/java/util/List.html" title="class or interface in java.util" class="external-link">List</a><wbr>&lt;<a href="PrimitiveShape.html" title="class in net.raphimc.viabedrock.api.model">PrimitiveShape</a>&gt;</code></div>
+<div class="col-second odd-row-color method-summary-table method-summary-table-tab1 method-summary-table-tab4"><code><a href="#readList(io.netty.buffer.ByteBuf)" class="member-name-link">readList</a><wbr>(io.netty.buffer.ByteBuf&nbsp;buffer)</code></div>
+<div class="col-last odd-row-color method-summary-table method-summary-table-tab1 method-summary-table-tab4">&nbsp;</div>
+<div class="col-first even-row-color method-summary-table method-summary-table-tab2 method-summary-table-tab4"><code>boolean</code></div>
+<div class="col-second even-row-color method-summary-table method-summary-table-tab2 method-summary-table-tab4"><code><a href="#removal()" class="member-name-link">removal</a>()</code></div>
+<div class="col-last even-row-color method-summary-table method-summary-table-tab2 method-summary-table-tab4">&nbsp;</div>
+<div class="col-first odd-row-color method-summary-table method-summary-table-tab2 method-summary-table-tab4"><code><a href="../../protocol/model/Position3f.html" title="class in net.raphimc.viabedrock.protocol.model">Position3f</a></code></div>
+<div class="col-second odd-row-color method-summary-table method-summary-table-tab2 method-summary-table-tab4"><code><a href="#rotation()" class="member-name-link">rotation</a>()</code></div>
+<div class="col-last odd-row-color method-summary-table method-summary-table-tab2 method-summary-table-tab4">
 <div class="block">Returns the value of the <code>rotation</code> record component.</div>
 </div>
-<div class="col-first odd-row-color method-summary-table method-summary-table-tab2 method-summary-table-tab4"><code><a href="https://docs.oracle.com/en/java/javase/25/docs/api/java.base/java/lang/Float.html" title="class or interface in java.lang" class="external-link">Float</a></code></div>
-<div class="col-second odd-row-color method-summary-table method-summary-table-tab2 method-summary-table-tab4"><code><a href="#scale()" class="member-name-link">scale</a>()</code></div>
-<div class="col-last odd-row-color method-summary-table method-summary-table-tab2 method-summary-table-tab4">
+<div class="col-first even-row-color method-summary-table method-summary-table-tab2 method-summary-table-tab4"><code><a href="https://docs.oracle.com/en/java/javase/25/docs/api/java.base/java/lang/Float.html" title="class or interface in java.lang" class="external-link">Float</a></code></div>
+<div class="col-second even-row-color method-summary-table method-summary-table-tab2 method-summary-table-tab4"><code><a href="#scale()" class="member-name-link">scale</a>()</code></div>
+<div class="col-last even-row-color method-summary-table method-summary-table-tab2 method-summary-table-tab4">
 <div class="block">Returns the value of the <code>scale</code> record component.</div>
 </div>
-<div class="col-first even-row-color method-summary-table method-summary-table-tab2 method-summary-table-tab4"><code><a href="PrimitiveShape.Text.html" title="class in net.raphimc.viabedrock.api.model">PrimitiveShape.Text</a></code></div>
-<div class="col-second even-row-color method-summary-table method-summary-table-tab2 method-summary-table-tab4"><code><a href="#text()" class="member-name-link">text</a>()</code></div>
+<div class="col-first odd-row-color method-summary-table method-summary-table-tab2 method-summary-table-tab4"><code><a href="PrimitiveShape.Text.html" title="class in net.raphimc.viabedrock.api.model">PrimitiveShape.Text</a></code></div>
+<div class="col-second odd-row-color method-summary-table method-summary-table-tab2 method-summary-table-tab4"><code><a href="#text()" class="member-name-link">text</a>()</code></div>
+<div class="col-last odd-row-color method-summary-table method-summary-table-tab2 method-summary-table-tab4">&nbsp;</div>
+<div class="col-first even-row-color method-summary-table method-summary-table-tab2 method-summary-table-tab4"><code><a href="https://docs.oracle.com/en/java/javase/25/docs/api/java.base/java/lang/Float.html" title="class or interface in java.lang" class="external-link">Float</a></code></div>
+<div class="col-second even-row-color method-summary-table method-summary-table-tab2 method-summary-table-tab4"><code><a href="#timeLeft()" class="member-name-link">timeLeft</a>()</code></div>
 <div class="col-last even-row-color method-summary-table method-summary-table-tab2 method-summary-table-tab4">
-<div class="block">Returns the value of the <code>text</code> record component.</div>
-</div>
-<div class="col-first odd-row-color method-summary-table method-summary-table-tab2 method-summary-table-tab4"><code><a href="https://docs.oracle.com/en/java/javase/25/docs/api/java.base/java/lang/Float.html" title="class or interface in java.lang" class="external-link">Float</a></code></div>
-<div class="col-second odd-row-color method-summary-table method-summary-table-tab2 method-summary-table-tab4"><code><a href="#timeLeft()" class="member-name-link">timeLeft</a>()</code></div>
-<div class="col-last odd-row-color method-summary-table method-summary-table-tab2 method-summary-table-tab4">
 <div class="block">Returns the value of the <code>timeLeft</code> record component.</div>
 </div>
-<div class="col-first even-row-color method-summary-table method-summary-table-tab2 method-summary-table-tab4"><code>final <a href="https://docs.oracle.com/en/java/javase/25/docs/api/java.base/java/lang/String.html" title="class or interface in java.lang" class="external-link">String</a></code></div>
-<div class="col-second even-row-color method-summary-table method-summary-table-tab2 method-summary-table-tab4"><code><a href="#toString()" class="member-name-link">toString</a>()</code></div>
-<div class="col-last even-row-color method-summary-table method-summary-table-tab2 method-summary-table-tab4">
+<div class="col-first odd-row-color method-summary-table method-summary-table-tab2 method-summary-table-tab4"><code>final <a href="https://docs.oracle.com/en/java/javase/25/docs/api/java.base/java/lang/String.html" title="class or interface in java.lang" class="external-link">String</a></code></div>
+<div class="col-second odd-row-color method-summary-table method-summary-table-tab2 method-summary-table-tab4"><code><a href="#toString()" class="member-name-link">toString</a>()</code></div>
+<div class="col-last odd-row-color method-summary-table method-summary-table-tab2 method-summary-table-tab4">
 <div class="block">Returns a string representation of this record class.</div>
 </div>
-<div class="col-first odd-row-color method-summary-table method-summary-table-tab2 method-summary-table-tab4"><code><a href="../../protocol/data/enums/bedrock/generated/ScriptModuleMinecraft_ScriptPrimitiveShapeType.html" title="enum class in net.raphimc.viabedrock.protocol.data.enums.bedrock.generated">ScriptModuleMinecraft_ScriptPrimitiveShapeType</a></code></div>
-<div class="col-second odd-row-color method-summary-table method-summary-table-tab2 method-summary-table-tab4"><code><a href="#type()" class="member-name-link">type</a>()</code></div>
-<div class="col-last odd-row-color method-summary-table method-summary-table-tab2 method-summary-table-tab4">
+<div class="col-first even-row-color method-summary-table method-summary-table-tab2 method-summary-table-tab4"><code><a href="../../protocol/data/enums/bedrock/generated/ScriptModuleMinecraft_ScriptPrimitiveShapeType.html" title="enum class in net.raphimc.viabedrock.protocol.data.enums.bedrock.generated">ScriptModuleMinecraft_ScriptPrimitiveShapeType</a></code></div>
+<div class="col-second even-row-color method-summary-table method-summary-table-tab2 method-summary-table-tab4"><code><a href="#type()" class="member-name-link">type</a>()</code></div>
+<div class="col-last even-row-color method-summary-table method-summary-table-tab2 method-summary-table-tab4">
 <div class="block">Returns the value of the <code>type</code> record component.</div>
 </div>
-<div class="col-first even-row-color method-summary-table method-summary-table-tab2 method-summary-table-tab4"><code>boolean</code></div>
-<div class="col-second even-row-color method-summary-table method-summary-table-tab2 method-summary-table-tab4"><code><a href="#visibleIn(int)" class="member-name-link">visibleIn</a><wbr>(int&nbsp;dimension)</code></div>
-<div class="col-last even-row-color method-summary-table method-summary-table-tab2 method-summary-table-tab4">&nbsp;</div>
+<div class="col-first odd-row-color method-summary-table method-summary-table-tab2 method-summary-table-tab4"><code>boolean</code></div>
+<div class="col-second odd-row-color method-summary-table method-summary-table-tab2 method-summary-table-tab4"><code><a href="#visibleIn(int)" class="member-name-link">visibleIn</a><wbr>(int&nbsp;dimension)</code></div>
+<div class="col-last odd-row-color method-summary-table method-summary-table-tab2 method-summary-table-tab4">&nbsp;</div>
 </div>
 </div>
 </div>
@@ -302,7 +341,7 @@ carries only the id, so every other field is optional on the wire.</div>
 <h2>Constructor Details</h2>
 <ul class="member-list">
 <li>
-<section class="detail" id="&lt;init&gt;(long,net.raphimc.viabedrock.protocol.data.enums.bedrock.generated.ScriptModuleMinecraft_ScriptPrimitiveShapeType,net.raphimc.viabedrock.protocol.model.Position3f,java.lang.Float,net.raphimc.viabedrock.protocol.model.Position3f,java.lang.Float,java.lang.Float,java.lang.Integer,java.lang.Integer,java.lang.Long,net.raphimc.viabedrock.api.model.PrimitiveShape.Text)">
+<section class="detail" id="&lt;init&gt;(long,net.raphimc.viabedrock.protocol.data.enums.bedrock.generated.ScriptModuleMinecraft_ScriptPrimitiveShapeType,net.raphimc.viabedrock.protocol.model.Position3f,java.lang.Float,net.raphimc.viabedrock.protocol.model.Position3f,java.lang.Float,java.lang.Float,java.lang.Integer,java.lang.Integer,java.lang.Long,net.raphimc.viabedrock.api.model.PrimitiveShape.Data)">
 <h3>PrimitiveShape</h3>
 <div class="horizontal-scroll">
 <div class="member-signature"><span class="modifiers">public</span>&nbsp;<span class="element-name">PrimitiveShape</span><wbr><span class="parameters">(long&nbsp;networkId,
@@ -315,7 +354,7 @@ carries only the id, so every other field is optional on the wire.</div>
  <a href="https://docs.oracle.com/en/java/javase/25/docs/api/java.base/java/lang/Integer.html" title="class or interface in java.lang" class="external-link">Integer</a>&nbsp;color,
  <a href="https://docs.oracle.com/en/java/javase/25/docs/api/java.base/java/lang/Integer.html" title="class or interface in java.lang" class="external-link">Integer</a>&nbsp;dimension,
  <a href="https://docs.oracle.com/en/java/javase/25/docs/api/java.base/java/lang/Long.html" title="class or interface in java.lang" class="external-link">Long</a>&nbsp;attachedEntity,
- <a href="PrimitiveShape.Text.html" title="class in net.raphimc.viabedrock.api.model">PrimitiveShape.Text</a>&nbsp;text)</span></div>
+ <a href="PrimitiveShape.Data.html" title="interface in net.raphimc.viabedrock.api.model">PrimitiveShape.Data</a>&nbsp;data)</span></div>
 <div class="block">Creates an instance of a <code>PrimitiveShape</code> record class.</div>
 <dl class="notes">
 <dt>Parameters:</dt>
@@ -329,7 +368,7 @@ carries only the id, so every other field is optional on the wire.</div>
 <dd><code>color</code> - the value for the <code>color</code> record component</dd>
 <dd><code>dimension</code> - the value for the <code>dimension</code> record component</dd>
 <dd><code>attachedEntity</code> - the value for the <code>attachedEntity</code> record component</dd>
-<dd><code>text</code> - the value for the <code>text</code> record component</dd>
+<dd><code>data</code> - the value for the <code>data</code> record component</dd>
 </dl>
 </div>
 </section>
@@ -363,6 +402,14 @@ carries only the id, so every other field is optional on the wire.</div>
 <h3>visibleIn</h3>
 <div class="horizontal-scroll">
 <div class="member-signature"><span class="modifiers">public</span>&nbsp;<span class="return-type">boolean</span>&nbsp;<span class="element-name">visibleIn</span><wbr><span class="parameters">(int&nbsp;dimension)</span></div>
+</div>
+</section>
+</li>
+<li>
+<section class="detail" id="text()">
+<h3>text</h3>
+<div class="horizontal-scroll">
+<div class="member-signature"><span class="modifiers">public</span>&nbsp;<span class="return-type"><a href="PrimitiveShape.Text.html" title="class in net.raphimc.viabedrock.api.model">PrimitiveShape.Text</a></span>&nbsp;<span class="element-name">text</span>()</div>
 </div>
 </section>
 </li>
@@ -544,14 +591,14 @@ carries only the id, so every other field is optional on the wire.</div>
 </section>
 </li>
 <li>
-<section class="detail" id="text()">
-<h3>text</h3>
+<section class="detail" id="data()">
+<h3>data</h3>
 <div class="horizontal-scroll">
-<div class="member-signature"><span class="modifiers">public</span>&nbsp;<span class="return-type"><a href="PrimitiveShape.Text.html" title="class in net.raphimc.viabedrock.api.model">PrimitiveShape.Text</a></span>&nbsp;<span class="element-name">text</span>()</div>
-<div class="block">Returns the value of the <code>text</code> record component.</div>
+<div class="member-signature"><span class="modifiers">public</span>&nbsp;<span class="return-type"><a href="PrimitiveShape.Data.html" title="interface in net.raphimc.viabedrock.api.model">PrimitiveShape.Data</a></span>&nbsp;<span class="element-name">data</span>()</div>
+<div class="block">Returns the value of the <code>data</code> record component.</div>
 <dl class="notes">
 <dt>Returns:</dt>
-<dd>the value of the <code>text</code> record component</dd>
+<dd>the value of the <code>data</code> record component</dd>
 </dl>
 </div>
 </section>

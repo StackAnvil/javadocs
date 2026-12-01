@@ -59,6 +59,7 @@ loadScripts(document, 'script');</script>
 <ol class="toc-list">
 <li><a href="#rewrite(com.viaversion.viaversion.api.connection.UserConnection,net.raphimc.viabedrock.api.model.entity.Entity,net.raphimc.viabedrock.protocol.data.enums.bedrock.ActorDataIds,com.viaversion.viaversion.api.minecraft.entitydata.EntityData,java.util.List)" tabindex="0">rewrite(UserConnection, Entity, ActorDataIds, EntityData, List)</a></li>
 <li><a href="#rewriteProperties(com.viaversion.viaversion.api.connection.UserConnection,net.raphimc.viabedrock.api.model.entity.Entity,net.raphimc.viabedrock.protocol.model.EntityProperties,java.util.List)" tabindex="0">rewriteProperties(UserConnection, Entity, EntityProperties, List)</a></li>
+<li><a href="#carriedBlockState(net.raphimc.viabedrock.protocol.model.BedrockItem,java.util.function.IntUnaryOperator)" tabindex="0">carriedBlockState(BedrockItem, IntUnaryOperator)</a></li>
 <li><a href="#livingUseMetadata(net.raphimc.viabedrock.api.model.entity.Entity)" tabindex="0">livingUseMetadata(Entity)</a></li>
 </ol>
 </li>
@@ -92,22 +93,28 @@ loadScripts(document, 'script');</script>
 <div class="table-header col-first">Modifier and Type</div>
 <div class="table-header col-second">Method</div>
 <div class="table-header col-last">Description</div>
-<div class="col-first even-row-color method-summary-table method-summary-table-tab1 method-summary-table-tab4"><code>static com.viaversion.viaversion.api.minecraft.entitydata.EntityData</code></div>
-<div class="col-second even-row-color method-summary-table method-summary-table-tab1 method-summary-table-tab4"><code><a href="#livingUseMetadata(net.raphimc.viabedrock.api.model.entity.Entity)" class="member-name-link">livingUseMetadata</a><wbr>(<a href="../../api/model/entity/Entity.html" title="class in net.raphimc.viabedrock.api.model.entity">Entity</a>&nbsp;entity)</code></div>
-<div class="col-last even-row-color method-summary-table method-summary-table-tab1 method-summary-table-tab4">&nbsp;</div>
-<div class="col-first odd-row-color method-summary-table method-summary-table-tab1 method-summary-table-tab4"><code>static boolean</code></div>
-<div class="col-second odd-row-color method-summary-table method-summary-table-tab1 method-summary-table-tab4"><code><a href="#rewrite(com.viaversion.viaversion.api.connection.UserConnection,net.raphimc.viabedrock.api.model.entity.Entity,net.raphimc.viabedrock.protocol.data.enums.bedrock.ActorDataIds,com.viaversion.viaversion.api.minecraft.entitydata.EntityData,java.util.List)" class="member-name-link">rewrite</a><wbr>(com.viaversion.viaversion.api.connection.UserConnection&nbsp;user,
+<div class="col-first even-row-color method-summary-table method-summary-table-tab1 method-summary-table-tab4"><code>static int</code></div>
+<div class="col-second even-row-color method-summary-table method-summary-table-tab1 method-summary-table-tab4"><code><a href="#carriedBlockState(net.raphimc.viabedrock.protocol.model.BedrockItem,java.util.function.IntUnaryOperator)" class="member-name-link">carriedBlockState</a><wbr>(<a href="../model/BedrockItem.html" title="class in net.raphimc.viabedrock.protocol.model">BedrockItem</a>&nbsp;item,
+ <a href="https://docs.oracle.com/en/java/javase/25/docs/api/java.base/java/util/function/IntUnaryOperator.html" title="class or interface in java.util.function" class="external-link">IntUnaryOperator</a>&nbsp;bedrockToJavaBlockState)</code></div>
+<div class="col-last even-row-color method-summary-table method-summary-table-tab1 method-summary-table-tab4">
+<div class="block">An empty hand or an item without a block state carries nothing, which Java encodes as 0.</div>
+</div>
+<div class="col-first odd-row-color method-summary-table method-summary-table-tab1 method-summary-table-tab4"><code>static com.viaversion.viaversion.api.minecraft.entitydata.EntityData</code></div>
+<div class="col-second odd-row-color method-summary-table method-summary-table-tab1 method-summary-table-tab4"><code><a href="#livingUseMetadata(net.raphimc.viabedrock.api.model.entity.Entity)" class="member-name-link">livingUseMetadata</a><wbr>(<a href="../../api/model/entity/Entity.html" title="class in net.raphimc.viabedrock.api.model.entity">Entity</a>&nbsp;entity)</code></div>
+<div class="col-last odd-row-color method-summary-table method-summary-table-tab1 method-summary-table-tab4">&nbsp;</div>
+<div class="col-first even-row-color method-summary-table method-summary-table-tab1 method-summary-table-tab4"><code>static boolean</code></div>
+<div class="col-second even-row-color method-summary-table method-summary-table-tab1 method-summary-table-tab4"><code><a href="#rewrite(com.viaversion.viaversion.api.connection.UserConnection,net.raphimc.viabedrock.api.model.entity.Entity,net.raphimc.viabedrock.protocol.data.enums.bedrock.ActorDataIds,com.viaversion.viaversion.api.minecraft.entitydata.EntityData,java.util.List)" class="member-name-link">rewrite</a><wbr>(com.viaversion.viaversion.api.connection.UserConnection&nbsp;user,
  <a href="../../api/model/entity/Entity.html" title="class in net.raphimc.viabedrock.api.model.entity">Entity</a>&nbsp;entity,
  <a href="../data/enums/bedrock/ActorDataIds.html" title="enum class in net.raphimc.viabedrock.protocol.data.enums.bedrock">ActorDataIds</a>&nbsp;id,
  com.viaversion.viaversion.api.minecraft.entitydata.EntityData&nbsp;entityData,
  <a href="https://docs.oracle.com/en/java/javase/25/docs/api/java.base/java/util/List.html" title="class or interface in java.util" class="external-link">List</a>&lt;com.viaversion.viaversion.api.minecraft.entitydata.EntityData&gt;&nbsp;javaEntityData)</code></div>
-<div class="col-last odd-row-color method-summary-table method-summary-table-tab1 method-summary-table-tab4">&nbsp;</div>
-<div class="col-first even-row-color method-summary-table method-summary-table-tab1 method-summary-table-tab4"><code>static void</code></div>
-<div class="col-second even-row-color method-summary-table method-summary-table-tab1 method-summary-table-tab4"><code><a href="#rewriteProperties(com.viaversion.viaversion.api.connection.UserConnection,net.raphimc.viabedrock.api.model.entity.Entity,net.raphimc.viabedrock.protocol.model.EntityProperties,java.util.List)" class="member-name-link">rewriteProperties</a><wbr>(com.viaversion.viaversion.api.connection.UserConnection&nbsp;user,
+<div class="col-last even-row-color method-summary-table method-summary-table-tab1 method-summary-table-tab4">&nbsp;</div>
+<div class="col-first odd-row-color method-summary-table method-summary-table-tab1 method-summary-table-tab4"><code>static void</code></div>
+<div class="col-second odd-row-color method-summary-table method-summary-table-tab1 method-summary-table-tab4"><code><a href="#rewriteProperties(com.viaversion.viaversion.api.connection.UserConnection,net.raphimc.viabedrock.api.model.entity.Entity,net.raphimc.viabedrock.protocol.model.EntityProperties,java.util.List)" class="member-name-link">rewriteProperties</a><wbr>(com.viaversion.viaversion.api.connection.UserConnection&nbsp;user,
  <a href="../../api/model/entity/Entity.html" title="class in net.raphimc.viabedrock.api.model.entity">Entity</a>&nbsp;entity,
  <a href="../model/EntityProperties.html" title="class in net.raphimc.viabedrock.protocol.model">EntityProperties</a>&nbsp;syncedProperties,
  <a href="https://docs.oracle.com/en/java/javase/25/docs/api/java.base/java/util/List.html" title="class or interface in java.util" class="external-link">List</a>&lt;com.viaversion.viaversion.api.minecraft.entitydata.EntityData&gt;&nbsp;javaEntityData)</code></div>
-<div class="col-last even-row-color method-summary-table method-summary-table-tab1 method-summary-table-tab4">&nbsp;</div>
+<div class="col-last odd-row-color method-summary-table method-summary-table-tab1 method-summary-table-tab4">&nbsp;</div>
 </div>
 </div>
 </div>
@@ -145,6 +152,16 @@ loadScripts(document, 'script');</script>
  <a href="../../api/model/entity/Entity.html" title="class in net.raphimc.viabedrock.api.model.entity">Entity</a>&nbsp;entity,
  <a href="../model/EntityProperties.html" title="class in net.raphimc.viabedrock.protocol.model">EntityProperties</a>&nbsp;syncedProperties,
  <a href="https://docs.oracle.com/en/java/javase/25/docs/api/java.base/java/util/List.html" title="class or interface in java.util" class="external-link">List</a>&lt;com.viaversion.viaversion.api.minecraft.entitydata.EntityData&gt;&nbsp;javaEntityData)</span></div>
+</div>
+</section>
+</li>
+<li>
+<section class="detail" id="carriedBlockState(net.raphimc.viabedrock.protocol.model.BedrockItem,java.util.function.IntUnaryOperator)">
+<h3>carriedBlockState</h3>
+<div class="horizontal-scroll">
+<div class="member-signature"><span class="modifiers">public static</span>&nbsp;<span class="return-type">int</span>&nbsp;<span class="element-name">carriedBlockState</span><wbr><span class="parameters">(<a href="../model/BedrockItem.html" title="class in net.raphimc.viabedrock.protocol.model">BedrockItem</a>&nbsp;item,
+ <a href="https://docs.oracle.com/en/java/javase/25/docs/api/java.base/java/util/function/IntUnaryOperator.html" title="class or interface in java.util.function" class="external-link">IntUnaryOperator</a>&nbsp;bedrockToJavaBlockState)</span></div>
+<div class="block">An empty hand or an item without a block state carries nothing, which Java encodes as 0.</div>
 </div>
 </section>
 </li>
