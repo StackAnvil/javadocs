@@ -70,6 +70,7 @@ loadScripts(document, 'script');</script>
 <li><a href="#DISPENSER" tabindex="0">DISPENSER</a></li>
 <li><a href="#DROPPER" tabindex="0">DROPPER</a></li>
 <li><a href="#BREWING_STAND" tabindex="0">BREWING_STAND</a></li>
+<li><a href="#GRINDSTONE" tabindex="0">GRINDSTONE</a></li>
 <li><a href="#LOGICAL_CHEST" tabindex="0">LOGICAL_CHEST</a></li>
 </ol>
 </li>
@@ -89,6 +90,7 @@ loadScripts(document, 'script');</script>
 <li><a href="#javaContainerSlots(int)" tabindex="0">javaContainerSlots(int)</a></li>
 <li><a href="#validateContainerSlots(int)" tabindex="0">validateContainerSlots(int)</a></li>
 <li><a href="#legacy()" tabindex="0">legacy()</a></li>
+<li><a href="#workstation()" tabindex="0">workstation()</a></li>
 <li><a href="#minimumFormat()" tabindex="0">minimumFormat()</a></li>
 <li><a href="#initialData()" tabindex="0">initialData()</a></li>
 <li><a href="#validateData(java.util.List)" tabindex="0">validateData(List)</a></li>
@@ -155,14 +157,16 @@ loadScripts(document, 'script');</script>
 <div class="col-last odd-row-color">&nbsp;</div>
 <div class="col-first even-row-color"><code><a href="#ENDER_CHEST" class="member-name-link">ENDER_CHEST</a></code></div>
 <div class="col-last even-row-color">&nbsp;</div>
-<div class="col-first odd-row-color"><code><a href="#HOPPER" class="member-name-link">HOPPER</a></code></div>
+<div class="col-first odd-row-color"><code><a href="#GRINDSTONE" class="member-name-link">GRINDSTONE</a></code></div>
 <div class="col-last odd-row-color">&nbsp;</div>
-<div class="col-first even-row-color"><code><a href="#LOGICAL_CHEST" class="member-name-link">LOGICAL_CHEST</a></code></div>
-<div class="col-last even-row-color">
+<div class="col-first even-row-color"><code><a href="#HOPPER" class="member-name-link">HOPPER</a></code></div>
+<div class="col-last even-row-color">&nbsp;</div>
+<div class="col-first odd-row-color"><code><a href="#LOGICAL_CHEST" class="member-name-link">LOGICAL_CHEST</a></code></div>
+<div class="col-last odd-row-color">
 <div class="block">An actor-backed generic container with a variable metadata size.</div>
 </div>
-<div class="col-first odd-row-color"><code><a href="#SHULKER_BOX" class="member-name-link">SHULKER_BOX</a></code></div>
-<div class="col-last odd-row-color">&nbsp;</div>
+<div class="col-first even-row-color"><code><a href="#SHULKER_BOX" class="member-name-link">SHULKER_BOX</a></code></div>
+<div class="col-last even-row-color">&nbsp;</div>
 </div>
 </section>
 </li>
@@ -246,6 +250,11 @@ the order they are declared.</div>
 <div class="col-first odd-row-color method-summary-table method-summary-table-tab2 method-summary-table-tab4"><code>int</code></div>
 <div class="col-second odd-row-color method-summary-table method-summary-table-tab2 method-summary-table-tab4"><code><a href="#wireId()" class="member-name-link">wireId</a>()</code></div>
 <div class="col-last odd-row-color method-summary-table method-summary-table-tab2 method-summary-table-tab4">&nbsp;</div>
+<div class="col-first even-row-color method-summary-table method-summary-table-tab2 method-summary-table-tab4"><code>boolean</code></div>
+<div class="col-second even-row-color method-summary-table method-summary-table-tab2 method-summary-table-tab4"><code><a href="#workstation()" class="member-name-link">workstation</a>()</code></div>
+<div class="col-last even-row-color method-summary-table method-summary-table-tab2 method-summary-table-tab4">
+<div class="block">Workstation screens travel on the workstation channel.</div>
+</div>
 </div>
 </div>
 </div>
@@ -335,6 +344,14 @@ the order they are declared.</div>
 <h3>BREWING_STAND</h3>
 <div class="horizontal-scroll">
 <div class="member-signature"><span class="modifiers">public static final</span>&nbsp;<span class="return-type"><a href="ContainerUi.Kind.html" title="enum class in net.raphimc.viabedrock.api.resourcepack.ui">ContainerUi.Kind</a></span>&nbsp;<span class="element-name">BREWING_STAND</span></div>
+</div>
+</section>
+</li>
+<li>
+<section class="detail" id="GRINDSTONE">
+<h3>GRINDSTONE</h3>
+<div class="horizontal-scroll">
+<div class="member-signature"><span class="modifiers">public static final</span>&nbsp;<span class="return-type"><a href="ContainerUi.Kind.html" title="enum class in net.raphimc.viabedrock.api.resourcepack.ui">ContainerUi.Kind</a></span>&nbsp;<span class="element-name">GRINDSTONE</span></div>
 </div>
 </section>
 </li>
@@ -481,6 +498,15 @@ not permitted.)</div>
 <h3>legacy</h3>
 <div class="horizontal-scroll">
 <div class="member-signature"><span class="modifiers">public</span>&nbsp;<span class="return-type">boolean</span>&nbsp;<span class="element-name">legacy</span>()</div>
+</div>
+</section>
+</li>
+<li>
+<section class="detail" id="workstation()">
+<h3>workstation</h3>
+<div class="horizontal-scroll">
+<div class="member-signature"><span class="modifiers">public</span>&nbsp;<span class="return-type">boolean</span>&nbsp;<span class="element-name">workstation</span>()</div>
+<div class="block">Workstation screens travel on the workstation channel.</div>
 </div>
 </section>
 </li>

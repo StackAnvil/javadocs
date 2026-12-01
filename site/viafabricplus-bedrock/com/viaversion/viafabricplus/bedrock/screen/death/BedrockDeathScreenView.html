@@ -56,6 +56,7 @@ loadScripts(document, 'script');</script>
 <li><a href="#method-summary" tabindex="0">Method Summary</a></li>
 <li><a href="#method-detail" tabindex="0">Method Details</a>
 <ol class="toc-list">
+<li><a href="#coversHud()" tabindex="0">coversHud()</a></li>
 <li><a href="#create(net.minecraft.client.gui.screens.DeathScreen)" tabindex="0">create(DeathScreen)</a></li>
 <li><a href="#hidden()" tabindex="0">hidden()</a></li>
 <li><a href="#drawBackground(net.minecraft.client.gui.GuiGraphicsExtractor)" tabindex="0">drawBackground(GuiGraphicsExtractor)</a></li>
@@ -117,34 +118,37 @@ pointer input, so a Java fallback remains when the OreUI bundle is unavailable.<
 <div class="col-last even-row-color method-summary-table method-summary-table-tab2 method-summary-table-tab4">
 <div class="block">Releases text and image resources.</div>
 </div>
-<div class="col-first odd-row-color method-summary-table method-summary-table-tab1 method-summary-table-tab4"><code>static <a href="BedrockDeathScreenView.html" title="class in com.viaversion.viafabricplus.bedrock.screen.death">BedrockDeathScreenView</a></code></div>
-<div class="col-second odd-row-color method-summary-table method-summary-table-tab1 method-summary-table-tab4"><code><a href="#create(net.minecraft.client.gui.screens.DeathScreen)" class="member-name-link">create</a><wbr>(net.minecraft.client.gui.screens.DeathScreen&nbsp;screen)</code></div>
+<div class="col-first odd-row-color method-summary-table method-summary-table-tab1 method-summary-table-tab4"><code>static boolean</code></div>
+<div class="col-second odd-row-color method-summary-table method-summary-table-tab1 method-summary-table-tab4"><code><a href="#coversHud()" class="member-name-link">coversHud</a>()</code></div>
 <div class="col-last odd-row-color method-summary-table method-summary-table-tab1 method-summary-table-tab4">
-<div class="block">The native view, or null when the OreUI bundle is unavailable and Java should draw the screen.</div>
+<div class="block">Whether the native death route covers the HUD, Bedrock's <code>#on_new_death_screen</code>.</div>
 </div>
-<div class="col-first even-row-color method-summary-table method-summary-table-tab2 method-summary-table-tab4"><code>void</code></div>
-<div class="col-second even-row-color method-summary-table method-summary-table-tab2 method-summary-table-tab4"><code><a href="#draw(net.minecraft.client.gui.GuiGraphicsExtractor,int,int)" class="member-name-link">draw</a><wbr>(net.minecraft.client.gui.GuiGraphicsExtractor&nbsp;graphics,
+<div class="col-first even-row-color method-summary-table method-summary-table-tab1 method-summary-table-tab4"><code>static <a href="BedrockDeathScreenView.html" title="class in com.viaversion.viafabricplus.bedrock.screen.death">BedrockDeathScreenView</a></code></div>
+<div class="col-second even-row-color method-summary-table method-summary-table-tab1 method-summary-table-tab4"><code><a href="#create(net.minecraft.client.gui.screens.DeathScreen)" class="member-name-link">create</a><wbr>(net.minecraft.client.gui.screens.DeathScreen&nbsp;screen)</code></div>
+<div class="col-last even-row-color method-summary-table method-summary-table-tab1 method-summary-table-tab4">&nbsp;</div>
+<div class="col-first odd-row-color method-summary-table method-summary-table-tab2 method-summary-table-tab4"><code>void</code></div>
+<div class="col-second odd-row-color method-summary-table method-summary-table-tab2 method-summary-table-tab4"><code><a href="#draw(net.minecraft.client.gui.GuiGraphicsExtractor,int,int)" class="member-name-link">draw</a><wbr>(net.minecraft.client.gui.GuiGraphicsExtractor&nbsp;graphics,
  int&nbsp;javaMouseX,
  int&nbsp;javaMouseY)</code></div>
-<div class="col-last even-row-color method-summary-table method-summary-table-tab2 method-summary-table-tab4">&nbsp;</div>
-<div class="col-first odd-row-color method-summary-table method-summary-table-tab2 method-summary-table-tab4"><code>void</code></div>
-<div class="col-second odd-row-color method-summary-table method-summary-table-tab2 method-summary-table-tab4"><code><a href="#drawBackground(net.minecraft.client.gui.GuiGraphicsExtractor)" class="member-name-link">drawBackground</a><wbr>(net.minecraft.client.gui.GuiGraphicsExtractor&nbsp;graphics)</code></div>
-<div class="col-last odd-row-color method-summary-table method-summary-table-tab2 method-summary-table-tab4">
+<div class="col-last odd-row-color method-summary-table method-summary-table-tab2 method-summary-table-tab4">&nbsp;</div>
+<div class="col-first even-row-color method-summary-table method-summary-table-tab2 method-summary-table-tab4"><code>void</code></div>
+<div class="col-second even-row-color method-summary-table method-summary-table-tab2 method-summary-table-tab4"><code><a href="#drawBackground(net.minecraft.client.gui.GuiGraphicsExtractor)" class="member-name-link">drawBackground</a><wbr>(net.minecraft.client.gui.GuiGraphicsExtractor&nbsp;graphics)</code></div>
+<div class="col-last even-row-color method-summary-table method-summary-table-tab2 method-summary-table-tab4">
 <div class="block">The radial background, drawn instead of Java's death gradient.</div>
 </div>
-<div class="col-first even-row-color method-summary-table method-summary-table-tab2 method-summary-table-tab4"><code>void</code></div>
-<div class="col-second even-row-color method-summary-table method-summary-table-tab2 method-summary-table-tab4"><code><a href="#hidden()" class="member-name-link">hidden</a>()</code></div>
-<div class="col-last even-row-color method-summary-table method-summary-table-tab2 method-summary-table-tab4">
+<div class="col-first odd-row-color method-summary-table method-summary-table-tab2 method-summary-table-tab4"><code>void</code></div>
+<div class="col-second odd-row-color method-summary-table method-summary-table-tab2 method-summary-table-tab4"><code><a href="#hidden()" class="member-name-link">hidden</a>()</code></div>
+<div class="col-last odd-row-color method-summary-table method-summary-table-tab2 method-summary-table-tab4">
 <div class="block">Native shows only the background behind the game menu and fades the content in again on return.</div>
 </div>
-<div class="col-first odd-row-color method-summary-table method-summary-table-tab2 method-summary-table-tab4"><code>boolean</code></div>
-<div class="col-second odd-row-color method-summary-table method-summary-table-tab2 method-summary-table-tab4"><code><a href="#mouseClicked(net.minecraft.client.input.MouseButtonEvent)" class="member-name-link">mouseClicked</a><wbr>(net.minecraft.client.input.MouseButtonEvent&nbsp;event)</code></div>
-<div class="col-last odd-row-color method-summary-table method-summary-table-tab2 method-summary-table-tab4">
+<div class="col-first even-row-color method-summary-table method-summary-table-tab2 method-summary-table-tab4"><code>boolean</code></div>
+<div class="col-second even-row-color method-summary-table method-summary-table-tab2 method-summary-table-tab4"><code><a href="#mouseClicked(net.minecraft.client.input.MouseButtonEvent)" class="member-name-link">mouseClicked</a><wbr>(net.minecraft.client.input.MouseButtonEvent&nbsp;event)</code></div>
+<div class="col-last even-row-color method-summary-table method-summary-table-tab2 method-summary-table-tab4">
 <div class="block">OreUI buttons act on click: press and release over the same enabled button.</div>
 </div>
-<div class="col-first even-row-color method-summary-table method-summary-table-tab2 method-summary-table-tab4"><code>boolean</code></div>
-<div class="col-second even-row-color method-summary-table method-summary-table-tab2 method-summary-table-tab4"><code><a href="#mouseReleased(net.minecraft.client.input.MouseButtonEvent)" class="member-name-link">mouseReleased</a><wbr>(net.minecraft.client.input.MouseButtonEvent&nbsp;event)</code></div>
-<div class="col-last even-row-color method-summary-table method-summary-table-tab2 method-summary-table-tab4">&nbsp;</div>
+<div class="col-first odd-row-color method-summary-table method-summary-table-tab2 method-summary-table-tab4"><code>boolean</code></div>
+<div class="col-second odd-row-color method-summary-table method-summary-table-tab2 method-summary-table-tab4"><code><a href="#mouseReleased(net.minecraft.client.input.MouseButtonEvent)" class="member-name-link">mouseReleased</a><wbr>(net.minecraft.client.input.MouseButtonEvent&nbsp;event)</code></div>
+<div class="col-last odd-row-color method-summary-table method-summary-table-tab2 method-summary-table-tab4">&nbsp;</div>
 </div>
 </div>
 </div>
@@ -163,11 +167,21 @@ pointer input, so a Java fallback remains when the OreUI bundle is unavailable.<
 <h2>Method Details</h2>
 <ul class="member-list">
 <li>
+<section class="detail" id="coversHud()">
+<h3>coversHud</h3>
+<div class="horizontal-scroll">
+<div class="member-signature"><span class="modifiers">public static</span>&nbsp;<span class="return-type">boolean</span>&nbsp;<span class="element-name">coversHud</span>()</div>
+<div class="block">Whether the native death route covers the HUD, Bedrock's <code>#on_new_death_screen</code>. The vanilla HUD hides its
+chat items, subtitles and boss health grid with <code>(not #on_new_death_screen)</code>, and the 1.26.60.5 client also
+hides the position line while the route is open.</div>
+</div>
+</section>
+</li>
+<li>
 <section class="detail" id="create(net.minecraft.client.gui.screens.DeathScreen)">
 <h3>create</h3>
 <div class="horizontal-scroll">
 <div class="member-signature"><span class="modifiers">public static</span>&nbsp;<span class="return-type"><a href="BedrockDeathScreenView.html" title="class in com.viaversion.viafabricplus.bedrock.screen.death">BedrockDeathScreenView</a></span>&nbsp;<span class="element-name">create</span><wbr><span class="parameters">(net.minecraft.client.gui.screens.DeathScreen&nbsp;screen)</span></div>
-<div class="block">The native view, or null when the OreUI bundle is unavailable and Java should draw the screen.</div>
 </div>
 </section>
 </li>
