@@ -65,6 +65,7 @@ loadScripts(document, 'script');</script>
 <ol class="toc-list">
 <li><a href="#register()" tabindex="0">register()</a></li>
 <li><a href="#program(int)" tabindex="0">program(int)</a></li>
+<li><a href="#reloads()" tabindex="0">reloads()</a></li>
 <li><a href="#currentProgram()" tabindex="0">currentProgram()</a></li>
 <li><a href="#clear()" tabindex="0">clear()</a></li>
 <li><a href="#prepare(net.minecraft.server.packs.resources.ResourceManager,net.minecraft.util.profiling.ProfilerFiller)" tabindex="0">prepare(ResourceManager, ProfilerFiller)</a></li>
@@ -165,6 +166,11 @@ A message for another generation is ignored, and the backend keeps the vanilla p
 <div class="col-first even-row-color method-summary-table method-summary-table-tab1 method-summary-table-tab4"><code>static void</code></div>
 <div class="col-second even-row-color method-summary-table method-summary-table-tab1 method-summary-table-tab4"><code><a href="#register()" class="member-name-link">register</a>()</code></div>
 <div class="col-last even-row-color method-summary-table method-summary-table-tab1 method-summary-table-tab4">&nbsp;</div>
+<div class="col-first odd-row-color method-summary-table method-summary-table-tab1 method-summary-table-tab4"><code>static int</code></div>
+<div class="col-second odd-row-color method-summary-table method-summary-table-tab1 method-summary-table-tab4"><code><a href="#reloads()" class="member-name-link">reloads</a>()</code></div>
+<div class="col-last odd-row-color method-summary-table method-summary-table-tab1 method-summary-table-tab4">
+<div class="block">Counts completed resource reloads, so screens can keep resolved pack resources until the next one.</div>
+</div>
 </div>
 </div>
 </div>
@@ -218,6 +224,15 @@ A message for another generation is ignored, and the backend keeps the vanilla p
 <div class="horizontal-scroll">
 <div class="member-signature"><span class="modifiers">public static</span>&nbsp;<span class="return-type">net.raphimc.viabedrock.api.resourcepack.ui.JsonUiProgram</span>&nbsp;<span class="element-name">program</span><wbr><span class="parameters">(int&nbsp;generation)</span></div>
 <div class="block">The program for a message's generation, or null when the message belongs to another or no program.</div>
+</div>
+</section>
+</li>
+<li>
+<section class="detail" id="reloads()">
+<h3>reloads</h3>
+<div class="horizontal-scroll">
+<div class="member-signature"><span class="modifiers">public static</span>&nbsp;<span class="return-type">int</span>&nbsp;<span class="element-name">reloads</span>()</div>
+<div class="block">Counts completed resource reloads, so screens can keep resolved pack resources until the next one.</div>
 </div>
 </section>
 </li>

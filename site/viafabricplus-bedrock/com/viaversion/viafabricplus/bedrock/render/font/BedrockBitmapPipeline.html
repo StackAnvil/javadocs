@@ -74,7 +74,7 @@ loadScripts(document, 'script');</script>
 <div class="horizontal-scroll">
 <div class="type-signature"><span class="modifiers">public final class </span><span class="element-name type-name-label">BedrockBitmapPipeline</span>
 <span class="extends-implements">extends <a href="https://docs.oracle.com/en/java/javase/25/docs/api/java.base/java/lang/Object.html" title="class or interface in java.lang" class="external-link">Object</a></span></div>
-<div class="block">Native point-sampled bitmap and smoothed Unicode GUI programs.</div>
+<div class="block">Native point-sampled bitmap, smoothed Unicode, and linearly sampled smooth-font coverage GUI programs.</div>
 </div>
 </section>
 <section class="summary">
@@ -92,7 +92,9 @@ loadScripts(document, 'script');</script>
 <div class="table-header col-last">Description</div>
 <div class="col-first even-row-color method-summary-table method-summary-table-tab1 method-summary-table-tab4"><code>static boolean</code></div>
 <div class="col-second even-row-color method-summary-table method-summary-table-tab1 method-summary-table-tab4"><code><a href="#isSmoothed(com.mojang.renderpearl.api.pipeline.RenderPipeline)" class="member-name-link">isSmoothed</a><wbr>(com.mojang.renderpearl.api.pipeline.RenderPipeline&nbsp;pipeline)</code></div>
-<div class="col-last even-row-color method-summary-table method-summary-table-tab1 method-summary-table-tab4">&nbsp;</div>
+<div class="col-last even-row-color method-summary-table method-summary-table-tab1 method-summary-table-tab4">
+<div class="block">Both smoothed programs sample their atlas with linear filtering.</div>
+</div>
 </div>
 </div>
 </div>
@@ -115,6 +117,7 @@ loadScripts(document, 'script');</script>
 <h3>isSmoothed</h3>
 <div class="horizontal-scroll">
 <div class="member-signature"><span class="modifiers">public static</span>&nbsp;<span class="return-type">boolean</span>&nbsp;<span class="element-name">isSmoothed</span><wbr><span class="parameters">(com.mojang.renderpearl.api.pipeline.RenderPipeline&nbsp;pipeline)</span></div>
+<div class="block">Both smoothed programs sample their atlas with linear filtering.</div>
 </div>
 </section>
 </li>

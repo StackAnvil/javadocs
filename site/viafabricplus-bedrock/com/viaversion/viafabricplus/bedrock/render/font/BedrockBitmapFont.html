@@ -60,6 +60,8 @@ loadScripts(document, 'script');</script>
 <ol class="toc-list">
 <li><a href="#ownsUnicode(net.minecraft.resources.Identifier)" tabindex="0">ownsUnicode(Identifier)</a></li>
 <li><a href="#loadUnicode(net.minecraft.server.packs.resources.ResourceManager,net.minecraft.resources.Identifier,int%5B%5D%5B%5D,int,int)" tabindex="0">loadUnicode(ResourceManager, Identifier, int[][], int, int)</a></li>
+<li><a href="#ownsSmooth(net.minecraft.resources.Identifier)" tabindex="0">ownsSmooth(Identifier)</a></li>
+<li><a href="#loadSmooth(net.minecraft.server.packs.resources.ResourceManager,net.minecraft.resources.Identifier,int%5B%5D%5B%5D)" tabindex="0">loadSmooth(ResourceManager, Identifier, int[][])</a></li>
 <li><a href="#ownsBitmap(net.minecraft.resources.Identifier)" tabindex="0">ownsBitmap(Identifier)</a></li>
 <li><a href="#loadBitmap(com.mojang.blaze3d.font.GlyphProvider,net.minecraft.server.packs.resources.ResourceManager,net.minecraft.resources.Identifier,int%5B%5D%5B%5D)" tabindex="0">loadBitmap(GlyphProvider, ResourceManager, Identifier, int[][])</a></li>
 <li><a href="#getGlyph(int)" tabindex="0">getGlyph(int)</a></li>
@@ -139,15 +141,27 @@ implements com.mojang.blaze3d.font.GlyphProvider</span></div>
 <div class="block">Resolve the descriptor and retained page from the converted texture's own pack.</div>
 </div>
 <div class="col-first even-row-color method-summary-table method-summary-table-tab1 method-summary-table-tab4"><code>static com.mojang.blaze3d.font.GlyphProvider</code></div>
-<div class="col-second even-row-color method-summary-table method-summary-table-tab1 method-summary-table-tab4"><code><a href="#loadUnicode(net.minecraft.server.packs.resources.ResourceManager,net.minecraft.resources.Identifier,int%5B%5D%5B%5D,int,int)" class="member-name-link">loadUnicode</a><wbr>(net.minecraft.server.packs.resources.ResourceManager&nbsp;resources,
+<div class="col-second even-row-color method-summary-table method-summary-table-tab1 method-summary-table-tab4"><code><a href="#loadSmooth(net.minecraft.server.packs.resources.ResourceManager,net.minecraft.resources.Identifier,int%5B%5D%5B%5D)" class="member-name-link">loadSmooth</a><wbr>(net.minecraft.server.packs.resources.ResourceManager&nbsp;resources,
+ net.minecraft.resources.Identifier&nbsp;file,
+ int[][]&nbsp;grid)</code></div>
+<div class="col-last even-row-color method-summary-table method-summary-table-tab1 method-summary-table-tab4">
+<div class="block">Draws a smooth-font page with the native advance table that sits beside it in the same pack.</div>
+</div>
+<div class="col-first odd-row-color method-summary-table method-summary-table-tab1 method-summary-table-tab4"><code>static com.mojang.blaze3d.font.GlyphProvider</code></div>
+<div class="col-second odd-row-color method-summary-table method-summary-table-tab1 method-summary-table-tab4"><code><a href="#loadUnicode(net.minecraft.server.packs.resources.ResourceManager,net.minecraft.resources.Identifier,int%5B%5D%5B%5D,int,int)" class="member-name-link">loadUnicode</a><wbr>(net.minecraft.server.packs.resources.ResourceManager&nbsp;resources,
  net.minecraft.resources.Identifier&nbsp;file,
  int[][]&nbsp;grid,
  int&nbsp;height,
  int&nbsp;ascent)</code></div>
+<div class="col-last odd-row-color method-summary-table method-summary-table-tab1 method-summary-table-tab4">&nbsp;</div>
+<div class="col-first even-row-color method-summary-table method-summary-table-tab1 method-summary-table-tab4"><code>static boolean</code></div>
+<div class="col-second even-row-color method-summary-table method-summary-table-tab1 method-summary-table-tab4"><code><a href="#ownsBitmap(net.minecraft.resources.Identifier)" class="member-name-link">ownsBitmap</a><wbr>(net.minecraft.resources.Identifier&nbsp;file)</code></div>
 <div class="col-last even-row-color method-summary-table method-summary-table-tab1 method-summary-table-tab4">&nbsp;</div>
 <div class="col-first odd-row-color method-summary-table method-summary-table-tab1 method-summary-table-tab4"><code>static boolean</code></div>
-<div class="col-second odd-row-color method-summary-table method-summary-table-tab1 method-summary-table-tab4"><code><a href="#ownsBitmap(net.minecraft.resources.Identifier)" class="member-name-link">ownsBitmap</a><wbr>(net.minecraft.resources.Identifier&nbsp;file)</code></div>
-<div class="col-last odd-row-color method-summary-table method-summary-table-tab1 method-summary-table-tab4">&nbsp;</div>
+<div class="col-second odd-row-color method-summary-table method-summary-table-tab1 method-summary-table-tab4"><code><a href="#ownsSmooth(net.minecraft.resources.Identifier)" class="member-name-link">ownsSmooth</a><wbr>(net.minecraft.resources.Identifier&nbsp;file)</code></div>
+<div class="col-last odd-row-color method-summary-table method-summary-table-tab1 method-summary-table-tab4">
+<div class="block">Coverage pages that ViaBedrock rasterized from the native OldSmoothFont MSDF atlases.</div>
+</div>
 <div class="col-first even-row-color method-summary-table method-summary-table-tab1 method-summary-table-tab4"><code>static boolean</code></div>
 <div class="col-second even-row-color method-summary-table method-summary-table-tab1 method-summary-table-tab4"><code><a href="#ownsUnicode(net.minecraft.resources.Identifier)" class="member-name-link">ownsUnicode</a><wbr>(net.minecraft.resources.Identifier&nbsp;file)</code></div>
 <div class="col-last even-row-color method-summary-table method-summary-table-tab1 method-summary-table-tab4">&nbsp;</div>
@@ -186,6 +200,35 @@ implements com.mojang.blaze3d.font.GlyphProvider</span></div>
  int&nbsp;height,
  int&nbsp;ascent)</span>
                                                          throws <span class="exceptions"><a href="https://docs.oracle.com/en/java/javase/25/docs/api/java.base/java/io/IOException.html" title="class or interface in java.io" class="external-link">IOException</a></span></div>
+<dl class="notes">
+<dt>Throws:</dt>
+<dd><code><a href="https://docs.oracle.com/en/java/javase/25/docs/api/java.base/java/io/IOException.html" title="class or interface in java.io" class="external-link">IOException</a></code></dd>
+</dl>
+</div>
+</section>
+</li>
+<li>
+<section class="detail" id="ownsSmooth(net.minecraft.resources.Identifier)">
+<h3>ownsSmooth</h3>
+<div class="horizontal-scroll">
+<div class="member-signature"><span class="modifiers">public static</span>&nbsp;<span class="return-type">boolean</span>&nbsp;<span class="element-name">ownsSmooth</span><wbr><span class="parameters">(net.minecraft.resources.Identifier&nbsp;file)</span></div>
+<div class="block">Coverage pages that ViaBedrock rasterized from the native OldSmoothFont MSDF atlases.</div>
+</div>
+</section>
+</li>
+<li>
+<section class="detail" id="loadSmooth(net.minecraft.server.packs.resources.ResourceManager,net.minecraft.resources.Identifier,int[][])">
+<h3>loadSmooth</h3>
+<div class="horizontal-scroll">
+<div class="member-signature"><span class="modifiers">public static</span>&nbsp;<span class="return-type">com.mojang.blaze3d.font.GlyphProvider</span>&nbsp;<span class="element-name">loadSmooth</span><wbr><span class="parameters">(net.minecraft.server.packs.resources.ResourceManager&nbsp;resources,
+ net.minecraft.resources.Identifier&nbsp;file,
+ int[][]&nbsp;grid)</span>
+                                                        throws <span class="exceptions"><a href="https://docs.oracle.com/en/java/javase/25/docs/api/java.base/java/io/IOException.html" title="class or interface in java.io" class="external-link">IOException</a></span></div>
+<div class="block">Draws a smooth-font page with the native advance table that sits beside it in the same pack. Paired BDS 1.26.60.5
+title captures at 8 pixels per label unit fit a native cell at 32/3 units, with each glyph advancing by its table
+value times that size: eight H glyphs step 46.43 pixels and eight i glyphs 16.29 pixels. The cap height spans
+pixels 282 to 329 under the title's own line, which puts the cell top at <code>SMOOTH_CELL_TOP</code>. Native samples
+the distance field, so the coverage page uses linear sampling.</div>
 <dl class="notes">
 <dt>Throws:</dt>
 <dd><code><a href="https://docs.oracle.com/en/java/javase/25/docs/api/java.base/java/io/IOException.html" title="class or interface in java.io" class="external-link">IOException</a></code></dd>

@@ -57,6 +57,7 @@ loadScripts(document, 'script');</script>
 <li><a href="#method-detail" tabindex="0">Method Details</a>
 <ol class="toc-list">
 <li><a href="#beforeTick(net.minecraft.world.entity.vehicle.boat.AbstractBoat)" tabindex="0">beforeTick(AbstractBoat)</a></li>
+<li><a href="#pushes(net.minecraft.world.entity.Entity)" tabindex="0">pushes(Entity)</a></li>
 </ol>
 </li>
 </ol>
@@ -93,6 +94,11 @@ loadScripts(document, 'script');</script>
 <div class="col-first even-row-color method-summary-table method-summary-table-tab1 method-summary-table-tab4"><code>static void</code></div>
 <div class="col-second even-row-color method-summary-table method-summary-table-tab1 method-summary-table-tab4"><code><a href="#beforeTick(net.minecraft.world.entity.vehicle.boat.AbstractBoat)" class="member-name-link">beforeTick</a><wbr>(net.minecraft.world.entity.vehicle.boat.AbstractBoat&nbsp;boat)</code></div>
 <div class="col-last even-row-color method-summary-table method-summary-table-tab1 method-summary-table-tab4">&nbsp;</div>
+<div class="col-first odd-row-color method-summary-table method-summary-table-tab1 method-summary-table-tab4"><code>static boolean</code></div>
+<div class="col-second odd-row-color method-summary-table method-summary-table-tab1 method-summary-table-tab4"><code><a href="#pushes(net.minecraft.world.entity.Entity)" class="member-name-link">pushes</a><wbr>(net.minecraft.world.entity.Entity&nbsp;entity)</code></div>
+<div class="col-last odd-row-color method-summary-table method-summary-table-tab1 method-summary-table-tab4">
+<div class="block">Java boats push every entity within 0.2 blocks of their box on each tick.</div>
+</div>
 </div>
 </div>
 </div>
@@ -115,6 +121,17 @@ loadScripts(document, 'script');</script>
 <h3>beforeTick</h3>
 <div class="horizontal-scroll">
 <div class="member-signature"><span class="modifiers">public static</span>&nbsp;<span class="return-type">void</span>&nbsp;<span class="element-name">beforeTick</span><wbr><span class="parameters">(net.minecraft.world.entity.vehicle.boat.AbstractBoat&nbsp;boat)</span></div>
+</div>
+</section>
+</li>
+<li>
+<section class="detail" id="pushes(net.minecraft.world.entity.Entity)">
+<h3>pushes</h3>
+<div class="horizontal-scroll">
+<div class="member-signature"><span class="modifiers">public static</span>&nbsp;<span class="return-type">boolean</span>&nbsp;<span class="element-name">pushes</span><wbr><span class="parameters">(net.minecraft.world.entity.Entity&nbsp;entity)</span></div>
+<div class="block">Java boats push every entity within 0.2 blocks of their box on each tick. A native 1.26.60.5 player who leaves a
+boat stands touching its hull and is not pushed, so the local player keeps its place beside a Bedrock boat. Contact
+pushes from the player's own collision still apply.</div>
 </div>
 </section>
 </li>

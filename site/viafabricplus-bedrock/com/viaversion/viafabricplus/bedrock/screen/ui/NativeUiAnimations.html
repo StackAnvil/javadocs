@@ -64,6 +64,9 @@ loadScripts(document, 'script');</script>
 <li><a href="#method-detail" tabindex="0">Method Details</a>
 <ol class="toc-list">
 <li><a href="#layoutRevision()" tabindex="0">layoutRevision()</a></li>
+<li><a href="#structureRevision()" tabindex="0">structureRevision()</a></li>
+<li><a href="#takeMoved()" tabindex="0">takeMoved()</a></li>
+<li><a href="#takeResized()" tabindex="0">takeResized()</a></li>
 <li><a href="#opacityRevision()" tabindex="0">opacityRevision()</a></li>
 <li><a href="#opacity(com.viaversion.viafabricplus.bedrock.screen.ui.NativeUiScene.Node,long)" tabindex="0">opacity(NativeUiScene.Node, long)</a></li>
 <li><a href="#opacityAt(com.viaversion.viafabricplus.bedrock.screen.ui.NativeUiScene.Node,long)" tabindex="0">opacityAt(NativeUiScene.Node, long)</a></li>
@@ -152,6 +155,21 @@ loadScripts(document, 'script');</script>
 <div class="col-first even-row-color method-summary-table method-summary-table-tab2 method-summary-table-tab4"><code>long</code></div>
 <div class="col-second even-row-color method-summary-table method-summary-table-tab2 method-summary-table-tab4"><code><a href="#opacityRevision()" class="member-name-link">opacityRevision</a>()</code></div>
 <div class="col-last even-row-color method-summary-table method-summary-table-tab2 method-summary-table-tab4">&nbsp;</div>
+<div class="col-first odd-row-color method-summary-table method-summary-table-tab2 method-summary-table-tab4"><code>long</code></div>
+<div class="col-second odd-row-color method-summary-table method-summary-table-tab2 method-summary-table-tab4"><code><a href="#structureRevision()" class="member-name-link">structureRevision</a>()</code></div>
+<div class="col-last odd-row-color method-summary-table method-summary-table-tab2 method-summary-table-tab4">
+<div class="block">Counts layout changes other than offset and size samples: new roots and destroyed controls.</div>
+</div>
+<div class="col-first even-row-color method-summary-table method-summary-table-tab2 method-summary-table-tab4"><code><a href="https://docs.oracle.com/en/java/javase/25/docs/api/java.base/java/util/Set.html" title="class or interface in java.util" class="external-link">Set</a><wbr>&lt;<a href="NativeUiScene.Node.html" title="class in com.viaversion.viafabricplus.bedrock.screen.ui">NativeUiScene.Node</a>&gt;</code></div>
+<div class="col-second even-row-color method-summary-table method-summary-table-tab2 method-summary-table-tab4"><code><a href="#takeMoved()" class="member-name-link">takeMoved</a>()</code></div>
+<div class="col-last even-row-color method-summary-table method-summary-table-tab2 method-summary-table-tab4">
+<div class="block">Controls whose animated offset changed since the previous call.</div>
+</div>
+<div class="col-first odd-row-color method-summary-table method-summary-table-tab2 method-summary-table-tab4"><code><a href="https://docs.oracle.com/en/java/javase/25/docs/api/java.base/java/util/Set.html" title="class or interface in java.util" class="external-link">Set</a><wbr>&lt;<a href="NativeUiScene.Node.html" title="class in com.viaversion.viafabricplus.bedrock.screen.ui">NativeUiScene.Node</a>&gt;</code></div>
+<div class="col-second odd-row-color method-summary-table method-summary-table-tab2 method-summary-table-tab4"><code><a href="#takeResized()" class="member-name-link">takeResized</a>()</code></div>
+<div class="col-last odd-row-color method-summary-table method-summary-table-tab2 method-summary-table-tab4">
+<div class="block">Controls whose animated size changed since the previous call.</div>
+</div>
 </div>
 </div>
 </div>
@@ -190,6 +208,33 @@ loadScripts(document, 'script');</script>
 <h3>layoutRevision</h3>
 <div class="horizontal-scroll">
 <div class="member-signature"><span class="modifiers">public</span>&nbsp;<span class="return-type">long</span>&nbsp;<span class="element-name">layoutRevision</span>()</div>
+</div>
+</section>
+</li>
+<li>
+<section class="detail" id="structureRevision()">
+<h3>structureRevision</h3>
+<div class="horizontal-scroll">
+<div class="member-signature"><span class="modifiers">public</span>&nbsp;<span class="return-type">long</span>&nbsp;<span class="element-name">structureRevision</span>()</div>
+<div class="block">Counts layout changes other than offset and size samples: new roots and destroyed controls.</div>
+</div>
+</section>
+</li>
+<li>
+<section class="detail" id="takeMoved()">
+<h3>takeMoved</h3>
+<div class="horizontal-scroll">
+<div class="member-signature"><span class="modifiers">public</span>&nbsp;<span class="return-type"><a href="https://docs.oracle.com/en/java/javase/25/docs/api/java.base/java/util/Set.html" title="class or interface in java.util" class="external-link">Set</a>&lt;<a href="NativeUiScene.Node.html" title="class in com.viaversion.viafabricplus.bedrock.screen.ui">NativeUiScene.Node</a>&gt;</span>&nbsp;<span class="element-name">takeMoved</span>()</div>
+<div class="block">Controls whose animated offset changed since the previous call.</div>
+</div>
+</section>
+</li>
+<li>
+<section class="detail" id="takeResized()">
+<h3>takeResized</h3>
+<div class="horizontal-scroll">
+<div class="member-signature"><span class="modifiers">public</span>&nbsp;<span class="return-type"><a href="https://docs.oracle.com/en/java/javase/25/docs/api/java.base/java/util/Set.html" title="class or interface in java.util" class="external-link">Set</a>&lt;<a href="NativeUiScene.Node.html" title="class in com.viaversion.viafabricplus.bedrock.screen.ui">NativeUiScene.Node</a>&gt;</span>&nbsp;<span class="element-name">takeResized</span>()</div>
+<div class="block">Controls whose animated size changed since the previous call.</div>
 </div>
 </section>
 </li>

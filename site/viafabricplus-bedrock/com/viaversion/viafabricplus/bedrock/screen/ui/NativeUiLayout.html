@@ -66,6 +66,9 @@ loadScripts(document, 'script');</script>
 <ol class="toc-list">
 <li><a href="#layout(com.viaversion.viafabricplus.bedrock.screen.ui.NativeUiScene.Node,int,int,java.util.Map)" tabindex="0">layout(NativeUiScene.Node, int, int, Map)</a></li>
 <li><a href="#layout(com.viaversion.viafabricplus.bedrock.screen.ui.NativeUiScene.Node,int,int,java.util.Map,java.util.function.Function)" tabindex="0">layout(NativeUiScene.Node, int, int, Map, Function)</a></li>
+<li><a href="#reposition(com.viaversion.viafabricplus.bedrock.screen.ui.NativeUiCursorPlacement)" tabindex="0">reposition(NativeUiCursorPlacement)</a></li>
+<li><a href="#restate(java.util.List,com.viaversion.viafabricplus.bedrock.screen.ui.NativeUiCursorPlacement)" tabindex="0">restate(List, NativeUiCursorPlacement)</a></li>
+<li><a href="#animate(java.util.Set,java.util.Set,com.viaversion.viafabricplus.bedrock.screen.ui.NativeUiCursorPlacement)" tabindex="0">animate(Set, Set, NativeUiCursorPlacement)</a></li>
 <li><a href="#dimension(com.google.gson.JsonElement,float,float,float)" tabindex="0">dimension(JsonElement, float, float, float)</a></li>
 <li><a href="#vector(com.viaversion.viafabricplus.bedrock.screen.ui.NativeUiScene.Node,java.lang.String,int,float)" tabindex="0">vector(NativeUiScene.Node, String, int, float)</a></li>
 </ol>
@@ -141,31 +144,49 @@ loadScripts(document, 'script');</script>
 <div class="table-header col-first">Modifier and Type</div>
 <div class="table-header col-second">Method</div>
 <div class="table-header col-last">Description</div>
-<div class="col-first even-row-color method-summary-table method-summary-table-tab1 method-summary-table-tab4"><code>static float</code></div>
-<div class="col-second even-row-color method-summary-table method-summary-table-tab1 method-summary-table-tab4"><code><a href="#dimension(com.google.gson.JsonElement,float,float,float)" class="member-name-link">dimension</a><wbr>(com.google.gson.JsonElement&nbsp;value,
+<div class="col-first even-row-color method-summary-table method-summary-table-tab2 method-summary-table-tab4"><code><a href="NativeUiLayout.Box.html" title="class in com.viaversion.viafabricplus.bedrock.screen.ui">NativeUiLayout.Box</a></code></div>
+<div class="col-second even-row-color method-summary-table method-summary-table-tab2 method-summary-table-tab4"><code><a href="#animate(java.util.Set,java.util.Set,com.viaversion.viafabricplus.bedrock.screen.ui.NativeUiCursorPlacement)" class="member-name-link">animate</a><wbr>(<a href="https://docs.oracle.com/en/java/javase/25/docs/api/java.base/java/util/Set.html" title="class or interface in java.util" class="external-link">Set</a>&lt;<a href="NativeUiScene.Node.html" title="class in com.viaversion.viafabricplus.bedrock.screen.ui">NativeUiScene.Node</a>&gt;&nbsp;moved,
+ <a href="https://docs.oracle.com/en/java/javase/25/docs/api/java.base/java/util/Set.html" title="class or interface in java.util" class="external-link">Set</a>&lt;<a href="NativeUiScene.Node.html" title="class in com.viaversion.viafabricplus.bedrock.screen.ui">NativeUiScene.Node</a>&gt;&nbsp;resized,
+ <a href="NativeUiCursorPlacement.html" title="class in com.viaversion.viafabricplus.bedrock.screen.ui">NativeUiCursorPlacement</a>&nbsp;pointer)</code></div>
+<div class="col-last even-row-color method-summary-table method-summary-table-tab2 method-summary-table-tab4">
+<div class="block">Applies animated offsets and sizes without solving the scene again.</div>
+</div>
+<div class="col-first odd-row-color method-summary-table method-summary-table-tab1 method-summary-table-tab4"><code>static float</code></div>
+<div class="col-second odd-row-color method-summary-table method-summary-table-tab1 method-summary-table-tab4"><code><a href="#dimension(com.google.gson.JsonElement,float,float,float)" class="member-name-link">dimension</a><wbr>(com.google.gson.JsonElement&nbsp;value,
  float&nbsp;parent,
  float&nbsp;content,
  float&nbsp;maximum)</code></div>
-<div class="col-last even-row-color method-summary-table method-summary-table-tab1 method-summary-table-tab4">&nbsp;</div>
-<div class="col-first odd-row-color method-summary-table method-summary-table-tab2 method-summary-table-tab4"><code><a href="NativeUiLayout.Box.html" title="class in com.viaversion.viafabricplus.bedrock.screen.ui">NativeUiLayout.Box</a></code></div>
-<div class="col-second odd-row-color method-summary-table method-summary-table-tab2 method-summary-table-tab4"><code><a href="#layout(com.viaversion.viafabricplus.bedrock.screen.ui.NativeUiScene.Node,int,int,java.util.Map)" class="member-name-link">layout</a><wbr>(<a href="NativeUiScene.Node.html" title="class in com.viaversion.viafabricplus.bedrock.screen.ui">NativeUiScene.Node</a>&nbsp;node,
+<div class="col-last odd-row-color method-summary-table method-summary-table-tab1 method-summary-table-tab4">&nbsp;</div>
+<div class="col-first even-row-color method-summary-table method-summary-table-tab2 method-summary-table-tab4"><code><a href="NativeUiLayout.Box.html" title="class in com.viaversion.viafabricplus.bedrock.screen.ui">NativeUiLayout.Box</a></code></div>
+<div class="col-second even-row-color method-summary-table method-summary-table-tab2 method-summary-table-tab4"><code><a href="#layout(com.viaversion.viafabricplus.bedrock.screen.ui.NativeUiScene.Node,int,int,java.util.Map)" class="member-name-link">layout</a><wbr>(<a href="NativeUiScene.Node.html" title="class in com.viaversion.viafabricplus.bedrock.screen.ui">NativeUiScene.Node</a>&nbsp;node,
  int&nbsp;width,
  int&nbsp;height,
  <a href="https://docs.oracle.com/en/java/javase/25/docs/api/java.base/java/util/Map.html" title="class or interface in java.util" class="external-link">Map</a>&lt;<a href="NativeUiScene.Node.html" title="class in com.viaversion.viafabricplus.bedrock.screen.ui">NativeUiScene.Node</a>, <a href="https://docs.oracle.com/en/java/javase/25/docs/api/java.base/java/lang/Float.html" title="class or interface in java.lang" class="external-link">Float</a>&gt;&nbsp;scroll)</code></div>
-<div class="col-last odd-row-color method-summary-table method-summary-table-tab2 method-summary-table-tab4">&nbsp;</div>
-<div class="col-first even-row-color method-summary-table method-summary-table-tab2 method-summary-table-tab4"><code><a href="NativeUiLayout.Box.html" title="class in com.viaversion.viafabricplus.bedrock.screen.ui">NativeUiLayout.Box</a></code></div>
-<div class="col-second even-row-color method-summary-table method-summary-table-tab2 method-summary-table-tab4"><code><a href="#layout(com.viaversion.viafabricplus.bedrock.screen.ui.NativeUiScene.Node,int,int,java.util.Map,java.util.function.Function)" class="member-name-link">layout</a><wbr>(<a href="NativeUiScene.Node.html" title="class in com.viaversion.viafabricplus.bedrock.screen.ui">NativeUiScene.Node</a>&nbsp;node,
+<div class="col-last even-row-color method-summary-table method-summary-table-tab2 method-summary-table-tab4">&nbsp;</div>
+<div class="col-first odd-row-color method-summary-table method-summary-table-tab2 method-summary-table-tab4"><code><a href="NativeUiLayout.Box.html" title="class in com.viaversion.viafabricplus.bedrock.screen.ui">NativeUiLayout.Box</a></code></div>
+<div class="col-second odd-row-color method-summary-table method-summary-table-tab2 method-summary-table-tab4"><code><a href="#layout(com.viaversion.viafabricplus.bedrock.screen.ui.NativeUiScene.Node,int,int,java.util.Map,java.util.function.Function)" class="member-name-link">layout</a><wbr>(<a href="NativeUiScene.Node.html" title="class in com.viaversion.viafabricplus.bedrock.screen.ui">NativeUiScene.Node</a>&nbsp;node,
  int&nbsp;width,
  int&nbsp;height,
  <a href="https://docs.oracle.com/en/java/javase/25/docs/api/java.base/java/util/Map.html" title="class or interface in java.util" class="external-link">Map</a>&lt;<a href="NativeUiScene.Node.html" title="class in com.viaversion.viafabricplus.bedrock.screen.ui">NativeUiScene.Node</a>, <a href="https://docs.oracle.com/en/java/javase/25/docs/api/java.base/java/lang/Float.html" title="class or interface in java.lang" class="external-link">Float</a>&gt;&nbsp;scroll,
  <a href="https://docs.oracle.com/en/java/javase/25/docs/api/java.base/java/util/function/Function.html" title="class or interface in java.util.function" class="external-link">Function</a>&lt;<a href="NativeUiScene.Node.html" title="class in com.viaversion.viafabricplus.bedrock.screen.ui">NativeUiScene.Node</a>, <a href="NativeUiCursorPlacement.html" title="class in com.viaversion.viafabricplus.bedrock.screen.ui">NativeUiCursorPlacement</a>&gt;&nbsp;placements)</code></div>
-<div class="col-last even-row-color method-summary-table method-summary-table-tab2 method-summary-table-tab4">&nbsp;</div>
-<div class="col-first odd-row-color method-summary-table method-summary-table-tab1 method-summary-table-tab4"><code>static float</code></div>
-<div class="col-second odd-row-color method-summary-table method-summary-table-tab1 method-summary-table-tab4"><code><a href="#vector(com.viaversion.viafabricplus.bedrock.screen.ui.NativeUiScene.Node,java.lang.String,int,float)" class="member-name-link">vector</a><wbr>(<a href="NativeUiScene.Node.html" title="class in com.viaversion.viafabricplus.bedrock.screen.ui">NativeUiScene.Node</a>&nbsp;node,
+<div class="col-last odd-row-color method-summary-table method-summary-table-tab2 method-summary-table-tab4">&nbsp;</div>
+<div class="col-first even-row-color method-summary-table method-summary-table-tab2 method-summary-table-tab4"><code><a href="NativeUiLayout.Box.html" title="class in com.viaversion.viafabricplus.bedrock.screen.ui">NativeUiLayout.Box</a></code></div>
+<div class="col-second even-row-color method-summary-table method-summary-table-tab2 method-summary-table-tab4"><code><a href="#reposition(com.viaversion.viafabricplus.bedrock.screen.ui.NativeUiCursorPlacement)" class="member-name-link">reposition</a><wbr>(<a href="NativeUiCursorPlacement.html" title="class in com.viaversion.viafabricplus.bedrock.screen.ui">NativeUiCursorPlacement</a>&nbsp;pointer)</code></div>
+<div class="col-last even-row-color method-summary-table method-summary-table-tab2 method-summary-table-tab4">
+<div class="block">Places cursor-following controls at a new pointer position without solving the scene again.</div>
+</div>
+<div class="col-first odd-row-color method-summary-table method-summary-table-tab2 method-summary-table-tab4"><code><a href="NativeUiLayout.Box.html" title="class in com.viaversion.viafabricplus.bedrock.screen.ui">NativeUiLayout.Box</a></code></div>
+<div class="col-second odd-row-color method-summary-table method-summary-table-tab2 method-summary-table-tab4"><code><a href="#restate(java.util.List,com.viaversion.viafabricplus.bedrock.screen.ui.NativeUiCursorPlacement)" class="member-name-link">restate</a><wbr>(<a href="https://docs.oracle.com/en/java/javase/25/docs/api/java.base/java/util/List.html" title="class or interface in java.util" class="external-link">List</a>&lt;<a href="NativeUiScene.Node.html" title="class in com.viaversion.viafabricplus.bedrock.screen.ui">NativeUiScene.Node</a>&gt;&nbsp;buttons,
+ <a href="NativeUiCursorPlacement.html" title="class in com.viaversion.viafabricplus.bedrock.screen.ui">NativeUiCursorPlacement</a>&nbsp;pointer)</code></div>
+<div class="col-last odd-row-color method-summary-table method-summary-table-tab2 method-summary-table-tab4">
+<div class="block">Applies changed button state visibility by placing each button's subtree again inside its solved bounds.</div>
+</div>
+<div class="col-first even-row-color method-summary-table method-summary-table-tab1 method-summary-table-tab4"><code>static float</code></div>
+<div class="col-second even-row-color method-summary-table method-summary-table-tab1 method-summary-table-tab4"><code><a href="#vector(com.viaversion.viafabricplus.bedrock.screen.ui.NativeUiScene.Node,java.lang.String,int,float)" class="member-name-link">vector</a><wbr>(<a href="NativeUiScene.Node.html" title="class in com.viaversion.viafabricplus.bedrock.screen.ui">NativeUiScene.Node</a>&nbsp;node,
  <a href="https://docs.oracle.com/en/java/javase/25/docs/api/java.base/java/lang/String.html" title="class or interface in java.lang" class="external-link">String</a>&nbsp;key,
  int&nbsp;axis,
  float&nbsp;fallback)</code></div>
-<div class="col-last odd-row-color method-summary-table method-summary-table-tab1 method-summary-table-tab4">&nbsp;</div>
+<div class="col-last even-row-color method-summary-table method-summary-table-tab1 method-summary-table-tab4">&nbsp;</div>
 </div>
 </div>
 </div>
@@ -228,6 +249,42 @@ loadScripts(document, 'script');</script>
  int&nbsp;height,
  <a href="https://docs.oracle.com/en/java/javase/25/docs/api/java.base/java/util/Map.html" title="class or interface in java.util" class="external-link">Map</a>&lt;<a href="NativeUiScene.Node.html" title="class in com.viaversion.viafabricplus.bedrock.screen.ui">NativeUiScene.Node</a>, <a href="https://docs.oracle.com/en/java/javase/25/docs/api/java.base/java/lang/Float.html" title="class or interface in java.lang" class="external-link">Float</a>&gt;&nbsp;scroll,
  <a href="https://docs.oracle.com/en/java/javase/25/docs/api/java.base/java/util/function/Function.html" title="class or interface in java.util.function" class="external-link">Function</a>&lt;<a href="NativeUiScene.Node.html" title="class in com.viaversion.viafabricplus.bedrock.screen.ui">NativeUiScene.Node</a>, <a href="NativeUiCursorPlacement.html" title="class in com.viaversion.viafabricplus.bedrock.screen.ui">NativeUiCursorPlacement</a>&gt;&nbsp;placements)</span></div>
+</div>
+</section>
+</li>
+<li>
+<section class="detail" id="reposition(com.viaversion.viafabricplus.bedrock.screen.ui.NativeUiCursorPlacement)">
+<h3>reposition</h3>
+<div class="horizontal-scroll">
+<div class="member-signature"><span class="modifiers">public</span>&nbsp;<span class="return-type"><a href="NativeUiLayout.Box.html" title="class in com.viaversion.viafabricplus.bedrock.screen.ui">NativeUiLayout.Box</a></span>&nbsp;<span class="element-name">reposition</span><wbr><span class="parameters">(<a href="NativeUiCursorPlacement.html" title="class in com.viaversion.viafabricplus.bedrock.screen.ui">NativeUiCursorPlacement</a>&nbsp;pointer)</span></div>
+<div class="block">Places cursor-following controls at a new pointer position without solving the scene again. Native type-3
+anchors only offset their own subtrees after layout, so the rest of the solved tree stays valid.</div>
+</div>
+</section>
+</li>
+<li>
+<section class="detail" id="restate(java.util.List,com.viaversion.viafabricplus.bedrock.screen.ui.NativeUiCursorPlacement)">
+<h3>restate</h3>
+<div class="horizontal-scroll">
+<div class="member-signature"><span class="modifiers">public</span>&nbsp;<span class="return-type"><a href="NativeUiLayout.Box.html" title="class in com.viaversion.viafabricplus.bedrock.screen.ui">NativeUiLayout.Box</a></span>&nbsp;<span class="element-name">restate</span><wbr><span class="parameters">(<a href="https://docs.oracle.com/en/java/javase/25/docs/api/java.base/java/util/List.html" title="class or interface in java.util" class="external-link">List</a>&lt;<a href="NativeUiScene.Node.html" title="class in com.viaversion.viafabricplus.bedrock.screen.ui">NativeUiScene.Node</a>&gt;&nbsp;buttons,
+ <a href="NativeUiCursorPlacement.html" title="class in com.viaversion.viafabricplus.bedrock.screen.ui">NativeUiCursorPlacement</a>&nbsp;pointer)</span></div>
+<div class="block">Applies changed button state visibility by placing each button's subtree again inside its solved bounds. A
+native Button shows one state control at a time, and a button whose size does not depend on its children keeps
+its bounds when the shown control changes. Returns <code>null</code> when a full layout is required instead.</div>
+</div>
+</section>
+</li>
+<li>
+<section class="detail" id="animate(java.util.Set,java.util.Set,com.viaversion.viafabricplus.bedrock.screen.ui.NativeUiCursorPlacement)">
+<h3>animate</h3>
+<div class="horizontal-scroll">
+<div class="member-signature"><span class="modifiers">public</span>&nbsp;<span class="return-type"><a href="NativeUiLayout.Box.html" title="class in com.viaversion.viafabricplus.bedrock.screen.ui">NativeUiLayout.Box</a></span>&nbsp;<span class="element-name">animate</span><wbr><span class="parameters">(<a href="https://docs.oracle.com/en/java/javase/25/docs/api/java.base/java/util/Set.html" title="class or interface in java.util" class="external-link">Set</a>&lt;<a href="NativeUiScene.Node.html" title="class in com.viaversion.viafabricplus.bedrock.screen.ui">NativeUiScene.Node</a>&gt;&nbsp;moved,
+ <a href="https://docs.oracle.com/en/java/javase/25/docs/api/java.base/java/util/Set.html" title="class or interface in java.util" class="external-link">Set</a>&lt;<a href="NativeUiScene.Node.html" title="class in com.viaversion.viafabricplus.bedrock.screen.ui">NativeUiScene.Node</a>&gt;&nbsp;resized,
+ <a href="NativeUiCursorPlacement.html" title="class in com.viaversion.viafabricplus.bedrock.screen.ui">NativeUiCursorPlacement</a>&nbsp;pointer)</span></div>
+<div class="block">Applies animated offsets and sizes without solving the scene again. An offset only positions its control's
+subtree inside the same parent, so that subtree is translated by the change in its clamped position. A size that
+depends only on pixels and its parent's size is placed again inside the same parent, when no sibling or parent
+size depends on it. Returns <code>null</code> when a full layout is required.</div>
 </div>
 </section>
 </li>

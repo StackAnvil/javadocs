@@ -68,7 +68,10 @@ loadScripts(document, 'script');</script>
 <li><a href="#serverBodyVisible(net.minecraft.client.renderer.entity.state.AvatarRenderState)" tabindex="0">serverBodyVisible(AvatarRenderState)</a></li>
 <li><a href="#bodyVisibility(java.util.UUID)" tabindex="0">bodyVisibility(UUID)</a></li>
 <li><a href="#pose(net.minecraft.world.entity.Avatar,net.minecraft.client.renderer.entity.state.AvatarRenderState,float)" tabindex="0">pose(Avatar, AvatarRenderState, float)</a></li>
+<li><a href="#pose(net.minecraft.world.entity.Avatar,net.minecraft.client.renderer.entity.state.AvatarRenderState,float,java.util.Map)" tabindex="0">pose(Avatar, AvatarRenderState, float, Map)</a></li>
+<li><a href="#preparePose(net.minecraft.world.entity.Avatar,net.minecraft.client.renderer.entity.state.AvatarRenderState,float,java.util.Map)" tabindex="0">preparePose(Avatar, AvatarRenderState, float, Map)</a></li>
 <li><a href="#submitFirstPerson(float,net.minecraft.client.renderer.entity.state.AvatarRenderState,net.minecraft.client.renderer.state.level.FirstPersonHandsAndItemsRenderState,java.lang.Runnable)" tabindex="0">submitFirstPerson(float, AvatarRenderState, FirstPersonHandsAndItemsRenderState, Runnable)</a></li>
+<li><a href="#prepareFirstPerson(net.minecraft.client.renderer.entity.state.AvatarRenderState,net.minecraft.client.renderer.state.level.FirstPersonHandsAndItemsRenderState,float)" tabindex="0">prepareFirstPerson(AvatarRenderState, FirstPersonHandsAndItemsRenderState, float)</a></li>
 <li><a href="#submitFirstPersonActor(com.mojang.blaze3d.vertex.PoseStack,net.minecraft.client.renderer.SubmitNodeCollector,int)" tabindex="0">submitFirstPersonActor(PoseStack, SubmitNodeCollector, int)</a></li>
 <li><a href="#firstPersonItemSubmitted(net.minecraft.world.InteractionHand)" tabindex="0">firstPersonItemSubmitted(InteractionHand)</a></li>
 <li><a href="#firstPersonActorSubmitted()" tabindex="0">firstPersonActorSubmitted()</a></li>
@@ -77,10 +80,12 @@ loadScripts(document, 'script');</script>
 <li><a href="#firstPersonProjection(net.minecraft.client.renderer.entity.state.AvatarRenderState,net.minecraft.world.level.material.FogType,float)" tabindex="0">firstPersonProjection(AvatarRenderState, FogType, float)</a></li>
 <li><a href="#hasNativeFirstPersonAppearance(net.minecraft.client.player.LocalPlayer)" tabindex="0">hasNativeFirstPersonAppearance(LocalPlayer)</a></li>
 <li><a href="#extractPitch(net.minecraft.world.entity.Avatar,net.minecraft.client.renderer.entity.state.AvatarRenderState,float)" tabindex="0">extractPitch(Avatar, AvatarRenderState, float)</a></li>
+<li><a href="#actorQueries(net.minecraft.world.entity.Avatar,net.minecraft.client.renderer.entity.state.AvatarRenderState,float)" tabindex="0">actorQueries(Avatar, AvatarRenderState, float)</a></li>
 <li><a href="#renderer(net.minecraft.world.entity.player.PlayerSkin,float)" tabindex="0">renderer(PlayerSkin, float)</a></li>
 <li><a href="#previewModel(net.minecraft.resources.Identifier)" tabindex="0">previewModel(Identifier)</a></li>
 <li><a href="#previewSurfaces(net.minecraft.resources.Identifier)" tabindex="0">previewSurfaces(Identifier)</a></li>
 <li><a href="#rendererContext(net.minecraft.client.renderer.entity.EntityRendererProvider.Context)" tabindex="0">rendererContext(EntityRendererProvider.Context)</a></li>
+<li><a href="#register()" tabindex="0">register()</a></li>
 <li><a href="#clear()" tabindex="0">clear()</a></li>
 </ol>
 </li>
@@ -116,12 +121,17 @@ loadScripts(document, 'script');</script>
 <div class="col-first even-row-color"><code>static final record&nbsp;</code></div>
 <div class="col-second even-row-color"><code><a href="BedrockPlayerSkins.FirstPersonProjection.html" class="type-name-link" title="class in com.viaversion.viafabricplus.bedrock.render">BedrockPlayerSkins.FirstPersonProjection</a></code></div>
 <div class="col-last even-row-color">&nbsp;</div>
-<div class="col-first odd-row-color"><code>static final record&nbsp;</code></div>
-<div class="col-second odd-row-color"><code><a href="BedrockPlayerSkins.Preview.html" class="type-name-link" title="class in com.viaversion.viafabricplus.bedrock.render">BedrockPlayerSkins.Preview</a></code></div>
-<div class="col-last odd-row-color">&nbsp;</div>
+<div class="col-first odd-row-color"><code>static final class&nbsp;</code></div>
+<div class="col-second odd-row-color"><code><a href="BedrockPlayerSkins.PendingPose.html" class="type-name-link" title="class in com.viaversion.viafabricplus.bedrock.render">BedrockPlayerSkins.PendingPose</a></code></div>
+<div class="col-last odd-row-color">
+<div class="block">One avatar frame split around its playback sample.</div>
+</div>
 <div class="col-first even-row-color"><code>static final record&nbsp;</code></div>
-<div class="col-second even-row-color"><code><a href="BedrockPlayerSkins.PreviewSurface.html" class="type-name-link" title="class in com.viaversion.viafabricplus.bedrock.render">BedrockPlayerSkins.PreviewSurface</a></code></div>
+<div class="col-second even-row-color"><code><a href="BedrockPlayerSkins.Preview.html" class="type-name-link" title="class in com.viaversion.viafabricplus.bedrock.render">BedrockPlayerSkins.Preview</a></code></div>
 <div class="col-last even-row-color">&nbsp;</div>
+<div class="col-first odd-row-color"><code>static final record&nbsp;</code></div>
+<div class="col-second odd-row-color"><code><a href="BedrockPlayerSkins.PreviewSurface.html" class="type-name-link" title="class in com.viaversion.viafabricplus.bedrock.render">BedrockPlayerSkins.PreviewSurface</a></code></div>
+<div class="col-last odd-row-color">&nbsp;</div>
 </div>
 </section>
 </li>
@@ -149,66 +159,94 @@ loadScripts(document, 'script');</script>
 <div class="col-last odd-row-color method-summary-table method-summary-table-tab1 method-summary-table-tab4">
 <div class="block">Accepts the same complete skin transport from direct connections and ViaProxy.</div>
 </div>
-<div class="col-first even-row-color method-summary-table method-summary-table-tab1 method-summary-table-tab4"><code>static <a href="../appearance/BedrockActorAnimation.Visibility.html" title="class in com.viaversion.viafabricplus.bedrock.appearance">BedrockActorAnimation.Visibility</a></code></div>
-<div class="col-second even-row-color method-summary-table method-summary-table-tab1 method-summary-table-tab4"><code><a href="#bodyVisibility(java.util.UUID)" class="member-name-link">bodyVisibility</a><wbr>(<a href="https://docs.oracle.com/en/java/javase/25/docs/api/java.base/java/util/UUID.html" title="class or interface in java.util" class="external-link">UUID</a>&nbsp;uuid)</code></div>
-<div class="col-last even-row-color method-summary-table method-summary-table-tab1 method-summary-table-tab4">&nbsp;</div>
-<div class="col-first odd-row-color method-summary-table method-summary-table-tab1 method-summary-table-tab4"><code>static void</code></div>
-<div class="col-second odd-row-color method-summary-table method-summary-table-tab1 method-summary-table-tab4"><code><a href="#clear()" class="member-name-link">clear</a>()</code></div>
+<div class="col-first even-row-color method-summary-table method-summary-table-tab1 method-summary-table-tab4"><code>static <a href="https://docs.oracle.com/en/java/javase/25/docs/api/java.base/java/util/Map.html" title="class or interface in java.util" class="external-link">Map</a><wbr>&lt;<a href="https://docs.oracle.com/en/java/javase/25/docs/api/java.base/java/lang/String.html" title="class or interface in java.lang" class="external-link">String</a>,<wbr><a href="https://docs.oracle.com/en/java/javase/25/docs/api/java.base/java/lang/Object.html" title="class or interface in java.lang" class="external-link">Object</a>&gt;</code></div>
+<div class="col-second even-row-color method-summary-table method-summary-table-tab1 method-summary-table-tab4"><code><a href="#actorQueries(net.minecraft.world.entity.Avatar,net.minecraft.client.renderer.entity.state.AvatarRenderState,float)" class="member-name-link">actorQueries</a><wbr>(net.minecraft.world.entity.Avatar&nbsp;entity,
+ net.minecraft.client.renderer.entity.state.AvatarRenderState&nbsp;state,
+ float&nbsp;partialTick)</code></div>
+<div class="col-last even-row-color method-summary-table method-summary-table-tab1 method-summary-table-tab4">
+<div class="block">The actor queries for one avatar frame.</div>
+</div>
+<div class="col-first odd-row-color method-summary-table method-summary-table-tab1 method-summary-table-tab4"><code>static <a href="../appearance/BedrockActorAnimation.Visibility.html" title="class in com.viaversion.viafabricplus.bedrock.appearance">BedrockActorAnimation.Visibility</a></code></div>
+<div class="col-second odd-row-color method-summary-table method-summary-table-tab1 method-summary-table-tab4"><code><a href="#bodyVisibility(java.util.UUID)" class="member-name-link">bodyVisibility</a><wbr>(<a href="https://docs.oracle.com/en/java/javase/25/docs/api/java.base/java/util/UUID.html" title="class or interface in java.util" class="external-link">UUID</a>&nbsp;uuid)</code></div>
 <div class="col-last odd-row-color method-summary-table method-summary-table-tab1 method-summary-table-tab4">&nbsp;</div>
 <div class="col-first even-row-color method-summary-table method-summary-table-tab1 method-summary-table-tab4"><code>static void</code></div>
-<div class="col-second even-row-color method-summary-table method-summary-table-tab1 method-summary-table-tab4"><code><a href="#extractPitch(net.minecraft.world.entity.Avatar,net.minecraft.client.renderer.entity.state.AvatarRenderState,float)" class="member-name-link">extractPitch</a><wbr>(net.minecraft.world.entity.Avatar&nbsp;entity,
+<div class="col-second even-row-color method-summary-table method-summary-table-tab1 method-summary-table-tab4"><code><a href="#clear()" class="member-name-link">clear</a>()</code></div>
+<div class="col-last even-row-color method-summary-table method-summary-table-tab1 method-summary-table-tab4">&nbsp;</div>
+<div class="col-first odd-row-color method-summary-table method-summary-table-tab1 method-summary-table-tab4"><code>static void</code></div>
+<div class="col-second odd-row-color method-summary-table method-summary-table-tab1 method-summary-table-tab4"><code><a href="#extractPitch(net.minecraft.world.entity.Avatar,net.minecraft.client.renderer.entity.state.AvatarRenderState,float)" class="member-name-link">extractPitch</a><wbr>(net.minecraft.world.entity.Avatar&nbsp;entity,
  net.minecraft.client.renderer.entity.state.AvatarRenderState&nbsp;state,
  float&nbsp;partialTick)</code></div>
-<div class="col-last even-row-color method-summary-table method-summary-table-tab1 method-summary-table-tab4">&nbsp;</div>
-<div class="col-first odd-row-color method-summary-table method-summary-table-tab1 method-summary-table-tab4"><code>static boolean</code></div>
-<div class="col-second odd-row-color method-summary-table method-summary-table-tab1 method-summary-table-tab4"><code><a href="#firstPersonActorSubmitted()" class="member-name-link">firstPersonActorSubmitted</a>()</code></div>
 <div class="col-last odd-row-color method-summary-table method-summary-table-tab1 method-summary-table-tab4">&nbsp;</div>
 <div class="col-first even-row-color method-summary-table method-summary-table-tab1 method-summary-table-tab4"><code>static boolean</code></div>
-<div class="col-second even-row-color method-summary-table method-summary-table-tab1 method-summary-table-tab4"><code><a href="#firstPersonBobbing(net.minecraft.client.renderer.entity.state.AvatarRenderState,com.mojang.blaze3d.vertex.PoseStack,float)" class="member-name-link">firstPersonBobbing</a><wbr>(net.minecraft.client.renderer.entity.state.AvatarRenderState&nbsp;state,
+<div class="col-second even-row-color method-summary-table method-summary-table-tab1 method-summary-table-tab4"><code><a href="#firstPersonActorSubmitted()" class="member-name-link">firstPersonActorSubmitted</a>()</code></div>
+<div class="col-last even-row-color method-summary-table method-summary-table-tab1 method-summary-table-tab4">&nbsp;</div>
+<div class="col-first odd-row-color method-summary-table method-summary-table-tab1 method-summary-table-tab4"><code>static boolean</code></div>
+<div class="col-second odd-row-color method-summary-table method-summary-table-tab1 method-summary-table-tab4"><code><a href="#firstPersonBobbing(net.minecraft.client.renderer.entity.state.AvatarRenderState,com.mojang.blaze3d.vertex.PoseStack,float)" class="member-name-link">firstPersonBobbing</a><wbr>(net.minecraft.client.renderer.entity.state.AvatarRenderState&nbsp;state,
  com.mojang.blaze3d.vertex.PoseStack&nbsp;poses,
  float&nbsp;partialTick)</code></div>
-<div class="col-last even-row-color method-summary-table method-summary-table-tab1 method-summary-table-tab4">
+<div class="col-last odd-row-color method-summary-table method-summary-table-tab1 method-summary-table-tab4">
 <div class="block">Applies native bobbing only when the submitted player uses our native actor graph.</div>
 </div>
-<div class="col-first odd-row-color method-summary-table method-summary-table-tab1 method-summary-table-tab4"><code>static boolean</code></div>
-<div class="col-second odd-row-color method-summary-table method-summary-table-tab1 method-summary-table-tab4"><code><a href="#firstPersonItemSubmitted(net.minecraft.world.InteractionHand)" class="member-name-link">firstPersonItemSubmitted</a><wbr>(net.minecraft.world.InteractionHand&nbsp;hand)</code></div>
-<div class="col-last odd-row-color method-summary-table method-summary-table-tab1 method-summary-table-tab4">&nbsp;</div>
-<div class="col-first even-row-color method-summary-table method-summary-table-tab1 method-summary-table-tab4"><code>static <a href="BedrockPlayerSkins.FirstPersonProjection.html" title="class in com.viaversion.viafabricplus.bedrock.render">BedrockPlayerSkins.FirstPersonProjection</a></code></div>
-<div class="col-second even-row-color method-summary-table method-summary-table-tab1 method-summary-table-tab4"><code><a href="#firstPersonProjection(net.minecraft.client.renderer.entity.state.AvatarRenderState,net.minecraft.world.level.material.FogType,float)" class="member-name-link">firstPersonProjection</a><wbr>(net.minecraft.client.renderer.entity.state.AvatarRenderState&nbsp;state,
+<div class="col-first even-row-color method-summary-table method-summary-table-tab1 method-summary-table-tab4"><code>static boolean</code></div>
+<div class="col-second even-row-color method-summary-table method-summary-table-tab1 method-summary-table-tab4"><code><a href="#firstPersonItemSubmitted(net.minecraft.world.InteractionHand)" class="member-name-link">firstPersonItemSubmitted</a><wbr>(net.minecraft.world.InteractionHand&nbsp;hand)</code></div>
+<div class="col-last even-row-color method-summary-table method-summary-table-tab1 method-summary-table-tab4">&nbsp;</div>
+<div class="col-first odd-row-color method-summary-table method-summary-table-tab1 method-summary-table-tab4"><code>static <a href="BedrockPlayerSkins.FirstPersonProjection.html" title="class in com.viaversion.viafabricplus.bedrock.render">BedrockPlayerSkins.FirstPersonProjection</a></code></div>
+<div class="col-second odd-row-color method-summary-table method-summary-table-tab1 method-summary-table-tab4"><code><a href="#firstPersonProjection(net.minecraft.client.renderer.entity.state.AvatarRenderState,net.minecraft.world.level.material.FogType,float)" class="member-name-link">firstPersonProjection</a><wbr>(net.minecraft.client.renderer.entity.state.AvatarRenderState&nbsp;state,
  net.minecraft.world.level.material.FogType&nbsp;fog,
  float&nbsp;partialTick)</code></div>
-<div class="col-last even-row-color method-summary-table method-summary-table-tab1 method-summary-table-tab4">
+<div class="col-last odd-row-color method-summary-table method-summary-table-tab1 method-summary-table-tab4">
 <div class="block">Uses the native hand camera only for the matching, loaded actor appearance.</div>
 </div>
-<div class="col-first odd-row-color method-summary-table method-summary-table-tab1 method-summary-table-tab4"><code>static float</code></div>
-<div class="col-second odd-row-color method-summary-table method-summary-table-tab1 method-summary-table-tab4"><code><a href="#firstPersonRotation(boolean,float)" class="member-name-link">firstPersonRotation</a><wbr>(boolean&nbsp;pitch,
+<div class="col-first even-row-color method-summary-table method-summary-table-tab1 method-summary-table-tab4"><code>static float</code></div>
+<div class="col-second even-row-color method-summary-table method-summary-table-tab1 method-summary-table-tab4"><code><a href="#firstPersonRotation(boolean,float)" class="member-name-link">firstPersonRotation</a><wbr>(boolean&nbsp;pitch,
  float&nbsp;fallback)</code></div>
-<div class="col-last odd-row-color method-summary-table method-summary-table-tab1 method-summary-table-tab4">&nbsp;</div>
-<div class="col-first even-row-color method-summary-table method-summary-table-tab1 method-summary-table-tab4"><code>static boolean</code></div>
-<div class="col-second even-row-color method-summary-table method-summary-table-tab1 method-summary-table-tab4"><code><a href="#hasInstalledSkins()" class="member-name-link">hasInstalledSkins</a>()</code></div>
 <div class="col-last even-row-color method-summary-table method-summary-table-tab1 method-summary-table-tab4">&nbsp;</div>
 <div class="col-first odd-row-color method-summary-table method-summary-table-tab1 method-summary-table-tab4"><code>static boolean</code></div>
-<div class="col-second odd-row-color method-summary-table method-summary-table-tab1 method-summary-table-tab4"><code><a href="#hasNativeFirstPersonAppearance(net.minecraft.client.player.LocalPlayer)" class="member-name-link">hasNativeFirstPersonAppearance</a><wbr>(net.minecraft.client.player.LocalPlayer&nbsp;player)</code></div>
-<div class="col-last odd-row-color method-summary-table method-summary-table-tab1 method-summary-table-tab4">
+<div class="col-second odd-row-color method-summary-table method-summary-table-tab1 method-summary-table-tab4"><code><a href="#hasInstalledSkins()" class="member-name-link">hasInstalledSkins</a>()</code></div>
+<div class="col-last odd-row-color method-summary-table method-summary-table-tab1 method-summary-table-tab4">&nbsp;</div>
+<div class="col-first even-row-color method-summary-table method-summary-table-tab1 method-summary-table-tab4"><code>static boolean</code></div>
+<div class="col-second even-row-color method-summary-table method-summary-table-tab1 method-summary-table-tab4"><code><a href="#hasNativeFirstPersonAppearance(net.minecraft.client.player.LocalPlayer)" class="member-name-link">hasNativeFirstPersonAppearance</a><wbr>(net.minecraft.client.player.LocalPlayer&nbsp;player)</code></div>
+<div class="col-last even-row-color method-summary-table method-summary-table-tab1 method-summary-table-tab4">
 <div class="block">Uses native hand updates only for the matching, loaded actor appearance.</div>
 </div>
-<div class="col-first even-row-color method-summary-table method-summary-table-tab1 method-summary-table-tab4"><code>static net.minecraft.world.entity.player.PlayerSkin</code></div>
-<div class="col-second even-row-color method-summary-table method-summary-table-tab1 method-summary-table-tab4"><code><a href="#headSkin(java.util.UUID,net.minecraft.world.entity.player.PlayerSkin)" class="member-name-link">headSkin</a><wbr>(<a href="https://docs.oracle.com/en/java/javase/25/docs/api/java.base/java/util/UUID.html" title="class or interface in java.util" class="external-link">UUID</a>&nbsp;playerUuid,
+<div class="col-first odd-row-color method-summary-table method-summary-table-tab1 method-summary-table-tab4"><code>static net.minecraft.world.entity.player.PlayerSkin</code></div>
+<div class="col-second odd-row-color method-summary-table method-summary-table-tab1 method-summary-table-tab4"><code><a href="#headSkin(java.util.UUID,net.minecraft.world.entity.player.PlayerSkin)" class="member-name-link">headSkin</a><wbr>(<a href="https://docs.oracle.com/en/java/javase/25/docs/api/java.base/java/util/UUID.html" title="class or interface in java.util" class="external-link">UUID</a>&nbsp;playerUuid,
  net.minecraft.world.entity.player.PlayerSkin&nbsp;fallback)</code></div>
-<div class="col-last even-row-color method-summary-table method-summary-table-tab1 method-summary-table-tab4">
+<div class="col-last odd-row-color method-summary-table method-summary-table-tab1 method-summary-table-tab4">
 <div class="block">Supplies the square layout sampled by Java player glyphs and skull models.</div>
 </div>
-<div class="col-first odd-row-color method-summary-table method-summary-table-tab1 method-summary-table-tab4"><code>static <a href="../appearance/BedrockClassicOptions.html" title="class in com.viaversion.viafabricplus.bedrock.appearance">BedrockClassicOptions</a></code></div>
-<div class="col-second odd-row-color method-summary-table method-summary-table-tab1 method-summary-table-tab4"><code><a href="#options(net.minecraft.world.entity.player.PlayerSkin)" class="member-name-link">options</a><wbr>(net.minecraft.world.entity.player.PlayerSkin&nbsp;skin)</code></div>
-<div class="col-last odd-row-color method-summary-table method-summary-table-tab1 method-summary-table-tab4">
+<div class="col-first even-row-color method-summary-table method-summary-table-tab1 method-summary-table-tab4"><code>static <a href="../appearance/BedrockClassicOptions.html" title="class in com.viaversion.viafabricplus.bedrock.appearance">BedrockClassicOptions</a></code></div>
+<div class="col-second even-row-color method-summary-table method-summary-table-tab1 method-summary-table-tab4"><code><a href="#options(net.minecraft.world.entity.player.PlayerSkin)" class="member-name-link">options</a><wbr>(net.minecraft.world.entity.player.PlayerSkin&nbsp;skin)</code></div>
+<div class="col-last even-row-color method-summary-table method-summary-table-tab1 method-summary-table-tab4">
 <div class="block">Returns options belonging to this installed skin, including standard player models.</div>
 </div>
-<div class="col-first even-row-color method-summary-table method-summary-table-tab1 method-summary-table-tab4"><code>static <a href="https://docs.oracle.com/en/java/javase/25/docs/api/java.base/java/util/Map.html" title="class or interface in java.util" class="external-link">Map</a><wbr>&lt;<a href="https://docs.oracle.com/en/java/javase/25/docs/api/java.base/java/lang/String.html" title="class or interface in java.lang" class="external-link">String</a>, <a href="../appearance/BedrockBoneAnimation.Transform.html" title="class in com.viaversion.viafabricplus.bedrock.appearance">BedrockBoneAnimation.Transform</a>&gt;</code></div>
-<div class="col-second even-row-color method-summary-table method-summary-table-tab1 method-summary-table-tab4"><code><a href="#pose(net.minecraft.world.entity.Avatar,net.minecraft.client.renderer.entity.state.AvatarRenderState,float)" class="member-name-link">pose</a><wbr>(net.minecraft.world.entity.Avatar&nbsp;entity,
+<div class="col-first odd-row-color method-summary-table method-summary-table-tab1 method-summary-table-tab4"><code>static <a href="https://docs.oracle.com/en/java/javase/25/docs/api/java.base/java/util/Map.html" title="class or interface in java.util" class="external-link">Map</a><wbr>&lt;<a href="https://docs.oracle.com/en/java/javase/25/docs/api/java.base/java/lang/String.html" title="class or interface in java.lang" class="external-link">String</a>, <a href="../appearance/BedrockBoneAnimation.Transform.html" title="class in com.viaversion.viafabricplus.bedrock.appearance">BedrockBoneAnimation.Transform</a>&gt;</code></div>
+<div class="col-second odd-row-color method-summary-table method-summary-table-tab1 method-summary-table-tab4"><code><a href="#pose(net.minecraft.world.entity.Avatar,net.minecraft.client.renderer.entity.state.AvatarRenderState,float)" class="member-name-link">pose</a><wbr>(net.minecraft.world.entity.Avatar&nbsp;entity,
  net.minecraft.client.renderer.entity.state.AvatarRenderState&nbsp;state,
  float&nbsp;partialTick)</code></div>
-<div class="col-last even-row-color method-summary-table method-summary-table-tab1 method-summary-table-tab4">
+<div class="col-last odd-row-color method-summary-table method-summary-table-tab1 method-summary-table-tab4">
 <div class="block">Samples the native actor graph once for the body and all of its attached surfaces.</div>
+</div>
+<div class="col-first even-row-color method-summary-table method-summary-table-tab1 method-summary-table-tab4"><code>static <a href="https://docs.oracle.com/en/java/javase/25/docs/api/java.base/java/util/Map.html" title="class or interface in java.util" class="external-link">Map</a><wbr>&lt;<a href="https://docs.oracle.com/en/java/javase/25/docs/api/java.base/java/lang/String.html" title="class or interface in java.lang" class="external-link">String</a>, <a href="../appearance/BedrockBoneAnimation.Transform.html" title="class in com.viaversion.viafabricplus.bedrock.appearance">BedrockBoneAnimation.Transform</a>&gt;</code></div>
+<div class="col-second even-row-color method-summary-table method-summary-table-tab1 method-summary-table-tab4"><code><a href="#pose(net.minecraft.world.entity.Avatar,net.minecraft.client.renderer.entity.state.AvatarRenderState,float,java.util.Map)" class="member-name-link">pose</a><wbr>(net.minecraft.world.entity.Avatar&nbsp;entity,
+ net.minecraft.client.renderer.entity.state.AvatarRenderState&nbsp;state,
+ float&nbsp;partialTick,
+ <a href="https://docs.oracle.com/en/java/javase/25/docs/api/java.base/java/util/Map.html" title="class or interface in java.util" class="external-link">Map</a>&lt;<a href="https://docs.oracle.com/en/java/javase/25/docs/api/java.base/java/lang/String.html" title="class or interface in java.lang" class="external-link">String</a>,<wbr><a href="https://docs.oracle.com/en/java/javase/25/docs/api/java.base/java/lang/Object.html" title="class or interface in java.lang" class="external-link">Object</a>&gt;&nbsp;actorQueries)</code></div>
+<div class="col-last even-row-color method-summary-table method-summary-table-tab1 method-summary-table-tab4">&nbsp;</div>
+<div class="col-first odd-row-color method-summary-table method-summary-table-tab1 method-summary-table-tab4"><code>static <a href="https://docs.oracle.com/en/java/javase/25/docs/api/java.base/java/lang/Runnable.html" title="class or interface in java.lang" class="external-link">Runnable</a></code></div>
+<div class="col-second odd-row-color method-summary-table method-summary-table-tab1 method-summary-table-tab4"><code><a href="#prepareFirstPerson(net.minecraft.client.renderer.entity.state.AvatarRenderState,net.minecraft.client.renderer.state.level.FirstPersonHandsAndItemsRenderState,float)" class="member-name-link">prepareFirstPerson</a><wbr>(net.minecraft.client.renderer.entity.state.AvatarRenderState&nbsp;state,
+ net.minecraft.client.renderer.state.level.FirstPersonHandsAndItemsRenderState&nbsp;items,
+ float&nbsp;partialTick)</code></div>
+<div class="col-last odd-row-color method-summary-table method-summary-table-tab1 method-summary-table-tab4">
+<div class="block">Prepares this frame's first-person sample during the world pass, so it samples on a worker with the avatars.</div>
+</div>
+<div class="col-first even-row-color method-summary-table method-summary-table-tab1 method-summary-table-tab4"><code>static <a href="BedrockPlayerSkins.PendingPose.html" title="class in com.viaversion.viafabricplus.bedrock.render">BedrockPlayerSkins.PendingPose</a></code></div>
+<div class="col-second even-row-color method-summary-table method-summary-table-tab1 method-summary-table-tab4"><code><a href="#preparePose(net.minecraft.world.entity.Avatar,net.minecraft.client.renderer.entity.state.AvatarRenderState,float,java.util.Map)" class="member-name-link">preparePose</a><wbr>(net.minecraft.world.entity.Avatar&nbsp;entity,
+ net.minecraft.client.renderer.entity.state.AvatarRenderState&nbsp;state,
+ float&nbsp;partialTick,
+ <a href="https://docs.oracle.com/en/java/javase/25/docs/api/java.base/java/util/Map.html" title="class or interface in java.util" class="external-link">Map</a>&lt;<a href="https://docs.oracle.com/en/java/javase/25/docs/api/java.base/java/lang/String.html" title="class or interface in java.lang" class="external-link">String</a>,<wbr><a href="https://docs.oracle.com/en/java/javase/25/docs/api/java.base/java/lang/Object.html" title="class or interface in java.lang" class="external-link">Object</a>&gt;&nbsp;actorQueries)</code></div>
+<div class="col-last even-row-color method-summary-table method-summary-table-tab1 method-summary-table-tab4">
+<div class="block">Prepares an avatar frame on the render thread.</div>
 </div>
 <div class="col-first odd-row-color method-summary-table method-summary-table-tab1 method-summary-table-tab4"><code>static <a href="BedrockPlayerSkins.Preview.html" title="class in com.viaversion.viafabricplus.bedrock.render">BedrockPlayerSkins.Preview</a></code></div>
 <div class="col-second odd-row-color method-summary-table method-summary-table-tab1 method-summary-table-tab4"><code><a href="#preview(net.raphimc.viabedrock.protocol.model.SkinData)" class="member-name-link">preview</a><wbr>(net.raphimc.viabedrock.protocol.model.SkinData&nbsp;skin)</code></div>
@@ -223,36 +261,41 @@ loadScripts(document, 'script');</script>
 <div class="col-last odd-row-color method-summary-table method-summary-table-tab1 method-summary-table-tab4">
 <div class="block">Supplies the additional animated surfaces in the same pose as a menu's primary skin.</div>
 </div>
-<div class="col-first even-row-color method-summary-table method-summary-table-tab1 method-summary-table-tab4"><code>static net.minecraft.client.renderer.entity.player.AvatarRenderer<wbr>&lt;?&gt;</code></div>
-<div class="col-second even-row-color method-summary-table method-summary-table-tab1 method-summary-table-tab4"><code><a href="#renderer(java.util.UUID)" class="member-name-link">renderer</a><wbr>(<a href="https://docs.oracle.com/en/java/javase/25/docs/api/java.base/java/util/UUID.html" title="class or interface in java.util" class="external-link">UUID</a>&nbsp;playerUuid)</code></div>
-<div class="col-last even-row-color method-summary-table method-summary-table-tab1 method-summary-table-tab4">&nbsp;</div>
-<div class="col-first odd-row-color method-summary-table method-summary-table-tab1 method-summary-table-tab4"><code>static net.minecraft.client.renderer.entity.player.AvatarRenderer<wbr>&lt;?&gt;</code></div>
-<div class="col-second odd-row-color method-summary-table method-summary-table-tab1 method-summary-table-tab4"><code><a href="#renderer(net.minecraft.world.entity.player.PlayerSkin,float)" class="member-name-link">renderer</a><wbr>(net.minecraft.world.entity.player.PlayerSkin&nbsp;skin,
- float&nbsp;ageInTicks)</code></div>
-<div class="col-last odd-row-color method-summary-table method-summary-table-tab1 method-summary-table-tab4">&nbsp;</div>
 <div class="col-first even-row-color method-summary-table method-summary-table-tab1 method-summary-table-tab4"><code>static void</code></div>
-<div class="col-second even-row-color method-summary-table method-summary-table-tab1 method-summary-table-tab4"><code><a href="#rendererContext(net.minecraft.client.renderer.entity.EntityRendererProvider.Context)" class="member-name-link">rendererContext</a><wbr>(net.minecraft.client.renderer.entity.EntityRendererProvider.Context&nbsp;context)</code></div>
-<div class="col-last even-row-color method-summary-table method-summary-table-tab1 method-summary-table-tab4">&nbsp;</div>
-<div class="col-first odd-row-color method-summary-table method-summary-table-tab1 method-summary-table-tab4"><code>static boolean</code></div>
-<div class="col-second odd-row-color method-summary-table method-summary-table-tab1 method-summary-table-tab4"><code><a href="#serverBodyVisible(net.minecraft.client.renderer.entity.state.AvatarRenderState)" class="member-name-link">serverBodyVisible</a><wbr>(net.minecraft.client.renderer.entity.state.AvatarRenderState&nbsp;state)</code></div>
+<div class="col-second even-row-color method-summary-table method-summary-table-tab1 method-summary-table-tab4"><code><a href="#register()" class="member-name-link">register</a>()</code></div>
+<div class="col-last even-row-color method-summary-table method-summary-table-tab1 method-summary-table-tab4">
+<div class="block">Releases appearances whose player left.</div>
+</div>
+<div class="col-first odd-row-color method-summary-table method-summary-table-tab1 method-summary-table-tab4"><code>static net.minecraft.client.renderer.entity.player.AvatarRenderer<wbr>&lt;?&gt;</code></div>
+<div class="col-second odd-row-color method-summary-table method-summary-table-tab1 method-summary-table-tab4"><code><a href="#renderer(java.util.UUID)" class="member-name-link">renderer</a><wbr>(<a href="https://docs.oracle.com/en/java/javase/25/docs/api/java.base/java/util/UUID.html" title="class or interface in java.util" class="external-link">UUID</a>&nbsp;playerUuid)</code></div>
 <div class="col-last odd-row-color method-summary-table method-summary-table-tab1 method-summary-table-tab4">&nbsp;</div>
-<div class="col-first even-row-color method-summary-table method-summary-table-tab1 method-summary-table-tab4"><code>static net.minecraft.world.entity.player.PlayerSkin</code></div>
-<div class="col-second even-row-color method-summary-table method-summary-table-tab1 method-summary-table-tab4"><code><a href="#skin(java.util.UUID,net.minecraft.world.entity.player.PlayerSkin)" class="member-name-link">skin</a><wbr>(<a href="https://docs.oracle.com/en/java/javase/25/docs/api/java.base/java/util/UUID.html" title="class or interface in java.util" class="external-link">UUID</a>&nbsp;playerUuid,
- net.minecraft.world.entity.player.PlayerSkin&nbsp;fallback)</code></div>
+<div class="col-first even-row-color method-summary-table method-summary-table-tab1 method-summary-table-tab4"><code>static net.minecraft.client.renderer.entity.player.AvatarRenderer<wbr>&lt;?&gt;</code></div>
+<div class="col-second even-row-color method-summary-table method-summary-table-tab1 method-summary-table-tab4"><code><a href="#renderer(net.minecraft.world.entity.player.PlayerSkin,float)" class="member-name-link">renderer</a><wbr>(net.minecraft.world.entity.player.PlayerSkin&nbsp;skin,
+ float&nbsp;ageInTicks)</code></div>
 <div class="col-last even-row-color method-summary-table method-summary-table-tab1 method-summary-table-tab4">&nbsp;</div>
 <div class="col-first odd-row-color method-summary-table method-summary-table-tab1 method-summary-table-tab4"><code>static void</code></div>
-<div class="col-second odd-row-color method-summary-table method-summary-table-tab1 method-summary-table-tab4"><code><a href="#submitFirstPerson(float,net.minecraft.client.renderer.entity.state.AvatarRenderState,net.minecraft.client.renderer.state.level.FirstPersonHandsAndItemsRenderState,java.lang.Runnable)" class="member-name-link">submitFirstPerson</a><wbr>(float&nbsp;partialTick,
+<div class="col-second odd-row-color method-summary-table method-summary-table-tab1 method-summary-table-tab4"><code><a href="#rendererContext(net.minecraft.client.renderer.entity.EntityRendererProvider.Context)" class="member-name-link">rendererContext</a><wbr>(net.minecraft.client.renderer.entity.EntityRendererProvider.Context&nbsp;context)</code></div>
+<div class="col-last odd-row-color method-summary-table method-summary-table-tab1 method-summary-table-tab4">&nbsp;</div>
+<div class="col-first even-row-color method-summary-table method-summary-table-tab1 method-summary-table-tab4"><code>static boolean</code></div>
+<div class="col-second even-row-color method-summary-table method-summary-table-tab1 method-summary-table-tab4"><code><a href="#serverBodyVisible(net.minecraft.client.renderer.entity.state.AvatarRenderState)" class="member-name-link">serverBodyVisible</a><wbr>(net.minecraft.client.renderer.entity.state.AvatarRenderState&nbsp;state)</code></div>
+<div class="col-last even-row-color method-summary-table method-summary-table-tab1 method-summary-table-tab4">&nbsp;</div>
+<div class="col-first odd-row-color method-summary-table method-summary-table-tab1 method-summary-table-tab4"><code>static net.minecraft.world.entity.player.PlayerSkin</code></div>
+<div class="col-second odd-row-color method-summary-table method-summary-table-tab1 method-summary-table-tab4"><code><a href="#skin(java.util.UUID,net.minecraft.world.entity.player.PlayerSkin)" class="member-name-link">skin</a><wbr>(<a href="https://docs.oracle.com/en/java/javase/25/docs/api/java.base/java/util/UUID.html" title="class or interface in java.util" class="external-link">UUID</a>&nbsp;playerUuid,
+ net.minecraft.world.entity.player.PlayerSkin&nbsp;fallback)</code></div>
+<div class="col-last odd-row-color method-summary-table method-summary-table-tab1 method-summary-table-tab4">&nbsp;</div>
+<div class="col-first even-row-color method-summary-table method-summary-table-tab1 method-summary-table-tab4"><code>static void</code></div>
+<div class="col-second even-row-color method-summary-table method-summary-table-tab1 method-summary-table-tab4"><code><a href="#submitFirstPerson(float,net.minecraft.client.renderer.entity.state.AvatarRenderState,net.minecraft.client.renderer.state.level.FirstPersonHandsAndItemsRenderState,java.lang.Runnable)" class="member-name-link">submitFirstPerson</a><wbr>(float&nbsp;partialTick,
  net.minecraft.client.renderer.entity.state.AvatarRenderState&nbsp;state,
  net.minecraft.client.renderer.state.level.FirstPersonHandsAndItemsRenderState&nbsp;items,
  <a href="https://docs.oracle.com/en/java/javase/25/docs/api/java.base/java/lang/Runnable.html" title="class or interface in java.lang" class="external-link">Runnable</a>&nbsp;submission)</code></div>
-<div class="col-last odd-row-color method-summary-table method-summary-table-tab1 method-summary-table-tab4">
+<div class="col-last even-row-color method-summary-table method-summary-table-tab1 method-summary-table-tab4">
 <div class="block">Keeps native first-person state local to hand submission, including nested submissions and failures.</div>
 </div>
-<div class="col-first even-row-color method-summary-table method-summary-table-tab1 method-summary-table-tab4"><code>static void</code></div>
-<div class="col-second even-row-color method-summary-table method-summary-table-tab1 method-summary-table-tab4"><code><a href="#submitFirstPersonActor(com.mojang.blaze3d.vertex.PoseStack,net.minecraft.client.renderer.SubmitNodeCollector,int)" class="member-name-link">submitFirstPersonActor</a><wbr>(com.mojang.blaze3d.vertex.PoseStack&nbsp;poses,
+<div class="col-first odd-row-color method-summary-table method-summary-table-tab1 method-summary-table-tab4"><code>static void</code></div>
+<div class="col-second odd-row-color method-summary-table method-summary-table-tab1 method-summary-table-tab4"><code><a href="#submitFirstPersonActor(com.mojang.blaze3d.vertex.PoseStack,net.minecraft.client.renderer.SubmitNodeCollector,int)" class="member-name-link">submitFirstPersonActor</a><wbr>(com.mojang.blaze3d.vertex.PoseStack&nbsp;poses,
  net.minecraft.client.renderer.SubmitNodeCollector&nbsp;collector,
  int&nbsp;packedLight)</code></div>
-<div class="col-last even-row-color method-summary-table method-summary-table-tab1 method-summary-table-tab4">
+<div class="col-last odd-row-color method-summary-table method-summary-table-tab1 method-summary-table-tab4">
 <div class="block">Submits the actor once before Java's per-hand item transforms.</div>
 </div>
 </div>
@@ -379,6 +422,31 @@ loadScripts(document, 'script');</script>
 </section>
 </li>
 <li>
+<section class="detail" id="pose(net.minecraft.world.entity.Avatar,net.minecraft.client.renderer.entity.state.AvatarRenderState,float,java.util.Map)">
+<h3>pose</h3>
+<div class="horizontal-scroll">
+<div class="member-signature"><span class="modifiers">public static</span>&nbsp;<span class="return-type"><a href="https://docs.oracle.com/en/java/javase/25/docs/api/java.base/java/util/Map.html" title="class or interface in java.util" class="external-link">Map</a>&lt;<a href="https://docs.oracle.com/en/java/javase/25/docs/api/java.base/java/lang/String.html" title="class or interface in java.lang" class="external-link">String</a>, <a href="../appearance/BedrockBoneAnimation.Transform.html" title="class in com.viaversion.viafabricplus.bedrock.appearance">BedrockBoneAnimation.Transform</a>&gt;</span>&nbsp;<span class="element-name">pose</span><wbr><span class="parameters">(net.minecraft.world.entity.Avatar&nbsp;entity,
+ net.minecraft.client.renderer.entity.state.AvatarRenderState&nbsp;state,
+ float&nbsp;partialTick,
+ <a href="https://docs.oracle.com/en/java/javase/25/docs/api/java.base/java/util/Map.html" title="class or interface in java.util" class="external-link">Map</a>&lt;<a href="https://docs.oracle.com/en/java/javase/25/docs/api/java.base/java/lang/String.html" title="class or interface in java.lang" class="external-link">String</a>,<wbr><a href="https://docs.oracle.com/en/java/javase/25/docs/api/java.base/java/lang/Object.html" title="class or interface in java.lang" class="external-link">Object</a>&gt;&nbsp;actorQueries)</span></div>
+</div>
+</section>
+</li>
+<li>
+<section class="detail" id="preparePose(net.minecraft.world.entity.Avatar,net.minecraft.client.renderer.entity.state.AvatarRenderState,float,java.util.Map)">
+<h3>preparePose</h3>
+<div class="horizontal-scroll">
+<div class="member-signature"><span class="modifiers">public static</span>&nbsp;<span class="return-type"><a href="BedrockPlayerSkins.PendingPose.html" title="class in com.viaversion.viafabricplus.bedrock.render">BedrockPlayerSkins.PendingPose</a></span>&nbsp;<span class="element-name">preparePose</span><wbr><span class="parameters">(net.minecraft.world.entity.Avatar&nbsp;entity,
+ net.minecraft.client.renderer.entity.state.AvatarRenderState&nbsp;state,
+ float&nbsp;partialTick,
+ <a href="https://docs.oracle.com/en/java/javase/25/docs/api/java.base/java/util/Map.html" title="class or interface in java.util" class="external-link">Map</a>&lt;<a href="https://docs.oracle.com/en/java/javase/25/docs/api/java.base/java/lang/String.html" title="class or interface in java.lang" class="external-link">String</a>,<wbr><a href="https://docs.oracle.com/en/java/javase/25/docs/api/java.base/java/lang/Object.html" title="class or interface in java.lang" class="external-link">Object</a>&gt;&nbsp;actorQueries)</span></div>
+<div class="block">Prepares an avatar frame on the render thread. <a href="BedrockPlayerSkins.PendingPose.html#sample()"><code>BedrockPlayerSkins.PendingPose.sample()</code></a> only advances this avatar's own
+playback, so the samples of different avatars can run concurrently; <a href="BedrockPlayerSkins.PendingPose.html#finish()"><code>BedrockPlayerSkins.PendingPose.finish()</code></a> then applies
+effects and shared state on the render thread in extraction order.</div>
+</div>
+</section>
+</li>
+<li>
 <section class="detail" id="submitFirstPerson(float,net.minecraft.client.renderer.entity.state.AvatarRenderState,net.minecraft.client.renderer.state.level.FirstPersonHandsAndItemsRenderState,java.lang.Runnable)">
 <h3>submitFirstPerson</h3>
 <div class="horizontal-scroll">
@@ -387,6 +455,19 @@ loadScripts(document, 'script');</script>
  net.minecraft.client.renderer.state.level.FirstPersonHandsAndItemsRenderState&nbsp;items,
  <a href="https://docs.oracle.com/en/java/javase/25/docs/api/java.base/java/lang/Runnable.html" title="class or interface in java.lang" class="external-link">Runnable</a>&nbsp;submission)</span></div>
 <div class="block">Keeps native first-person state local to hand submission, including nested submissions and failures.</div>
+</div>
+</section>
+</li>
+<li>
+<section class="detail" id="prepareFirstPerson(net.minecraft.client.renderer.entity.state.AvatarRenderState,net.minecraft.client.renderer.state.level.FirstPersonHandsAndItemsRenderState,float)">
+<h3>prepareFirstPerson</h3>
+<div class="horizontal-scroll">
+<div class="member-signature"><span class="modifiers">public static</span>&nbsp;<span class="return-type"><a href="https://docs.oracle.com/en/java/javase/25/docs/api/java.base/java/lang/Runnable.html" title="class or interface in java.lang" class="external-link">Runnable</a></span>&nbsp;<span class="element-name">prepareFirstPerson</span><wbr><span class="parameters">(net.minecraft.client.renderer.entity.state.AvatarRenderState&nbsp;state,
+ net.minecraft.client.renderer.state.level.FirstPersonHandsAndItemsRenderState&nbsp;items,
+ float&nbsp;partialTick)</span></div>
+<div class="block">Prepares this frame's first-person sample during the world pass, so it samples on a worker with the avatars.
+Returns null when the hands draw with Java or the body samples in the same pass, since the first-person playback
+shares its graph with the body.</div>
 </div>
 </section>
 </li>
@@ -468,6 +549,17 @@ loadScripts(document, 'script');</script>
 </section>
 </li>
 <li>
+<section class="detail" id="actorQueries(net.minecraft.world.entity.Avatar,net.minecraft.client.renderer.entity.state.AvatarRenderState,float)">
+<h3>actorQueries</h3>
+<div class="horizontal-scroll">
+<div class="member-signature"><span class="modifiers">public static</span>&nbsp;<span class="return-type"><a href="https://docs.oracle.com/en/java/javase/25/docs/api/java.base/java/util/Map.html" title="class or interface in java.util" class="external-link">Map</a>&lt;<a href="https://docs.oracle.com/en/java/javase/25/docs/api/java.base/java/lang/String.html" title="class or interface in java.lang" class="external-link">String</a>,<wbr><a href="https://docs.oracle.com/en/java/javase/25/docs/api/java.base/java/lang/Object.html" title="class or interface in java.lang" class="external-link">Object</a>&gt;</span>&nbsp;<span class="element-name">actorQueries</span><wbr><span class="parameters">(net.minecraft.world.entity.Avatar&nbsp;entity,
+ net.minecraft.client.renderer.entity.state.AvatarRenderState&nbsp;state,
+ float&nbsp;partialTick)</span></div>
+<div class="block">The actor queries for one avatar frame. Extract them once and pass them to the pose and its attachables.</div>
+</div>
+</section>
+</li>
+<li>
 <section class="detail" id="renderer(net.minecraft.world.entity.player.PlayerSkin,float)">
 <h3>renderer</h3>
 <div class="horizontal-scroll">
@@ -498,6 +590,18 @@ loadScripts(document, 'script');</script>
 <h3>rendererContext</h3>
 <div class="horizontal-scroll">
 <div class="member-signature"><span class="modifiers">public static</span>&nbsp;<span class="return-type">void</span>&nbsp;<span class="element-name">rendererContext</span><wbr><span class="parameters">(net.minecraft.client.renderer.entity.EntityRendererProvider.Context&nbsp;context)</span></div>
+</div>
+</section>
+</li>
+<li>
+<section class="detail" id="register()">
+<h3>register</h3>
+<div class="horizontal-scroll">
+<div class="member-signature"><span class="modifiers">public static</span>&nbsp;<span class="return-type">void</span>&nbsp;<span class="element-name">register</span>()</div>
+<div class="block">Releases appearances whose player left. Servers send a player's skin through the player list, and lobby NPCs
+stay in the level after their list entry is removed, so an appearance lives while either holds its UUID. A skin
+can arrive before its list entry or entity, so only an absence that lasts <code>ABSENT_TICKS</code> releases it.
+Without this, every player who passed through a busy lobby kept its textures, models and actor graph.</div>
 </div>
 </section>
 </li>

@@ -71,6 +71,13 @@ loadScripts(document, 'script');</script>
 <li><a href="#DROPPER" tabindex="0">DROPPER</a></li>
 <li><a href="#BREWING_STAND" tabindex="0">BREWING_STAND</a></li>
 <li><a href="#GRINDSTONE" tabindex="0">GRINDSTONE</a></li>
+<li><a href="#CARTOGRAPHY" tabindex="0">CARTOGRAPHY</a></li>
+<li><a href="#SMITHING_TABLE" tabindex="0">SMITHING_TABLE</a></li>
+<li><a href="#CRAFTER" tabindex="0">CRAFTER</a></li>
+<li><a href="#STONECUTTER" tabindex="0">STONECUTTER</a></li>
+<li><a href="#LOOM" tabindex="0">LOOM</a></li>
+<li><a href="#ENCHANTING" tabindex="0">ENCHANTING</a></li>
+<li><a href="#ANVIL" tabindex="0">ANVIL</a></li>
 <li><a href="#LOGICAL_CHEST" tabindex="0">LOGICAL_CHEST</a></li>
 </ol>
 </li>
@@ -78,6 +85,8 @@ loadScripts(document, 'script');</script>
 <ol class="toc-list">
 <li><a href="#MIN_LOGICAL_SLOTS" tabindex="0">MIN_LOGICAL_SLOTS</a></li>
 <li><a href="#MAX_LOGICAL_SLOTS" tabindex="0">MAX_LOGICAL_SLOTS</a></li>
+<li><a href="#ENCHANT_OPTIONS" tabindex="0">ENCHANT_OPTIONS</a></li>
+<li><a href="#MAX_OPTIONS" tabindex="0">MAX_OPTIONS</a></li>
 </ol>
 </li>
 <li><a href="#method-detail" tabindex="0">Method Details</a>
@@ -87,10 +96,14 @@ loadScripts(document, 'script');</script>
 <li><a href="#wireId()" tabindex="0">wireId()</a></li>
 <li><a href="#containerSlots()" tabindex="0">containerSlots()</a></li>
 <li><a href="#logical()" tabindex="0">logical()</a></li>
+<li><a href="#extraSlots()" tabindex="0">extraSlots()</a></li>
+<li><a href="#selectsOption()" tabindex="0">selectsOption()</a></li>
+<li><a href="#extraSlots(java.util.List)" tabindex="0">extraSlots(List)</a></li>
 <li><a href="#javaContainerSlots(int)" tabindex="0">javaContainerSlots(int)</a></li>
 <li><a href="#validateContainerSlots(int)" tabindex="0">validateContainerSlots(int)</a></li>
 <li><a href="#legacy()" tabindex="0">legacy()</a></li>
 <li><a href="#workstation()" tabindex="0">workstation()</a></li>
+<li><a href="#helpTopic()" tabindex="0">helpTopic()</a></li>
 <li><a href="#minimumFormat()" tabindex="0">minimumFormat()</a></li>
 <li><a href="#initialData()" tabindex="0">initialData()</a></li>
 <li><a href="#validateData(java.util.List)" tabindex="0">validateData(List)</a></li>
@@ -143,18 +156,32 @@ loadScripts(document, 'script');</script>
 <div class="summary-table two-column-summary">
 <div class="table-header col-first">Enum Constant</div>
 <div class="table-header col-last">Description</div>
-<div class="col-first even-row-color"><code><a href="#BARREL" class="member-name-link">BARREL</a></code></div>
+<div class="col-first even-row-color"><code><a href="#ANVIL" class="member-name-link">ANVIL</a></code></div>
+<div class="col-last even-row-color">
+<div class="block">The anvil's input, material and result.</div>
+</div>
+<div class="col-first odd-row-color"><code><a href="#BARREL" class="member-name-link">BARREL</a></code></div>
+<div class="col-last odd-row-color">&nbsp;</div>
+<div class="col-first even-row-color"><code><a href="#BREWING_STAND" class="member-name-link">BREWING_STAND</a></code></div>
 <div class="col-last even-row-color">&nbsp;</div>
-<div class="col-first odd-row-color"><code><a href="#BREWING_STAND" class="member-name-link">BREWING_STAND</a></code></div>
+<div class="col-first odd-row-color"><code><a href="#CARTOGRAPHY" class="member-name-link">CARTOGRAPHY</a></code></div>
 <div class="col-last odd-row-color">&nbsp;</div>
 <div class="col-first even-row-color"><code><a href="#CHEST_3_ROWS" class="member-name-link">CHEST_3_ROWS</a></code></div>
 <div class="col-last even-row-color">&nbsp;</div>
 <div class="col-first odd-row-color"><code><a href="#CHEST_6_ROWS" class="member-name-link">CHEST_6_ROWS</a></code></div>
 <div class="col-last odd-row-color">&nbsp;</div>
-<div class="col-first even-row-color"><code><a href="#DISPENSER" class="member-name-link">DISPENSER</a></code></div>
-<div class="col-last even-row-color">&nbsp;</div>
-<div class="col-first odd-row-color"><code><a href="#DROPPER" class="member-name-link">DROPPER</a></code></div>
+<div class="col-first even-row-color"><code><a href="#CRAFTER" class="member-name-link">CRAFTER</a></code></div>
+<div class="col-last even-row-color">
+<div class="block">The crafter's 3x3 grid; Java's menu adds its result as slot 45.</div>
+</div>
+<div class="col-first odd-row-color"><code><a href="#DISPENSER" class="member-name-link">DISPENSER</a></code></div>
 <div class="col-last odd-row-color">&nbsp;</div>
+<div class="col-first even-row-color"><code><a href="#DROPPER" class="member-name-link">DROPPER</a></code></div>
+<div class="col-last even-row-color">&nbsp;</div>
+<div class="col-first odd-row-color"><code><a href="#ENCHANTING" class="member-name-link">ENCHANTING</a></code></div>
+<div class="col-last odd-row-color">
+<div class="block">The enchanting table's item and lapis.</div>
+</div>
 <div class="col-first even-row-color"><code><a href="#ENDER_CHEST" class="member-name-link">ENDER_CHEST</a></code></div>
 <div class="col-last even-row-color">&nbsp;</div>
 <div class="col-first odd-row-color"><code><a href="#GRINDSTONE" class="member-name-link">GRINDSTONE</a></code></div>
@@ -165,8 +192,20 @@ loadScripts(document, 'script');</script>
 <div class="col-last odd-row-color">
 <div class="block">An actor-backed generic container with a variable metadata size.</div>
 </div>
-<div class="col-first even-row-color"><code><a href="#SHULKER_BOX" class="member-name-link">SHULKER_BOX</a></code></div>
-<div class="col-last even-row-color">&nbsp;</div>
+<div class="col-first even-row-color"><code><a href="#LOOM" class="member-name-link">LOOM</a></code></div>
+<div class="col-last even-row-color">
+<div class="block">The loom's banner, dye, pattern item and result.</div>
+</div>
+<div class="col-first odd-row-color"><code><a href="#SHULKER_BOX" class="member-name-link">SHULKER_BOX</a></code></div>
+<div class="col-last odd-row-color">&nbsp;</div>
+<div class="col-first even-row-color"><code><a href="#SMITHING_TABLE" class="member-name-link">SMITHING_TABLE</a></code></div>
+<div class="col-last even-row-color">
+<div class="block">The template smithing screen; its data holds the template type: 0 none, 1 netherite upgrade, 2 armor trim.</div>
+</div>
+<div class="col-first odd-row-color"><code><a href="#STONECUTTER" class="member-name-link">STONECUTTER</a></code></div>
+<div class="col-last odd-row-color">
+<div class="block">The stonecutter's input and result.</div>
+</div>
 </div>
 </section>
 </li>
@@ -180,9 +219,19 @@ loadScripts(document, 'script');</script>
 <div class="table-header col-second">Field</div>
 <div class="table-header col-last">Description</div>
 <div class="col-first even-row-color"><code>static final int</code></div>
-<div class="col-second even-row-color"><code><a href="#MAX_LOGICAL_SLOTS" class="member-name-link">MAX_LOGICAL_SLOTS</a></code></div>
+<div class="col-second even-row-color"><code><a href="#ENCHANT_OPTIONS" class="member-name-link">ENCHANT_OPTIONS</a></code></div>
 <div class="col-last even-row-color">
+<div class="block">The enchanting table always offers three option rows.</div>
+</div>
+<div class="col-first odd-row-color"><code>static final int</code></div>
+<div class="col-second odd-row-color"><code><a href="#MAX_LOGICAL_SLOTS" class="member-name-link">MAX_LOGICAL_SLOTS</a></code></div>
+<div class="col-last odd-row-color">
 <div class="block">Bounds client-side storage and native action slot indices.</div>
+</div>
+<div class="col-first even-row-color"><code>static final int</code></div>
+<div class="col-second even-row-color"><code><a href="#MAX_OPTIONS" class="member-name-link">MAX_OPTIONS</a></code></div>
+<div class="col-last even-row-color">
+<div class="block">Bounds the selectable options, which travel with every frame.</div>
 </div>
 <div class="col-first odd-row-color"><code>static final int</code></div>
 <div class="col-second odd-row-color"><code><a href="#MIN_LOGICAL_SLOTS" class="member-name-link">MIN_LOGICAL_SLOTS</a></code></div>
@@ -208,26 +257,46 @@ loadScripts(document, 'script');</script>
 <div class="col-last even-row-color method-summary-table method-summary-table-tab2 method-summary-table-tab4">
 <div class="block">The fixed container slot count, or -1 for <a href="#LOGICAL_CHEST"><code>LOGICAL_CHEST</code></a>, whose size travels separately.</div>
 </div>
+<div class="col-first odd-row-color method-summary-table method-summary-table-tab2 method-summary-table-tab4"><code>int</code></div>
+<div class="col-second odd-row-color method-summary-table method-summary-table-tab2 method-summary-table-tab4"><code><a href="#extraSlots()" class="member-name-link">extraSlots</a>()</code></div>
+<div class="col-last odd-row-color method-summary-table method-summary-table-tab2 method-summary-table-tab4">
+<div class="block">Java menu slots after the player inventory, such as the crafter's result.</div>
+</div>
+<div class="col-first even-row-color method-summary-table method-summary-table-tab2 method-summary-table-tab4"><code>int</code></div>
+<div class="col-second even-row-color method-summary-table method-summary-table-tab2 method-summary-table-tab4"><code><a href="#extraSlots(java.util.List)" class="member-name-link">extraSlots</a><wbr>(<a href="https://docs.oracle.com/en/java/javase/25/docs/api/java.base/java/util/List.html" title="class or interface in java.util" class="external-link">List</a>&lt;<a href="https://docs.oracle.com/en/java/javase/25/docs/api/java.base/java/lang/Integer.html" title="class or interface in java.lang" class="external-link">Integer</a>&gt;&nbsp;data)</code></div>
+<div class="col-last even-row-color method-summary-table method-summary-table-tab2 method-summary-table-tab4">
+<div class="block">Entries after the player inventory: the extra Java slots and the selectable options.</div>
+</div>
 <div class="col-first odd-row-color method-summary-table method-summary-table-tab1 method-summary-table-tab4"><code>static <a href="ContainerUi.Kind.html" title="enum class in net.raphimc.viabedrock.api.resourcepack.ui">ContainerUi.Kind</a></code></div>
 <div class="col-second odd-row-color method-summary-table method-summary-table-tab1 method-summary-table-tab4"><code><a href="#fromWireId(int)" class="member-name-link">fromWireId</a><wbr>(int&nbsp;wireId)</code></div>
 <div class="col-last odd-row-color method-summary-table method-summary-table-tab1 method-summary-table-tab4">&nbsp;</div>
-<div class="col-first even-row-color method-summary-table method-summary-table-tab2 method-summary-table-tab4"><code><a href="https://docs.oracle.com/en/java/javase/25/docs/api/java.base/java/util/List.html" title="class or interface in java.util" class="external-link">List</a><wbr>&lt;<a href="https://docs.oracle.com/en/java/javase/25/docs/api/java.base/java/lang/Integer.html" title="class or interface in java.lang" class="external-link">Integer</a>&gt;</code></div>
-<div class="col-second even-row-color method-summary-table method-summary-table-tab2 method-summary-table-tab4"><code><a href="#initialData()" class="member-name-link">initialData</a>()</code></div>
-<div class="col-last even-row-color method-summary-table method-summary-table-tab2 method-summary-table-tab4">&nbsp;</div>
-<div class="col-first odd-row-color method-summary-table method-summary-table-tab2 method-summary-table-tab4"><code>int</code></div>
-<div class="col-second odd-row-color method-summary-table method-summary-table-tab2 method-summary-table-tab4"><code><a href="#javaContainerSlots(int)" class="member-name-link">javaContainerSlots</a><wbr>(int&nbsp;slots)</code></div>
-<div class="col-last odd-row-color method-summary-table method-summary-table-tab2 method-summary-table-tab4">
-<div class="block">Java chest rows cover the visible prefix; partial final rows contain inert padding.</div>
+<div class="col-first even-row-color method-summary-table method-summary-table-tab2 method-summary-table-tab4"><code>int</code></div>
+<div class="col-second even-row-color method-summary-table method-summary-table-tab2 method-summary-table-tab4"><code><a href="#helpTopic()" class="member-name-link">helpTopic</a>()</code></div>
+<div class="col-last even-row-color method-summary-table method-summary-table-tab2 method-summary-table-tab4">
+<div class="block">The encyclopedia topic the screen's help button opens, or -1 without one.</div>
 </div>
-<div class="col-first even-row-color method-summary-table method-summary-table-tab2 method-summary-table-tab4"><code>boolean</code></div>
-<div class="col-second even-row-color method-summary-table method-summary-table-tab2 method-summary-table-tab4"><code><a href="#legacy()" class="member-name-link">legacy</a>()</code></div>
-<div class="col-last even-row-color method-summary-table method-summary-table-tab2 method-summary-table-tab4">&nbsp;</div>
-<div class="col-first odd-row-color method-summary-table method-summary-table-tab2 method-summary-table-tab4"><code>boolean</code></div>
-<div class="col-second odd-row-color method-summary-table method-summary-table-tab2 method-summary-table-tab4"><code><a href="#logical()" class="member-name-link">logical</a>()</code></div>
+<div class="col-first odd-row-color method-summary-table method-summary-table-tab2 method-summary-table-tab4"><code><a href="https://docs.oracle.com/en/java/javase/25/docs/api/java.base/java/util/List.html" title="class or interface in java.util" class="external-link">List</a><wbr>&lt;<a href="https://docs.oracle.com/en/java/javase/25/docs/api/java.base/java/lang/Integer.html" title="class or interface in java.lang" class="external-link">Integer</a>&gt;</code></div>
+<div class="col-second odd-row-color method-summary-table method-summary-table-tab2 method-summary-table-tab4"><code><a href="#initialData()" class="member-name-link">initialData</a>()</code></div>
 <div class="col-last odd-row-color method-summary-table method-summary-table-tab2 method-summary-table-tab4">&nbsp;</div>
 <div class="col-first even-row-color method-summary-table method-summary-table-tab2 method-summary-table-tab4"><code>int</code></div>
-<div class="col-second even-row-color method-summary-table method-summary-table-tab2 method-summary-table-tab4"><code><a href="#minimumFormat()" class="member-name-link">minimumFormat</a>()</code></div>
+<div class="col-second even-row-color method-summary-table method-summary-table-tab2 method-summary-table-tab4"><code><a href="#javaContainerSlots(int)" class="member-name-link">javaContainerSlots</a><wbr>(int&nbsp;slots)</code></div>
+<div class="col-last even-row-color method-summary-table method-summary-table-tab2 method-summary-table-tab4">
+<div class="block">Java chest rows cover the visible prefix; partial final rows contain inert padding.</div>
+</div>
+<div class="col-first odd-row-color method-summary-table method-summary-table-tab2 method-summary-table-tab4"><code>boolean</code></div>
+<div class="col-second odd-row-color method-summary-table method-summary-table-tab2 method-summary-table-tab4"><code><a href="#legacy()" class="member-name-link">legacy</a>()</code></div>
+<div class="col-last odd-row-color method-summary-table method-summary-table-tab2 method-summary-table-tab4">&nbsp;</div>
+<div class="col-first even-row-color method-summary-table method-summary-table-tab2 method-summary-table-tab4"><code>boolean</code></div>
+<div class="col-second even-row-color method-summary-table method-summary-table-tab2 method-summary-table-tab4"><code><a href="#logical()" class="member-name-link">logical</a>()</code></div>
 <div class="col-last even-row-color method-summary-table method-summary-table-tab2 method-summary-table-tab4">&nbsp;</div>
+<div class="col-first odd-row-color method-summary-table method-summary-table-tab2 method-summary-table-tab4"><code>int</code></div>
+<div class="col-second odd-row-color method-summary-table method-summary-table-tab2 method-summary-table-tab4"><code><a href="#minimumFormat()" class="member-name-link">minimumFormat</a>()</code></div>
+<div class="col-last odd-row-color method-summary-table method-summary-table-tab2 method-summary-table-tab4">&nbsp;</div>
+<div class="col-first even-row-color method-summary-table method-summary-table-tab2 method-summary-table-tab4"><code>boolean</code></div>
+<div class="col-second even-row-color method-summary-table method-summary-table-tab2 method-summary-table-tab4"><code><a href="#selectsOption()" class="member-name-link">selectsOption</a>()</code></div>
+<div class="col-last even-row-color method-summary-table method-summary-table-tab2 method-summary-table-tab4">
+<div class="block">Screens that list selectable options after their Java slots: stonecutter recipes and loom patterns.</div>
+</div>
 <div class="col-first odd-row-color method-summary-table method-summary-table-tab2 method-summary-table-tab4"><code>void</code></div>
 <div class="col-second odd-row-color method-summary-table method-summary-table-tab2 method-summary-table-tab4"><code><a href="#validateContainerSlots(int)" class="member-name-link">validateContainerSlots</a><wbr>(int&nbsp;slots)</code></div>
 <div class="col-last odd-row-color method-summary-table method-summary-table-tab2 method-summary-table-tab4">
@@ -356,6 +425,73 @@ the order they are declared.</div>
 </section>
 </li>
 <li>
+<section class="detail" id="CARTOGRAPHY">
+<h3>CARTOGRAPHY</h3>
+<div class="horizontal-scroll">
+<div class="member-signature"><span class="modifiers">public static final</span>&nbsp;<span class="return-type"><a href="ContainerUi.Kind.html" title="enum class in net.raphimc.viabedrock.api.resourcepack.ui">ContainerUi.Kind</a></span>&nbsp;<span class="element-name">CARTOGRAPHY</span></div>
+</div>
+</section>
+</li>
+<li>
+<section class="detail" id="SMITHING_TABLE">
+<h3>SMITHING_TABLE</h3>
+<div class="horizontal-scroll">
+<div class="member-signature"><span class="modifiers">public static final</span>&nbsp;<span class="return-type"><a href="ContainerUi.Kind.html" title="enum class in net.raphimc.viabedrock.api.resourcepack.ui">ContainerUi.Kind</a></span>&nbsp;<span class="element-name">SMITHING_TABLE</span></div>
+<div class="block">The template smithing screen; its data holds the template type: 0 none, 1 netherite upgrade, 2 armor trim.</div>
+</div>
+</section>
+</li>
+<li>
+<section class="detail" id="CRAFTER">
+<h3>CRAFTER</h3>
+<div class="horizontal-scroll">
+<div class="member-signature"><span class="modifiers">public static final</span>&nbsp;<span class="return-type"><a href="ContainerUi.Kind.html" title="enum class in net.raphimc.viabedrock.api.resourcepack.ui">ContainerUi.Kind</a></span>&nbsp;<span class="element-name">CRAFTER</span></div>
+<div class="block">The crafter's 3x3 grid; Java's menu adds its result as slot 45. The data holds the disabled-slot mask and whether
+the crafter is powered.</div>
+</div>
+</section>
+</li>
+<li>
+<section class="detail" id="STONECUTTER">
+<h3>STONECUTTER</h3>
+<div class="horizontal-scroll">
+<div class="member-signature"><span class="modifiers">public static final</span>&nbsp;<span class="return-type"><a href="ContainerUi.Kind.html" title="enum class in net.raphimc.viabedrock.api.resourcepack.ui">ContainerUi.Kind</a></span>&nbsp;<span class="element-name">STONECUTTER</span></div>
+<div class="block">The stonecutter's input and result. The data holds the selected recipe index, or -1, and the number of recipe
+options; each option follows the menu's Java slots as a display-only entry.</div>
+</div>
+</section>
+</li>
+<li>
+<section class="detail" id="LOOM">
+<h3>LOOM</h3>
+<div class="horizontal-scroll">
+<div class="member-signature"><span class="modifiers">public static final</span>&nbsp;<span class="return-type"><a href="ContainerUi.Kind.html" title="enum class in net.raphimc.viabedrock.api.resourcepack.ui">ContainerUi.Kind</a></span>&nbsp;<span class="element-name">LOOM</span></div>
+<div class="block">The loom's banner, dye, pattern item and result. Like the stonecutter, the data holds the selected pattern
+index, or -1, and the number of selectable patterns, which follow the menu's Java slots.</div>
+</div>
+</section>
+</li>
+<li>
+<section class="detail" id="ENCHANTING">
+<h3>ENCHANTING</h3>
+<div class="horizontal-scroll">
+<div class="member-signature"><span class="modifiers">public static final</span>&nbsp;<span class="return-type"><a href="ContainerUi.Kind.html" title="enum class in net.raphimc.viabedrock.api.resourcepack.ui">ContainerUi.Kind</a></span>&nbsp;<span class="element-name">ENCHANTING</span></div>
+<div class="block">The enchanting table's item and lapis. The data holds the three option costs (0 without an option), the lapis
+count, the player's level and whether the player is in Creative. The three options follow the menu's Java
+slots as entries that carry their rune text.</div>
+</div>
+</section>
+</li>
+<li>
+<section class="detail" id="ANVIL">
+<h3>ANVIL</h3>
+<div class="horizontal-scroll">
+<div class="member-signature"><span class="modifiers">public static final</span>&nbsp;<span class="return-type"><a href="ContainerUi.Kind.html" title="enum class in net.raphimc.viabedrock.api.resourcepack.ui">ContainerUi.Kind</a></span>&nbsp;<span class="element-name">ANVIL</span></div>
+<div class="block">The anvil's input, material and result. The data holds the level cost, the player's level and Creative.</div>
+</div>
+</section>
+</li>
+<li>
 <section class="detail" id="LOGICAL_CHEST">
 <h3>LOGICAL_CHEST</h3>
 <div class="horizontal-scroll">
@@ -401,6 +537,40 @@ screen, and its authored grids address every logical slot.</div>
 <dd>
 <ul class="tag-list">
 <li><a href="../../../../../../constant-values.html#net.raphimc.viabedrock.api.resourcepack.ui.ContainerUi.Kind.MAX_LOGICAL_SLOTS">Constant Field Values</a></li>
+</ul>
+</dd>
+</dl>
+</div>
+</section>
+</li>
+<li>
+<section class="detail" id="ENCHANT_OPTIONS">
+<h3>ENCHANT_OPTIONS</h3>
+<div class="horizontal-scroll">
+<div class="member-signature"><span class="modifiers">public static final</span>&nbsp;<span class="return-type">int</span>&nbsp;<span class="element-name">ENCHANT_OPTIONS</span></div>
+<div class="block">The enchanting table always offers three option rows.</div>
+<dl class="notes">
+<dt>See Also:</dt>
+<dd>
+<ul class="tag-list">
+<li><a href="../../../../../../constant-values.html#net.raphimc.viabedrock.api.resourcepack.ui.ContainerUi.Kind.ENCHANT_OPTIONS">Constant Field Values</a></li>
+</ul>
+</dd>
+</dl>
+</div>
+</section>
+</li>
+<li>
+<section class="detail" id="MAX_OPTIONS">
+<h3>MAX_OPTIONS</h3>
+<div class="horizontal-scroll">
+<div class="member-signature"><span class="modifiers">public static final</span>&nbsp;<span class="return-type">int</span>&nbsp;<span class="element-name">MAX_OPTIONS</span></div>
+<div class="block">Bounds the selectable options, which travel with every frame.</div>
+<dl class="notes">
+<dt>See Also:</dt>
+<dd>
+<ul class="tag-list">
+<li><a href="../../../../../../constant-values.html#net.raphimc.viabedrock.api.resourcepack.ui.ContainerUi.Kind.MAX_OPTIONS">Constant Field Values</a></li>
 </ul>
 </dd>
 </dl>
@@ -476,6 +646,33 @@ not permitted.)</div>
 </section>
 </li>
 <li>
+<section class="detail" id="extraSlots()">
+<h3>extraSlots</h3>
+<div class="horizontal-scroll">
+<div class="member-signature"><span class="modifiers">public</span>&nbsp;<span class="return-type">int</span>&nbsp;<span class="element-name">extraSlots</span>()</div>
+<div class="block">Java menu slots after the player inventory, such as the crafter's result.</div>
+</div>
+</section>
+</li>
+<li>
+<section class="detail" id="selectsOption()">
+<h3>selectsOption</h3>
+<div class="horizontal-scroll">
+<div class="member-signature"><span class="modifiers">public</span>&nbsp;<span class="return-type">boolean</span>&nbsp;<span class="element-name">selectsOption</span>()</div>
+<div class="block">Screens that list selectable options after their Java slots: stonecutter recipes and loom patterns.</div>
+</div>
+</section>
+</li>
+<li>
+<section class="detail" id="extraSlots(java.util.List)">
+<h3>extraSlots</h3>
+<div class="horizontal-scroll">
+<div class="member-signature"><span class="modifiers">public</span>&nbsp;<span class="return-type">int</span>&nbsp;<span class="element-name">extraSlots</span><wbr><span class="parameters">(<a href="https://docs.oracle.com/en/java/javase/25/docs/api/java.base/java/util/List.html" title="class or interface in java.util" class="external-link">List</a>&lt;<a href="https://docs.oracle.com/en/java/javase/25/docs/api/java.base/java/lang/Integer.html" title="class or interface in java.lang" class="external-link">Integer</a>&gt;&nbsp;data)</span></div>
+<div class="block">Entries after the player inventory: the extra Java slots and the selectable options.</div>
+</div>
+</section>
+</li>
+<li>
 <section class="detail" id="javaContainerSlots(int)">
 <h3>javaContainerSlots</h3>
 <div class="horizontal-scroll">
@@ -507,6 +704,17 @@ not permitted.)</div>
 <div class="horizontal-scroll">
 <div class="member-signature"><span class="modifiers">public</span>&nbsp;<span class="return-type">boolean</span>&nbsp;<span class="element-name">workstation</span>()</div>
 <div class="block">Workstation screens travel on the workstation channel.</div>
+</div>
+</section>
+</li>
+<li>
+<section class="detail" id="helpTopic()">
+<h3>helpTopic</h3>
+<div class="horizontal-scroll">
+<div class="member-signature"><span class="modifiers">public</span>&nbsp;<span class="return-type">int</span>&nbsp;<span class="element-name">helpTopic</span>()</div>
+<div class="block">The encyclopedia topic the screen's help button opens, or -1 without one. The native button.help handlers pass
+15 (Navigation) for cartography (0x1474d27b0), 33 (Smithing Table) for smithing (0x147122480) and 32 (Loom)
+for the loom (0x147120950).</div>
 </div>
 </section>
 </li>

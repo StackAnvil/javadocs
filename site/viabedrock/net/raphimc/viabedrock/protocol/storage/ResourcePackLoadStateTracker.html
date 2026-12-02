@@ -68,6 +68,8 @@ loadScripts(document, 'script');</script>
 <li><a href="#addRemoteResourcePack(net.raphimc.viabedrock.api.resourcepack.ResourcePack)" tabindex="0">addRemoteResourcePack(ResourcePack)</a></li>
 <li><a href="#saveRemoteResourcePacks()" tabindex="0">saveRemoteResourcePacks()</a></li>
 <li><a href="#addLocalResourcePack(net.raphimc.viabedrock.api.resourcepack.ResourcePack)" tabindex="0">addLocalResourcePack(ResourcePack)</a></li>
+<li><a href="#downloadOffer(boolean,net.raphimc.viabedrock.protocol.provider.ResourcePackDownloadProvider.Pack%5B%5D)" tabindex="0">downloadOffer(boolean, ResourcePackDownloadProvider.Pack[])</a></li>
+<li><a href="#skipRequests(java.util.Collection)" tabindex="0">skipRequests(Collection)</a></li>
 <li><a href="#getResourcePack(net.raphimc.viabedrock.api.resourcepack.ResourcePack.Key)" tabindex="0">getResourcePack(ResourcePack.Key)</a></li>
 <li><a href="#loadRequestedResourcePacks()" tabindex="0">loadRequestedResourcePacks()</a></li>
 <li><a href="#loadUnrequestedResourcePacks(net.raphimc.viabedrock.api.resourcepack.ResourcePack.Key%5B%5D)" tabindex="0">loadUnrequestedResourcePacks(ResourcePack.Key[])</a></li>
@@ -153,51 +155,62 @@ loadScripts(document, 'script');</script>
 <div class="col-first odd-row-color method-summary-table method-summary-table-tab2 method-summary-table-tab4"><code>void</code></div>
 <div class="col-second odd-row-color method-summary-table method-summary-table-tab2 method-summary-table-tab4"><code><a href="#addRemoteResourcePack(net.raphimc.viabedrock.api.resourcepack.ResourcePack)" class="member-name-link">addRemoteResourcePack</a><wbr>(<a href="../../api/resourcepack/ResourcePack.html" title="class in net.raphimc.viabedrock.api.resourcepack">ResourcePack</a>&nbsp;resourcePack)</code></div>
 <div class="col-last odd-row-color method-summary-table method-summary-table-tab2 method-summary-table-tab4">&nbsp;</div>
-<div class="col-first even-row-color method-summary-table method-summary-table-tab2 method-summary-table-tab4"><code>void</code></div>
-<div class="col-second even-row-color method-summary-table method-summary-table-tab2 method-summary-table-tab4"><code><a href="#failLoading(java.lang.Throwable)" class="member-name-link">failLoading</a><wbr>(<a href="https://docs.oracle.com/en/java/javase/25/docs/api/java.base/java/lang/Throwable.html" title="class or interface in java.lang" class="external-link">Throwable</a>&nbsp;error)</code></div>
-<div class="col-last even-row-color method-summary-table method-summary-table-tab2 method-summary-table-tab4">&nbsp;</div>
-<div class="col-first odd-row-color method-summary-table method-summary-table-tab2 method-summary-table-tab4"><code><a href="ResourcePackLoadStateTracker.Info.html" title="class in net.raphimc.viabedrock.protocol.storage">ResourcePackLoadStateTracker.Info</a></code></div>
-<div class="col-second odd-row-color method-summary-table method-summary-table-tab2 method-summary-table-tab4"><code><a href="#getRequest(net.raphimc.viabedrock.api.resourcepack.ResourcePack.Key)" class="member-name-link">getRequest</a><wbr>(<a href="../../api/resourcepack/ResourcePack.Key.html" title="class in net.raphimc.viabedrock.api.resourcepack">ResourcePack.Key</a>&nbsp;key)</code></div>
+<div class="col-first even-row-color method-summary-table method-summary-table-tab2 method-summary-table-tab4"><code><a href="../provider/ResourcePackDownloadProvider.Offer.html" title="class in net.raphimc.viabedrock.protocol.provider">ResourcePackDownloadProvider.Offer</a></code></div>
+<div class="col-second even-row-color method-summary-table method-summary-table-tab2 method-summary-table-tab4"><code><a href="#downloadOffer(boolean,net.raphimc.viabedrock.protocol.provider.ResourcePackDownloadProvider.Pack%5B%5D)" class="member-name-link">downloadOffer</a><wbr>(boolean&nbsp;serverRequired,
+ <a href="../provider/ResourcePackDownloadProvider.Pack.html" title="class in net.raphimc.viabedrock.protocol.provider">ResourcePackDownloadProvider.Pack</a>[]&nbsp;offered)</code></div>
+<div class="col-last even-row-color method-summary-table method-summary-table-tab2 method-summary-table-tab4">
+<div class="block">Lists the offered packs that a download would fetch, leaving out built-in and cached packs.</div>
+</div>
+<div class="col-first odd-row-color method-summary-table method-summary-table-tab2 method-summary-table-tab4"><code>void</code></div>
+<div class="col-second odd-row-color method-summary-table method-summary-table-tab2 method-summary-table-tab4"><code><a href="#failLoading(java.lang.Throwable)" class="member-name-link">failLoading</a><wbr>(<a href="https://docs.oracle.com/en/java/javase/25/docs/api/java.base/java/lang/Throwable.html" title="class or interface in java.lang" class="external-link">Throwable</a>&nbsp;error)</code></div>
 <div class="col-last odd-row-color method-summary-table method-summary-table-tab2 method-summary-table-tab4">&nbsp;</div>
-<div class="col-first even-row-color method-summary-table method-summary-table-tab2 method-summary-table-tab4"><code><a href="../../api/resourcepack/ResourcePack.html" title="class in net.raphimc.viabedrock.api.resourcepack">ResourcePack</a></code></div>
-<div class="col-second even-row-color method-summary-table method-summary-table-tab2 method-summary-table-tab4"><code><a href="#getResourcePack(net.raphimc.viabedrock.api.resourcepack.ResourcePack.Key)" class="member-name-link">getResourcePack</a><wbr>(<a href="../../api/resourcepack/ResourcePack.Key.html" title="class in net.raphimc.viabedrock.api.resourcepack">ResourcePack.Key</a>&nbsp;key)</code></div>
+<div class="col-first even-row-color method-summary-table method-summary-table-tab2 method-summary-table-tab4"><code><a href="ResourcePackLoadStateTracker.Info.html" title="class in net.raphimc.viabedrock.protocol.storage">ResourcePackLoadStateTracker.Info</a></code></div>
+<div class="col-second even-row-color method-summary-table method-summary-table-tab2 method-summary-table-tab4"><code><a href="#getRequest(net.raphimc.viabedrock.api.resourcepack.ResourcePack.Key)" class="member-name-link">getRequest</a><wbr>(<a href="../../api/resourcepack/ResourcePack.Key.html" title="class in net.raphimc.viabedrock.api.resourcepack">ResourcePack.Key</a>&nbsp;key)</code></div>
 <div class="col-last even-row-color method-summary-table method-summary-table-tab2 method-summary-table-tab4">&nbsp;</div>
-<div class="col-first odd-row-color method-summary-table method-summary-table-tab2 method-summary-table-tab4"><code>boolean</code></div>
-<div class="col-second odd-row-color method-summary-table method-summary-table-tab2 method-summary-table-tab4"><code><a href="#hasEmptyStack()" class="member-name-link">hasEmptyStack</a>()</code></div>
+<div class="col-first odd-row-color method-summary-table method-summary-table-tab2 method-summary-table-tab4"><code><a href="../../api/resourcepack/ResourcePack.html" title="class in net.raphimc.viabedrock.api.resourcepack">ResourcePack</a></code></div>
+<div class="col-second odd-row-color method-summary-table method-summary-table-tab2 method-summary-table-tab4"><code><a href="#getResourcePack(net.raphimc.viabedrock.api.resourcepack.ResourcePack.Key)" class="member-name-link">getResourcePack</a><wbr>(<a href="../../api/resourcepack/ResourcePack.Key.html" title="class in net.raphimc.viabedrock.api.resourcepack">ResourcePack.Key</a>&nbsp;key)</code></div>
 <div class="col-last odd-row-color method-summary-table method-summary-table-tab2 method-summary-table-tab4">&nbsp;</div>
 <div class="col-first even-row-color method-summary-table method-summary-table-tab2 method-summary-table-tab4"><code>boolean</code></div>
-<div class="col-second even-row-color method-summary-table method-summary-table-tab2 method-summary-table-tab4"><code><a href="#hasReceivedStack()" class="member-name-link">hasReceivedStack</a>()</code></div>
+<div class="col-second even-row-color method-summary-table method-summary-table-tab2 method-summary-table-tab4"><code><a href="#hasEmptyStack()" class="member-name-link">hasEmptyStack</a>()</code></div>
 <div class="col-last even-row-color method-summary-table method-summary-table-tab2 method-summary-table-tab4">&nbsp;</div>
-<div class="col-first odd-row-color method-summary-table method-summary-table-tab2 method-summary-table-tab4"><code><a href="https://docs.oracle.com/en/java/javase/25/docs/api/java.base/java/util/List.html" title="class or interface in java.util" class="external-link">List</a><wbr>&lt;<a href="../../api/resourcepack/ResourcePack.html" title="class in net.raphimc.viabedrock.api.resourcepack">ResourcePack</a>&gt;</code></div>
-<div class="col-second odd-row-color method-summary-table method-summary-table-tab2 method-summary-table-tab4"><code><a href="#loadBuiltinResourcePacks(net.raphimc.viabedrock.api.resourcepack.BaseGameVersion)" class="member-name-link">loadBuiltinResourcePacks</a><wbr>(<a href="../../api/resourcepack/BaseGameVersion.html" title="class in net.raphimc.viabedrock.api.resourcepack">BaseGameVersion</a>&nbsp;version)</code></div>
+<div class="col-first odd-row-color method-summary-table method-summary-table-tab2 method-summary-table-tab4"><code>boolean</code></div>
+<div class="col-second odd-row-color method-summary-table method-summary-table-tab2 method-summary-table-tab4"><code><a href="#hasReceivedStack()" class="member-name-link">hasReceivedStack</a>()</code></div>
 <div class="col-last odd-row-color method-summary-table method-summary-table-tab2 method-summary-table-tab4">&nbsp;</div>
-<div class="col-first even-row-color method-summary-table method-summary-table-tab2 method-summary-table-tab4"><code><a href="https://docs.oracle.com/en/java/javase/25/docs/api/java.base/java/util/concurrent/CompletableFuture.html" title="class or interface in java.util.concurrent" class="external-link">CompletableFuture</a><wbr>&lt;<a href="https://docs.oracle.com/en/java/javase/25/docs/api/java.base/java/lang/Void.html" title="class or interface in java.lang" class="external-link">Void</a>&gt;</code></div>
-<div class="col-second even-row-color method-summary-table method-summary-table-tab2 method-summary-table-tab4"><code><a href="#loadedFuture()" class="member-name-link">loadedFuture</a>()</code></div>
+<div class="col-first even-row-color method-summary-table method-summary-table-tab2 method-summary-table-tab4"><code><a href="https://docs.oracle.com/en/java/javase/25/docs/api/java.base/java/util/List.html" title="class or interface in java.util" class="external-link">List</a><wbr>&lt;<a href="../../api/resourcepack/ResourcePack.html" title="class in net.raphimc.viabedrock.api.resourcepack">ResourcePack</a>&gt;</code></div>
+<div class="col-second even-row-color method-summary-table method-summary-table-tab2 method-summary-table-tab4"><code><a href="#loadBuiltinResourcePacks(net.raphimc.viabedrock.api.resourcepack.BaseGameVersion)" class="member-name-link">loadBuiltinResourcePacks</a><wbr>(<a href="../../api/resourcepack/BaseGameVersion.html" title="class in net.raphimc.viabedrock.api.resourcepack">BaseGameVersion</a>&nbsp;version)</code></div>
 <div class="col-last even-row-color method-summary-table method-summary-table-tab2 method-summary-table-tab4">&nbsp;</div>
 <div class="col-first odd-row-color method-summary-table method-summary-table-tab2 method-summary-table-tab4"><code><a href="https://docs.oracle.com/en/java/javase/25/docs/api/java.base/java/util/concurrent/CompletableFuture.html" title="class or interface in java.util.concurrent" class="external-link">CompletableFuture</a><wbr>&lt;<a href="https://docs.oracle.com/en/java/javase/25/docs/api/java.base/java/lang/Void.html" title="class or interface in java.lang" class="external-link">Void</a>&gt;</code></div>
-<div class="col-second odd-row-color method-summary-table method-summary-table-tab2 method-summary-table-tab4"><code><a href="#loadRequestedResourcePacks()" class="member-name-link">loadRequestedResourcePacks</a>()</code></div>
+<div class="col-second odd-row-color method-summary-table method-summary-table-tab2 method-summary-table-tab4"><code><a href="#loadedFuture()" class="member-name-link">loadedFuture</a>()</code></div>
 <div class="col-last odd-row-color method-summary-table method-summary-table-tab2 method-summary-table-tab4">&nbsp;</div>
-<div class="col-first even-row-color method-summary-table method-summary-table-tab2 method-summary-table-tab4"><code>void</code></div>
-<div class="col-second even-row-color method-summary-table method-summary-table-tab2 method-summary-table-tab4"><code><a href="#loadUnrequestedResourcePacks(net.raphimc.viabedrock.api.resourcepack.ResourcePack.Key%5B%5D)" class="member-name-link">loadUnrequestedResourcePacks</a><wbr>(<a href="../../api/resourcepack/ResourcePack.Key.html" title="class in net.raphimc.viabedrock.api.resourcepack">ResourcePack.Key</a>[]&nbsp;keys)</code></div>
+<div class="col-first even-row-color method-summary-table method-summary-table-tab2 method-summary-table-tab4"><code><a href="https://docs.oracle.com/en/java/javase/25/docs/api/java.base/java/util/concurrent/CompletableFuture.html" title="class or interface in java.util.concurrent" class="external-link">CompletableFuture</a><wbr>&lt;<a href="https://docs.oracle.com/en/java/javase/25/docs/api/java.base/java/lang/Void.html" title="class or interface in java.lang" class="external-link">Void</a>&gt;</code></div>
+<div class="col-second even-row-color method-summary-table method-summary-table-tab2 method-summary-table-tab4"><code><a href="#loadRequestedResourcePacks()" class="member-name-link">loadRequestedResourcePacks</a>()</code></div>
 <div class="col-last even-row-color method-summary-table method-summary-table-tab2 method-summary-table-tab4">&nbsp;</div>
 <div class="col-first odd-row-color method-summary-table method-summary-table-tab2 method-summary-table-tab4"><code>void</code></div>
-<div class="col-second odd-row-color method-summary-table method-summary-table-tab2 method-summary-table-tab4"><code><a href="#markStackReceived(boolean)" class="member-name-link">markStackReceived</a><wbr>(boolean&nbsp;hasSelectedPacks)</code></div>
+<div class="col-second odd-row-color method-summary-table method-summary-table-tab2 method-summary-table-tab4"><code><a href="#loadUnrequestedResourcePacks(net.raphimc.viabedrock.api.resourcepack.ResourcePack.Key%5B%5D)" class="member-name-link">loadUnrequestedResourcePacks</a><wbr>(<a href="../../api/resourcepack/ResourcePack.Key.html" title="class in net.raphimc.viabedrock.api.resourcepack">ResourcePack.Key</a>[]&nbsp;keys)</code></div>
 <div class="col-last odd-row-color method-summary-table method-summary-table-tab2 method-summary-table-tab4">&nbsp;</div>
 <div class="col-first even-row-color method-summary-table method-summary-table-tab2 method-summary-table-tab4"><code>void</code></div>
-<div class="col-second even-row-color method-summary-table method-summary-table-tab2 method-summary-table-tab4"><code><a href="#onRemove()" class="member-name-link">onRemove</a>()</code></div>
+<div class="col-second even-row-color method-summary-table method-summary-table-tab2 method-summary-table-tab4"><code><a href="#markStackReceived(boolean)" class="member-name-link">markStackReceived</a><wbr>(boolean&nbsp;hasSelectedPacks)</code></div>
 <div class="col-last even-row-color method-summary-table method-summary-table-tab2 method-summary-table-tab4">&nbsp;</div>
-<div class="col-first odd-row-color method-summary-table method-summary-table-tab2 method-summary-table-tab4"><code><a href="https://docs.oracle.com/en/java/javase/25/docs/api/java.base/java/util/concurrent/CompletableFuture.html" title="class or interface in java.util.concurrent" class="external-link">CompletableFuture</a><wbr>&lt;<a href="../../api/resourcepack/ResourcePack.html" title="class in net.raphimc.viabedrock.api.resourcepack">ResourcePack</a>&gt;</code></div>
-<div class="col-second odd-row-color method-summary-table method-summary-table-tab2 method-summary-table-tab4"><code><a href="#prepareDownload(java.util.function.Supplier)" class="member-name-link">prepareDownload</a><wbr>(<a href="https://docs.oracle.com/en/java/javase/25/docs/api/java.base/java/util/function/Supplier.html" title="class or interface in java.util.function" class="external-link">Supplier</a>&lt;<a href="../../api/resourcepack/ResourcePack.html" title="class in net.raphimc.viabedrock.api.resourcepack">ResourcePack</a>&gt;&nbsp;work)</code></div>
-<div class="col-last odd-row-color method-summary-table method-summary-table-tab2 method-summary-table-tab4">
+<div class="col-first odd-row-color method-summary-table method-summary-table-tab2 method-summary-table-tab4"><code>void</code></div>
+<div class="col-second odd-row-color method-summary-table method-summary-table-tab2 method-summary-table-tab4"><code><a href="#onRemove()" class="member-name-link">onRemove</a>()</code></div>
+<div class="col-last odd-row-color method-summary-table method-summary-table-tab2 method-summary-table-tab4">&nbsp;</div>
+<div class="col-first even-row-color method-summary-table method-summary-table-tab2 method-summary-table-tab4"><code><a href="https://docs.oracle.com/en/java/javase/25/docs/api/java.base/java/util/concurrent/CompletableFuture.html" title="class or interface in java.util.concurrent" class="external-link">CompletableFuture</a><wbr>&lt;<a href="../../api/resourcepack/ResourcePack.html" title="class in net.raphimc.viabedrock.api.resourcepack">ResourcePack</a>&gt;</code></div>
+<div class="col-second even-row-color method-summary-table method-summary-table-tab2 method-summary-table-tab4"><code><a href="#prepareDownload(java.util.function.Supplier)" class="member-name-link">prepareDownload</a><wbr>(<a href="https://docs.oracle.com/en/java/javase/25/docs/api/java.base/java/util/function/Supplier.html" title="class or interface in java.util.function" class="external-link">Supplier</a>&lt;<a href="../../api/resourcepack/ResourcePack.html" title="class in net.raphimc.viabedrock.api.resourcepack">ResourcePack</a>&gt;&nbsp;work)</code></div>
+<div class="col-last even-row-color method-summary-table method-summary-table-tab2 method-summary-table-tab4">
 <div class="block">Used when resource-pack translation has no HTTP server to own preparation workers.</div>
 </div>
-<div class="col-first even-row-color method-summary-table method-summary-table-tab2 method-summary-table-tab4"><code>&lt;T&gt;&nbsp;<a href="https://docs.oracle.com/en/java/javase/25/docs/api/java.base/java/util/concurrent/CompletableFuture.html" title="class or interface in java.util.concurrent" class="external-link">CompletableFuture</a><wbr>&lt;T&gt;</code></div>
-<div class="col-second even-row-color method-summary-table method-summary-table-tab2 method-summary-table-tab4"><code><a href="#prepareStack(java.util.function.Supplier)" class="member-name-link">prepareStack</a><wbr>(<a href="https://docs.oracle.com/en/java/javase/25/docs/api/java.base/java/util/function/Supplier.html" title="class or interface in java.util.function" class="external-link">Supplier</a>&lt;T&gt;&nbsp;work)</code></div>
-<div class="col-last even-row-color method-summary-table method-summary-table-tab2 method-summary-table-tab4">&nbsp;</div>
-<div class="col-first odd-row-color method-summary-table method-summary-table-tab2 method-summary-table-tab4"><code>void</code></div>
-<div class="col-second odd-row-color method-summary-table method-summary-table-tab2 method-summary-table-tab4"><code><a href="#saveRemoteResourcePacks()" class="member-name-link">saveRemoteResourcePacks</a>()</code></div>
-<div class="col-last odd-row-color method-summary-table method-summary-table-tab2 method-summary-table-tab4">
+<div class="col-first odd-row-color method-summary-table method-summary-table-tab2 method-summary-table-tab4"><code>&lt;T&gt;&nbsp;<a href="https://docs.oracle.com/en/java/javase/25/docs/api/java.base/java/util/concurrent/CompletableFuture.html" title="class or interface in java.util.concurrent" class="external-link">CompletableFuture</a><wbr>&lt;T&gt;</code></div>
+<div class="col-second odd-row-color method-summary-table method-summary-table-tab2 method-summary-table-tab4"><code><a href="#prepareStack(java.util.function.Supplier)" class="member-name-link">prepareStack</a><wbr>(<a href="https://docs.oracle.com/en/java/javase/25/docs/api/java.base/java/util/function/Supplier.html" title="class or interface in java.util.function" class="external-link">Supplier</a>&lt;T&gt;&nbsp;work)</code></div>
+<div class="col-last odd-row-color method-summary-table method-summary-table-tab2 method-summary-table-tab4">&nbsp;</div>
+<div class="col-first even-row-color method-summary-table method-summary-table-tab2 method-summary-table-tab4"><code>void</code></div>
+<div class="col-second even-row-color method-summary-table method-summary-table-tab2 method-summary-table-tab4"><code><a href="#saveRemoteResourcePacks()" class="member-name-link">saveRemoteResourcePacks</a>()</code></div>
+<div class="col-last even-row-color method-summary-table method-summary-table-tab2 method-summary-table-tab4">
 <div class="block">Preserve source-cache coverage for downloaded INFO packs even when STACK does not select them.</div>
+</div>
+<div class="col-first odd-row-color method-summary-table method-summary-table-tab2 method-summary-table-tab4"><code>void</code></div>
+<div class="col-second odd-row-color method-summary-table method-summary-table-tab2 method-summary-table-tab4"><code><a href="#skipRequests(java.util.Collection)" class="member-name-link">skipRequests</a><wbr>(<a href="https://docs.oracle.com/en/java/javase/25/docs/api/java.base/java/util/Collection.html" title="class or interface in java.util" class="external-link">Collection</a>&lt;<a href="../../api/resourcepack/ResourcePack.Key.html" title="class in net.raphimc.viabedrock.api.resourcepack">ResourcePack.Key</a>&gt;&nbsp;keys)</code></div>
+<div class="col-last odd-row-color method-summary-table method-summary-table-tab2 method-summary-table-tab4">
+<div class="block">Drops requests before loading starts.</div>
 </div>
 </div>
 </div>
@@ -266,6 +279,25 @@ loadScripts(document, 'script');</script>
 <h3>addLocalResourcePack</h3>
 <div class="horizontal-scroll">
 <div class="member-signature"><span class="modifiers">public</span>&nbsp;<span class="return-type">void</span>&nbsp;<span class="element-name">addLocalResourcePack</span><wbr><span class="parameters">(<a href="../../api/resourcepack/ResourcePack.html" title="class in net.raphimc.viabedrock.api.resourcepack">ResourcePack</a>&nbsp;resourcePack)</span></div>
+</div>
+</section>
+</li>
+<li>
+<section class="detail" id="downloadOffer(boolean,net.raphimc.viabedrock.protocol.provider.ResourcePackDownloadProvider.Pack[])">
+<h3>downloadOffer</h3>
+<div class="horizontal-scroll">
+<div class="member-signature"><span class="modifiers">public</span>&nbsp;<span class="return-type"><a href="../provider/ResourcePackDownloadProvider.Offer.html" title="class in net.raphimc.viabedrock.protocol.provider">ResourcePackDownloadProvider.Offer</a></span>&nbsp;<span class="element-name">downloadOffer</span><wbr><span class="parameters">(boolean&nbsp;serverRequired,
+ <a href="../provider/ResourcePackDownloadProvider.Pack.html" title="class in net.raphimc.viabedrock.protocol.provider">ResourcePackDownloadProvider.Pack</a>[]&nbsp;offered)</span></div>
+<div class="block">Lists the offered packs that a download would fetch, leaving out built-in and cached packs.</div>
+</div>
+</section>
+</li>
+<li>
+<section class="detail" id="skipRequests(java.util.Collection)">
+<h3>skipRequests</h3>
+<div class="horizontal-scroll">
+<div class="member-signature"><span class="modifiers">public</span>&nbsp;<span class="return-type">void</span>&nbsp;<span class="element-name">skipRequests</span><wbr><span class="parameters">(<a href="https://docs.oracle.com/en/java/javase/25/docs/api/java.base/java/util/Collection.html" title="class or interface in java.util" class="external-link">Collection</a>&lt;<a href="../../api/resourcepack/ResourcePack.Key.html" title="class in net.raphimc.viabedrock.api.resourcepack">ResourcePack.Key</a>&gt;&nbsp;keys)</span></div>
+<div class="block">Drops requests before loading starts. STACK may still select them, which loads only a cached copy.</div>
 </div>
 </section>
 </li>

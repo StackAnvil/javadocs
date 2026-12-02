@@ -59,6 +59,8 @@ loadScripts(document, 'script');</script>
 <ol class="toc-list">
 <li><a href="#sine(float)" tabindex="0">sine(float)</a></li>
 <li><a href="#cosine(float)" tabindex="0">cosine(float)</a></li>
+<li><a href="#cameraStep(float)" tabindex="0">cameraStep(float)</a></li>
+<li><a href="#interactYaw(float)" tabindex="0">interactYaw(float)</a></li>
 </ol>
 </li>
 </ol>
@@ -76,7 +78,7 @@ loadScripts(document, 'script');</script>
 <div class="horizontal-scroll">
 <div class="type-signature"><span class="modifiers">public final class </span><span class="element-name type-name-label">BedrockTrigonometry</span>
 <span class="extends-implements">extends <a href="https://docs.oracle.com/en/java/javase/25/docs/api/java.base/java/lang/Object.html" title="class or interface in java.lang" class="external-link">Object</a></span></div>
-<div class="block">The native float lookup shared by actor expressions and view bobbing.</div>
+<div class="block">The native float lookup shared by actor expressions, view bobbing and the camera's angle step.</div>
 </div>
 </section>
 <section class="summary">
@@ -93,8 +95,18 @@ loadScripts(document, 'script');</script>
 <div class="table-header col-second">Method</div>
 <div class="table-header col-last">Description</div>
 <div class="col-first even-row-color method-summary-table method-summary-table-tab1 method-summary-table-tab4"><code>static float</code></div>
-<div class="col-second even-row-color method-summary-table method-summary-table-tab1 method-summary-table-tab4"><code><a href="#cosine(float)" class="member-name-link">cosine</a><wbr>(float&nbsp;radians)</code></div>
-<div class="col-last even-row-color method-summary-table method-summary-table-tab1 method-summary-table-tab4">&nbsp;</div>
+<div class="col-second even-row-color method-summary-table method-summary-table-tab1 method-summary-table-tab4"><code><a href="#cameraStep(float)" class="member-name-link">cameraStep</a><wbr>(float&nbsp;degrees)</code></div>
+<div class="col-last even-row-color method-summary-table method-summary-table-tab1 method-summary-table-tab4">
+<div class="block">Rounds an angle in degrees down to the camera's 1/65536-turn step.</div>
+</div>
+<div class="col-first odd-row-color method-summary-table method-summary-table-tab1 method-summary-table-tab4"><code>static float</code></div>
+<div class="col-second odd-row-color method-summary-table method-summary-table-tab1 method-summary-table-tab4"><code><a href="#cosine(float)" class="member-name-link">cosine</a><wbr>(float&nbsp;radians)</code></div>
+<div class="col-last odd-row-color method-summary-table method-summary-table-tab1 method-summary-table-tab4">&nbsp;</div>
+<div class="col-first even-row-color method-summary-table method-summary-table-tab1 method-summary-table-tab4"><code>static float</code></div>
+<div class="col-second even-row-color method-summary-table method-summary-table-tab1 method-summary-table-tab4"><code><a href="#interactYaw(float)" class="member-name-link">interactYaw</a><wbr>(float&nbsp;yaw)</code></div>
+<div class="col-last even-row-color method-summary-table method-summary-table-tab1 method-summary-table-tab4">
+<div class="block">Converts a yaw to the native interact yaw.</div>
+</div>
 <div class="col-first odd-row-color method-summary-table method-summary-table-tab1 method-summary-table-tab4"><code>static float</code></div>
 <div class="col-second odd-row-color method-summary-table method-summary-table-tab1 method-summary-table-tab4"><code><a href="#sine(float)" class="member-name-link">sine</a><wbr>(float&nbsp;radians)</code></div>
 <div class="col-last odd-row-color method-summary-table method-summary-table-tab1 method-summary-table-tab4">&nbsp;</div>
@@ -128,6 +140,26 @@ loadScripts(document, 'script');</script>
 <h3>cosine</h3>
 <div class="horizontal-scroll">
 <div class="member-signature"><span class="modifiers">public static</span>&nbsp;<span class="return-type">float</span>&nbsp;<span class="element-name">cosine</span><wbr><span class="parameters">(float&nbsp;radians)</span></div>
+</div>
+</section>
+</li>
+<li>
+<section class="detail" id="cameraStep(float)">
+<h3>cameraStep</h3>
+<div class="horizontal-scroll">
+<div class="member-signature"><span class="modifiers">public static</span>&nbsp;<span class="return-type">float</span>&nbsp;<span class="element-name">cameraStep</span><wbr><span class="parameters">(float&nbsp;degrees)</span></div>
+<div class="block">Rounds an angle in degrees down to the camera's 1/65536-turn step. The native interact rotation lies on this
+step, rounded toward negative infinity, so -0.00002 becomes -0.0055 and an exact multiple can drop one step.</div>
+</div>
+</section>
+</li>
+<li>
+<section class="detail" id="interactYaw(float)">
+<h3>interactYaw</h3>
+<div class="horizontal-scroll">
+<div class="member-signature"><span class="modifiers">public static</span>&nbsp;<span class="return-type">float</span>&nbsp;<span class="element-name">interactYaw</span><wbr><span class="parameters">(float&nbsp;yaw)</span></div>
+<div class="block">Converts a yaw to the native interact yaw. The camera derives it as atan2(z, x) - 90 degrees from its look
+vector, so it lies in (-270, 90]: a yaw of 132.46 is sent as -227.54. It then takes the camera step.</div>
 </div>
 </section>
 </li>

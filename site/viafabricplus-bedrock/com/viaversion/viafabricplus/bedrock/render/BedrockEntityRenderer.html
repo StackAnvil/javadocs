@@ -68,6 +68,8 @@ loadScripts(document, 'script');</script>
 <li><a href="#shouldRender(net.minecraft.world.entity.Interaction,net.minecraft.client.renderer.culling.Frustum,double,double,double,float)" tabindex="0">shouldRender(Interaction, Frustum, double, double, double, float)</a></li>
 <li><a href="#extractRenderState(net.minecraft.world.entity.Interaction,net.minecraft.client.renderer.entity.state.EntityRenderState,float)" tabindex="0">extractRenderState(Interaction, EntityRenderState, float)</a></li>
 <li><a href="#submit(net.minecraft.client.renderer.entity.state.EntityRenderState,com.mojang.blaze3d.vertex.PoseStack,net.minecraft.client.renderer.SubmitNodeCollector,net.minecraft.client.renderer.state.level.CameraRenderState)" tabindex="0">submit(EntityRenderState, PoseStack, SubmitNodeCollector, CameraRenderState)</a></li>
+<li><a href="#sampleTogether(java.util.List,net.minecraft.client.renderer.state.level.CameraRenderState)" tabindex="0">sampleTogether(List, CameraRenderState)</a></li>
+<li><a href="#clearSamples(java.util.List)" tabindex="0">clearSamples(List)</a></li>
 </ol>
 </li>
 </ol>
@@ -134,20 +136,31 @@ loadScripts(document, 'script');</script>
 <section class="method-summary" id="method-summary">
 <h2>Method Summary</h2>
 <div id="method-summary-table">
-<div class="table-tabs" role="tablist" aria-orientation="horizontal"><button id="method-summary-table-tab0" role="tab" aria-selected="true" aria-controls="method-summary-table.tabpanel" tabindex="0" onkeydown="switchTab(event)" onclick="show('method-summary-table', 'method-summary-table', 3)" class="active-table-tab">All Methods</button><button id="method-summary-table-tab2" role="tab" aria-selected="false" aria-controls="method-summary-table.tabpanel" tabindex="-1" onkeydown="switchTab(event)" onclick="show('method-summary-table', 'method-summary-table-tab2', 3)" class="table-tab">Instance Methods</button><button id="method-summary-table-tab4" role="tab" aria-selected="false" aria-controls="method-summary-table.tabpanel" tabindex="-1" onkeydown="switchTab(event)" onclick="show('method-summary-table', 'method-summary-table-tab4', 3)" class="table-tab">Concrete Methods</button></div>
+<div class="table-tabs" role="tablist" aria-orientation="horizontal"><button id="method-summary-table-tab0" role="tab" aria-selected="true" aria-controls="method-summary-table.tabpanel" tabindex="0" onkeydown="switchTab(event)" onclick="show('method-summary-table', 'method-summary-table', 3)" class="active-table-tab">All Methods</button><button id="method-summary-table-tab1" role="tab" aria-selected="false" aria-controls="method-summary-table.tabpanel" tabindex="-1" onkeydown="switchTab(event)" onclick="show('method-summary-table', 'method-summary-table-tab1', 3)" class="table-tab">Static Methods</button><button id="method-summary-table-tab2" role="tab" aria-selected="false" aria-controls="method-summary-table.tabpanel" tabindex="-1" onkeydown="switchTab(event)" onclick="show('method-summary-table', 'method-summary-table-tab2', 3)" class="table-tab">Instance Methods</button><button id="method-summary-table-tab4" role="tab" aria-selected="false" aria-controls="method-summary-table.tabpanel" tabindex="-1" onkeydown="switchTab(event)" onclick="show('method-summary-table', 'method-summary-table-tab4', 3)" class="table-tab">Concrete Methods</button></div>
 <div id="method-summary-table.tabpanel" role="tabpanel" aria-labelledby="method-summary-table-tab0">
 <div class="summary-table three-column-summary">
 <div class="table-header col-first">Modifier and Type</div>
 <div class="table-header col-second">Method</div>
 <div class="table-header col-last">Description</div>
-<div class="col-first even-row-color method-summary-table method-summary-table-tab2 method-summary-table-tab4"><code><a href="BedrockEntityRenderer.State.html" title="class in com.viaversion.viafabricplus.bedrock.render">BedrockEntityRenderer.State</a></code></div>
-<div class="col-second even-row-color method-summary-table method-summary-table-tab2 method-summary-table-tab4"><code><a href="#createRenderState()" class="member-name-link">createRenderState</a>()</code></div>
-<div class="col-last even-row-color method-summary-table method-summary-table-tab2 method-summary-table-tab4">&nbsp;</div>
-<div class="col-first odd-row-color method-summary-table method-summary-table-tab2 method-summary-table-tab4"><code>void</code></div>
-<div class="col-second odd-row-color method-summary-table method-summary-table-tab2 method-summary-table-tab4"><code><a href="#extractRenderState(net.minecraft.world.entity.Interaction,net.minecraft.client.renderer.entity.state.EntityRenderState,float)" class="member-name-link">extractRenderState</a><wbr>(net.minecraft.world.entity.Interaction&nbsp;entity,
+<div class="col-first even-row-color method-summary-table method-summary-table-tab1 method-summary-table-tab4"><code>static void</code></div>
+<div class="col-second even-row-color method-summary-table method-summary-table-tab1 method-summary-table-tab4"><code><a href="#clearSamples(java.util.List)" class="member-name-link">clearSamples</a><wbr>(<a href="https://docs.oracle.com/en/java/javase/25/docs/api/java.base/java/util/List.html" title="class or interface in java.util" class="external-link">List</a>&lt;net.minecraft.client.renderer.entity.state.EntityRenderState&gt;&nbsp;states)</code></div>
+<div class="col-last even-row-color method-summary-table method-summary-table-tab1 method-summary-table-tab4">
+<div class="block">Drops samples that were not submitted, so a later frame cannot use them.</div>
+</div>
+<div class="col-first odd-row-color method-summary-table method-summary-table-tab2 method-summary-table-tab4"><code><a href="BedrockEntityRenderer.State.html" title="class in com.viaversion.viafabricplus.bedrock.render">BedrockEntityRenderer.State</a></code></div>
+<div class="col-second odd-row-color method-summary-table method-summary-table-tab2 method-summary-table-tab4"><code><a href="#createRenderState()" class="member-name-link">createRenderState</a>()</code></div>
+<div class="col-last odd-row-color method-summary-table method-summary-table-tab2 method-summary-table-tab4">&nbsp;</div>
+<div class="col-first even-row-color method-summary-table method-summary-table-tab2 method-summary-table-tab4"><code>void</code></div>
+<div class="col-second even-row-color method-summary-table method-summary-table-tab2 method-summary-table-tab4"><code><a href="#extractRenderState(net.minecraft.world.entity.Interaction,net.minecraft.client.renderer.entity.state.EntityRenderState,float)" class="member-name-link">extractRenderState</a><wbr>(net.minecraft.world.entity.Interaction&nbsp;entity,
  net.minecraft.client.renderer.entity.state.EntityRenderState&nbsp;renderState,
  float&nbsp;partialTicks)</code></div>
-<div class="col-last odd-row-color method-summary-table method-summary-table-tab2 method-summary-table-tab4">&nbsp;</div>
+<div class="col-last even-row-color method-summary-table method-summary-table-tab2 method-summary-table-tab4">&nbsp;</div>
+<div class="col-first odd-row-color method-summary-table method-summary-table-tab1 method-summary-table-tab4"><code>static void</code></div>
+<div class="col-second odd-row-color method-summary-table method-summary-table-tab1 method-summary-table-tab4"><code><a href="#sampleTogether(java.util.List,net.minecraft.client.renderer.state.level.CameraRenderState)" class="member-name-link">sampleTogether</a><wbr>(<a href="https://docs.oracle.com/en/java/javase/25/docs/api/java.base/java/util/List.html" title="class or interface in java.util" class="external-link">List</a>&lt;net.minecraft.client.renderer.entity.state.EntityRenderState&gt;&nbsp;states,
+ net.minecraft.client.renderer.state.level.CameraRenderState&nbsp;camera)</code></div>
+<div class="col-last odd-row-color method-summary-table method-summary-table-tab1 method-summary-table-tab4">
+<div class="block">Samples the custom actors of one entity pass together before they are submitted.</div>
+</div>
 <div class="col-first even-row-color method-summary-table method-summary-table-tab2 method-summary-table-tab4"><code>boolean</code></div>
 <div class="col-second even-row-color method-summary-table method-summary-table-tab2 method-summary-table-tab4"><code><a href="#shouldRender(net.minecraft.world.entity.Interaction,net.minecraft.client.renderer.culling.Frustum,double,double,double,float)" class="member-name-link">shouldRender</a><wbr>(net.minecraft.world.entity.Interaction&nbsp;entity,
  net.minecraft.client.renderer.culling.Frustum&nbsp;frustum,
@@ -253,6 +266,26 @@ loadScripts(document, 'script');</script>
 <dt>Overrides:</dt>
 <dd><code>submit</code>&nbsp;in class&nbsp;<code>net.minecraft.client.renderer.entity.EntityRenderer&lt;net.minecraft.world.entity.Interaction, net.minecraft.client.renderer.entity.state.EntityRenderState&gt;</code></dd>
 </dl>
+</div>
+</section>
+</li>
+<li>
+<section class="detail" id="sampleTogether(java.util.List,net.minecraft.client.renderer.state.level.CameraRenderState)">
+<h3>sampleTogether</h3>
+<div class="horizontal-scroll">
+<div class="member-signature"><span class="modifiers">public static</span>&nbsp;<span class="return-type">void</span>&nbsp;<span class="element-name">sampleTogether</span><wbr><span class="parameters">(<a href="https://docs.oracle.com/en/java/javase/25/docs/api/java.base/java/util/List.html" title="class or interface in java.util" class="external-link">List</a>&lt;net.minecraft.client.renderer.entity.state.EntityRenderState&gt;&nbsp;states,
+ net.minecraft.client.renderer.state.level.CameraRenderState&nbsp;camera)</span></div>
+<div class="block">Samples the custom actors of one entity pass together before they are submitted. Actors of one type share their
+parsed graph, so an actor joins only after its first sample has built its controllers on the render thread.</div>
+</div>
+</section>
+</li>
+<li>
+<section class="detail" id="clearSamples(java.util.List)">
+<h3>clearSamples</h3>
+<div class="horizontal-scroll">
+<div class="member-signature"><span class="modifiers">public static</span>&nbsp;<span class="return-type">void</span>&nbsp;<span class="element-name">clearSamples</span><wbr><span class="parameters">(<a href="https://docs.oracle.com/en/java/javase/25/docs/api/java.base/java/util/List.html" title="class or interface in java.util" class="external-link">List</a>&lt;net.minecraft.client.renderer.entity.state.EntityRenderState&gt;&nbsp;states)</span></div>
+<div class="block">Drops samples that were not submitted, so a later frame cannot use them.</div>
 </div>
 </section>
 </li>

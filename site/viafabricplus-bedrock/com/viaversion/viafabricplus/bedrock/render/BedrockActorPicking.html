@@ -109,7 +109,9 @@ loadScripts(document, 'script');</script>
 </div>
 <div class="col-first even-row-color method-summary-table method-summary-table-tab1 method-summary-table-tab4"><code>static net.minecraft.world.phys.AABB</code></div>
 <div class="col-second even-row-color method-summary-table method-summary-table-tab1 method-summary-table-tab4"><code><a href="#bounds(net.minecraft.world.entity.Entity)" class="member-name-link">bounds</a><wbr>(net.minecraft.world.entity.Entity&nbsp;proxy)</code></div>
-<div class="col-last even-row-color method-summary-table method-summary-table-tab1 method-summary-table-tab4">&nbsp;</div>
+<div class="col-last even-row-color method-summary-table method-summary-table-tab1 method-summary-table-tab4">
+<div class="block">Proxies snap to the newest server position, but native picks the actor where it is drawn.</div>
+</div>
 <div class="col-first odd-row-color method-summary-table method-summary-table-tab1 method-summary-table-tab4"><code>static void</code></div>
 <div class="col-second odd-row-color method-summary-table method-summary-table-tab1 method-summary-table-tab4"><code><a href="#clear()" class="member-name-link">clear</a>()</code></div>
 <div class="col-last odd-row-color method-summary-table method-summary-table-tab1 method-summary-table-tab4">&nbsp;</div>
@@ -165,6 +167,10 @@ loadScripts(document, 'script');</script>
 <h3>bounds</h3>
 <div class="horizontal-scroll">
 <div class="member-signature"><span class="modifiers">public static</span>&nbsp;<span class="return-type">net.minecraft.world.phys.AABB</span>&nbsp;<span class="element-name">bounds</span><wbr><span class="parameters">(net.minecraft.world.entity.Entity&nbsp;proxy)</span></div>
+<div class="block">Proxies snap to the newest server position, but native picks the actor where it is drawn. Paired BDS 1.26.60.5
+runs drove a husk across a fixed ray at 0.1 block per tick and logged the server position of every hit: native
+hits trailed the server by 0.5 block, and unshifted proxies by 0.2 block. Shifting each part by its owner's
+interpolation lag (drawn position minus the last received position) closes that difference.</div>
 </div>
 </section>
 </li>
