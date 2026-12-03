@@ -226,8 +226,9 @@ implements com.mojang.blaze3d.font.GlyphProvider</span></div>
                                                         throws <span class="exceptions"><a href="https://docs.oracle.com/en/java/javase/25/docs/api/java.base/java/io/IOException.html" title="class or interface in java.io" class="external-link">IOException</a></span></div>
 <div class="block">Draws a smooth-font page with the native advance table that sits beside it in the same pack. Paired BDS 1.26.60.5
 title captures at 8 pixels per label unit fit a native cell at 32/3 units, with each glyph advancing by its table
-value times that size: eight H glyphs step 46.43 pixels and eight i glyphs 16.29 pixels. The cap height spans
-pixels 282 to 329 under the title's own line, which puts the cell top at <code>SMOOTH_CELL_TOP</code>. Native samples
+value times that size: eight H glyphs step 46.43 pixels and eight i glyphs 16.29 pixels. Native draws MSDF labels
+from their unsnapped origin, one unit below the label top; with that origin the ink of H, i, A, B and AgB
+titles matches native rows within 0.1 unit at <code>SMOOTH_CELL_TOP</code>. Native samples
 the distance field, so the coverage page uses linear sampling.</div>
 <dl class="notes">
 <dt>Throws:</dt>

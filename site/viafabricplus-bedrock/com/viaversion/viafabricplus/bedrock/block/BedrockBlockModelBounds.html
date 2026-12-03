@@ -57,6 +57,7 @@ loadScripts(document, 'script');</script>
 <li><a href="#method-detail" tabindex="0">Method Details</a>
 <ol class="toc-list">
 <li><a href="#position(com.google.gson.JsonObject,java.lang.String)" tabindex="0">position(JsonObject, String)</a></li>
+<li><a href="#rotation(com.google.gson.JsonObject,net.minecraft.client.resources.model.cuboid.CuboidRotation)" tabindex="0">rotation(JsonObject, CuboidRotation)</a></li>
 </ol>
 </li>
 </ol>
@@ -74,7 +75,7 @@ loadScripts(document, 'script');</script>
 <div class="horizontal-scroll">
 <div class="type-signature"><span class="modifiers">public final class </span><span class="element-name type-name-label">BedrockBlockModelBounds</span>
 <span class="extends-implements">extends <a href="https://docs.oracle.com/en/java/javase/25/docs/api/java.base/java/lang/Object.html" title="class or interface in java.lang" class="external-link">Object</a></span></div>
-<div class="block">Reads explicitly annotated native vertices without changing ordinary Java model validation.</div>
+<div class="block">Reads explicitly annotated native vertices and element transforms without changing ordinary Java model validation.</div>
 </div>
 </section>
 <section class="summary">
@@ -94,6 +95,12 @@ loadScripts(document, 'script');</script>
 <div class="col-second even-row-color method-summary-table method-summary-table-tab1 method-summary-table-tab4"><code><a href="#position(com.google.gson.JsonObject,java.lang.String)" class="member-name-link">position</a><wbr>(com.google.gson.JsonObject&nbsp;element,
  <a href="https://docs.oracle.com/en/java/javase/25/docs/api/java.base/java/lang/String.html" title="class or interface in java.lang" class="external-link">String</a>&nbsp;key)</code></div>
 <div class="col-last even-row-color method-summary-table method-summary-table-tab1 method-summary-table-tab4">&nbsp;</div>
+<div class="col-first odd-row-color method-summary-table method-summary-table-tab1 method-summary-table-tab4"><code>static @Nullable net.minecraft.client.resources.model.cuboid.CuboidRotation</code></div>
+<div class="col-second odd-row-color method-summary-table method-summary-table-tab1 method-summary-table-tab4"><code><a href="#rotation(com.google.gson.JsonObject,net.minecraft.client.resources.model.cuboid.CuboidRotation)" class="member-name-link">rotation</a><wbr>(com.google.gson.JsonObject&nbsp;element,
+ @Nullable net.minecraft.client.resources.model.cuboid.CuboidRotation&nbsp;parsed)</code></div>
+<div class="col-last odd-row-color method-summary-table method-summary-table-tab1 method-summary-table-tab4">
+<div class="block">Replaces a parsed rotation with the exact linear map of a cube that a nonuniform block scale shears.</div>
+</div>
 </div>
 </div>
 </div>
@@ -118,6 +125,20 @@ loadScripts(document, 'script');</script>
 <div class="member-signature"><span class="annotations">@Nullable
 </span><span class="modifiers">public static</span>&nbsp;<span class="return-type">@Nullable org.joml.Vector3f</span>&nbsp;<span class="element-name">position</span><wbr><span class="parameters">(com.google.gson.JsonObject&nbsp;element,
  <a href="https://docs.oracle.com/en/java/javase/25/docs/api/java.base/java/lang/String.html" title="class or interface in java.lang" class="external-link">String</a>&nbsp;key)</span></div>
+</div>
+</section>
+</li>
+<li>
+<section class="detail" id="rotation(com.google.gson.JsonObject,net.minecraft.client.resources.model.cuboid.CuboidRotation)">
+<h3>rotation</h3>
+<div class="horizontal-scroll">
+<div class="member-signature"><span class="annotations">@Nullable
+</span><span class="modifiers">public static</span>&nbsp;<span class="return-type">@Nullable net.minecraft.client.resources.model.cuboid.CuboidRotation</span>&nbsp;<span class="element-name">rotation</span><wbr><span class="parameters">(com.google.gson.JsonObject&nbsp;element,
+ @Nullable
+ @Nullable net.minecraft.client.resources.model.cuboid.CuboidRotation&nbsp;parsed)</span></div>
+<div class="block">Replaces a parsed rotation with the exact linear map of a cube that a nonuniform block scale shears. Java's
+face baker moves every vertex through the rotation's matrix about its origin, so the sheared box bakes as native
+draws it; the Euler angles stay only as the plain Java approximation.</div>
 </div>
 </section>
 </li>

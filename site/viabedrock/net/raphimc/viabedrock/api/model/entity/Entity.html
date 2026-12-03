@@ -119,6 +119,7 @@ loadScripts(document, 'script');</script>
 <li><a href="#lastReceivedMovementFlags()" tabindex="0">lastReceivedMovementFlags()</a></li>
 <li><a href="#lastReceivedInterpolationTicks()" tabindex="0">lastReceivedInterpolationTicks()</a></li>
 <li><a href="#retainSpatialUpdate(net.raphimc.viabedrock.protocol.model.Position3f,net.raphimc.viabedrock.protocol.model.Position3f,short,long)" tabindex="0">retainSpatialUpdate(Position3f, Position3f, short, long)</a></li>
+<li><a href="#spatialRevision()" tabindex="0">spatialRevision()</a></li>
 <li><a href="#admitSpatialUpdate(net.raphimc.viabedrock.protocol.model.Position3f,short,long)" tabindex="0">admitSpatialUpdate(Position3f, short, long)</a></li>
 <li><a href="#clearSpatialInterpolation()" tabindex="0">clearSpatialInterpolation()</a></li>
 <li><a href="#javaPosition()" tabindex="0">javaPosition()</a></li>
@@ -569,38 +570,43 @@ AERIAL_ATTACK short (query.is_shield_powered), the OWNER long (query.has_owner) 
 <div class="col-first even-row-color method-summary-table method-summary-table-tab2 method-summary-table-tab4"><code>void</code></div>
 <div class="col-second even-row-color method-summary-table method-summary-table-tab2 method-summary-table-tab4"><code><a href="#setRotation(net.raphimc.viabedrock.protocol.model.Position3f)" class="member-name-link">setRotation</a><wbr>(<a href="../../../protocol/model/Position3f.html" title="class in net.raphimc.viabedrock.protocol.model">Position3f</a>&nbsp;rotation)</code></div>
 <div class="col-last even-row-color method-summary-table method-summary-table-tab2 method-summary-table-tab4">&nbsp;</div>
-<div class="col-first odd-row-color method-summary-table method-summary-table-tab2 method-summary-table-tab4"><code>void</code></div>
-<div class="col-second odd-row-color method-summary-table method-summary-table-tab2 method-summary-table-tab4"><code><a href="#tick()" class="member-name-link">tick</a>()</code></div>
-<div class="col-last odd-row-color method-summary-table method-summary-table-tab2 method-summary-table-tab4">&nbsp;</div>
-<div class="col-first even-row-color method-summary-table method-summary-table-tab2 method-summary-table-tab4"><code>protected boolean</code></div>
-<div class="col-second even-row-color method-summary-table method-summary-table-tab2 method-summary-table-tab4"><code><a href="#translateEntityData(net.raphimc.viabedrock.protocol.data.enums.bedrock.ActorDataIds,com.viaversion.viaversion.api.minecraft.entitydata.EntityData,java.util.List)" class="member-name-link">translateEntityData</a><wbr>(<a href="../../../protocol/data/enums/bedrock/ActorDataIds.html" title="enum class in net.raphimc.viabedrock.protocol.data.enums.bedrock">ActorDataIds</a>&nbsp;id,
+<div class="col-first odd-row-color method-summary-table method-summary-table-tab2 method-summary-table-tab4"><code>long</code></div>
+<div class="col-second odd-row-color method-summary-table method-summary-table-tab2 method-summary-table-tab4"><code><a href="#spatialRevision()" class="member-name-link">spatialRevision</a>()</code></div>
+<div class="col-last odd-row-color method-summary-table method-summary-table-tab2 method-summary-table-tab4">
+<div class="block">Counts admitted network movement and interpolation resets, so a reader can tell when a new update arrived.</div>
+</div>
+<div class="col-first even-row-color method-summary-table method-summary-table-tab2 method-summary-table-tab4"><code>void</code></div>
+<div class="col-second even-row-color method-summary-table method-summary-table-tab2 method-summary-table-tab4"><code><a href="#tick()" class="member-name-link">tick</a>()</code></div>
+<div class="col-last even-row-color method-summary-table method-summary-table-tab2 method-summary-table-tab4">&nbsp;</div>
+<div class="col-first odd-row-color method-summary-table method-summary-table-tab2 method-summary-table-tab4"><code>protected boolean</code></div>
+<div class="col-second odd-row-color method-summary-table method-summary-table-tab2 method-summary-table-tab4"><code><a href="#translateEntityData(net.raphimc.viabedrock.protocol.data.enums.bedrock.ActorDataIds,com.viaversion.viaversion.api.minecraft.entitydata.EntityData,java.util.List)" class="member-name-link">translateEntityData</a><wbr>(<a href="../../../protocol/data/enums/bedrock/ActorDataIds.html" title="enum class in net.raphimc.viabedrock.protocol.data.enums.bedrock">ActorDataIds</a>&nbsp;id,
  com.viaversion.viaversion.api.minecraft.entitydata.EntityData&nbsp;entityData,
  <a href="https://docs.oracle.com/en/java/javase/25/docs/api/java.base/java/util/List.html" title="class or interface in java.util" class="external-link">List</a>&lt;com.viaversion.viaversion.api.minecraft.entitydata.EntityData&gt;&nbsp;javaEntityData)</code></div>
-<div class="col-last even-row-color method-summary-table method-summary-table-tab2 method-summary-table-tab4">&nbsp;</div>
-<div class="col-first odd-row-color method-summary-table method-summary-table-tab2 method-summary-table-tab4"><code>final void</code></div>
-<div class="col-second odd-row-color method-summary-table method-summary-table-tab2 method-summary-table-tab4"><code><a href="#translateEntityProperties(net.raphimc.viabedrock.protocol.model.EntityProperties,java.util.List)" class="member-name-link">translateEntityProperties</a><wbr>(<a href="../../../protocol/model/EntityProperties.html" title="class in net.raphimc.viabedrock.protocol.model">EntityProperties</a>&nbsp;properties,
- <a href="https://docs.oracle.com/en/java/javase/25/docs/api/java.base/java/util/List.html" title="class or interface in java.util" class="external-link">List</a>&lt;com.viaversion.viaversion.api.minecraft.entitydata.EntityData&gt;&nbsp;javaEntityData)</code></div>
-<div class="col-last odd-row-color method-summary-table method-summary-table-tab2 method-summary-table-tab4">&nbsp;</div>
-<div class="col-first even-row-color method-summary-table method-summary-table-tab2 method-summary-table-tab4"><code><a href="https://docs.oracle.com/en/java/javase/25/docs/api/java.base/java/lang/String.html" title="class or interface in java.lang" class="external-link">String</a></code></div>
-<div class="col-second even-row-color method-summary-table method-summary-table-tab2 method-summary-table-tab4"><code><a href="#type()" class="member-name-link">type</a>()</code></div>
-<div class="col-last even-row-color method-summary-table method-summary-table-tab2 method-summary-table-tab4">&nbsp;</div>
-<div class="col-first odd-row-color method-summary-table method-summary-table-tab2 method-summary-table-tab4"><code>long</code></div>
-<div class="col-second odd-row-color method-summary-table method-summary-table-tab2 method-summary-table-tab4"><code><a href="#uniqueId()" class="member-name-link">uniqueId</a>()</code></div>
 <div class="col-last odd-row-color method-summary-table method-summary-table-tab2 method-summary-table-tab4">&nbsp;</div>
 <div class="col-first even-row-color method-summary-table method-summary-table-tab2 method-summary-table-tab4"><code>final void</code></div>
-<div class="col-second even-row-color method-summary-table method-summary-table-tab2 method-summary-table-tab4"><code><a href="#updateEntityData(com.viaversion.viaversion.api.minecraft.entitydata.EntityData%5B%5D)" class="member-name-link">updateEntityData</a><wbr>(com.viaversion.viaversion.api.minecraft.entitydata.EntityData[]&nbsp;entityData)</code></div>
+<div class="col-second even-row-color method-summary-table method-summary-table-tab2 method-summary-table-tab4"><code><a href="#translateEntityProperties(net.raphimc.viabedrock.protocol.model.EntityProperties,java.util.List)" class="member-name-link">translateEntityProperties</a><wbr>(<a href="../../../protocol/model/EntityProperties.html" title="class in net.raphimc.viabedrock.protocol.model">EntityProperties</a>&nbsp;properties,
+ <a href="https://docs.oracle.com/en/java/javase/25/docs/api/java.base/java/util/List.html" title="class or interface in java.util" class="external-link">List</a>&lt;com.viaversion.viaversion.api.minecraft.entitydata.EntityData&gt;&nbsp;javaEntityData)</code></div>
+<div class="col-last even-row-color method-summary-table method-summary-table-tab2 method-summary-table-tab4">&nbsp;</div>
+<div class="col-first odd-row-color method-summary-table method-summary-table-tab2 method-summary-table-tab4"><code><a href="https://docs.oracle.com/en/java/javase/25/docs/api/java.base/java/lang/String.html" title="class or interface in java.lang" class="external-link">String</a></code></div>
+<div class="col-second odd-row-color method-summary-table method-summary-table-tab2 method-summary-table-tab4"><code><a href="#type()" class="member-name-link">type</a>()</code></div>
+<div class="col-last odd-row-color method-summary-table method-summary-table-tab2 method-summary-table-tab4">&nbsp;</div>
+<div class="col-first even-row-color method-summary-table method-summary-table-tab2 method-summary-table-tab4"><code>long</code></div>
+<div class="col-second even-row-color method-summary-table method-summary-table-tab2 method-summary-table-tab4"><code><a href="#uniqueId()" class="member-name-link">uniqueId</a>()</code></div>
 <div class="col-last even-row-color method-summary-table method-summary-table-tab2 method-summary-table-tab4">&nbsp;</div>
 <div class="col-first odd-row-color method-summary-table method-summary-table-tab2 method-summary-table-tab4"><code>final void</code></div>
-<div class="col-second odd-row-color method-summary-table method-summary-table-tab2 method-summary-table-tab4"><code><a href="#updateEntityData(com.viaversion.viaversion.api.minecraft.entitydata.EntityData%5B%5D,java.util.List)" class="member-name-link">updateEntityData</a><wbr>(com.viaversion.viaversion.api.minecraft.entitydata.EntityData[]&nbsp;entityData,
- <a href="https://docs.oracle.com/en/java/javase/25/docs/api/java.base/java/util/List.html" title="class or interface in java.util" class="external-link">List</a>&lt;com.viaversion.viaversion.api.minecraft.entitydata.EntityData&gt;&nbsp;javaEntityData)</code></div>
+<div class="col-second odd-row-color method-summary-table method-summary-table-tab2 method-summary-table-tab4"><code><a href="#updateEntityData(com.viaversion.viaversion.api.minecraft.entitydata.EntityData%5B%5D)" class="member-name-link">updateEntityData</a><wbr>(com.viaversion.viaversion.api.minecraft.entitydata.EntityData[]&nbsp;entityData)</code></div>
 <div class="col-last odd-row-color method-summary-table method-summary-table-tab2 method-summary-table-tab4">&nbsp;</div>
 <div class="col-first even-row-color method-summary-table method-summary-table-tab2 method-summary-table-tab4"><code>final void</code></div>
-<div class="col-second even-row-color method-summary-table method-summary-table-tab2 method-summary-table-tab4"><code><a href="#updateEntityData(com.viaversion.viaversion.api.minecraft.entitydata.EntityData%5B%5D,net.raphimc.viabedrock.protocol.model.EntityProperties)" class="member-name-link">updateEntityData</a><wbr>(com.viaversion.viaversion.api.minecraft.entitydata.EntityData[]&nbsp;entityData,
+<div class="col-second even-row-color method-summary-table method-summary-table-tab2 method-summary-table-tab4"><code><a href="#updateEntityData(com.viaversion.viaversion.api.minecraft.entitydata.EntityData%5B%5D,java.util.List)" class="member-name-link">updateEntityData</a><wbr>(com.viaversion.viaversion.api.minecraft.entitydata.EntityData[]&nbsp;entityData,
+ <a href="https://docs.oracle.com/en/java/javase/25/docs/api/java.base/java/util/List.html" title="class or interface in java.util" class="external-link">List</a>&lt;com.viaversion.viaversion.api.minecraft.entitydata.EntityData&gt;&nbsp;javaEntityData)</code></div>
+<div class="col-last even-row-color method-summary-table method-summary-table-tab2 method-summary-table-tab4">&nbsp;</div>
+<div class="col-first odd-row-color method-summary-table method-summary-table-tab2 method-summary-table-tab4"><code>final void</code></div>
+<div class="col-second odd-row-color method-summary-table method-summary-table-tab2 method-summary-table-tab4"><code><a href="#updateEntityData(com.viaversion.viaversion.api.minecraft.entitydata.EntityData%5B%5D,net.raphimc.viabedrock.protocol.model.EntityProperties)" class="member-name-link">updateEntityData</a><wbr>(com.viaversion.viaversion.api.minecraft.entitydata.EntityData[]&nbsp;entityData,
  <a href="../../../protocol/model/EntityProperties.html" title="class in net.raphimc.viabedrock.protocol.model">EntityProperties</a>&nbsp;properties)</code></div>
-<div class="col-last even-row-color method-summary-table method-summary-table-tab2 method-summary-table-tab4">&nbsp;</div>
-<div class="col-first odd-row-color method-summary-table method-summary-table-tab2 method-summary-table-tab4"><code>com.viaversion.viaversion.api.connection.UserConnection</code></div>
-<div class="col-second odd-row-color method-summary-table method-summary-table-tab2 method-summary-table-tab4"><code><a href="#user()" class="member-name-link">user</a>()</code></div>
 <div class="col-last odd-row-color method-summary-table method-summary-table-tab2 method-summary-table-tab4">&nbsp;</div>
+<div class="col-first even-row-color method-summary-table method-summary-table-tab2 method-summary-table-tab4"><code>com.viaversion.viaversion.api.connection.UserConnection</code></div>
+<div class="col-second even-row-color method-summary-table method-summary-table-tab2 method-summary-table-tab4"><code><a href="#user()" class="member-name-link">user</a>()</code></div>
+<div class="col-last even-row-color method-summary-table method-summary-table-tab2 method-summary-table-tab4">&nbsp;</div>
 </div>
 </div>
 </div>
@@ -1058,6 +1064,15 @@ AERIAL_ATTACK short (query.is_shield_powered), the OWNER long (query.has_owner) 
  <a href="../../../protocol/model/Position3f.html" title="class in net.raphimc.viabedrock.protocol.model">Position3f</a>&nbsp;rotation,
  short&nbsp;flags,
  long&nbsp;interpolationTicks)</span></div>
+</div>
+</section>
+</li>
+<li>
+<section class="detail" id="spatialRevision()">
+<h3>spatialRevision</h3>
+<div class="horizontal-scroll">
+<div class="member-signature"><span class="modifiers">public</span>&nbsp;<span class="return-type">long</span>&nbsp;<span class="element-name">spatialRevision</span>()</div>
+<div class="block">Counts admitted network movement and interpolation resets, so a reader can tell when a new update arrived.</div>
 </div>
 </section>
 </li>

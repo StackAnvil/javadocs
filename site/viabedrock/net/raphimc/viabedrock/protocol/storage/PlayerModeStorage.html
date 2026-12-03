@@ -64,6 +64,7 @@ loadScripts(document, 'script');</script>
 <li><a href="#method-detail" tabindex="0">Method Details</a>
 <ol class="toc-list">
 <li><a href="#send(com.viaversion.viaversion.api.connection.UserConnection,boolean,long)" tabindex="0">send(UserConnection, boolean, long)</a></li>
+<li><a href="#sendAttributeTiming(com.viaversion.viaversion.api.connection.UserConnection,long,long)" tabindex="0">sendAttributeTiming(UserConnection, long, long)</a></li>
 </ol>
 </li>
 </ol>
@@ -109,7 +110,7 @@ implements com.viaversion.viaversion.api.connection.StorableObject</span></div>
 <section class="method-summary" id="method-summary">
 <h2>Method Summary</h2>
 <div id="method-summary-table">
-<div class="table-tabs" role="tablist" aria-orientation="horizontal"><button id="method-summary-table-tab0" role="tab" aria-selected="true" aria-controls="method-summary-table.tabpanel" tabindex="0" onkeydown="switchTab(event)" onclick="show('method-summary-table', 'method-summary-table', 3)" class="active-table-tab">All Methods</button><button id="method-summary-table-tab2" role="tab" aria-selected="false" aria-controls="method-summary-table.tabpanel" tabindex="-1" onkeydown="switchTab(event)" onclick="show('method-summary-table', 'method-summary-table-tab2', 3)" class="table-tab">Instance Methods</button><button id="method-summary-table-tab4" role="tab" aria-selected="false" aria-controls="method-summary-table.tabpanel" tabindex="-1" onkeydown="switchTab(event)" onclick="show('method-summary-table', 'method-summary-table-tab4', 3)" class="table-tab">Concrete Methods</button></div>
+<div class="table-tabs" role="tablist" aria-orientation="horizontal"><button id="method-summary-table-tab0" role="tab" aria-selected="true" aria-controls="method-summary-table.tabpanel" tabindex="0" onkeydown="switchTab(event)" onclick="show('method-summary-table', 'method-summary-table', 3)" class="active-table-tab">All Methods</button><button id="method-summary-table-tab1" role="tab" aria-selected="false" aria-controls="method-summary-table.tabpanel" tabindex="-1" onkeydown="switchTab(event)" onclick="show('method-summary-table', 'method-summary-table-tab1', 3)" class="table-tab">Static Methods</button><button id="method-summary-table-tab2" role="tab" aria-selected="false" aria-controls="method-summary-table.tabpanel" tabindex="-1" onkeydown="switchTab(event)" onclick="show('method-summary-table', 'method-summary-table-tab2', 3)" class="table-tab">Instance Methods</button><button id="method-summary-table-tab4" role="tab" aria-selected="false" aria-controls="method-summary-table.tabpanel" tabindex="-1" onkeydown="switchTab(event)" onclick="show('method-summary-table', 'method-summary-table-tab4', 3)" class="table-tab">Concrete Methods</button></div>
 <div id="method-summary-table.tabpanel" role="tabpanel" aria-labelledby="method-summary-table-tab0">
 <div class="summary-table three-column-summary">
 <div class="table-header col-first">Modifier and Type</div>
@@ -120,6 +121,14 @@ implements com.viaversion.viaversion.api.connection.StorableObject</span></div>
  boolean&nbsp;change,
  long&nbsp;tick)</code></div>
 <div class="col-last even-row-color method-summary-table method-summary-table-tab2 method-summary-table-tab4">&nbsp;</div>
+<div class="col-first odd-row-color method-summary-table method-summary-table-tab1 method-summary-table-tab4"><code>static void</code></div>
+<div class="col-second odd-row-color method-summary-table method-summary-table-tab1 method-summary-table-tab4"><code><a href="#sendAttributeTiming(com.viaversion.viaversion.api.connection.UserConnection,long,long)" class="member-name-link">sendAttributeTiming</a><wbr>(com.viaversion.viaversion.api.connection.UserConnection&nbsp;user,
+ long&nbsp;runtimeId,
+ long&nbsp;tick)</code></div>
+<div class="col-last odd-row-color method-summary-table method-summary-table-tab1 method-summary-table-tab4">
+<div class="block">Native clients store a local UpdateAttributes at its server tick in retained history and replay later
+frames.</div>
+</div>
 </div>
 </div>
 </div>
@@ -163,6 +172,18 @@ implements com.viaversion.viaversion.api.connection.StorableObject</span></div>
 <div class="member-signature"><span class="modifiers">public</span>&nbsp;<span class="return-type">void</span>&nbsp;<span class="element-name">send</span><wbr><span class="parameters">(com.viaversion.viaversion.api.connection.UserConnection&nbsp;user,
  boolean&nbsp;change,
  long&nbsp;tick)</span></div>
+</div>
+</section>
+</li>
+<li>
+<section class="detail" id="sendAttributeTiming(com.viaversion.viaversion.api.connection.UserConnection,long,long)">
+<h3>sendAttributeTiming</h3>
+<div class="horizontal-scroll">
+<div class="member-signature"><span class="modifiers">public static</span>&nbsp;<span class="return-type">void</span>&nbsp;<span class="element-name">sendAttributeTiming</span><wbr><span class="parameters">(com.viaversion.viaversion.api.connection.UserConnection&nbsp;user,
+ long&nbsp;runtimeId,
+ long&nbsp;tick)</span></div>
+<div class="block">Native clients store a local UpdateAttributes at its server tick in retained history and replay later
+frames. Send the binding before the Java update so that the client can place that update in its history.</div>
 </div>
 </section>
 </li>

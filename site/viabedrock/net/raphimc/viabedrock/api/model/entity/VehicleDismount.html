@@ -58,7 +58,9 @@ loadScripts(document, 'script');</script>
 <li><a href="#method-detail" tabindex="0">Method Details</a>
 <ol class="toc-list">
 <li><a href="#seat(java.lang.String,net.raphimc.viabedrock.protocol.model.Position3f,float,int,int)" tabindex="0">seat(String, Position3f, float, int, int)</a></li>
+<li><a href="#riderEye(java.lang.String,net.raphimc.viabedrock.protocol.model.Position3f,float,int,int)" tabindex="0">riderEye(String, Position3f, float, int, int)</a></li>
 <li><a href="#exit(net.raphimc.viabedrock.protocol.model.Position3f,net.raphimc.viabedrock.protocol.model.Position3f,float,float,net.raphimc.viabedrock.api.model.entity.ActorStepSounds.ShapeLookup)" tabindex="0">exit(Position3f, Position3f, float, float, ActorStepSounds.ShapeLookup)</a></li>
+<li><a href="#fallback(java.lang.String,net.raphimc.viabedrock.protocol.model.Position3f)" tabindex="0">fallback(String, Position3f)</a></li>
 </ol>
 </li>
 </ol>
@@ -111,6 +113,23 @@ beside a horse at x 50.5, which is its <code>minecraft:rideable</code> seat <cod
  <a href="ActorStepSounds.ShapeLookup.html" title="interface in net.raphimc.viabedrock.api.model.entity">ActorStepSounds.ShapeLookup</a>&nbsp;shapes)</code></div>
 <div class="col-last even-row-color method-summary-table method-summary-table-tab1 method-summary-table-tab4">&nbsp;</div>
 <div class="col-first odd-row-color method-summary-table method-summary-table-tab1 method-summary-table-tab4"><code>static <a href="../../../protocol/model/Position3f.html" title="class in net.raphimc.viabedrock.protocol.model">Position3f</a></code></div>
+<div class="col-second odd-row-color method-summary-table method-summary-table-tab1 method-summary-table-tab4"><code><a href="#fallback(java.lang.String,net.raphimc.viabedrock.protocol.model.Position3f)" class="member-name-link">fallback</a><wbr>(<a href="https://docs.oracle.com/en/java/javase/25/docs/api/java.base/java/lang/String.html" title="class or interface in java.lang" class="external-link">String</a>&nbsp;type,
+ <a href="../../../protocol/model/Position3f.html" title="class in net.raphimc.viabedrock.protocol.model">Position3f</a>&nbsp;seat)</code></div>
+<div class="col-last odd-row-color method-summary-table method-summary-table-tab1 method-summary-table-tab4">
+<div class="block">The exit a native boat rider sends when no spot fits, for example on open water: its seated position, 0.301 above
+the boat's position in the boat's own column.</div>
+</div>
+<div class="col-first even-row-color method-summary-table method-summary-table-tab1 method-summary-table-tab4"><code>static <a href="../../../protocol/model/Position3f.html" title="class in net.raphimc.viabedrock.protocol.model">Position3f</a></code></div>
+<div class="col-second even-row-color method-summary-table method-summary-table-tab1 method-summary-table-tab4"><code><a href="#riderEye(java.lang.String,net.raphimc.viabedrock.protocol.model.Position3f,float,int,int)" class="member-name-link">riderEye</a><wbr>(<a href="https://docs.oracle.com/en/java/javase/25/docs/api/java.base/java/lang/String.html" title="class or interface in java.lang" class="external-link">String</a>&nbsp;type,
+ <a href="../../../protocol/model/Position3f.html" title="class in net.raphimc.viabedrock.protocol.model">Position3f</a>&nbsp;vehicle,
+ float&nbsp;yaw,
+ int&nbsp;riderIndex,
+ int&nbsp;riderCount)</code></div>
+<div class="col-last even-row-color method-summary-table method-summary-table-tab1 method-summary-table-tab4">
+<div class="block">The eye position that a native rider reports while a server-moved vehicle carries it: the seat including its height,
+plus <code>RIDER_EYE_ABOVE_SEAT</code>.</div>
+</div>
+<div class="col-first odd-row-color method-summary-table method-summary-table-tab1 method-summary-table-tab4"><code>static <a href="../../../protocol/model/Position3f.html" title="class in net.raphimc.viabedrock.protocol.model">Position3f</a></code></div>
 <div class="col-second odd-row-color method-summary-table method-summary-table-tab1 method-summary-table-tab4"><code><a href="#seat(java.lang.String,net.raphimc.viabedrock.protocol.model.Position3f,float,int,int)" class="member-name-link">seat</a><wbr>(<a href="https://docs.oracle.com/en/java/javase/25/docs/api/java.base/java/lang/String.html" title="class or interface in java.lang" class="external-link">String</a>&nbsp;type,
  <a href="../../../protocol/model/Position3f.html" title="class in net.raphimc.viabedrock.protocol.model">Position3f</a>&nbsp;vehicle,
  float&nbsp;yaw,
@@ -146,7 +165,22 @@ beside a horse at x 50.5, which is its <code>minecraft:rideable</code> seat <cod
  int&nbsp;riderIndex,
  int&nbsp;riderCount)</span></div>
 <div class="block">The rider's seat position: the vehicle position plus the seat offset turned by the native vehicle yaw. A rider takes
-the seat at its passenger index among the seats whose rider-count range holds the current passenger count.</div>
+the seat at its passenger index among the seats whose rider-count range holds the current passenger count. The height
+stays at the vehicle's, as the exit search uses the vehicle's block layer.</div>
+</div>
+</section>
+</li>
+<li>
+<section class="detail" id="riderEye(java.lang.String,net.raphimc.viabedrock.protocol.model.Position3f,float,int,int)">
+<h3>riderEye</h3>
+<div class="horizontal-scroll">
+<div class="member-signature"><span class="modifiers">public static</span>&nbsp;<span class="return-type"><a href="../../../protocol/model/Position3f.html" title="class in net.raphimc.viabedrock.protocol.model">Position3f</a></span>&nbsp;<span class="element-name">riderEye</span><wbr><span class="parameters">(<a href="https://docs.oracle.com/en/java/javase/25/docs/api/java.base/java/lang/String.html" title="class or interface in java.lang" class="external-link">String</a>&nbsp;type,
+ <a href="../../../protocol/model/Position3f.html" title="class in net.raphimc.viabedrock.protocol.model">Position3f</a>&nbsp;vehicle,
+ float&nbsp;yaw,
+ int&nbsp;riderIndex,
+ int&nbsp;riderCount)</span></div>
+<div class="block">The eye position that a native rider reports while a server-moved vehicle carries it: the seat including its height,
+plus <code>RIDER_EYE_ABOVE_SEAT</code>. Returns <code>null</code> for a vehicle without a known seat.</div>
 </div>
 </section>
 </li>
@@ -169,6 +203,19 @@ the seat at its passenger index among the seats whose rider-count range holds th
 <dt>Returns:</dt>
 <dd>the player's feet position, or <code>null</code> when no spot fits</dd>
 </dl>
+</div>
+</section>
+</li>
+<li>
+<section class="detail" id="fallback(java.lang.String,net.raphimc.viabedrock.protocol.model.Position3f)">
+<h3>fallback</h3>
+<div class="horizontal-scroll">
+<div class="member-signature"><span class="modifiers">public static</span>&nbsp;<span class="return-type"><a href="../../../protocol/model/Position3f.html" title="class in net.raphimc.viabedrock.protocol.model">Position3f</a></span>&nbsp;<span class="element-name">fallback</span><wbr><span class="parameters">(<a href="https://docs.oracle.com/en/java/javase/25/docs/api/java.base/java/lang/String.html" title="class or interface in java.lang" class="external-link">String</a>&nbsp;type,
+ <a href="../../../protocol/model/Position3f.html" title="class in net.raphimc.viabedrock.protocol.model">Position3f</a>&nbsp;seat)</span></div>
+<div class="block">The exit a native boat rider sends when no spot fits, for example on open water: its seated position, 0.301 above
+the boat's position in the boat's own column. Native 1.26.60.5 sent an eye position 1.921 above the boat in two
+boxed-in trials on stone and 1.919 above a bobbing boat on water. Other vehicles have no native capture and send no
+exit.</div>
 </div>
 </section>
 </li>

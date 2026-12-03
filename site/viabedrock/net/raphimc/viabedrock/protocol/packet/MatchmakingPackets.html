@@ -55,10 +55,18 @@ loadScripts(document, 'script');</script>
 <ol class="toc-list" tabindex="-1">
 <li><a href="#" tabindex="0">Description</a></li>
 <li><a href="#nested-class-summary" tabindex="0">Nested Class Summary</a></li>
+<li><a href="#field-summary" tabindex="0">Field Summary</a></li>
 <li><a href="#method-summary" tabindex="0">Method Summary</a></li>
+<li><a href="#field-detail" tabindex="0">Field Details</a>
+<ol class="toc-list">
+<li><a href="#EXIT_CHANNEL" tabindex="0">EXIT_CHANNEL</a></li>
+</ol>
+</li>
 <li><a href="#method-detail" tabindex="0">Method Details</a>
 <ol class="toc-list">
 <li><a href="#register(net.raphimc.viabedrock.protocol.BedrockProtocol)" tabindex="0">register(BedrockProtocol)</a></li>
+<li><a href="#tick(com.viaversion.viaversion.api.connection.UserConnection)" tabindex="0">tick(UserConnection)</a></li>
+<li><a href="#handleExit(com.viaversion.viaversion.api.connection.UserConnection)" tabindex="0">handleExit(UserConnection)</a></li>
 </ol>
 </li>
 </ol>
@@ -76,9 +84,11 @@ loadScripts(document, 'script');</script>
 <div class="horizontal-scroll">
 <div class="type-signature"><span class="modifiers">public final class </span><span class="element-name type-name-label">MatchmakingPackets</span>
 <span class="extends-implements">extends <a href="https://docs.oracle.com/en/java/javase/25/docs/api/java.base/java/lang/Object.html" title="class or interface in java.lang" class="external-link">Object</a></span></div>
-<div class="block">Shows matchmaking queue changes as the native matchmaking toasts. The native state dispatch (0x146bb5280-0x146bb6ba7)
-formats the same <code>matchmaking.toast.*</code> keys for each state. The interactive queue popup needs its native scene
-and is not shown.</div>
+<div class="block">Shows matchmaking queue changes as the native matchmaking toasts and queue popup. The native state dispatch
+(0x146bb5280-0x146bb6ba7) formats the same <code>matchmaking.toast.*</code> keys for each state. While the state is in
+queue, MatchmakingToastPresenter (0x1402131c0) shows the toast type 22 popup with the in-queue text instead of a toast,
+and any other state removes it. The popup's Exit Queue action (0x145292ac0) sends ServerboundMatchmakingCancel and
+leaves the queue without a confirmation.</div>
 </div>
 </section>
 <section class="summary">
@@ -98,6 +108,23 @@ and is not shown.</div>
 </div>
 </section>
 </li>
+<!-- =========== FIELD SUMMARY =========== -->
+<li>
+<section class="field-summary" id="field-summary">
+<h2>Field Summary</h2>
+<div class="caption"><span>Fields</span></div>
+<div class="summary-table three-column-summary">
+<div class="table-header col-first">Modifier and Type</div>
+<div class="table-header col-second">Field</div>
+<div class="table-header col-last">Description</div>
+<div class="col-first even-row-color"><code>static final <a href="https://docs.oracle.com/en/java/javase/25/docs/api/java.base/java/lang/String.html" title="class or interface in java.lang" class="external-link">String</a></code></div>
+<div class="col-second even-row-color"><code><a href="#EXIT_CHANNEL" class="member-name-link">EXIT_CHANNEL</a></code></div>
+<div class="col-last even-row-color">
+<div class="block">A frontend sends an empty payload on this channel when the player exits the queue from the popup.</div>
+</div>
+</div>
+</section>
+</li>
 <!-- ========== METHOD SUMMARY =========== -->
 <li>
 <section class="method-summary" id="method-summary">
@@ -110,8 +137,18 @@ and is not shown.</div>
 <div class="table-header col-second">Method</div>
 <div class="table-header col-last">Description</div>
 <div class="col-first even-row-color method-summary-table method-summary-table-tab1 method-summary-table-tab4"><code>static void</code></div>
-<div class="col-second even-row-color method-summary-table method-summary-table-tab1 method-summary-table-tab4"><code><a href="#register(net.raphimc.viabedrock.protocol.BedrockProtocol)" class="member-name-link">register</a><wbr>(<a href="../BedrockProtocol.html" title="class in net.raphimc.viabedrock.protocol">BedrockProtocol</a>&nbsp;protocol)</code></div>
-<div class="col-last even-row-color method-summary-table method-summary-table-tab1 method-summary-table-tab4">&nbsp;</div>
+<div class="col-second even-row-color method-summary-table method-summary-table-tab1 method-summary-table-tab4"><code><a href="#handleExit(com.viaversion.viaversion.api.connection.UserConnection)" class="member-name-link">handleExit</a><wbr>(com.viaversion.viaversion.api.connection.UserConnection&nbsp;user)</code></div>
+<div class="col-last even-row-color method-summary-table method-summary-table-tab1 method-summary-table-tab4">
+<div class="block">Exits the queue like the popup's Exit Queue action.</div>
+</div>
+<div class="col-first odd-row-color method-summary-table method-summary-table-tab1 method-summary-table-tab4"><code>static void</code></div>
+<div class="col-second odd-row-color method-summary-table method-summary-table-tab1 method-summary-table-tab4"><code><a href="#register(net.raphimc.viabedrock.protocol.BedrockProtocol)" class="member-name-link">register</a><wbr>(<a href="../BedrockProtocol.html" title="class in net.raphimc.viabedrock.protocol">BedrockProtocol</a>&nbsp;protocol)</code></div>
+<div class="col-last odd-row-color method-summary-table method-summary-table-tab1 method-summary-table-tab4">&nbsp;</div>
+<div class="col-first even-row-color method-summary-table method-summary-table-tab1 method-summary-table-tab4"><code>static void</code></div>
+<div class="col-second even-row-color method-summary-table method-summary-table-tab1 method-summary-table-tab4"><code><a href="#tick(com.viaversion.viaversion.api.connection.UserConnection)" class="member-name-link">tick</a><wbr>(com.viaversion.viaversion.api.connection.UserConnection&nbsp;user)</code></div>
+<div class="col-last even-row-color method-summary-table method-summary-table-tab1 method-summary-table-tab4">
+<div class="block">Advances the shown queue time once per tick.</div>
+</div>
 </div>
 </div>
 </div>
@@ -124,6 +161,31 @@ and is not shown.</div>
 </section>
 <section class="details">
 <ul class="details-list">
+<!-- ============ FIELD DETAIL =========== -->
+<li>
+<section class="field-details" id="field-detail">
+<h2>Field Details</h2>
+<ul class="member-list">
+<li>
+<section class="detail" id="EXIT_CHANNEL">
+<h3>EXIT_CHANNEL</h3>
+<div class="horizontal-scroll">
+<div class="member-signature"><span class="modifiers">public static final</span>&nbsp;<span class="return-type"><a href="https://docs.oracle.com/en/java/javase/25/docs/api/java.base/java/lang/String.html" title="class or interface in java.lang" class="external-link">String</a></span>&nbsp;<span class="element-name">EXIT_CHANNEL</span></div>
+<div class="block">A frontend sends an empty payload on this channel when the player exits the queue from the popup.</div>
+<dl class="notes">
+<dt>See Also:</dt>
+<dd>
+<ul class="tag-list">
+<li><a href="../../../../../constant-values.html#net.raphimc.viabedrock.protocol.packet.MatchmakingPackets.EXIT_CHANNEL">Constant Field Values</a></li>
+</ul>
+</dd>
+</dl>
+</div>
+</section>
+</li>
+</ul>
+</section>
+</li>
 <!-- ============ METHOD DETAIL ========== -->
 <li>
 <section class="method-details" id="method-detail">
@@ -134,6 +196,24 @@ and is not shown.</div>
 <h3>register</h3>
 <div class="horizontal-scroll">
 <div class="member-signature"><span class="modifiers">public static</span>&nbsp;<span class="return-type">void</span>&nbsp;<span class="element-name">register</span><wbr><span class="parameters">(<a href="../BedrockProtocol.html" title="class in net.raphimc.viabedrock.protocol">BedrockProtocol</a>&nbsp;protocol)</span></div>
+</div>
+</section>
+</li>
+<li>
+<section class="detail" id="tick(com.viaversion.viaversion.api.connection.UserConnection)">
+<h3>tick</h3>
+<div class="horizontal-scroll">
+<div class="member-signature"><span class="modifiers">public static</span>&nbsp;<span class="return-type">void</span>&nbsp;<span class="element-name">tick</span><wbr><span class="parameters">(com.viaversion.viaversion.api.connection.UserConnection&nbsp;user)</span></div>
+<div class="block">Advances the shown queue time once per tick.</div>
+</div>
+</section>
+</li>
+<li>
+<section class="detail" id="handleExit(com.viaversion.viaversion.api.connection.UserConnection)">
+<h3>handleExit</h3>
+<div class="horizontal-scroll">
+<div class="member-signature"><span class="modifiers">public static</span>&nbsp;<span class="return-type">void</span>&nbsp;<span class="element-name">handleExit</span><wbr><span class="parameters">(com.viaversion.viaversion.api.connection.UserConnection&nbsp;user)</span></div>
+<div class="block">Exits the queue like the popup's Exit Queue action. A frontend outside the queue changes nothing.</div>
 </div>
 </section>
 </li>

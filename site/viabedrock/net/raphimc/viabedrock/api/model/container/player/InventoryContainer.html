@@ -67,6 +67,7 @@ loadScripts(document, 'script');</script>
 <li><a href="#method-detail" tabindex="0">Method Details</a>
 <ol class="toc-list">
 <li><a href="#getFullContainerName(int)" tabindex="0">getFullContainerName(int)</a></li>
+<li><a href="#takeSlotInfo(int,int)" tabindex="0">takeSlotInfo(int, int)</a></li>
 <li><a href="#ownsBedrockSlot(net.raphimc.viabedrock.protocol.model.FullContainerName,int)" tabindex="0">ownsBedrockSlot(FullContainerName, int)</a></li>
 <li><a href="#bedrockSlot(int)" tabindex="0">bedrockSlot(int)</a></li>
 <li><a href="#handleClick(int,short,byte,net.raphimc.viabedrock.protocol.data.enums.java.generated.ContainerInput)" tabindex="0">handleClick(int, short, byte, ContainerInput)</a></li>
@@ -209,9 +210,16 @@ loadScripts(document, 'script');</script>
 <div class="col-second odd-row-color method-summary-table method-summary-table-tab2 method-summary-table-tab4"><code><a href="#setSelectedHotbarSlot(int,com.viaversion.viaversion.api.protocol.packet.PacketWrapper)" class="member-name-link">setSelectedHotbarSlot</a><wbr>(int&nbsp;slot,
  com.viaversion.viaversion.api.protocol.packet.PacketWrapper&nbsp;mobEquipment)</code></div>
 <div class="col-last odd-row-color method-summary-table method-summary-table-tab2 method-summary-table-tab4">&nbsp;</div>
-<div class="col-first even-row-color method-summary-table method-summary-table-tab2 method-summary-table-tab4"><code>void</code></div>
-<div class="col-second even-row-color method-summary-table method-summary-table-tab2 method-summary-table-tab4"><code><a href="#updateCraftingOutput()" class="member-name-link">updateCraftingOutput</a>()</code></div>
-<div class="col-last even-row-color method-summary-table method-summary-table-tab2 method-summary-table-tab4">&nbsp;</div>
+<div class="col-first even-row-color method-summary-table method-summary-table-tab2 method-summary-table-tab4"><code><a href="../../../../protocol/model/inventory/ItemStackRequestSlotInfo.html" title="class in net.raphimc.viabedrock.protocol.model.inventory">ItemStackRequestSlotInfo</a></code></div>
+<div class="col-second even-row-color method-summary-table method-summary-table-tab2 method-summary-table-tab4"><code><a href="#takeSlotInfo(int,int)" class="member-name-link">takeSlotInfo</a><wbr>(int&nbsp;slot,
+ int&nbsp;stackNetworkId)</code></div>
+<div class="col-last even-row-color method-summary-table method-summary-table-tab2 method-summary-table-tab4">
+<div class="block">Native journals name a hotbar slot <code>HotbarContainer</code> when they take from it onto the cursor, and
+<code>CombinedHotbarAndInventoryContainer</code> when they place into it.</div>
+</div>
+<div class="col-first odd-row-color method-summary-table method-summary-table-tab2 method-summary-table-tab4"><code>void</code></div>
+<div class="col-second odd-row-color method-summary-table method-summary-table-tab2 method-summary-table-tab4"><code><a href="#updateCraftingOutput()" class="member-name-link">updateCraftingOutput</a>()</code></div>
+<div class="col-last odd-row-color method-summary-table method-summary-table-tab2 method-summary-table-tab4">&nbsp;</div>
 </div>
 </div>
 </div>
@@ -267,6 +275,21 @@ loadScripts(document, 'script');</script>
 <dl class="notes">
 <dt>Overrides:</dt>
 <dd><code><a href="../Container.html#getFullContainerName(int)">getFullContainerName</a></code>&nbsp;in class&nbsp;<code><a href="../Container.html" title="class in net.raphimc.viabedrock.api.model.container">Container</a></code></dd>
+</dl>
+</div>
+</section>
+</li>
+<li>
+<section class="detail" id="takeSlotInfo(int,int)">
+<h3>takeSlotInfo</h3>
+<div class="horizontal-scroll">
+<div class="member-signature"><span class="modifiers">public</span>&nbsp;<span class="return-type"><a href="../../../../protocol/model/inventory/ItemStackRequestSlotInfo.html" title="class in net.raphimc.viabedrock.protocol.model.inventory">ItemStackRequestSlotInfo</a></span>&nbsp;<span class="element-name">takeSlotInfo</span><wbr><span class="parameters">(int&nbsp;slot,
+ int&nbsp;stackNetworkId)</span></div>
+<div class="block">Native journals name a hotbar slot <code>HotbarContainer</code> when they take from it onto the cursor, and
+<code>CombinedHotbarAndInventoryContainer</code> when they place into it.</div>
+<dl class="notes">
+<dt>Overrides:</dt>
+<dd><code><a href="../Container.html#takeSlotInfo(int,int)">takeSlotInfo</a></code>&nbsp;in class&nbsp;<code><a href="../Container.html" title="class in net.raphimc.viabedrock.api.model.container">Container</a></code></dd>
 </dl>
 </div>
 </section>

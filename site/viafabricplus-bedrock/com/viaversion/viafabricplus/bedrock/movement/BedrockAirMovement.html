@@ -57,6 +57,7 @@ loadScripts(document, 'script');</script>
 <li><a href="#method-detail" tabindex="0">Method Details</a>
 <ol class="toc-list">
 <li><a href="#applies(net.minecraft.client.player.LocalPlayer)" tabindex="0">applies(LocalPlayer)</a></li>
+<li><a href="#usesNativeMotionCutoff(net.minecraft.client.player.LocalPlayer)" tabindex="0">usesNativeMotionCutoff(LocalPlayer)</a></li>
 <li><a href="#afterCollision(net.minecraft.world.phys.Vec3)" tabindex="0">afterCollision(Vec3)</a></li>
 <li><a href="#effectiveGravity(double,double,double)" tabindex="0">effectiveGravity(double, double, double)</a></li>
 <li><a href="#afterGravity(double,double)" tabindex="0">afterGravity(double, double)</a></li>
@@ -115,6 +116,11 @@ loadScripts(document, 'script');</script>
 <div class="col-last even-row-color method-summary-table method-summary-table-tab1 method-summary-table-tab4">
 <div class="block">Native slow falling lowers gravity only while the player already moves down.</div>
 </div>
+<div class="col-first odd-row-color method-summary-table method-summary-table-tab1 method-summary-table-tab4"><code>static boolean</code></div>
+<div class="col-second odd-row-color method-summary-table method-summary-table-tab1 method-summary-table-tab4"><code><a href="#usesNativeMotionCutoff(net.minecraft.client.player.LocalPlayer)" class="member-name-link">usesNativeMotionCutoff</a><wbr>(net.minecraft.client.player.LocalPlayer&nbsp;player)</code></div>
+<div class="col-last odd-row-color method-summary-table method-summary-table-tab1 method-summary-table-tab4">
+<div class="block">Native walking and swimming keep only the post-collision 2^-23 cutoff of <a href="#afterCollision(net.minecraft.world.phys.Vec3)"><code>afterCollision(Vec3)</code></a>.</div>
+</div>
 </div>
 </div>
 </div>
@@ -137,6 +143,16 @@ loadScripts(document, 'script');</script>
 <h3>applies</h3>
 <div class="horizontal-scroll">
 <div class="member-signature"><span class="modifiers">public static</span>&nbsp;<span class="return-type">boolean</span>&nbsp;<span class="element-name">applies</span><wbr><span class="parameters">(net.minecraft.client.player.LocalPlayer&nbsp;player)</span></div>
+</div>
+</section>
+</li>
+<li>
+<section class="detail" id="usesNativeMotionCutoff(net.minecraft.client.player.LocalPlayer)">
+<h3>usesNativeMotionCutoff</h3>
+<div class="horizontal-scroll">
+<div class="member-signature"><span class="modifiers">public static</span>&nbsp;<span class="return-type">boolean</span>&nbsp;<span class="element-name">usesNativeMotionCutoff</span><wbr><span class="parameters">(net.minecraft.client.player.LocalPlayer&nbsp;player)</span></div>
+<div class="block">Native walking and swimming keep only the post-collision 2^-23 cutoff of <a href="#afterCollision(net.minecraft.world.phys.Vec3)"><code>afterCollision(Vec3)</code></a>. Java's 0.003
+stop speed would end a release coast in water or lava early, while native keeps sliding by 0.8 or 0.5 per tick.</div>
 </div>
 </section>
 </li>

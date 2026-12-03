@@ -119,7 +119,8 @@ loadScripts(document, 'script');</script>
  <a href="https://docs.oracle.com/en/java/javase/25/docs/api/java.base/java/util/List.html" title="class or interface in java.util" class="external-link">List</a>&lt;<a href="CollisionContact.Box.html" title="class in net.raphimc.viabedrock.api.model">CollisionContact.Box</a>&gt;&nbsp;obstacles,
  <a href="../../protocol/model/Position3f.html" title="class in net.raphimc.viabedrock.protocol.model">Position3f</a>&nbsp;allowance)</code></div>
 <div class="col-last odd-row-color method-summary-table method-summary-table-tab1 method-summary-table-tab4">
-<div class="block">Resolves Y, X, then Z using native float stores when an initial overlap fits the supplied per-axis allowance.</div>
+<div class="block">Resolves Y, X, then Z using native float stores when an overlap fits the supplied per-axis allowance at the
+start of any pass, including one that an earlier pass leaves just inside a face.</div>
 </div>
 </div>
 </div>
@@ -146,8 +147,9 @@ loadScripts(document, 'script');</script>
  <a href="../../protocol/model/Position3f.html" title="class in net.raphimc.viabedrock.protocol.model">Position3f</a>&nbsp;requested,
  <a href="https://docs.oracle.com/en/java/javase/25/docs/api/java.base/java/util/List.html" title="class or interface in java.util" class="external-link">List</a>&lt;<a href="CollisionContact.Box.html" title="class in net.raphimc.viabedrock.api.model">CollisionContact.Box</a>&gt;&nbsp;obstacles,
  <a href="../../protocol/model/Position3f.html" title="class in net.raphimc.viabedrock.protocol.model">Position3f</a>&nbsp;allowance)</span></div>
-<div class="block">Resolves Y, X, then Z using native float stores when an initial overlap fits the supplied per-axis allowance.
-Returns null otherwise so a caller can retain its ordinary contact path and its precise face boundaries.</div>
+<div class="block">Resolves Y, X, then Z using native float stores when an overlap fits the supplied per-axis allowance at the
+start of any pass, including one that an earlier pass leaves just inside a face. Returns null otherwise so a
+caller can retain its ordinary contact path and its precise face boundaries.</div>
 </div>
 </section>
 </li>

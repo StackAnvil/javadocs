@@ -64,6 +64,8 @@ loadScripts(document, 'script');</script>
 <ol class="toc-list">
 <li><a href="#tick()" tabindex="0">tick()</a></li>
 <li><a href="#intensity(boolean)" tabindex="0">intensity(boolean)</a></li>
+<li><a href="#soundThisTick()" tabindex="0">soundThisTick()</a></li>
+<li><a href="#soundOffset()" tabindex="0">soundOffset()</a></li>
 </ol>
 </li>
 </ol>
@@ -116,7 +118,17 @@ that the End dimension constructor (0x14717cb40) allocates; the intensity getter
 <div class="col-last even-row-color method-summary-table method-summary-table-tab2 method-summary-table-tab4">
 <div class="block">Returns the current intensity.</div>
 </div>
-<div class="col-first odd-row-color method-summary-table method-summary-table-tab2 method-summary-table-tab4"><code>boolean</code></div>
+<div class="col-first odd-row-color method-summary-table method-summary-table-tab2 method-summary-table-tab4"><code>double[]</code></div>
+<div class="col-second odd-row-color method-summary-table method-summary-table-tab2 method-summary-table-tab4"><code><a href="#soundOffset()" class="member-name-link">soundOffset</a>()</code></div>
+<div class="col-last odd-row-color method-summary-table method-summary-table-tab2 method-summary-table-tab4">
+<div class="block">Returns the sound's offset from the player, 50 blocks along the flash direction (0x14716c9de..0x14716cbff).</div>
+</div>
+<div class="col-first even-row-color method-summary-table method-summary-table-tab2 method-summary-table-tab4"><code>boolean</code></div>
+<div class="col-second even-row-color method-summary-table method-summary-table-tab2 method-summary-table-tab4"><code><a href="#soundThisTick()" class="member-name-link">soundThisTick</a>()</code></div>
+<div class="col-last even-row-color method-summary-table method-summary-table-tab2 method-summary-table-tab4">
+<div class="block">Returns true when this tick plays <code>ambient.weather.the_end_light_flash</code> (LevelSoundEvent 556).</div>
+</div>
+<div class="col-first odd-row-color method-summary-table method-summary-table-tab2 method-summary-table-tab4"><code>void</code></div>
 <div class="col-second odd-row-color method-summary-table method-summary-table-tab2 method-summary-table-tab4"><code><a href="#tick()" class="member-name-link">tick</a>()</code></div>
 <div class="col-last odd-row-color method-summary-table method-summary-table-tab2 method-summary-table-tab4">
 <div class="block">Advances one dimension tick.</div>
@@ -158,12 +170,10 @@ that the End dimension constructor (0x14717cb40) allocates; the intensity getter
 <section class="detail" id="tick()">
 <h3>tick</h3>
 <div class="horizontal-scroll">
-<div class="member-signature"><span class="modifiers">public</span>&nbsp;<span class="return-type">boolean</span>&nbsp;<span class="element-name">tick</span>()</div>
-<div class="block">Advances one dimension tick.</div>
-<dl class="notes">
-<dt>Returns:</dt>
-<dd>true when this tick ended a pause, so the next flash needs new angles</dd>
-</dl>
+<div class="member-signature"><span class="modifiers">public</span>&nbsp;<span class="return-type">void</span>&nbsp;<span class="element-name">tick</span>()</div>
+<div class="block">Advances one dimension tick. The End tick plays the flash sound before it advances the state, whenever no flash
+tick has run yet (0x14716c98a), so the sound starts with the first lit tick. When a pause ends, the tick draws the
+two angles that place that sound (0x14716d749..0x14716d793). The classic sky draws no flash quad.</div>
 </div>
 </section>
 </li>
@@ -174,6 +184,25 @@ that the End dimension constructor (0x14717cb40) allocates; the intensity getter
 <div class="member-signature"><span class="modifiers">public</span>&nbsp;<span class="return-type">float</span>&nbsp;<span class="element-name">intensity</span><wbr><span class="parameters">(boolean&nbsp;dragon)</span></div>
 <div class="block">Returns the current intensity. The getter divides it by three while a living Ender Dragon is in the
 dimension, and it does not interpolate between ticks.</div>
+</div>
+</section>
+</li>
+<li>
+<section class="detail" id="soundThisTick()">
+<h3>soundThisTick</h3>
+<div class="horizontal-scroll">
+<div class="member-signature"><span class="modifiers">public</span>&nbsp;<span class="return-type">boolean</span>&nbsp;<span class="element-name">soundThisTick</span>()</div>
+<div class="block">Returns true when this tick plays <code>ambient.weather.the_end_light_flash</code> (LevelSoundEvent 556).</div>
+</div>
+</section>
+</li>
+<li>
+<section class="detail" id="soundOffset()">
+<h3>soundOffset</h3>
+<div class="horizontal-scroll">
+<div class="member-signature"><span class="modifiers">public</span>&nbsp;<span class="return-type">double[]</span>&nbsp;<span class="element-name">soundOffset</span>()</div>
+<div class="block">Returns the sound's offset from the player, 50 blocks along the flash direction (0x14716c9de..0x14716cbff). The
+native yaw adds the radian angle to its degree conversion before it rotates; the angles start at 0.</div>
 </div>
 </section>
 </li>

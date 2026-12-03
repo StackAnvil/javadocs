@@ -68,6 +68,8 @@ loadScripts(document, 'script');</script>
 <li><a href="#sendStepHeight()" tabindex="0">sendStepHeight()</a></li>
 <li><a href="#sendInteractionRanges()" tabindex="0">sendInteractionRanges()</a></li>
 <li><a href="#tick()" tabindex="0">tick()</a></li>
+<li><a href="#dismountOnSneakPress(boolean)" tabindex="0">dismountOnSneakPress(boolean)</a></li>
+<li><a href="#isLeavingVehicle()" tabindex="0">isLeavingVehicle()</a></li>
 <li><a href="#sendPlayerPositionPacketToClient(java.util.Set)" tabindex="0">sendPlayerPositionPacketToClient(Set)</a></li>
 <li><a href="#writePlayerPositionPacketToClient(com.viaversion.viaversion.api.protocol.packet.PacketWrapper,java.util.Set,boolean)" tabindex="0">writePlayerPositionPacketToClient(PacketWrapper, Set, boolean)</a></li>
 <li><a href="#writePlayerPositionPacketToClient(com.viaversion.viaversion.api.protocol.packet.PacketWrapper,java.util.Set,boolean,net.raphimc.viabedrock.protocol.model.Position3f)" tabindex="0">writePlayerPositionPacketToClient(PacketWrapper, Set, boolean, Position3f)</a></li>
@@ -127,17 +129,22 @@ loadScripts(document, 'script');</script>
 <li><a href="#dismountVehicle(net.raphimc.viabedrock.api.model.entity.Entity)" tabindex="0">dismountVehicle(Entity)</a></li>
 <li><a href="#leaveVehicleOnUnlink(net.raphimc.viabedrock.api.model.entity.Entity)" tabindex="0">leaveVehicleOnUnlink(Entity)</a></li>
 <li><a href="#sendDismountRequest(net.raphimc.viabedrock.protocol.model.Position3f)" tabindex="0">sendDismountRequest(Position3f)</a></li>
+<li><a href="#tickRiderSeatEye()" tabindex="0">tickRiderSeatEye()</a></li>
+<li><a href="#dismountSeat(net.raphimc.viabedrock.api.model.entity.Entity)" tabindex="0">dismountSeat(Entity)</a></li>
 <li><a href="#dismountExit(net.raphimc.viabedrock.api.model.entity.Entity)" tabindex="0">dismountExit(Entity)</a></li>
 <li><a href="#scheduleDismountPositionCorrection()" tabindex="0">scheduleDismountPositionCorrection()</a></li>
 <li><a href="#isShieldBlocking()" tabindex="0">isShieldBlocking()</a></li>
 <li><a href="#shieldBlockingHand()" tabindex="0">shieldBlockingHand()</a></li>
 <li><a href="#setShieldBlockingHand(net.raphimc.viabedrock.protocol.data.enums.java.generated.InteractionHand)" tabindex="0">setShieldBlockingHand(InteractionHand)</a></li>
+<li><a href="#hoverActor(long,net.raphimc.viabedrock.protocol.model.Position3f)" tabindex="0">hoverActor(long, Position3f)</a></li>
+<li><a href="#hoveredActorRuntimeId()" tabindex="0">hoveredActorRuntimeId()</a></li>
+<li><a href="#hoveredActorPosition()" tabindex="0">hoveredActorPosition()</a></li>
+<li><a href="#interactText()" tabindex="0">interactText()</a></li>
 <li><a href="#isBedrockSneaking()" tabindex="0">isBedrockSneaking()</a></li>
 <li><a href="#updateBedrockSneakingInput(boolean)" tabindex="0">updateBedrockSneakingInput(boolean)</a></li>
 <li><a href="#vehiclePositionDelta(net.raphimc.viabedrock.api.model.entity.Entity)" tabindex="0">vehiclePositionDelta(Entity)</a></li>
 <li><a href="#resetPredictedVehicle()" tabindex="0">resetPredictedVehicle()</a></li>
 <li><a href="#setMountEntityRuntimeId(long)" tabindex="0">setMountEntityRuntimeId(long)</a></li>
-<li><a href="#setPaddling(boolean,boolean)" tabindex="0">setPaddling(boolean, boolean)</a></li>
 <li><a href="#addPaddlingInput()" tabindex="0">addPaddlingInput()</a></li>
 <li><a href="#isSprinting()" tabindex="0">isSprinting()</a></li>
 <li><a href="#setSprinting(boolean)" tabindex="0">setSprinting(boolean)</a></li>
@@ -266,7 +273,10 @@ loadScripts(document, 'script');</script>
 <div class="col-last odd-row-color method-summary-table method-summary-table-tab2 method-summary-table-tab4">&nbsp;</div>
 <div class="col-first even-row-color method-summary-table method-summary-table-tab2 method-summary-table-tab4"><code>void</code></div>
 <div class="col-second even-row-color method-summary-table method-summary-table-tab2 method-summary-table-tab4"><code><a href="#addPaddlingInput()" class="member-name-link">addPaddlingInput</a>()</code></div>
-<div class="col-last even-row-color method-summary-table method-summary-table-tab2 method-summary-table-tab4">&nbsp;</div>
+<div class="col-last even-row-color method-summary-table method-summary-table-tab2 method-summary-table-tab4">
+<div class="block">Native 1.26.60.5 boat riders send PaddlingLeft while turning left and PaddlingRight while turning right, and no
+paddle flag while paddling straight.</div>
+</div>
 <div class="col-first odd-row-color method-summary-table method-summary-table-tab2 method-summary-table-tab4"><code>void</code></div>
 <div class="col-second odd-row-color method-summary-table method-summary-table-tab2 method-summary-table-tab4"><code><a href="#applyMiningInput(net.raphimc.viabedrock.api.model.PlayerMiningInput)" class="member-name-link">applyMiningInput</a><wbr>(<a href="../PlayerMiningInput.html" title="class in net.raphimc.viabedrock.api.model">PlayerMiningInput</a>&nbsp;input)</code></div>
 <div class="col-last odd-row-color method-summary-table method-summary-table-tab2 method-summary-table-tab4">&nbsp;</div>
@@ -327,6 +337,18 @@ loadScripts(document, 'script');</script>
 <div class="col-last even-row-color method-summary-table method-summary-table-tab2 method-summary-table-tab4">
 <div class="block">The spot that the native client sends with its stop-riding request (see <a href="VehicleDismount.html" title="class in net.raphimc.viabedrock.api.model.entity"><code>VehicleDismount</code></a>).</div>
 </div>
+<div class="col-first odd-row-color method-summary-table method-summary-table-tab2 method-summary-table-tab4"><code>boolean</code></div>
+<div class="col-second odd-row-color method-summary-table method-summary-table-tab2 method-summary-table-tab4"><code><a href="#dismountOnSneakPress(boolean)" class="member-name-link">dismountOnSneakPress</a><wbr>(boolean&nbsp;rawSneaking)</code></div>
+<div class="col-last odd-row-color method-summary-table method-summary-table-tab2 method-summary-table-tab4">
+<div class="block">Native 1.26.60.5 sends the stop-riding interact on the tick of the sneak press, before that tick's input, which
+already reports the exit as the player's own position.</div>
+</div>
+<div class="col-first even-row-color method-summary-table method-summary-table-tab2 method-summary-table-tab4"><code>protected <a href="../../../protocol/model/Position3f.html" title="class in net.raphimc.viabedrock.protocol.model">Position3f</a></code></div>
+<div class="col-second even-row-color method-summary-table method-summary-table-tab2 method-summary-table-tab4"><code><a href="#dismountSeat(net.raphimc.viabedrock.api.model.entity.Entity)" class="member-name-link">dismountSeat</a><wbr>(<a href="Entity.html" title="class in net.raphimc.viabedrock.api.model.entity">Entity</a>&nbsp;vehicle)</code></div>
+<div class="col-last even-row-color method-summary-table method-summary-table-tab2 method-summary-table-tab4">
+<div class="block">The seat that the exit search starts from: the one this rider holds, as both a requested dismount and a server unlink
+search while the rider is still listed.</div>
+</div>
 <div class="col-first odd-row-color method-summary-table method-summary-table-tab2 method-summary-table-tab4"><code>void</code></div>
 <div class="col-second odd-row-color method-summary-table method-summary-table-tab2 method-summary-table-tab4"><code><a href="#dismountVehicle(net.raphimc.viabedrock.api.model.entity.Entity)" class="member-name-link">dismountVehicle</a><wbr>(<a href="Entity.html" title="class in net.raphimc.viabedrock.api.model.entity">Entity</a>&nbsp;vehicle)</code></div>
 <div class="col-last odd-row-color method-summary-table method-summary-table-tab2 method-summary-table-tab4">&nbsp;</div>
@@ -347,9 +369,26 @@ loadScripts(document, 'script');</script>
 <div class="col-first even-row-color method-summary-table method-summary-table-tab2 method-summary-table-tab4"><code>boolean</code></div>
 <div class="col-second even-row-color method-summary-table method-summary-table-tab2 method-summary-table-tab4"><code><a href="#horizontalCollision()" class="member-name-link">horizontalCollision</a>()</code></div>
 <div class="col-last even-row-color method-summary-table method-summary-table-tab2 method-summary-table-tab4">&nbsp;</div>
-<div class="col-first odd-row-color method-summary-table method-summary-table-tab2 method-summary-table-tab4"><code><a href="https://docs.oracle.com/en/java/javase/25/docs/api/java.base/java/util/Set.html" title="class or interface in java.util" class="external-link">Set</a><wbr>&lt;<a href="../../../protocol/data/enums/java/InputFlag.html" title="enum class in net.raphimc.viabedrock.protocol.data.enums.java">InputFlag</a>&gt;</code></div>
-<div class="col-second odd-row-color method-summary-table method-summary-table-tab2 method-summary-table-tab4"><code><a href="#inputFlags()" class="member-name-link">inputFlags</a>()</code></div>
+<div class="col-first odd-row-color method-summary-table method-summary-table-tab2 method-summary-table-tab4"><code>boolean</code></div>
+<div class="col-second odd-row-color method-summary-table method-summary-table-tab2 method-summary-table-tab4"><code><a href="#hoverActor(long,net.raphimc.viabedrock.protocol.model.Position3f)" class="member-name-link">hoverActor</a><wbr>(long&nbsp;runtimeId,
+ <a href="../../../protocol/model/Position3f.html" title="class in net.raphimc.viabedrock.protocol.model">Position3f</a>&nbsp;position)</code></div>
+<div class="col-last odd-row-color method-summary-table method-summary-table-tab2 method-summary-table-tab4">
+<div class="block">Records the actor under the crosshair and the point the view ray hits on it.</div>
+</div>
+<div class="col-first even-row-color method-summary-table method-summary-table-tab2 method-summary-table-tab4"><code><a href="../../../protocol/model/Position3f.html" title="class in net.raphimc.viabedrock.protocol.model">Position3f</a></code></div>
+<div class="col-second even-row-color method-summary-table method-summary-table-tab2 method-summary-table-tab4"><code><a href="#hoveredActorPosition()" class="member-name-link">hoveredActorPosition</a>()</code></div>
+<div class="col-last even-row-color method-summary-table method-summary-table-tab2 method-summary-table-tab4">&nbsp;</div>
+<div class="col-first odd-row-color method-summary-table method-summary-table-tab2 method-summary-table-tab4"><code>long</code></div>
+<div class="col-second odd-row-color method-summary-table method-summary-table-tab2 method-summary-table-tab4"><code><a href="#hoveredActorRuntimeId()" class="member-name-link">hoveredActorRuntimeId</a>()</code></div>
 <div class="col-last odd-row-color method-summary-table method-summary-table-tab2 method-summary-table-tab4">&nbsp;</div>
+<div class="col-first even-row-color method-summary-table method-summary-table-tab2 method-summary-table-tab4"><code><a href="https://docs.oracle.com/en/java/javase/25/docs/api/java.base/java/util/Set.html" title="class or interface in java.util" class="external-link">Set</a><wbr>&lt;<a href="../../../protocol/data/enums/java/InputFlag.html" title="enum class in net.raphimc.viabedrock.protocol.data.enums.java">InputFlag</a>&gt;</code></div>
+<div class="col-second even-row-color method-summary-table method-summary-table-tab2 method-summary-table-tab4"><code><a href="#inputFlags()" class="member-name-link">inputFlags</a>()</code></div>
+<div class="col-last even-row-color method-summary-table method-summary-table-tab2 method-summary-table-tab4">&nbsp;</div>
+<div class="col-first odd-row-color method-summary-table method-summary-table-tab2 method-summary-table-tab4"><code><a href="https://docs.oracle.com/en/java/javase/25/docs/api/java.base/java/lang/String.html" title="class or interface in java.lang" class="external-link">String</a></code></div>
+<div class="col-second odd-row-color method-summary-table method-summary-table-tab2 method-summary-table-tab4"><code><a href="#interactText()" class="member-name-link">interactText</a>()</code></div>
+<div class="col-last odd-row-color method-summary-table method-summary-table-tab2 method-summary-table-tab4">
+<div class="block">The interact button text the server derived from the hovered actor and the held item, or an empty string.</div>
+</div>
 <div class="col-first even-row-color method-summary-table method-summary-table-tab2 method-summary-table-tab4"><code>boolean</code></div>
 <div class="col-second even-row-color method-summary-table method-summary-table-tab2 method-summary-table-tab4"><code><a href="#isBedrockSneaking()" class="member-name-link">isBedrockSneaking</a>()</code></div>
 <div class="col-last even-row-color method-summary-table method-summary-table-tab2 method-summary-table-tab4">&nbsp;</div>
@@ -363,128 +402,129 @@ loadScripts(document, 'script');</script>
 <div class="col-second odd-row-color method-summary-table method-summary-table-tab2 method-summary-table-tab4"><code><a href="#isInitiallySpawned()" class="member-name-link">isInitiallySpawned</a>()</code></div>
 <div class="col-last odd-row-color method-summary-table method-summary-table-tab2 method-summary-table-tab4">&nbsp;</div>
 <div class="col-first even-row-color method-summary-table method-summary-table-tab2 method-summary-table-tab4"><code>boolean</code></div>
-<div class="col-second even-row-color method-summary-table method-summary-table-tab2 method-summary-table-tab4"><code><a href="#isShieldBlocking()" class="member-name-link">isShieldBlocking</a>()</code></div>
-<div class="col-last even-row-color method-summary-table method-summary-table-tab2 method-summary-table-tab4">&nbsp;</div>
+<div class="col-second even-row-color method-summary-table method-summary-table-tab2 method-summary-table-tab4"><code><a href="#isLeavingVehicle()" class="member-name-link">isLeavingVehicle</a>()</code></div>
+<div class="col-last even-row-color method-summary-table method-summary-table-tab2 method-summary-table-tab4">
+<div class="block">Whether the player asked to leave its vehicle and now reports the exit spot until the server unlinks it.</div>
+</div>
 <div class="col-first odd-row-color method-summary-table method-summary-table-tab2 method-summary-table-tab4"><code>boolean</code></div>
-<div class="col-second odd-row-color method-summary-table method-summary-table-tab2 method-summary-table-tab4"><code><a href="#isSneaking()" class="member-name-link">isSneaking</a>()</code></div>
+<div class="col-second odd-row-color method-summary-table method-summary-table-tab2 method-summary-table-tab4"><code><a href="#isShieldBlocking()" class="member-name-link">isShieldBlocking</a>()</code></div>
 <div class="col-last odd-row-color method-summary-table method-summary-table-tab2 method-summary-table-tab4">&nbsp;</div>
 <div class="col-first even-row-color method-summary-table method-summary-table-tab2 method-summary-table-tab4"><code>boolean</code></div>
-<div class="col-second even-row-color method-summary-table method-summary-table-tab2 method-summary-table-tab4"><code><a href="#isSprinting()" class="member-name-link">isSprinting</a>()</code></div>
-<div class="col-last even-row-color method-summary-table method-summary-table-tab2 method-summary-table-tab4">&nbsp;</div>
-<div class="col-first odd-row-color method-summary-table method-summary-table-tab2 method-summary-table-tab4"><code><a href="../../../protocol/data/enums/java/generated/GameMode.html" title="enum class in net.raphimc.viabedrock.protocol.data.enums.java.generated">GameMode</a></code></div>
-<div class="col-second odd-row-color method-summary-table method-summary-table-tab2 method-summary-table-tab4"><code><a href="#javaGameMode()" class="member-name-link">javaGameMode</a>()</code></div>
-<div class="col-last odd-row-color method-summary-table method-summary-table-tab2 method-summary-table-tab4">&nbsp;</div>
-<div class="col-first even-row-color method-summary-table method-summary-table-tab2 method-summary-table-tab4"><code>com.viaversion.viaversion.api.minecraft.GlobalBlockPosition</code></div>
-<div class="col-second even-row-color method-summary-table method-summary-table-tab2 method-summary-table-tab4"><code><a href="#lastDeathLocation()" class="member-name-link">lastDeathLocation</a>()</code></div>
-<div class="col-last even-row-color method-summary-table method-summary-table-tab2 method-summary-table-tab4">
-<div class="block">Java respawn and login packets carry this location; recreating the player resets it.</div>
-</div>
-<div class="col-first odd-row-color method-summary-table method-summary-table-tab2 method-summary-table-tab4"><code>void</code></div>
-<div class="col-second odd-row-color method-summary-table method-summary-table-tab2 method-summary-table-tab4"><code><a href="#leaveVehicleOnUnlink(net.raphimc.viabedrock.api.model.entity.Entity)" class="member-name-link">leaveVehicleOnUnlink</a><wbr>(<a href="Entity.html" title="class in net.raphimc.viabedrock.api.model.entity">Entity</a>&nbsp;vehicle)</code></div>
-<div class="col-last odd-row-color method-summary-table method-summary-table-tab2 method-summary-table-tab4">
-<div class="block">A server unlink.</div>
-</div>
-<div class="col-first even-row-color method-summary-table method-summary-table-tab2 method-summary-table-tab4"><code><a href="https://docs.oracle.com/en/java/javase/25/docs/api/java.base/java/lang/String.html" title="class or interface in java.lang" class="external-link">String</a></code></div>
-<div class="col-second even-row-color method-summary-table method-summary-table-tab2 method-summary-table-tab4"><code><a href="#name()" class="member-name-link">name</a>()</code></div>
-<div class="col-last even-row-color method-summary-table method-summary-table-tab2 method-summary-table-tab4">&nbsp;</div>
-<div class="col-first odd-row-color method-summary-table method-summary-table-tab2 method-summary-table-tab4"><code><a href="https://docs.oracle.com/en/java/javase/25/docs/api/java.base/java/util/Deque.html" title="class or interface in java.util" class="external-link">Deque</a><wbr>&lt;<a href="../../../protocol/model/inventory/BedrockInventoryTransaction.html" title="class in net.raphimc.viabedrock.protocol.model.inventory">BedrockInventoryTransaction</a>&gt;</code></div>
-<div class="col-second odd-row-color method-summary-table method-summary-table-tab2 method-summary-table-tab4"><code><a href="#pendingFlightItemUses()" class="member-name-link">pendingFlightItemUses</a>()</code></div>
-<div class="col-last odd-row-color method-summary-table method-summary-table-tab2 method-summary-table-tab4">&nbsp;</div>
-<div class="col-first even-row-color method-summary-table method-summary-table-tab2 method-summary-table-tab4"><code><a href="https://docs.oracle.com/en/java/javase/25/docs/api/java.base/java/util/Set.html" title="class or interface in java.util" class="external-link">Set</a><wbr>&lt;<a href="../../../protocol/data/enums/java/InputFlag.html" title="enum class in net.raphimc.viabedrock.protocol.data.enums.java">InputFlag</a>&gt;</code></div>
-<div class="col-second even-row-color method-summary-table method-summary-table-tab2 method-summary-table-tab4"><code><a href="#prevInputFlags()" class="member-name-link">prevInputFlags</a>()</code></div>
+<div class="col-second even-row-color method-summary-table method-summary-table-tab2 method-summary-table-tab4"><code><a href="#isSneaking()" class="member-name-link">isSneaking</a>()</code></div>
 <div class="col-last even-row-color method-summary-table method-summary-table-tab2 method-summary-table-tab4">&nbsp;</div>
 <div class="col-first odd-row-color method-summary-table method-summary-table-tab2 method-summary-table-tab4"><code>boolean</code></div>
-<div class="col-second odd-row-color method-summary-table method-summary-table-tab2 method-summary-table-tab4"><code><a href="#prevOnGround()" class="member-name-link">prevOnGround</a>()</code></div>
+<div class="col-second odd-row-color method-summary-table method-summary-table-tab2 method-summary-table-tab4"><code><a href="#isSprinting()" class="member-name-link">isSprinting</a>()</code></div>
 <div class="col-last odd-row-color method-summary-table method-summary-table-tab2 method-summary-table-tab4">&nbsp;</div>
-<div class="col-first even-row-color method-summary-table method-summary-table-tab2 method-summary-table-tab4"><code><a href="../../../protocol/model/Position3f.html" title="class in net.raphimc.viabedrock.protocol.model">Position3f</a></code></div>
-<div class="col-second even-row-color method-summary-table method-summary-table-tab2 method-summary-table-tab4"><code><a href="#prevPosition()" class="member-name-link">prevPosition</a>()</code></div>
+<div class="col-first even-row-color method-summary-table method-summary-table-tab2 method-summary-table-tab4"><code><a href="../../../protocol/data/enums/java/generated/GameMode.html" title="enum class in net.raphimc.viabedrock.protocol.data.enums.java.generated">GameMode</a></code></div>
+<div class="col-second even-row-color method-summary-table method-summary-table-tab2 method-summary-table-tab4"><code><a href="#javaGameMode()" class="member-name-link">javaGameMode</a>()</code></div>
 <div class="col-last even-row-color method-summary-table method-summary-table-tab2 method-summary-table-tab4">&nbsp;</div>
-<div class="col-first odd-row-color method-summary-table method-summary-table-tab2 method-summary-table-tab4"><code>void</code></div>
-<div class="col-second odd-row-color method-summary-table method-summary-table-tab2 method-summary-table-tab4"><code><a href="#resetPredictedVehicle()" class="member-name-link">resetPredictedVehicle</a>()</code></div>
+<div class="col-first odd-row-color method-summary-table method-summary-table-tab2 method-summary-table-tab4"><code>com.viaversion.viaversion.api.minecraft.GlobalBlockPosition</code></div>
+<div class="col-second odd-row-color method-summary-table method-summary-table-tab2 method-summary-table-tab4"><code><a href="#lastDeathLocation()" class="member-name-link">lastDeathLocation</a>()</code></div>
+<div class="col-last odd-row-color method-summary-table method-summary-table-tab2 method-summary-table-tab4">
+<div class="block">Java respawn and login packets carry this location; recreating the player resets it.</div>
+</div>
+<div class="col-first even-row-color method-summary-table method-summary-table-tab2 method-summary-table-tab4"><code>void</code></div>
+<div class="col-second even-row-color method-summary-table method-summary-table-tab2 method-summary-table-tab4"><code><a href="#leaveVehicleOnUnlink(net.raphimc.viabedrock.api.model.entity.Entity)" class="member-name-link">leaveVehicleOnUnlink</a><wbr>(<a href="Entity.html" title="class in net.raphimc.viabedrock.api.model.entity">Entity</a>&nbsp;vehicle)</code></div>
+<div class="col-last even-row-color method-summary-table method-summary-table-tab2 method-summary-table-tab4">
+<div class="block">A server unlink.</div>
+</div>
+<div class="col-first odd-row-color method-summary-table method-summary-table-tab2 method-summary-table-tab4"><code><a href="https://docs.oracle.com/en/java/javase/25/docs/api/java.base/java/lang/String.html" title="class or interface in java.lang" class="external-link">String</a></code></div>
+<div class="col-second odd-row-color method-summary-table method-summary-table-tab2 method-summary-table-tab4"><code><a href="#name()" class="member-name-link">name</a>()</code></div>
+<div class="col-last odd-row-color method-summary-table method-summary-table-tab2 method-summary-table-tab4">&nbsp;</div>
+<div class="col-first even-row-color method-summary-table method-summary-table-tab2 method-summary-table-tab4"><code><a href="https://docs.oracle.com/en/java/javase/25/docs/api/java.base/java/util/Deque.html" title="class or interface in java.util" class="external-link">Deque</a><wbr>&lt;<a href="../../../protocol/model/inventory/BedrockInventoryTransaction.html" title="class in net.raphimc.viabedrock.protocol.model.inventory">BedrockInventoryTransaction</a>&gt;</code></div>
+<div class="col-second even-row-color method-summary-table method-summary-table-tab2 method-summary-table-tab4"><code><a href="#pendingFlightItemUses()" class="member-name-link">pendingFlightItemUses</a>()</code></div>
+<div class="col-last even-row-color method-summary-table method-summary-table-tab2 method-summary-table-tab4">&nbsp;</div>
+<div class="col-first odd-row-color method-summary-table method-summary-table-tab2 method-summary-table-tab4"><code><a href="https://docs.oracle.com/en/java/javase/25/docs/api/java.base/java/util/Set.html" title="class or interface in java.util" class="external-link">Set</a><wbr>&lt;<a href="../../../protocol/data/enums/java/InputFlag.html" title="enum class in net.raphimc.viabedrock.protocol.data.enums.java">InputFlag</a>&gt;</code></div>
+<div class="col-second odd-row-color method-summary-table method-summary-table-tab2 method-summary-table-tab4"><code><a href="#prevInputFlags()" class="member-name-link">prevInputFlags</a>()</code></div>
+<div class="col-last odd-row-color method-summary-table method-summary-table-tab2 method-summary-table-tab4">&nbsp;</div>
+<div class="col-first even-row-color method-summary-table method-summary-table-tab2 method-summary-table-tab4"><code>boolean</code></div>
+<div class="col-second even-row-color method-summary-table method-summary-table-tab2 method-summary-table-tab4"><code><a href="#prevOnGround()" class="member-name-link">prevOnGround</a>()</code></div>
+<div class="col-last even-row-color method-summary-table method-summary-table-tab2 method-summary-table-tab4">&nbsp;</div>
+<div class="col-first odd-row-color method-summary-table method-summary-table-tab2 method-summary-table-tab4"><code><a href="../../../protocol/model/Position3f.html" title="class in net.raphimc.viabedrock.protocol.model">Position3f</a></code></div>
+<div class="col-second odd-row-color method-summary-table method-summary-table-tab2 method-summary-table-tab4"><code><a href="#prevPosition()" class="member-name-link">prevPosition</a>()</code></div>
 <div class="col-last odd-row-color method-summary-table method-summary-table-tab2 method-summary-table-tab4">&nbsp;</div>
 <div class="col-first even-row-color method-summary-table method-summary-table-tab2 method-summary-table-tab4"><code>void</code></div>
-<div class="col-second even-row-color method-summary-table method-summary-table-tab2 method-summary-table-tab4"><code><a href="#retainCompletedBlockBreaking(net.raphimc.viabedrock.api.model.entity.ClientPlayerEntity.BlockBreakingInfo)" class="member-name-link">retainCompletedBlockBreaking</a><wbr>(<a href="ClientPlayerEntity.BlockBreakingInfo.html" title="class in net.raphimc.viabedrock.api.model.entity">ClientPlayerEntity.BlockBreakingInfo</a>&nbsp;completed)</code></div>
+<div class="col-second even-row-color method-summary-table method-summary-table-tab2 method-summary-table-tab4"><code><a href="#resetPredictedVehicle()" class="member-name-link">resetPredictedVehicle</a>()</code></div>
 <div class="col-last even-row-color method-summary-table method-summary-table-tab2 method-summary-table-tab4">&nbsp;</div>
 <div class="col-first odd-row-color method-summary-table method-summary-table-tab2 method-summary-table-tab4"><code>void</code></div>
-<div class="col-second odd-row-color method-summary-table method-summary-table-tab2 method-summary-table-tab4"><code><a href="#scheduleDismountPositionCorrection()" class="member-name-link">scheduleDismountPositionCorrection</a>()</code></div>
+<div class="col-second odd-row-color method-summary-table method-summary-table-tab2 method-summary-table-tab4"><code><a href="#retainCompletedBlockBreaking(net.raphimc.viabedrock.api.model.entity.ClientPlayerEntity.BlockBreakingInfo)" class="member-name-link">retainCompletedBlockBreaking</a><wbr>(<a href="ClientPlayerEntity.BlockBreakingInfo.html" title="class in net.raphimc.viabedrock.api.model.entity">ClientPlayerEntity.BlockBreakingInfo</a>&nbsp;completed)</code></div>
 <div class="col-last odd-row-color method-summary-table method-summary-table-tab2 method-summary-table-tab4">&nbsp;</div>
-<div class="col-first even-row-color method-summary-table method-summary-table-tab2 method-summary-table-tab4"><code>protected void</code></div>
-<div class="col-second even-row-color method-summary-table method-summary-table-tab2 method-summary-table-tab4"><code><a href="#sendDismountRequest(net.raphimc.viabedrock.protocol.model.Position3f)" class="member-name-link">sendDismountRequest</a><wbr>(<a href="../../../protocol/model/Position3f.html" title="class in net.raphimc.viabedrock.protocol.model">Position3f</a>&nbsp;eye)</code></div>
-<div class="col-last even-row-color method-summary-table method-summary-table-tab2 method-summary-table-tab4">
+<div class="col-first even-row-color method-summary-table method-summary-table-tab2 method-summary-table-tab4"><code>void</code></div>
+<div class="col-second even-row-color method-summary-table method-summary-table-tab2 method-summary-table-tab4"><code><a href="#scheduleDismountPositionCorrection()" class="member-name-link">scheduleDismountPositionCorrection</a>()</code></div>
+<div class="col-last even-row-color method-summary-table method-summary-table-tab2 method-summary-table-tab4">&nbsp;</div>
+<div class="col-first odd-row-color method-summary-table method-summary-table-tab2 method-summary-table-tab4"><code>protected void</code></div>
+<div class="col-second odd-row-color method-summary-table method-summary-table-tab2 method-summary-table-tab4"><code><a href="#sendDismountRequest(net.raphimc.viabedrock.protocol.model.Position3f)" class="member-name-link">sendDismountRequest</a><wbr>(<a href="../../../protocol/model/Position3f.html" title="class in net.raphimc.viabedrock.protocol.model">Position3f</a>&nbsp;eye)</code></div>
+<div class="col-last odd-row-color method-summary-table method-summary-table-tab2 method-summary-table-tab4">
 <div class="block">Sends the stop-riding interact with the exit's eye position, or without a position when no exit fits.</div>
 </div>
-<div class="col-first odd-row-color method-summary-table method-summary-table-tab2 method-summary-table-tab4"><code>void</code></div>
-<div class="col-second odd-row-color method-summary-table method-summary-table-tab2 method-summary-table-tab4"><code><a href="#sendFlightMovementSnapshot()" class="member-name-link">sendFlightMovementSnapshot</a>()</code></div>
-<div class="col-last odd-row-color method-summary-table method-summary-table-tab2 method-summary-table-tab4">&nbsp;</div>
 <div class="col-first even-row-color method-summary-table method-summary-table-tab2 method-summary-table-tab4"><code>void</code></div>
-<div class="col-second even-row-color method-summary-table method-summary-table-tab2 method-summary-table-tab4"><code><a href="#sendInteractionRanges()" class="member-name-link">sendInteractionRanges</a>()</code></div>
-<div class="col-last even-row-color method-summary-table method-summary-table-tab2 method-summary-table-tab4">
+<div class="col-second even-row-color method-summary-table method-summary-table-tab2 method-summary-table-tab4"><code><a href="#sendFlightMovementSnapshot()" class="member-name-link">sendFlightMovementSnapshot</a>()</code></div>
+<div class="col-last even-row-color method-summary-table method-summary-table-tab2 method-summary-table-tab4">&nbsp;</div>
+<div class="col-first odd-row-color method-summary-table method-summary-table-tab2 method-summary-table-tab4"><code>void</code></div>
+<div class="col-second odd-row-color method-summary-table method-summary-table-tab2 method-summary-table-tab4"><code><a href="#sendInteractionRanges()" class="member-name-link">sendInteractionRanges</a>()</code></div>
+<div class="col-last odd-row-color method-summary-table method-summary-table-tab2 method-summary-table-tab4">
 <div class="block">Java does not derive these attributes from translated Bedrock abilities.</div>
 </div>
-<div class="col-first odd-row-color method-summary-table method-summary-table-tab2 method-summary-table-tab4"><code>void</code></div>
-<div class="col-second odd-row-color method-summary-table method-summary-table-tab2 method-summary-table-tab4"><code><a href="#sendPlayerActionPacketToServer(net.raphimc.viabedrock.protocol.data.enums.bedrock.generated.PlayerActionType)" class="member-name-link">sendPlayerActionPacketToServer</a><wbr>(<a href="../../../protocol/data/enums/bedrock/generated/PlayerActionType.html" title="enum class in net.raphimc.viabedrock.protocol.data.enums.bedrock.generated">PlayerActionType</a>&nbsp;action)</code></div>
-<div class="col-last odd-row-color method-summary-table method-summary-table-tab2 method-summary-table-tab4">&nbsp;</div>
 <div class="col-first even-row-color method-summary-table method-summary-table-tab2 method-summary-table-tab4"><code>void</code></div>
-<div class="col-second even-row-color method-summary-table method-summary-table-tab2 method-summary-table-tab4"><code><a href="#sendPlayerActionPacketToServer(net.raphimc.viabedrock.protocol.data.enums.bedrock.generated.PlayerActionType,int)" class="member-name-link">sendPlayerActionPacketToServer</a><wbr>(<a href="../../../protocol/data/enums/bedrock/generated/PlayerActionType.html" title="enum class in net.raphimc.viabedrock.protocol.data.enums.bedrock.generated">PlayerActionType</a>&nbsp;action,
- int&nbsp;direction)</code></div>
+<div class="col-second even-row-color method-summary-table method-summary-table-tab2 method-summary-table-tab4"><code><a href="#sendPlayerActionPacketToServer(net.raphimc.viabedrock.protocol.data.enums.bedrock.generated.PlayerActionType)" class="member-name-link">sendPlayerActionPacketToServer</a><wbr>(<a href="../../../protocol/data/enums/bedrock/generated/PlayerActionType.html" title="enum class in net.raphimc.viabedrock.protocol.data.enums.bedrock.generated">PlayerActionType</a>&nbsp;action)</code></div>
 <div class="col-last even-row-color method-summary-table method-summary-table-tab2 method-summary-table-tab4">&nbsp;</div>
 <div class="col-first odd-row-color method-summary-table method-summary-table-tab2 method-summary-table-tab4"><code>void</code></div>
-<div class="col-second odd-row-color method-summary-table method-summary-table-tab2 method-summary-table-tab4"><code><a href="#sendPlayerActionPacketToServer(net.raphimc.viabedrock.protocol.data.enums.bedrock.generated.PlayerActionType,com.viaversion.viaversion.api.minecraft.BlockPosition,int)" class="member-name-link">sendPlayerActionPacketToServer</a><wbr>(<a href="../../../protocol/data/enums/bedrock/generated/PlayerActionType.html" title="enum class in net.raphimc.viabedrock.protocol.data.enums.bedrock.generated">PlayerActionType</a>&nbsp;action,
+<div class="col-second odd-row-color method-summary-table method-summary-table-tab2 method-summary-table-tab4"><code><a href="#sendPlayerActionPacketToServer(net.raphimc.viabedrock.protocol.data.enums.bedrock.generated.PlayerActionType,int)" class="member-name-link">sendPlayerActionPacketToServer</a><wbr>(<a href="../../../protocol/data/enums/bedrock/generated/PlayerActionType.html" title="enum class in net.raphimc.viabedrock.protocol.data.enums.bedrock.generated">PlayerActionType</a>&nbsp;action,
+ int&nbsp;direction)</code></div>
+<div class="col-last odd-row-color method-summary-table method-summary-table-tab2 method-summary-table-tab4">&nbsp;</div>
+<div class="col-first even-row-color method-summary-table method-summary-table-tab2 method-summary-table-tab4"><code>void</code></div>
+<div class="col-second even-row-color method-summary-table method-summary-table-tab2 method-summary-table-tab4"><code><a href="#sendPlayerActionPacketToServer(net.raphimc.viabedrock.protocol.data.enums.bedrock.generated.PlayerActionType,com.viaversion.viaversion.api.minecraft.BlockPosition,int)" class="member-name-link">sendPlayerActionPacketToServer</a><wbr>(<a href="../../../protocol/data/enums/bedrock/generated/PlayerActionType.html" title="enum class in net.raphimc.viabedrock.protocol.data.enums.bedrock.generated">PlayerActionType</a>&nbsp;action,
  com.viaversion.viaversion.api.minecraft.BlockPosition&nbsp;blockPosition,
  int&nbsp;direction)</code></div>
-<div class="col-last odd-row-color method-summary-table method-summary-table-tab2 method-summary-table-tab4">&nbsp;</div>
-<div class="col-first even-row-color method-summary-table method-summary-table-tab2 method-summary-table-tab4"><code>void</code></div>
-<div class="col-second even-row-color method-summary-table method-summary-table-tab2 method-summary-table-tab4"><code><a href="#sendPlayerPositionPacketToClient(java.util.Set)" class="member-name-link">sendPlayerPositionPacketToClient</a><wbr>(<a href="https://docs.oracle.com/en/java/javase/25/docs/api/java.base/java/util/Set.html" title="class or interface in java.util" class="external-link">Set</a>&lt;<a href="../../../protocol/data/enums/java/Relative.html" title="enum class in net.raphimc.viabedrock.protocol.data.enums.java">Relative</a>&gt;&nbsp;relatives)</code></div>
 <div class="col-last even-row-color method-summary-table method-summary-table-tab2 method-summary-table-tab4">&nbsp;</div>
 <div class="col-first odd-row-color method-summary-table method-summary-table-tab2 method-summary-table-tab4"><code>void</code></div>
-<div class="col-second odd-row-color method-summary-table method-summary-table-tab2 method-summary-table-tab4"><code><a href="#sendStepHeight()" class="member-name-link">sendStepHeight</a>()</code></div>
+<div class="col-second odd-row-color method-summary-table method-summary-table-tab2 method-summary-table-tab4"><code><a href="#sendPlayerPositionPacketToClient(java.util.Set)" class="member-name-link">sendPlayerPositionPacketToClient</a><wbr>(<a href="https://docs.oracle.com/en/java/javase/25/docs/api/java.base/java/util/Set.html" title="class or interface in java.util" class="external-link">Set</a>&lt;<a href="../../../protocol/data/enums/java/Relative.html" title="enum class in net.raphimc.viabedrock.protocol.data.enums.java">Relative</a>&gt;&nbsp;relatives)</code></div>
 <div class="col-last odd-row-color method-summary-table method-summary-table-tab2 method-summary-table-tab4">&nbsp;</div>
 <div class="col-first even-row-color method-summary-table method-summary-table-tab2 method-summary-table-tab4"><code>void</code></div>
-<div class="col-second even-row-color method-summary-table method-summary-table-tab2 method-summary-table-tab4"><code><a href="#sendSwingPacketToServer()" class="member-name-link">sendSwingPacketToServer</a>()</code></div>
+<div class="col-second even-row-color method-summary-table method-summary-table-tab2 method-summary-table-tab4"><code><a href="#sendStepHeight()" class="member-name-link">sendStepHeight</a>()</code></div>
 <div class="col-last even-row-color method-summary-table method-summary-table-tab2 method-summary-table-tab4">&nbsp;</div>
 <div class="col-first odd-row-color method-summary-table method-summary-table-tab2 method-summary-table-tab4"><code>void</code></div>
-<div class="col-second odd-row-color method-summary-table method-summary-table-tab2 method-summary-table-tab4"><code><a href="#setAbilities(net.raphimc.viabedrock.protocol.model.PlayerAbilities)" class="member-name-link">setAbilities</a><wbr>(<a href="../../../protocol/model/PlayerAbilities.html" title="class in net.raphimc.viabedrock.protocol.model">PlayerAbilities</a>&nbsp;abilities)</code></div>
+<div class="col-second odd-row-color method-summary-table method-summary-table-tab2 method-summary-table-tab4"><code><a href="#sendSwingPacketToServer()" class="member-name-link">sendSwingPacketToServer</a>()</code></div>
 <div class="col-last odd-row-color method-summary-table method-summary-table-tab2 method-summary-table-tab4">&nbsp;</div>
 <div class="col-first even-row-color method-summary-table method-summary-table-tab2 method-summary-table-tab4"><code>void</code></div>
-<div class="col-second even-row-color method-summary-table method-summary-table-tab2 method-summary-table-tab4"><code><a href="#setAbilities(net.raphimc.viabedrock.protocol.model.PlayerAbilities,com.viaversion.viaversion.api.protocol.packet.PacketWrapper)" class="member-name-link">setAbilities</a><wbr>(<a href="../../../protocol/model/PlayerAbilities.html" title="class in net.raphimc.viabedrock.protocol.model">PlayerAbilities</a>&nbsp;abilities,
+<div class="col-second even-row-color method-summary-table method-summary-table-tab2 method-summary-table-tab4"><code><a href="#setAbilities(net.raphimc.viabedrock.protocol.model.PlayerAbilities)" class="member-name-link">setAbilities</a><wbr>(<a href="../../../protocol/model/PlayerAbilities.html" title="class in net.raphimc.viabedrock.protocol.model">PlayerAbilities</a>&nbsp;abilities)</code></div>
+<div class="col-last even-row-color method-summary-table method-summary-table-tab2 method-summary-table-tab4">&nbsp;</div>
+<div class="col-first odd-row-color method-summary-table method-summary-table-tab2 method-summary-table-tab4"><code>void</code></div>
+<div class="col-second odd-row-color method-summary-table method-summary-table-tab2 method-summary-table-tab4"><code><a href="#setAbilities(net.raphimc.viabedrock.protocol.model.PlayerAbilities,com.viaversion.viaversion.api.protocol.packet.PacketWrapper)" class="member-name-link">setAbilities</a><wbr>(<a href="../../../protocol/model/PlayerAbilities.html" title="class in net.raphimc.viabedrock.protocol.model">PlayerAbilities</a>&nbsp;abilities,
  com.viaversion.viaversion.api.protocol.packet.PacketWrapper&nbsp;javaAbilities)</code></div>
-<div class="col-last even-row-color method-summary-table method-summary-table-tab2 method-summary-table-tab4">&nbsp;</div>
-<div class="col-first odd-row-color method-summary-table method-summary-table-tab2 method-summary-table-tab4"><code>void</code></div>
-<div class="col-second odd-row-color method-summary-table method-summary-table-tab2 method-summary-table-tab4"><code><a href="#setAuthInputItemInteraction(net.raphimc.viabedrock.protocol.model.inventory.BedrockInventoryTransaction)" class="member-name-link">setAuthInputItemInteraction</a><wbr>(<a href="../../../protocol/model/inventory/BedrockInventoryTransaction.html" title="class in net.raphimc.viabedrock.protocol.model.inventory">BedrockInventoryTransaction</a>&nbsp;transaction)</code></div>
 <div class="col-last odd-row-color method-summary-table method-summary-table-tab2 method-summary-table-tab4">&nbsp;</div>
 <div class="col-first even-row-color method-summary-table method-summary-table-tab2 method-summary-table-tab4"><code>void</code></div>
-<div class="col-second even-row-color method-summary-table method-summary-table-tab2 method-summary-table-tab4"><code><a href="#setAuthInputItemStackRequest(net.raphimc.viabedrock.protocol.model.inventory.ItemStackRequestInfo)" class="member-name-link">setAuthInputItemStackRequest</a><wbr>(<a href="../../../protocol/model/inventory/ItemStackRequestInfo.html" title="class in net.raphimc.viabedrock.protocol.model.inventory">ItemStackRequestInfo</a>&nbsp;request)</code></div>
+<div class="col-second even-row-color method-summary-table method-summary-table-tab2 method-summary-table-tab4"><code><a href="#setAuthInputItemInteraction(net.raphimc.viabedrock.protocol.model.inventory.BedrockInventoryTransaction)" class="member-name-link">setAuthInputItemInteraction</a><wbr>(<a href="../../../protocol/model/inventory/BedrockInventoryTransaction.html" title="class in net.raphimc.viabedrock.protocol.model.inventory">BedrockInventoryTransaction</a>&nbsp;transaction)</code></div>
 <div class="col-last even-row-color method-summary-table method-summary-table-tab2 method-summary-table-tab4">&nbsp;</div>
 <div class="col-first odd-row-color method-summary-table method-summary-table-tab2 method-summary-table-tab4"><code>void</code></div>
-<div class="col-second odd-row-color method-summary-table method-summary-table-tab2 method-summary-table-tab4"><code><a href="#setBlockBreakingInfo(net.raphimc.viabedrock.api.model.entity.ClientPlayerEntity.BlockBreakingInfo)" class="member-name-link">setBlockBreakingInfo</a><wbr>(<a href="ClientPlayerEntity.BlockBreakingInfo.html" title="class in net.raphimc.viabedrock.api.model.entity">ClientPlayerEntity.BlockBreakingInfo</a>&nbsp;blockBreakingInfo)</code></div>
+<div class="col-second odd-row-color method-summary-table method-summary-table-tab2 method-summary-table-tab4"><code><a href="#setAuthInputItemStackRequest(net.raphimc.viabedrock.protocol.model.inventory.ItemStackRequestInfo)" class="member-name-link">setAuthInputItemStackRequest</a><wbr>(<a href="../../../protocol/model/inventory/ItemStackRequestInfo.html" title="class in net.raphimc.viabedrock.protocol.model.inventory">ItemStackRequestInfo</a>&nbsp;request)</code></div>
 <div class="col-last odd-row-color method-summary-table method-summary-table-tab2 method-summary-table-tab4">&nbsp;</div>
 <div class="col-first even-row-color method-summary-table method-summary-table-tab2 method-summary-table-tab4"><code>void</code></div>
-<div class="col-second even-row-color method-summary-table method-summary-table-tab2 method-summary-table-tab4"><code><a href="#setDimensionChangeInfo(net.raphimc.viabedrock.api.model.entity.ClientPlayerEntity.DimensionChangeInfo)" class="member-name-link">setDimensionChangeInfo</a><wbr>(<a href="ClientPlayerEntity.DimensionChangeInfo.html" title="class in net.raphimc.viabedrock.api.model.entity">ClientPlayerEntity.DimensionChangeInfo</a>&nbsp;dimensionChangeInfo)</code></div>
+<div class="col-second even-row-color method-summary-table method-summary-table-tab2 method-summary-table-tab4"><code><a href="#setBlockBreakingInfo(net.raphimc.viabedrock.api.model.entity.ClientPlayerEntity.BlockBreakingInfo)" class="member-name-link">setBlockBreakingInfo</a><wbr>(<a href="ClientPlayerEntity.BlockBreakingInfo.html" title="class in net.raphimc.viabedrock.api.model.entity">ClientPlayerEntity.BlockBreakingInfo</a>&nbsp;blockBreakingInfo)</code></div>
 <div class="col-last even-row-color method-summary-table method-summary-table-tab2 method-summary-table-tab4">&nbsp;</div>
 <div class="col-first odd-row-color method-summary-table method-summary-table-tab2 method-summary-table-tab4"><code>void</code></div>
-<div class="col-second odd-row-color method-summary-table method-summary-table-tab2 method-summary-table-tab4"><code><a href="#setGameType(net.raphimc.viabedrock.protocol.data.enums.bedrock.generated.GameType)" class="member-name-link">setGameType</a><wbr>(<a href="../../../protocol/data/enums/bedrock/generated/GameType.html" title="enum class in net.raphimc.viabedrock.protocol.data.enums.bedrock.generated">GameType</a>&nbsp;gameType)</code></div>
+<div class="col-second odd-row-color method-summary-table method-summary-table-tab2 method-summary-table-tab4"><code><a href="#setDimensionChangeInfo(net.raphimc.viabedrock.api.model.entity.ClientPlayerEntity.DimensionChangeInfo)" class="member-name-link">setDimensionChangeInfo</a><wbr>(<a href="ClientPlayerEntity.DimensionChangeInfo.html" title="class in net.raphimc.viabedrock.api.model.entity">ClientPlayerEntity.DimensionChangeInfo</a>&nbsp;dimensionChangeInfo)</code></div>
 <div class="col-last odd-row-color method-summary-table method-summary-table-tab2 method-summary-table-tab4">&nbsp;</div>
 <div class="col-first even-row-color method-summary-table method-summary-table-tab2 method-summary-table-tab4"><code>void</code></div>
-<div class="col-second even-row-color method-summary-table method-summary-table-tab2 method-summary-table-tab4"><code><a href="#setGliding(boolean)" class="member-name-link">setGliding</a><wbr>(boolean&nbsp;gliding)</code></div>
+<div class="col-second even-row-color method-summary-table method-summary-table-tab2 method-summary-table-tab4"><code><a href="#setGameType(net.raphimc.viabedrock.protocol.data.enums.bedrock.generated.GameType)" class="member-name-link">setGameType</a><wbr>(<a href="../../../protocol/data/enums/bedrock/generated/GameType.html" title="enum class in net.raphimc.viabedrock.protocol.data.enums.bedrock.generated">GameType</a>&nbsp;gameType)</code></div>
 <div class="col-last even-row-color method-summary-table method-summary-table-tab2 method-summary-table-tab4">&nbsp;</div>
 <div class="col-first odd-row-color method-summary-table method-summary-table-tab2 method-summary-table-tab4"><code>void</code></div>
-<div class="col-second odd-row-color method-summary-table method-summary-table-tab2 method-summary-table-tab4"><code><a href="#setHorizontalCollision(boolean)" class="member-name-link">setHorizontalCollision</a><wbr>(boolean&nbsp;horizontalCollision)</code></div>
+<div class="col-second odd-row-color method-summary-table method-summary-table-tab2 method-summary-table-tab4"><code><a href="#setGliding(boolean)" class="member-name-link">setGliding</a><wbr>(boolean&nbsp;gliding)</code></div>
 <div class="col-last odd-row-color method-summary-table method-summary-table-tab2 method-summary-table-tab4">&nbsp;</div>
 <div class="col-first even-row-color method-summary-table method-summary-table-tab2 method-summary-table-tab4"><code>void</code></div>
-<div class="col-second even-row-color method-summary-table method-summary-table-tab2 method-summary-table-tab4"><code><a href="#setInitiallySpawned()" class="member-name-link">setInitiallySpawned</a>()</code></div>
+<div class="col-second even-row-color method-summary-table method-summary-table-tab2 method-summary-table-tab4"><code><a href="#setHorizontalCollision(boolean)" class="member-name-link">setHorizontalCollision</a><wbr>(boolean&nbsp;horizontalCollision)</code></div>
 <div class="col-last even-row-color method-summary-table method-summary-table-tab2 method-summary-table-tab4">&nbsp;</div>
 <div class="col-first odd-row-color method-summary-table method-summary-table-tab2 method-summary-table-tab4"><code>void</code></div>
-<div class="col-second odd-row-color method-summary-table method-summary-table-tab2 method-summary-table-tab4"><code><a href="#setInputFlags(java.util.Set)" class="member-name-link">setInputFlags</a><wbr>(<a href="https://docs.oracle.com/en/java/javase/25/docs/api/java.base/java/util/Set.html" title="class or interface in java.util" class="external-link">Set</a>&lt;<a href="../../../protocol/data/enums/java/InputFlag.html" title="enum class in net.raphimc.viabedrock.protocol.data.enums.java">InputFlag</a>&gt;&nbsp;inputFlags)</code></div>
+<div class="col-second odd-row-color method-summary-table method-summary-table-tab2 method-summary-table-tab4"><code><a href="#setInitiallySpawned()" class="member-name-link">setInitiallySpawned</a>()</code></div>
 <div class="col-last odd-row-color method-summary-table method-summary-table-tab2 method-summary-table-tab4">&nbsp;</div>
 <div class="col-first even-row-color method-summary-table method-summary-table-tab2 method-summary-table-tab4"><code>void</code></div>
-<div class="col-second even-row-color method-summary-table method-summary-table-tab2 method-summary-table-tab4"><code><a href="#setMountEntityRuntimeId(long)" class="member-name-link">setMountEntityRuntimeId</a><wbr>(long&nbsp;runtimeId)</code></div>
+<div class="col-second even-row-color method-summary-table method-summary-table-tab2 method-summary-table-tab4"><code><a href="#setInputFlags(java.util.Set)" class="member-name-link">setInputFlags</a><wbr>(<a href="https://docs.oracle.com/en/java/javase/25/docs/api/java.base/java/util/Set.html" title="class or interface in java.util" class="external-link">Set</a>&lt;<a href="../../../protocol/data/enums/java/InputFlag.html" title="enum class in net.raphimc.viabedrock.protocol.data.enums.java">InputFlag</a>&gt;&nbsp;inputFlags)</code></div>
 <div class="col-last even-row-color method-summary-table method-summary-table-tab2 method-summary-table-tab4">&nbsp;</div>
 <div class="col-first odd-row-color method-summary-table method-summary-table-tab2 method-summary-table-tab4"><code>void</code></div>
-<div class="col-second odd-row-color method-summary-table method-summary-table-tab2 method-summary-table-tab4"><code><a href="#setOnGround(boolean)" class="member-name-link">setOnGround</a><wbr>(boolean&nbsp;onGround)</code></div>
+<div class="col-second odd-row-color method-summary-table method-summary-table-tab2 method-summary-table-tab4"><code><a href="#setMountEntityRuntimeId(long)" class="member-name-link">setMountEntityRuntimeId</a><wbr>(long&nbsp;runtimeId)</code></div>
 <div class="col-last odd-row-color method-summary-table method-summary-table-tab2 method-summary-table-tab4">&nbsp;</div>
 <div class="col-first even-row-color method-summary-table method-summary-table-tab2 method-summary-table-tab4"><code>void</code></div>
-<div class="col-second even-row-color method-summary-table method-summary-table-tab2 method-summary-table-tab4"><code><a href="#setPaddling(boolean,boolean)" class="member-name-link">setPaddling</a><wbr>(boolean&nbsp;left,
- boolean&nbsp;right)</code></div>
+<div class="col-second even-row-color method-summary-table method-summary-table-tab2 method-summary-table-tab4"><code><a href="#setOnGround(boolean)" class="member-name-link">setOnGround</a><wbr>(boolean&nbsp;onGround)</code></div>
 <div class="col-last even-row-color method-summary-table method-summary-table-tab2 method-summary-table-tab4">&nbsp;</div>
 <div class="col-first odd-row-color method-summary-table method-summary-table-tab2 method-summary-table-tab4"><code>void</code></div>
 <div class="col-second odd-row-color method-summary-table method-summary-table-tab2 method-summary-table-tab4"><code><a href="#setPosition(net.raphimc.viabedrock.protocol.model.Position3f)" class="member-name-link">setPosition</a><wbr>(<a href="../../../protocol/model/Position3f.html" title="class in net.raphimc.viabedrock.protocol.model">Position3f</a>&nbsp;position)</code></div>
@@ -516,70 +556,76 @@ loadScripts(document, 'script');</script>
 <div class="col-first even-row-color method-summary-table method-summary-table-tab2 method-summary-table-tab4"><code>void</code></div>
 <div class="col-second even-row-color method-summary-table method-summary-table-tab2 method-summary-table-tab4"><code><a href="#tick()" class="member-name-link">tick</a>()</code></div>
 <div class="col-last even-row-color method-summary-table method-summary-table-tab2 method-summary-table-tab4">&nbsp;</div>
-<div class="col-first odd-row-color method-summary-table method-summary-table-tab2 method-summary-table-tab4"><code>protected boolean</code></div>
-<div class="col-second odd-row-color method-summary-table method-summary-table-tab2 method-summary-table-tab4"><code><a href="#translateAttribute(net.raphimc.viabedrock.protocol.model.EntityAttribute,com.viaversion.viaversion.api.protocol.packet.PacketWrapper,java.util.concurrent.atomic.AtomicInteger,java.util.List)" class="member-name-link">translateAttribute</a><wbr>(<a href="../../../protocol/model/EntityAttribute.html" title="class in net.raphimc.viabedrock.protocol.model">EntityAttribute</a>&nbsp;attribute,
+<div class="col-first odd-row-color method-summary-table method-summary-table-tab2 method-summary-table-tab4"><code><a href="../../../protocol/model/Position3f.html" title="class in net.raphimc.viabedrock.protocol.model">Position3f</a></code></div>
+<div class="col-second odd-row-color method-summary-table method-summary-table-tab2 method-summary-table-tab4"><code><a href="#tickRiderSeatEye()" class="member-name-link">tickRiderSeatEye</a>()</code></div>
+<div class="col-last odd-row-color method-summary-table method-summary-table-tab2 method-summary-table-tab4">
+<div class="block">The eye position that a native rider reports this tick while a vehicle it does not predict carries it, or <code>null</code> when
+it does not ride such a vehicle.</div>
+</div>
+<div class="col-first even-row-color method-summary-table method-summary-table-tab2 method-summary-table-tab4"><code>protected boolean</code></div>
+<div class="col-second even-row-color method-summary-table method-summary-table-tab2 method-summary-table-tab4"><code><a href="#translateAttribute(net.raphimc.viabedrock.protocol.model.EntityAttribute,com.viaversion.viaversion.api.protocol.packet.PacketWrapper,java.util.concurrent.atomic.AtomicInteger,java.util.List)" class="member-name-link">translateAttribute</a><wbr>(<a href="../../../protocol/model/EntityAttribute.html" title="class in net.raphimc.viabedrock.protocol.model">EntityAttribute</a>&nbsp;attribute,
  com.viaversion.viaversion.api.protocol.packet.PacketWrapper&nbsp;javaAttributes,
  <a href="https://docs.oracle.com/en/java/javase/25/docs/api/java.base/java/util/concurrent/atomic/AtomicInteger.html" title="class or interface in java.util.concurrent.atomic" class="external-link">AtomicInteger</a>&nbsp;attributeCount,
  <a href="https://docs.oracle.com/en/java/javase/25/docs/api/java.base/java/util/List.html" title="class or interface in java.util" class="external-link">List</a>&lt;com.viaversion.viaversion.api.minecraft.entitydata.EntityData&gt;&nbsp;javaEntityData)</code></div>
-<div class="col-last odd-row-color method-summary-table method-summary-table-tab2 method-summary-table-tab4">&nbsp;</div>
-<div class="col-first even-row-color method-summary-table method-summary-table-tab2 method-summary-table-tab4"><code>void</code></div>
-<div class="col-second even-row-color method-summary-table method-summary-table-tab2 method-summary-table-tab4"><code><a href="#updateBedrockSneakingInput(boolean)" class="member-name-link">updateBedrockSneakingInput</a><wbr>(boolean&nbsp;postureSneaking)</code></div>
 <div class="col-last even-row-color method-summary-table method-summary-table-tab2 method-summary-table-tab4">&nbsp;</div>
 <div class="col-first odd-row-color method-summary-table method-summary-table-tab2 method-summary-table-tab4"><code>void</code></div>
-<div class="col-second odd-row-color method-summary-table method-summary-table-tab2 method-summary-table-tab4"><code><a href="#updateBlockBreakingAfterClose(com.viaversion.viaversion.api.minecraft.BlockPosition,net.raphimc.viabedrock.protocol.data.enums.Direction)" class="member-name-link">updateBlockBreakingAfterClose</a><wbr>(com.viaversion.viaversion.api.minecraft.BlockPosition&nbsp;position,
+<div class="col-second odd-row-color method-summary-table method-summary-table-tab2 method-summary-table-tab4"><code><a href="#updateBedrockSneakingInput(boolean)" class="member-name-link">updateBedrockSneakingInput</a><wbr>(boolean&nbsp;postureSneaking)</code></div>
+<div class="col-last odd-row-color method-summary-table method-summary-table-tab2 method-summary-table-tab4">&nbsp;</div>
+<div class="col-first even-row-color method-summary-table method-summary-table-tab2 method-summary-table-tab4"><code>void</code></div>
+<div class="col-second even-row-color method-summary-table method-summary-table-tab2 method-summary-table-tab4"><code><a href="#updateBlockBreakingAfterClose(com.viaversion.viaversion.api.minecraft.BlockPosition,net.raphimc.viabedrock.protocol.data.enums.Direction)" class="member-name-link">updateBlockBreakingAfterClose</a><wbr>(com.viaversion.viaversion.api.minecraft.BlockPosition&nbsp;position,
  <a href="../../../protocol/data/enums/Direction.html" title="enum class in net.raphimc.viabedrock.protocol.data.enums">Direction</a>&nbsp;direction)</code></div>
-<div class="col-last odd-row-color method-summary-table method-summary-table-tab2 method-summary-table-tab4">&nbsp;</div>
-<div class="col-first even-row-color method-summary-table method-summary-table-tab2 method-summary-table-tab4"><code>void</code></div>
-<div class="col-second even-row-color method-summary-table method-summary-table-tab2 method-summary-table-tab4"><code><a href="#updateJavaGameMode()" class="member-name-link">updateJavaGameMode</a>()</code></div>
 <div class="col-last even-row-color method-summary-table method-summary-table-tab2 method-summary-table-tab4">&nbsp;</div>
 <div class="col-first odd-row-color method-summary-table method-summary-table-tab2 method-summary-table-tab4"><code>void</code></div>
-<div class="col-second odd-row-color method-summary-table method-summary-table-tab2 method-summary-table-tab4"><code><a href="#updatePlayerPosition(double,double,double,float,float,short)" class="member-name-link">updatePlayerPosition</a><wbr>(double&nbsp;x,
+<div class="col-second odd-row-color method-summary-table method-summary-table-tab2 method-summary-table-tab4"><code><a href="#updateJavaGameMode()" class="member-name-link">updateJavaGameMode</a>()</code></div>
+<div class="col-last odd-row-color method-summary-table method-summary-table-tab2 method-summary-table-tab4">&nbsp;</div>
+<div class="col-first even-row-color method-summary-table method-summary-table-tab2 method-summary-table-tab4"><code>void</code></div>
+<div class="col-second even-row-color method-summary-table method-summary-table-tab2 method-summary-table-tab4"><code><a href="#updatePlayerPosition(double,double,double,float,float,short)" class="member-name-link">updatePlayerPosition</a><wbr>(double&nbsp;x,
  double&nbsp;y,
  double&nbsp;z,
  float&nbsp;yaw,
  float&nbsp;pitch,
  short&nbsp;flags)</code></div>
-<div class="col-last odd-row-color method-summary-table method-summary-table-tab2 method-summary-table-tab4">&nbsp;</div>
-<div class="col-first even-row-color method-summary-table method-summary-table-tab2 method-summary-table-tab4"><code>void</code></div>
-<div class="col-second even-row-color method-summary-table method-summary-table-tab2 method-summary-table-tab4"><code><a href="#updatePlayerPosition(double,double,double,short)" class="member-name-link">updatePlayerPosition</a><wbr>(double&nbsp;x,
+<div class="col-last even-row-color method-summary-table method-summary-table-tab2 method-summary-table-tab4">&nbsp;</div>
+<div class="col-first odd-row-color method-summary-table method-summary-table-tab2 method-summary-table-tab4"><code>void</code></div>
+<div class="col-second odd-row-color method-summary-table method-summary-table-tab2 method-summary-table-tab4"><code><a href="#updatePlayerPosition(double,double,double,short)" class="member-name-link">updatePlayerPosition</a><wbr>(double&nbsp;x,
  double&nbsp;y,
  double&nbsp;z,
  short&nbsp;flags)</code></div>
-<div class="col-last even-row-color method-summary-table method-summary-table-tab2 method-summary-table-tab4">&nbsp;</div>
-<div class="col-first odd-row-color method-summary-table method-summary-table-tab2 method-summary-table-tab4"><code>void</code></div>
-<div class="col-second odd-row-color method-summary-table method-summary-table-tab2 method-summary-table-tab4"><code><a href="#updatePlayerPosition(float,float,short)" class="member-name-link">updatePlayerPosition</a><wbr>(float&nbsp;yaw,
+<div class="col-last odd-row-color method-summary-table method-summary-table-tab2 method-summary-table-tab4">&nbsp;</div>
+<div class="col-first even-row-color method-summary-table method-summary-table-tab2 method-summary-table-tab4"><code>void</code></div>
+<div class="col-second even-row-color method-summary-table method-summary-table-tab2 method-summary-table-tab4"><code><a href="#updatePlayerPosition(float,float,short)" class="member-name-link">updatePlayerPosition</a><wbr>(float&nbsp;yaw,
  float&nbsp;pitch,
  short&nbsp;flags)</code></div>
-<div class="col-last odd-row-color method-summary-table method-summary-table-tab2 method-summary-table-tab4">&nbsp;</div>
-<div class="col-first even-row-color method-summary-table method-summary-table-tab2 method-summary-table-tab4"><code>void</code></div>
-<div class="col-second even-row-color method-summary-table method-summary-table-tab2 method-summary-table-tab4"><code><a href="#updatePlayerPosition(short)" class="member-name-link">updatePlayerPosition</a><wbr>(short&nbsp;flags)</code></div>
-<div class="col-last even-row-color method-summary-table method-summary-table-tab2 method-summary-table-tab4">&nbsp;</div>
-<div class="col-first odd-row-color method-summary-table method-summary-table-tab2 method-summary-table-tab4"><code>boolean</code></div>
-<div class="col-second odd-row-color method-summary-table method-summary-table-tab2 method-summary-table-tab4"><code><a href="#updatePredictionPosition(net.raphimc.viabedrock.protocol.model.Position3f)" class="member-name-link">updatePredictionPosition</a><wbr>(<a href="../../../protocol/model/Position3f.html" title="class in net.raphimc.viabedrock.protocol.model">Position3f</a>&nbsp;javaPosition)</code></div>
-<div class="col-last odd-row-color method-summary-table method-summary-table-tab2 method-summary-table-tab4">
-<div class="block">Apply a matching completed frame through the same admission gates as Java movement.</div>
-</div>
-<div class="col-first even-row-color method-summary-table method-summary-table-tab2 method-summary-table-tab4"><code><a href="../../../protocol/model/Position3f.html" title="class in net.raphimc.viabedrock.protocol.model">Position3f</a></code></div>
-<div class="col-second even-row-color method-summary-table method-summary-table-tab2 method-summary-table-tab4"><code><a href="#vehiclePositionDelta(net.raphimc.viabedrock.api.model.entity.Entity)" class="member-name-link">vehiclePositionDelta</a><wbr>(<a href="Entity.html" title="class in net.raphimc.viabedrock.api.model.entity">Entity</a>&nbsp;vehicle)</code></div>
 <div class="col-last even-row-color method-summary-table method-summary-table-tab2 method-summary-table-tab4">&nbsp;</div>
 <div class="col-first odd-row-color method-summary-table method-summary-table-tab2 method-summary-table-tab4"><code>void</code></div>
-<div class="col-second odd-row-color method-summary-table method-summary-table-tab2 method-summary-table-tab4"><code><a href="#writePlayerPositionPacketToClient(com.viaversion.viaversion.api.protocol.packet.PacketWrapper,java.util.Set,boolean)" class="member-name-link">writePlayerPositionPacketToClient</a><wbr>(com.viaversion.viaversion.api.protocol.packet.PacketWrapper&nbsp;wrapper,
- <a href="https://docs.oracle.com/en/java/javase/25/docs/api/java.base/java/util/Set.html" title="class or interface in java.util" class="external-link">Set</a>&lt;<a href="../../../protocol/data/enums/java/Relative.html" title="enum class in net.raphimc.viabedrock.protocol.data.enums.java">Relative</a>&gt;&nbsp;relatives,
- boolean&nbsp;fakeTeleport)</code></div>
+<div class="col-second odd-row-color method-summary-table method-summary-table-tab2 method-summary-table-tab4"><code><a href="#updatePlayerPosition(short)" class="member-name-link">updatePlayerPosition</a><wbr>(short&nbsp;flags)</code></div>
+<div class="col-last odd-row-color method-summary-table method-summary-table-tab2 method-summary-table-tab4">&nbsp;</div>
+<div class="col-first even-row-color method-summary-table method-summary-table-tab2 method-summary-table-tab4"><code>boolean</code></div>
+<div class="col-second even-row-color method-summary-table method-summary-table-tab2 method-summary-table-tab4"><code><a href="#updatePredictionPosition(net.raphimc.viabedrock.protocol.model.Position3f)" class="member-name-link">updatePredictionPosition</a><wbr>(<a href="../../../protocol/model/Position3f.html" title="class in net.raphimc.viabedrock.protocol.model">Position3f</a>&nbsp;javaPosition)</code></div>
+<div class="col-last even-row-color method-summary-table method-summary-table-tab2 method-summary-table-tab4">
+<div class="block">Apply a matching completed frame through the same admission gates as Java movement.</div>
+</div>
+<div class="col-first odd-row-color method-summary-table method-summary-table-tab2 method-summary-table-tab4"><code><a href="../../../protocol/model/Position3f.html" title="class in net.raphimc.viabedrock.protocol.model">Position3f</a></code></div>
+<div class="col-second odd-row-color method-summary-table method-summary-table-tab2 method-summary-table-tab4"><code><a href="#vehiclePositionDelta(net.raphimc.viabedrock.api.model.entity.Entity)" class="member-name-link">vehiclePositionDelta</a><wbr>(<a href="Entity.html" title="class in net.raphimc.viabedrock.api.model.entity">Entity</a>&nbsp;vehicle)</code></div>
 <div class="col-last odd-row-color method-summary-table method-summary-table-tab2 method-summary-table-tab4">&nbsp;</div>
 <div class="col-first even-row-color method-summary-table method-summary-table-tab2 method-summary-table-tab4"><code>void</code></div>
-<div class="col-second even-row-color method-summary-table method-summary-table-tab2 method-summary-table-tab4"><code><a href="#writePlayerPositionPacketToClient(com.viaversion.viaversion.api.protocol.packet.PacketWrapper,java.util.Set,boolean,net.raphimc.viabedrock.protocol.model.Position3f)" class="member-name-link">writePlayerPositionPacketToClient</a><wbr>(com.viaversion.viaversion.api.protocol.packet.PacketWrapper&nbsp;wrapper,
+<div class="col-second even-row-color method-summary-table method-summary-table-tab2 method-summary-table-tab4"><code><a href="#writePlayerPositionPacketToClient(com.viaversion.viaversion.api.protocol.packet.PacketWrapper,java.util.Set,boolean)" class="member-name-link">writePlayerPositionPacketToClient</a><wbr>(com.viaversion.viaversion.api.protocol.packet.PacketWrapper&nbsp;wrapper,
+ <a href="https://docs.oracle.com/en/java/javase/25/docs/api/java.base/java/util/Set.html" title="class or interface in java.util" class="external-link">Set</a>&lt;<a href="../../../protocol/data/enums/java/Relative.html" title="enum class in net.raphimc.viabedrock.protocol.data.enums.java">Relative</a>&gt;&nbsp;relatives,
+ boolean&nbsp;fakeTeleport)</code></div>
+<div class="col-last even-row-color method-summary-table method-summary-table-tab2 method-summary-table-tab4">&nbsp;</div>
+<div class="col-first odd-row-color method-summary-table method-summary-table-tab2 method-summary-table-tab4"><code>void</code></div>
+<div class="col-second odd-row-color method-summary-table method-summary-table-tab2 method-summary-table-tab4"><code><a href="#writePlayerPositionPacketToClient(com.viaversion.viaversion.api.protocol.packet.PacketWrapper,java.util.Set,boolean,net.raphimc.viabedrock.protocol.model.Position3f)" class="member-name-link">writePlayerPositionPacketToClient</a><wbr>(com.viaversion.viaversion.api.protocol.packet.PacketWrapper&nbsp;wrapper,
  <a href="https://docs.oracle.com/en/java/javase/25/docs/api/java.base/java/util/Set.html" title="class or interface in java.util" class="external-link">Set</a>&lt;<a href="../../../protocol/data/enums/java/Relative.html" title="enum class in net.raphimc.viabedrock.protocol.data.enums.java">Relative</a>&gt;&nbsp;relatives,
  boolean&nbsp;fakeTeleport,
  <a href="../../../protocol/model/Position3f.html" title="class in net.raphimc.viabedrock.protocol.model">Position3f</a>&nbsp;velocity)</code></div>
-<div class="col-last even-row-color method-summary-table method-summary-table-tab2 method-summary-table-tab4">&nbsp;</div>
-<div class="col-first odd-row-color method-summary-table method-summary-table-tab2 method-summary-table-tab4"><code>void</code></div>
-<div class="col-second odd-row-color method-summary-table method-summary-table-tab2 method-summary-table-tab4"><code><a href="#writePlayerPositionPacketToClient(com.viaversion.viaversion.api.protocol.packet.PacketWrapper,java.util.Set,boolean,net.raphimc.viabedrock.protocol.model.Position3f,net.raphimc.viabedrock.protocol.model.Position3f)" class="member-name-link">writePlayerPositionPacketToClient</a><wbr>(com.viaversion.viaversion.api.protocol.packet.PacketWrapper&nbsp;wrapper,
+<div class="col-last odd-row-color method-summary-table method-summary-table-tab2 method-summary-table-tab4">&nbsp;</div>
+<div class="col-first even-row-color method-summary-table method-summary-table-tab2 method-summary-table-tab4"><code>void</code></div>
+<div class="col-second even-row-color method-summary-table method-summary-table-tab2 method-summary-table-tab4"><code><a href="#writePlayerPositionPacketToClient(com.viaversion.viaversion.api.protocol.packet.PacketWrapper,java.util.Set,boolean,net.raphimc.viabedrock.protocol.model.Position3f,net.raphimc.viabedrock.protocol.model.Position3f)" class="member-name-link">writePlayerPositionPacketToClient</a><wbr>(com.viaversion.viaversion.api.protocol.packet.PacketWrapper&nbsp;wrapper,
  <a href="https://docs.oracle.com/en/java/javase/25/docs/api/java.base/java/util/Set.html" title="class or interface in java.util" class="external-link">Set</a>&lt;<a href="../../../protocol/data/enums/java/Relative.html" title="enum class in net.raphimc.viabedrock.protocol.data.enums.java">Relative</a>&gt;&nbsp;relatives,
  boolean&nbsp;fakeTeleport,
  <a href="../../../protocol/model/Position3f.html" title="class in net.raphimc.viabedrock.protocol.model">Position3f</a>&nbsp;velocity,
  <a href="../../../protocol/model/Position3f.html" title="class in net.raphimc.viabedrock.protocol.model">Position3f</a>&nbsp;position)</code></div>
-<div class="col-last odd-row-color method-summary-table method-summary-table-tab2 method-summary-table-tab4">&nbsp;</div>
+<div class="col-last even-row-color method-summary-table method-summary-table-tab2 method-summary-table-tab4">&nbsp;</div>
 </div>
 </div>
 </div>
@@ -591,7 +637,7 @@ loadScripts(document, 'script');</script>
 <code><a href="LivingEntity.html#attributes()" title="attributes()">attributes</a>, <a href="LivingEntity.html#clearEffects()" title="clearEffects()">clearEffects</a>, <a href="LivingEntity.html#effects()" title="effects()">effects</a>, <a href="LivingEntity.html#flushDeathCloud()" title="flushDeathCloud()">flushDeathCloud</a>, <a href="LivingEntity.html#isDead()" title="isDead()">isDead</a>, <a href="LivingEntity.html#removeEffect(java.lang.String,com.viaversion.viaversion.api.protocol.packet.PacketWrapper)" title="removeEffect(String, PacketWrapper)">removeEffect</a>, <a href="LivingEntity.html#sendAttribute(java.lang.String)" title="sendAttribute(String)">sendAttribute</a>, <a href="LivingEntity.html#sendEffects()" title="sendEffects()">sendEffects</a>, <a href="LivingEntity.html#sendUnderwaterMovementSnapshot()" title="sendUnderwaterMovementSnapshot()">sendUnderwaterMovementSnapshot</a>, <a href="LivingEntity.html#setHealth(float)" title="setHealth(float)">setHealth</a>, <a href="LivingEntity.html#startDeath()" title="startDeath()">startDeath</a>, <a href="LivingEntity.html#updateAttributes(net.raphimc.viabedrock.protocol.model.EntityAttribute...)" title="updateAttributes(EntityAttribute...)">updateAttributes</a>, <a href="LivingEntity.html#updateAttributes(net.raphimc.viabedrock.protocol.model.EntityAttribute%5B%5D,com.viaversion.viaversion.api.protocol.packet.PacketWrapper)" title="updateAttributes(EntityAttribute[], PacketWrapper)">updateAttributes</a>, <a href="LivingEntity.html#updateEffect(net.raphimc.viabedrock.protocol.model.EntityEffect,com.viaversion.viaversion.api.protocol.packet.PacketWrapper)" title="updateEffect(EntityEffect, PacketWrapper)">updateEffect</a></code></div>
 <div class="inherited-list">
 <h3 id="methods-inherited-from-class-net.raphimc.viabedrock.api.model.entity.Entity">Methods inherited from class&nbsp;<a href="Entity.html#method-summary" title="class in net.raphimc.viabedrock.api.model.entity">Entity</a></h3>
-<code><a href="Entity.html#addPassenger(long)" title="addPassenger(long)">addPassenger</a>, <a href="Entity.html#addPrimaryPassenger(long)" title="addPrimaryPassenger(long)">addPrimaryPassenger</a>, <a href="Entity.html#admitSpatialUpdate(net.raphimc.viabedrock.protocol.model.Position3f,short,long)" title="admitSpatialUpdate(Position3f, short, long)">admitSpatialUpdate</a>, <a href="Entity.html#age()" title="age()">age</a>, <a href="Entity.html#boundingBoxDimensions()" title="boundingBoxDimensions()">boundingBoxDimensions</a>, <a href="Entity.html#clearSpatialInterpolation()" title="clearSpatialInterpolation()">clearSpatialInterpolation</a>, <a href="Entity.html#entityData()" title="entityData()">entityData</a>, <a href="Entity.html#entityFlags()" title="entityFlags()">entityFlags</a>, <a href="Entity.html#entityProperties()" title="entityProperties()">entityProperties</a>, <a href="Entity.html#getJavaEntityDataIndex(java.lang.String)" title="getJavaEntityDataIndex(String)">getJavaEntityDataIndex</a>, <a href="Entity.html#hasBossBar()" title="hasBossBar()">hasBossBar</a>, <a href="Entity.html#hasNectar()" title="hasNectar()">hasNectar</a>, <a href="Entity.html#isMainhandShield()" title="isMainhandShield()">isMainhandShield</a>, <a href="Entity.html#isOffhandShield()" title="isOffhandShield()">isOffhandShield</a>, <a href="Entity.html#isOnGround()" title="isOnGround()">isOnGround</a>, <a href="Entity.html#javaId()" title="javaId()">javaId</a>, <a href="Entity.html#javaPosition()" title="javaPosition()">javaPosition</a>, <a href="Entity.html#javaRotation()" title="javaRotation()">javaRotation</a>, <a href="Entity.html#javaSaddled()" title="javaSaddled()">javaSaddled</a>, <a href="Entity.html#javaType()" title="javaType()">javaType</a>, <a href="Entity.html#javaUuid()" title="javaUuid()">javaUuid</a>, <a href="Entity.html#lastReceivedInterpolationTicks()" title="lastReceivedInterpolationTicks()">lastReceivedInterpolationTicks</a>, <a href="Entity.html#lastReceivedMovementFlags()" title="lastReceivedMovementFlags()">lastReceivedMovementFlags</a>, <a href="Entity.html#lastReceivedPosition()" title="lastReceivedPosition()">lastReceivedPosition</a>, <a href="Entity.html#lastReceivedRotation()" title="lastReceivedRotation()">lastReceivedRotation</a>, <a href="Entity.html#mountEntityRuntimeId()" title="mountEntityRuntimeId()">mountEntityRuntimeId</a>, <a href="Entity.html#movementEffect(net.raphimc.viabedrock.protocol.data.enums.bedrock.generated.MovementEffectType)" title="movementEffect(MovementEffectType)">movementEffect</a>, <a href="Entity.html#nativeActorBounds()" title="nativeActorBounds()">nativeActorBounds</a>, <a href="Entity.html#nativeActorSnapshot()" title="nativeActorSnapshot()">nativeActorSnapshot</a>, <a href="Entity.html#nativeColors()" title="nativeColors()">nativeColors</a>, <a href="Entity.html#nativeIntegerMetadata()" title="nativeIntegerMetadata()">nativeIntegerMetadata</a>, <a href="Entity.html#nativeLifetime()" title="nativeLifetime()">nativeLifetime</a>, <a href="Entity.html#nativeNumericMetadata()" title="nativeNumericMetadata()">nativeNumericMetadata</a>, <a href="Entity.html#nativeSpatialCommand()" title="nativeSpatialCommand()">nativeSpatialCommand</a>, <a href="Entity.html#nativeTargetId()" title="nativeTargetId()">nativeTargetId</a>, <a href="Entity.html#onEntityDataChanged()" title="onEntityDataChanged()">onEntityDataChanged</a>, <a href="Entity.html#passengers()" title="passengers()">passengers</a>, <a href="Entity.html#pickingHitboxes()" title="pickingHitboxes()">pickingHitboxes</a>, <a href="Entity.html#playSound(java.lang.String)" title="playSound(String)">playSound</a>, <a href="Entity.html#position()" title="position()">position</a>, <a href="Entity.html#refreshVehiclePrediction()" title="refreshVehiclePrediction()">refreshVehiclePrediction</a>, <a href="Entity.html#removePassenger(long)" title="removePassenger(long)">removePassenger</a>, <a href="Entity.html#retainEntityProperties(java.util.Map)" title="retainEntityProperties(Map)">retainEntityProperties</a>, <a href="Entity.html#retainSpatialUpdate(net.raphimc.viabedrock.protocol.model.Position3f,net.raphimc.viabedrock.protocol.model.Position3f,short,long)" title="retainSpatialUpdate(Position3f, Position3f, short, long)">retainSpatialUpdate</a>, <a href="Entity.html#riderSeatPosition()" title="riderSeatPosition()">riderSeatPosition</a>, <a href="Entity.html#rotation()" title="rotation()">rotation</a>, <a href="Entity.html#runtimeId()" title="runtimeId()">runtimeId</a>, <a href="Entity.html#scale()" title="scale()">scale</a>, <a href="Entity.html#sendEntityData(java.util.List)" title="sendEntityData(List)">sendEntityData</a>, <a href="Entity.html#sendMovementEffectSnapshot()" title="sendMovementEffectSnapshot()">sendMovementEffectSnapshot</a>, <a href="Entity.html#sendNativeActorSnapshot()" title="sendNativeActorSnapshot()">sendNativeActorSnapshot</a>, <a href="Entity.html#sendNativeActorSnapshot(boolean)" title="sendNativeActorSnapshot(boolean)">sendNativeActorSnapshot</a>, <a href="Entity.html#sendNativeSpatialCommand(boolean)" title="sendNativeSpatialCommand(boolean)">sendNativeSpatialCommand</a>, <a href="Entity.html#sendRemotePlayerMovement(int,boolean,short,long)" title="sendRemotePlayerMovement(int, boolean, short, long)">sendRemotePlayerMovement</a>, <a href="Entity.html#sendRemotePlayerMovement(int,boolean,short,long,net.raphimc.viabedrock.protocol.model.Position3f,net.raphimc.viabedrock.protocol.model.Position3f)" title="sendRemotePlayerMovement(int, boolean, short, long, Position3f, Position3f)">sendRemotePlayerMovement</a>, <a href="Entity.html#setHasBossBar(boolean)" title="setHasBossBar(boolean)">setHasBossBar</a>, <a href="Entity.html#setHasNectar(boolean)" title="setHasNectar(boolean)">setHasNectar</a>, <a href="Entity.html#setJavaPosition(net.raphimc.viabedrock.protocol.model.Position3f)" title="setJavaPosition(Position3f)">setJavaPosition</a>, <a href="Entity.html#setJavaRotation(net.raphimc.viabedrock.protocol.model.Position3f)" title="setJavaRotation(Position3f)">setJavaRotation</a>, <a href="Entity.html#setJavaSaddled(java.lang.Boolean)" title="setJavaSaddled(Boolean)">setJavaSaddled</a>, <a href="Entity.html#setMainhandShield(boolean)" title="setMainhandShield(boolean)">setMainhandShield</a>, <a href="Entity.html#setMovementEffect(net.raphimc.viabedrock.api.model.MovementEffect)" title="setMovementEffect(MovementEffect)">setMovementEffect</a>, <a href="Entity.html#setName(java.lang.String)" title="setName(String)">setName</a>, <a href="Entity.html#setOffhandShield(boolean)" title="setOffhandShield(boolean)">setOffhandShield</a>, <a href="Entity.html#setPredictedJavaPosition(net.raphimc.viabedrock.protocol.model.Position3f)" title="setPredictedJavaPosition(Position3f)">setPredictedJavaPosition</a>, <a href="Entity.html#setRotation(net.raphimc.viabedrock.protocol.model.Position3f)" title="setRotation(Position3f)">setRotation</a>, <a href="Entity.html#translateEntityProperties(net.raphimc.viabedrock.protocol.model.EntityProperties,java.util.List)" title="translateEntityProperties(EntityProperties, List)">translateEntityProperties</a>, <a href="Entity.html#type()" title="type()">type</a>, <a href="Entity.html#uniqueId()" title="uniqueId()">uniqueId</a>, <a href="Entity.html#updateEntityData(com.viaversion.viaversion.api.minecraft.entitydata.EntityData%5B%5D)" title="updateEntityData(EntityData[])">updateEntityData</a>, <a href="Entity.html#updateEntityData(com.viaversion.viaversion.api.minecraft.entitydata.EntityData%5B%5D,java.util.List)" title="updateEntityData(EntityData[], List)">updateEntityData</a>, <a href="Entity.html#updateEntityData(com.viaversion.viaversion.api.minecraft.entitydata.EntityData%5B%5D,net.raphimc.viabedrock.protocol.model.EntityProperties)" title="updateEntityData(EntityData[], EntityProperties)">updateEntityData</a>, <a href="Entity.html#user()" title="user()">user</a></code></div>
+<code><a href="Entity.html#addPassenger(long)" title="addPassenger(long)">addPassenger</a>, <a href="Entity.html#addPrimaryPassenger(long)" title="addPrimaryPassenger(long)">addPrimaryPassenger</a>, <a href="Entity.html#admitSpatialUpdate(net.raphimc.viabedrock.protocol.model.Position3f,short,long)" title="admitSpatialUpdate(Position3f, short, long)">admitSpatialUpdate</a>, <a href="Entity.html#age()" title="age()">age</a>, <a href="Entity.html#boundingBoxDimensions()" title="boundingBoxDimensions()">boundingBoxDimensions</a>, <a href="Entity.html#clearSpatialInterpolation()" title="clearSpatialInterpolation()">clearSpatialInterpolation</a>, <a href="Entity.html#entityData()" title="entityData()">entityData</a>, <a href="Entity.html#entityFlags()" title="entityFlags()">entityFlags</a>, <a href="Entity.html#entityProperties()" title="entityProperties()">entityProperties</a>, <a href="Entity.html#getJavaEntityDataIndex(java.lang.String)" title="getJavaEntityDataIndex(String)">getJavaEntityDataIndex</a>, <a href="Entity.html#hasBossBar()" title="hasBossBar()">hasBossBar</a>, <a href="Entity.html#hasNectar()" title="hasNectar()">hasNectar</a>, <a href="Entity.html#isMainhandShield()" title="isMainhandShield()">isMainhandShield</a>, <a href="Entity.html#isOffhandShield()" title="isOffhandShield()">isOffhandShield</a>, <a href="Entity.html#isOnGround()" title="isOnGround()">isOnGround</a>, <a href="Entity.html#javaId()" title="javaId()">javaId</a>, <a href="Entity.html#javaPosition()" title="javaPosition()">javaPosition</a>, <a href="Entity.html#javaRotation()" title="javaRotation()">javaRotation</a>, <a href="Entity.html#javaSaddled()" title="javaSaddled()">javaSaddled</a>, <a href="Entity.html#javaType()" title="javaType()">javaType</a>, <a href="Entity.html#javaUuid()" title="javaUuid()">javaUuid</a>, <a href="Entity.html#lastReceivedInterpolationTicks()" title="lastReceivedInterpolationTicks()">lastReceivedInterpolationTicks</a>, <a href="Entity.html#lastReceivedMovementFlags()" title="lastReceivedMovementFlags()">lastReceivedMovementFlags</a>, <a href="Entity.html#lastReceivedPosition()" title="lastReceivedPosition()">lastReceivedPosition</a>, <a href="Entity.html#lastReceivedRotation()" title="lastReceivedRotation()">lastReceivedRotation</a>, <a href="Entity.html#mountEntityRuntimeId()" title="mountEntityRuntimeId()">mountEntityRuntimeId</a>, <a href="Entity.html#movementEffect(net.raphimc.viabedrock.protocol.data.enums.bedrock.generated.MovementEffectType)" title="movementEffect(MovementEffectType)">movementEffect</a>, <a href="Entity.html#nativeActorBounds()" title="nativeActorBounds()">nativeActorBounds</a>, <a href="Entity.html#nativeActorSnapshot()" title="nativeActorSnapshot()">nativeActorSnapshot</a>, <a href="Entity.html#nativeColors()" title="nativeColors()">nativeColors</a>, <a href="Entity.html#nativeIntegerMetadata()" title="nativeIntegerMetadata()">nativeIntegerMetadata</a>, <a href="Entity.html#nativeLifetime()" title="nativeLifetime()">nativeLifetime</a>, <a href="Entity.html#nativeNumericMetadata()" title="nativeNumericMetadata()">nativeNumericMetadata</a>, <a href="Entity.html#nativeSpatialCommand()" title="nativeSpatialCommand()">nativeSpatialCommand</a>, <a href="Entity.html#nativeTargetId()" title="nativeTargetId()">nativeTargetId</a>, <a href="Entity.html#onEntityDataChanged()" title="onEntityDataChanged()">onEntityDataChanged</a>, <a href="Entity.html#passengers()" title="passengers()">passengers</a>, <a href="Entity.html#pickingHitboxes()" title="pickingHitboxes()">pickingHitboxes</a>, <a href="Entity.html#playSound(java.lang.String)" title="playSound(String)">playSound</a>, <a href="Entity.html#position()" title="position()">position</a>, <a href="Entity.html#refreshVehiclePrediction()" title="refreshVehiclePrediction()">refreshVehiclePrediction</a>, <a href="Entity.html#removePassenger(long)" title="removePassenger(long)">removePassenger</a>, <a href="Entity.html#retainEntityProperties(java.util.Map)" title="retainEntityProperties(Map)">retainEntityProperties</a>, <a href="Entity.html#retainSpatialUpdate(net.raphimc.viabedrock.protocol.model.Position3f,net.raphimc.viabedrock.protocol.model.Position3f,short,long)" title="retainSpatialUpdate(Position3f, Position3f, short, long)">retainSpatialUpdate</a>, <a href="Entity.html#riderSeatPosition()" title="riderSeatPosition()">riderSeatPosition</a>, <a href="Entity.html#rotation()" title="rotation()">rotation</a>, <a href="Entity.html#runtimeId()" title="runtimeId()">runtimeId</a>, <a href="Entity.html#scale()" title="scale()">scale</a>, <a href="Entity.html#sendEntityData(java.util.List)" title="sendEntityData(List)">sendEntityData</a>, <a href="Entity.html#sendMovementEffectSnapshot()" title="sendMovementEffectSnapshot()">sendMovementEffectSnapshot</a>, <a href="Entity.html#sendNativeActorSnapshot()" title="sendNativeActorSnapshot()">sendNativeActorSnapshot</a>, <a href="Entity.html#sendNativeActorSnapshot(boolean)" title="sendNativeActorSnapshot(boolean)">sendNativeActorSnapshot</a>, <a href="Entity.html#sendNativeSpatialCommand(boolean)" title="sendNativeSpatialCommand(boolean)">sendNativeSpatialCommand</a>, <a href="Entity.html#sendRemotePlayerMovement(int,boolean,short,long)" title="sendRemotePlayerMovement(int, boolean, short, long)">sendRemotePlayerMovement</a>, <a href="Entity.html#sendRemotePlayerMovement(int,boolean,short,long,net.raphimc.viabedrock.protocol.model.Position3f,net.raphimc.viabedrock.protocol.model.Position3f)" title="sendRemotePlayerMovement(int, boolean, short, long, Position3f, Position3f)">sendRemotePlayerMovement</a>, <a href="Entity.html#setHasBossBar(boolean)" title="setHasBossBar(boolean)">setHasBossBar</a>, <a href="Entity.html#setHasNectar(boolean)" title="setHasNectar(boolean)">setHasNectar</a>, <a href="Entity.html#setJavaPosition(net.raphimc.viabedrock.protocol.model.Position3f)" title="setJavaPosition(Position3f)">setJavaPosition</a>, <a href="Entity.html#setJavaRotation(net.raphimc.viabedrock.protocol.model.Position3f)" title="setJavaRotation(Position3f)">setJavaRotation</a>, <a href="Entity.html#setJavaSaddled(java.lang.Boolean)" title="setJavaSaddled(Boolean)">setJavaSaddled</a>, <a href="Entity.html#setMainhandShield(boolean)" title="setMainhandShield(boolean)">setMainhandShield</a>, <a href="Entity.html#setMovementEffect(net.raphimc.viabedrock.api.model.MovementEffect)" title="setMovementEffect(MovementEffect)">setMovementEffect</a>, <a href="Entity.html#setName(java.lang.String)" title="setName(String)">setName</a>, <a href="Entity.html#setOffhandShield(boolean)" title="setOffhandShield(boolean)">setOffhandShield</a>, <a href="Entity.html#setPredictedJavaPosition(net.raphimc.viabedrock.protocol.model.Position3f)" title="setPredictedJavaPosition(Position3f)">setPredictedJavaPosition</a>, <a href="Entity.html#setRotation(net.raphimc.viabedrock.protocol.model.Position3f)" title="setRotation(Position3f)">setRotation</a>, <a href="Entity.html#spatialRevision()" title="spatialRevision()">spatialRevision</a>, <a href="Entity.html#translateEntityProperties(net.raphimc.viabedrock.protocol.model.EntityProperties,java.util.List)" title="translateEntityProperties(EntityProperties, List)">translateEntityProperties</a>, <a href="Entity.html#type()" title="type()">type</a>, <a href="Entity.html#uniqueId()" title="uniqueId()">uniqueId</a>, <a href="Entity.html#updateEntityData(com.viaversion.viaversion.api.minecraft.entitydata.EntityData%5B%5D)" title="updateEntityData(EntityData[])">updateEntityData</a>, <a href="Entity.html#updateEntityData(com.viaversion.viaversion.api.minecraft.entitydata.EntityData%5B%5D,java.util.List)" title="updateEntityData(EntityData[], List)">updateEntityData</a>, <a href="Entity.html#updateEntityData(com.viaversion.viaversion.api.minecraft.entitydata.EntityData%5B%5D,net.raphimc.viabedrock.protocol.model.EntityProperties)" title="updateEntityData(EntityData[], EntityProperties)">updateEntityData</a>, <a href="Entity.html#user()" title="user()">user</a></code></div>
 <div class="inherited-list">
 <h3 id="methods-inherited-from-class-java.lang.Object">Methods inherited from class&nbsp;<a href="https://docs.oracle.com/en/java/javase/25/docs/api/java.base/java/lang/Object.html#method-summary" title="class or interface in java.lang" class="external-link">Object</a></h3>
 <code><a href="https://docs.oracle.com/en/java/javase/25/docs/api/java.base/java/lang/Object.html#clone()" title="class or interface in java.lang" class="external-link">clone</a>, <a href="https://docs.oracle.com/en/java/javase/25/docs/api/java.base/java/lang/Object.html#equals(java.lang.Object)" title="class or interface in java.lang" class="external-link">equals</a>, <a href="https://docs.oracle.com/en/java/javase/25/docs/api/java.base/java/lang/Object.html#finalize()" title="class or interface in java.lang" class="external-link">finalize</a>, <a href="https://docs.oracle.com/en/java/javase/25/docs/api/java.base/java/lang/Object.html#getClass()" title="class or interface in java.lang" class="external-link">getClass</a>, <a href="https://docs.oracle.com/en/java/javase/25/docs/api/java.base/java/lang/Object.html#hashCode()" title="class or interface in java.lang" class="external-link">hashCode</a>, <a href="https://docs.oracle.com/en/java/javase/25/docs/api/java.base/java/lang/Object.html#notify()" title="class or interface in java.lang" class="external-link">notify</a>, <a href="https://docs.oracle.com/en/java/javase/25/docs/api/java.base/java/lang/Object.html#notifyAll()" title="class or interface in java.lang" class="external-link">notifyAll</a>, <a href="https://docs.oracle.com/en/java/javase/25/docs/api/java.base/java/lang/Object.html#toString()" title="class or interface in java.lang" class="external-link">toString</a>, <a href="https://docs.oracle.com/en/java/javase/25/docs/api/java.base/java/lang/Object.html#wait()" title="class or interface in java.lang" class="external-link">wait</a>, <a href="https://docs.oracle.com/en/java/javase/25/docs/api/java.base/java/lang/Object.html#wait(long)" title="class or interface in java.lang" class="external-link">wait</a>, <a href="https://docs.oracle.com/en/java/javase/25/docs/api/java.base/java/lang/Object.html#wait(long,int)" title="class or interface in java.lang" class="external-link">wait</a></code></div>
@@ -651,6 +697,33 @@ loadScripts(document, 'script');</script>
 <dt>Overrides:</dt>
 <dd><code><a href="LivingEntity.html#tick()">tick</a></code>&nbsp;in class&nbsp;<code><a href="LivingEntity.html" title="class in net.raphimc.viabedrock.api.model.entity">LivingEntity</a></code></dd>
 </dl>
+</div>
+</section>
+</li>
+<li>
+<section class="detail" id="dismountOnSneakPress(boolean)">
+<h3>dismountOnSneakPress</h3>
+<div class="horizontal-scroll">
+<div class="member-signature"><span class="modifiers">public</span>&nbsp;<span class="return-type">boolean</span>&nbsp;<span class="element-name">dismountOnSneakPress</span><wbr><span class="parameters">(boolean&nbsp;rawSneaking)</span></div>
+<div class="block">Native 1.26.60.5 sends the stop-riding interact on the tick of the sneak press, before that tick's input, which
+already reports the exit as the player's own position. The press never becomes sneak input: native sent no sneak
+or raw sneak flags until the key was released. Paired horse trials on BDS 1.26.66.1 rejected add-on exits that
+reported a sneaking rider for a few ticks first.</div>
+<dl class="notes">
+<dt>Parameters:</dt>
+<dd><code>rawSneaking</code> - whether the sneak key is physically held</dd>
+<dt>Returns:</dt>
+<dd>whether this tick's sneak input belongs to a dismount press</dd>
+</dl>
+</div>
+</section>
+</li>
+<li>
+<section class="detail" id="isLeavingVehicle()">
+<h3>isLeavingVehicle</h3>
+<div class="horizontal-scroll">
+<div class="member-signature"><span class="modifiers">public</span>&nbsp;<span class="return-type">boolean</span>&nbsp;<span class="element-name">isLeavingVehicle</span>()</div>
+<div class="block">Whether the player asked to leave its vehicle and now reports the exit spot until the server unlinks it.</div>
 </div>
 </section>
 </li>
@@ -1180,6 +1253,28 @@ right after the link packet.</div>
 </section>
 </li>
 <li>
+<section class="detail" id="tickRiderSeatEye()">
+<h3>tickRiderSeatEye</h3>
+<div class="horizontal-scroll">
+<div class="member-signature"><span class="modifiers">public</span>&nbsp;<span class="return-type"><a href="../../../protocol/model/Position3f.html" title="class in net.raphimc.viabedrock.protocol.model">Position3f</a></span>&nbsp;<span class="element-name">tickRiderSeatEye</span>()</div>
+<div class="block">The eye position that a native rider reports this tick while a vehicle it does not predict carries it, or <code>null</code> when
+it does not ride such a vehicle. Java sends no player position while riding, so this follows the vehicle the way native
+moves it between network updates. Call it once per input tick.</div>
+</div>
+</section>
+</li>
+<li>
+<section class="detail" id="dismountSeat(net.raphimc.viabedrock.api.model.entity.Entity)">
+<h3>dismountSeat</h3>
+<div class="horizontal-scroll">
+<div class="member-signature"><span class="modifiers">protected</span>&nbsp;<span class="return-type"><a href="../../../protocol/model/Position3f.html" title="class in net.raphimc.viabedrock.protocol.model">Position3f</a></span>&nbsp;<span class="element-name">dismountSeat</span><wbr><span class="parameters">(<a href="Entity.html" title="class in net.raphimc.viabedrock.api.model.entity">Entity</a>&nbsp;vehicle)</span></div>
+<div class="block">The seat that the exit search starts from: the one this rider holds, as both a requested dismount and a server unlink
+search while the rider is still listed. A player that joined a mob rider sits first in the native order, so on a boat
+with a villager in front native 1.26.60.5 exits one block from the 0.2 seat. A rider not listed counts as the last one.</div>
+</div>
+</section>
+</li>
+<li>
 <section class="detail" id="dismountExit(net.raphimc.viabedrock.api.model.entity.Entity)">
 <h3>dismountExit</h3>
 <div class="horizontal-scroll">
@@ -1217,6 +1312,45 @@ right after the link packet.</div>
 <h3>setShieldBlockingHand</h3>
 <div class="horizontal-scroll">
 <div class="member-signature"><span class="modifiers">public</span>&nbsp;<span class="return-type">void</span>&nbsp;<span class="element-name">setShieldBlockingHand</span><wbr><span class="parameters">(<a href="../../../protocol/data/enums/java/generated/InteractionHand.html" title="enum class in net.raphimc.viabedrock.protocol.data.enums.java.generated">InteractionHand</a>&nbsp;hand)</span></div>
+</div>
+</section>
+</li>
+<li>
+<section class="detail" id="hoverActor(long,net.raphimc.viabedrock.protocol.model.Position3f)">
+<h3>hoverActor</h3>
+<div class="horizontal-scroll">
+<div class="member-signature"><span class="modifiers">public</span>&nbsp;<span class="return-type">boolean</span>&nbsp;<span class="element-name">hoverActor</span><wbr><span class="parameters">(long&nbsp;runtimeId,
+ <a href="../../../protocol/model/Position3f.html" title="class in net.raphimc.viabedrock.protocol.model">Position3f</a>&nbsp;position)</span></div>
+<div class="block">Records the actor under the crosshair and the point the view ray hits on it.</div>
+<dl class="notes">
+<dt>Returns:</dt>
+<dd>whether the hovered actor changed, which is when the native client reports it</dd>
+</dl>
+</div>
+</section>
+</li>
+<li>
+<section class="detail" id="hoveredActorRuntimeId()">
+<h3>hoveredActorRuntimeId</h3>
+<div class="horizontal-scroll">
+<div class="member-signature"><span class="modifiers">public</span>&nbsp;<span class="return-type">long</span>&nbsp;<span class="element-name">hoveredActorRuntimeId</span>()</div>
+</div>
+</section>
+</li>
+<li>
+<section class="detail" id="hoveredActorPosition()">
+<h3>hoveredActorPosition</h3>
+<div class="horizontal-scroll">
+<div class="member-signature"><span class="modifiers">public</span>&nbsp;<span class="return-type"><a href="../../../protocol/model/Position3f.html" title="class in net.raphimc.viabedrock.protocol.model">Position3f</a></span>&nbsp;<span class="element-name">hoveredActorPosition</span>()</div>
+</div>
+</section>
+</li>
+<li>
+<section class="detail" id="interactText()">
+<h3>interactText</h3>
+<div class="horizontal-scroll">
+<div class="member-signature"><span class="modifiers">public</span>&nbsp;<span class="return-type"><a href="https://docs.oracle.com/en/java/javase/25/docs/api/java.base/java/lang/String.html" title="class or interface in java.lang" class="external-link">String</a></span>&nbsp;<span class="element-name">interactText</span>()</div>
+<div class="block">The interact button text the server derived from the hovered actor and the held item, or an empty string.</div>
 </div>
 </section>
 </li>
@@ -1265,19 +1399,13 @@ right after the link packet.</div>
 </section>
 </li>
 <li>
-<section class="detail" id="setPaddling(boolean,boolean)">
-<h3>setPaddling</h3>
-<div class="horizontal-scroll">
-<div class="member-signature"><span class="modifiers">public</span>&nbsp;<span class="return-type">void</span>&nbsp;<span class="element-name">setPaddling</span><wbr><span class="parameters">(boolean&nbsp;left,
- boolean&nbsp;right)</span></div>
-</div>
-</section>
-</li>
-<li>
 <section class="detail" id="addPaddlingInput()">
 <h3>addPaddlingInput</h3>
 <div class="horizontal-scroll">
 <div class="member-signature"><span class="modifiers">public</span>&nbsp;<span class="return-type">void</span>&nbsp;<span class="element-name">addPaddlingInput</span>()</div>
+<div class="block">Native 1.26.60.5 boat riders send PaddlingLeft while turning left and PaddlingRight while turning right, and no
+paddle flag while paddling straight. Java's paddle state instead paddles both sides forward and the opposite side
+when turning, so derive the flags from the turn input.</div>
 </div>
 </section>
 </li>

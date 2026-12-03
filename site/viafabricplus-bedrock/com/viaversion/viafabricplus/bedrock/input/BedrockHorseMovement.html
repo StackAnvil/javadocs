@@ -53,6 +53,7 @@ loadScripts(document, 'script');</script>
 <div class="toc-header">Contents&nbsp;<input type="text" class="filter-input" disabled placeholder="Filter contents (type .)" aria-label="Filter table of contents" autocomplete="off" spellcheck="false"><input type="reset" class="reset-filter" disabled tabindex="-1" value="Reset"></div>
 <ol class="toc-list" tabindex="-1">
 <li><a href="#" tabindex="0">Description</a></li>
+<li><a href="#nested-class-summary" tabindex="0">Nested Class Summary</a></li>
 <li><a href="#method-summary" tabindex="0">Method Summary</a></li>
 <li><a href="#method-detail" tabindex="0">Method Details</a>
 <ol class="toc-list">
@@ -60,6 +61,10 @@ loadScripts(document, 'script');</script>
 <li><a href="#maxUpStep(net.minecraft.world.entity.animal.equine.AbstractHorse)" tabindex="0">maxUpStep(AbstractHorse)</a></li>
 <li><a href="#jumpPower(net.minecraft.world.entity.animal.equine.AbstractHorse,float)" tabindex="0">jumpPower(AbstractHorse, float)</a></li>
 <li><a href="#chargesFromCooldown(net.minecraft.world.entity.Entity)" tabindex="0">chargesFromCooldown(Entity)</a></li>
+<li><a href="#beforeTick(net.minecraft.world.entity.animal.equine.AbstractHorse)" tabindex="0">beforeTick(AbstractHorse)</a></li>
+<li><a href="#riddenInput(net.minecraft.world.entity.animal.equine.AbstractHorse,net.minecraft.client.player.LocalPlayer,float,boolean)" tabindex="0">riddenInput(AbstractHorse, LocalPlayer, float, boolean)</a></li>
+<li><a href="#stepRidingJump(int,float,boolean,boolean)" tabindex="0">stepRidingJump(int, float, boolean, boolean)</a></li>
+<li><a href="#horizontalSpeedCutoff(net.minecraft.world.entity.Entity,double)" tabindex="0">horizontalSpeedCutoff(Entity, double)</a></li>
 <li><a href="#easeYaw(float,float)" tabindex="0">easeYaw(float, float)</a></li>
 </ol>
 </li>
@@ -83,6 +88,23 @@ loadScripts(document, 'script');</script>
 </section>
 <section class="summary">
 <ul class="summary-list">
+<!-- ======== NESTED CLASS SUMMARY ======== -->
+<li>
+<section class="nested-class-summary" id="nested-class-summary">
+<h2>Nested Class Summary</h2>
+<div class="caption"><span>Nested Classes</span></div>
+<div class="summary-table three-column-summary">
+<div class="table-header col-first">Modifier and Type</div>
+<div class="table-header col-second">Class</div>
+<div class="table-header col-last">Description</div>
+<div class="col-first even-row-color"><code>static final record&nbsp;</code></div>
+<div class="col-second even-row-color"><code><a href="BedrockHorseMovement.RidingJump.html" class="type-name-link" title="class in com.viaversion.viafabricplus.bedrock.input">BedrockHorseMovement.RidingJump</a></code></div>
+<div class="col-last even-row-color">
+<div class="block">The riding jump charge after a tick, and the jump power when the tick released the jump.</div>
+</div>
+</div>
+</section>
+</li>
 <!-- ========== METHOD SUMMARY =========== -->
 <li>
 <section class="method-summary" id="method-summary">
@@ -97,16 +119,25 @@ loadScripts(document, 'script');</script>
 <div class="col-first even-row-color method-summary-table method-summary-table-tab1 method-summary-table-tab4"><code>static boolean</code></div>
 <div class="col-second even-row-color method-summary-table method-summary-table-tab1 method-summary-table-tab4"><code><a href="#applies(net.minecraft.world.entity.animal.equine.AbstractHorse)" class="member-name-link">applies</a><wbr>(net.minecraft.world.entity.animal.equine.AbstractHorse&nbsp;horse)</code></div>
 <div class="col-last even-row-color method-summary-table method-summary-table-tab1 method-summary-table-tab4">&nbsp;</div>
-<div class="col-first odd-row-color method-summary-table method-summary-table-tab1 method-summary-table-tab4"><code>static boolean</code></div>
-<div class="col-second odd-row-color method-summary-table method-summary-table-tab1 method-summary-table-tab4"><code><a href="#chargesFromCooldown(net.minecraft.world.entity.Entity)" class="member-name-link">chargesFromCooldown</a><wbr>(net.minecraft.world.entity.Entity&nbsp;vehicle)</code></div>
-<div class="col-last odd-row-color method-summary-table method-summary-table-tab1 method-summary-table-tab4">
+<div class="col-first odd-row-color method-summary-table method-summary-table-tab1 method-summary-table-tab4"><code>static void</code></div>
+<div class="col-second odd-row-color method-summary-table method-summary-table-tab1 method-summary-table-tab4"><code><a href="#beforeTick(net.minecraft.world.entity.animal.equine.AbstractHorse)" class="member-name-link">beforeTick</a><wbr>(net.minecraft.world.entity.animal.equine.AbstractHorse&nbsp;horse)</code></div>
+<div class="col-last odd-row-color method-summary-table method-summary-table-tab1 method-summary-table-tab4">&nbsp;</div>
+<div class="col-first even-row-color method-summary-table method-summary-table-tab1 method-summary-table-tab4"><code>static boolean</code></div>
+<div class="col-second even-row-color method-summary-table method-summary-table-tab1 method-summary-table-tab4"><code><a href="#chargesFromCooldown(net.minecraft.world.entity.Entity)" class="member-name-link">chargesFromCooldown</a><wbr>(net.minecraft.world.entity.Entity&nbsp;vehicle)</code></div>
+<div class="col-last even-row-color method-summary-table method-summary-table-tab1 method-summary-table-tab4">
 <div class="block">Whether native keeps counting this vehicle's jump charge from the cooldown when jump is pressed again.</div>
 </div>
-<div class="col-first even-row-color method-summary-table method-summary-table-tab1 method-summary-table-tab4"><code>static float</code></div>
-<div class="col-second even-row-color method-summary-table method-summary-table-tab1 method-summary-table-tab4"><code><a href="#easeYaw(float,float)" class="member-name-link">easeYaw</a><wbr>(float&nbsp;horseYaw,
+<div class="col-first odd-row-color method-summary-table method-summary-table-tab1 method-summary-table-tab4"><code>static float</code></div>
+<div class="col-second odd-row-color method-summary-table method-summary-table-tab1 method-summary-table-tab4"><code><a href="#easeYaw(float,float)" class="member-name-link">easeYaw</a><wbr>(float&nbsp;horseYaw,
  float&nbsp;riderYaw)</code></div>
-<div class="col-last even-row-color method-summary-table method-summary-table-tab1 method-summary-table-tab4">
+<div class="col-last odd-row-color method-summary-table method-summary-table-tab1 method-summary-table-tab4">
 <div class="block">Move the horse yaw part of the way toward the rider yaw, as native ground rotation does each tick.</div>
+</div>
+<div class="col-first even-row-color method-summary-table method-summary-table-tab1 method-summary-table-tab4"><code>static double</code></div>
+<div class="col-second even-row-color method-summary-table method-summary-table-tab1 method-summary-table-tab4"><code><a href="#horizontalSpeedCutoff(net.minecraft.world.entity.Entity,double)" class="member-name-link">horizontalSpeedCutoff</a><wbr>(net.minecraft.world.entity.Entity&nbsp;entity,
+ double&nbsp;javaCutoff)</code></div>
+<div class="col-last even-row-color method-summary-table method-summary-table-tab1 method-summary-table-tab4">
+<div class="block">Java zeroes each horizontal velocity axis below 0.003.</div>
 </div>
 <div class="col-first odd-row-color method-summary-table method-summary-table-tab1 method-summary-table-tab4"><code>static float</code></div>
 <div class="col-second odd-row-color method-summary-table method-summary-table-tab1 method-summary-table-tab4"><code><a href="#jumpPower(net.minecraft.world.entity.animal.equine.AbstractHorse,float)" class="member-name-link">jumpPower</a><wbr>(net.minecraft.world.entity.animal.equine.AbstractHorse&nbsp;horse,
@@ -118,6 +149,22 @@ loadScripts(document, 'script');</script>
 <div class="col-second even-row-color method-summary-table method-summary-table-tab1 method-summary-table-tab4"><code><a href="#maxUpStep(net.minecraft.world.entity.animal.equine.AbstractHorse)" class="member-name-link">maxUpStep</a><wbr>(net.minecraft.world.entity.animal.equine.AbstractHorse&nbsp;horse)</code></div>
 <div class="col-last even-row-color method-summary-table method-summary-table-tab1 method-summary-table-tab4">
 <div class="block">The ridden step height, limited on blocks that also reduce the native jump factor.</div>
+</div>
+<div class="col-first odd-row-color method-summary-table method-summary-table-tab1 method-summary-table-tab4"><code>static float</code></div>
+<div class="col-second odd-row-color method-summary-table method-summary-table-tab1 method-summary-table-tab4"><code><a href="#riddenInput(net.minecraft.world.entity.animal.equine.AbstractHorse,net.minecraft.client.player.LocalPlayer,float,boolean)" class="member-name-link">riddenInput</a><wbr>(net.minecraft.world.entity.animal.equine.AbstractHorse&nbsp;horse,
+ net.minecraft.client.player.LocalPlayer&nbsp;player,
+ float&nbsp;javaValue,
+ boolean&nbsp;forward)</code></div>
+<div class="col-last odd-row-color method-summary-table method-summary-table-tab1 method-summary-table-tab4">
+<div class="block">The rider's move input for a client-predicted horse.</div>
+</div>
+<div class="col-first even-row-color method-summary-table method-summary-table-tab1 method-summary-table-tab4"><code>static <a href="BedrockHorseMovement.RidingJump.html" title="class in com.viaversion.viafabricplus.bedrock.input">BedrockHorseMovement.RidingJump</a></code></div>
+<div class="col-second even-row-color method-summary-table method-summary-table-tab1 method-summary-table-tab4"><code><a href="#stepRidingJump(int,float,boolean,boolean)" class="member-name-link">stepRidingJump</a><wbr>(int&nbsp;ticks,
+ float&nbsp;scale,
+ boolean&nbsp;wasJumping,
+ boolean&nbsp;jumping)</code></div>
+<div class="col-last even-row-color method-summary-table method-summary-table-tab1 method-summary-table-tab4">
+<div class="block">One tick of the riding jump charge for a held, pressed or released jump.</div>
 </div>
 </div>
 </div>
@@ -169,6 +216,51 @@ loadScripts(document, 'script');</script>
 <div class="horizontal-scroll">
 <div class="member-signature"><span class="modifiers">public static</span>&nbsp;<span class="return-type">boolean</span>&nbsp;<span class="element-name">chargesFromCooldown</span><wbr><span class="parameters">(net.minecraft.world.entity.Entity&nbsp;vehicle)</span></div>
 <div class="block">Whether native keeps counting this vehicle's jump charge from the cooldown when jump is pressed again.</div>
+</div>
+</section>
+</li>
+<li>
+<section class="detail" id="beforeTick(net.minecraft.world.entity.animal.equine.AbstractHorse)">
+<h3>beforeTick</h3>
+<div class="horizontal-scroll">
+<div class="member-signature"><span class="modifiers">public static</span>&nbsp;<span class="return-type">void</span>&nbsp;<span class="element-name">beforeTick</span><wbr><span class="parameters">(net.minecraft.world.entity.animal.equine.AbstractHorse&nbsp;horse)</span></div>
+</div>
+</section>
+</li>
+<li>
+<section class="detail" id="riddenInput(net.minecraft.world.entity.animal.equine.AbstractHorse,net.minecraft.client.player.LocalPlayer,float,boolean)">
+<h3>riddenInput</h3>
+<div class="horizontal-scroll">
+<div class="member-signature"><span class="modifiers">public static</span>&nbsp;<span class="return-type">float</span>&nbsp;<span class="element-name">riddenInput</span><wbr><span class="parameters">(net.minecraft.world.entity.animal.equine.AbstractHorse&nbsp;horse,
+ net.minecraft.client.player.LocalPlayer&nbsp;player,
+ float&nbsp;javaValue,
+ boolean&nbsp;forward)</span></div>
+<div class="block">The rider's move input for a client-predicted horse. Native moves the horse with the full input, while Java's rider
+scales it by 0.98 first and only in its own later tick.</div>
+</div>
+</section>
+</li>
+<li>
+<section class="detail" id="stepRidingJump(int,float,boolean,boolean)">
+<h3>stepRidingJump</h3>
+<div class="horizontal-scroll">
+<div class="member-signature"><span class="modifiers">public static</span>&nbsp;<span class="return-type"><a href="BedrockHorseMovement.RidingJump.html" title="class in com.viaversion.viafabricplus.bedrock.input">BedrockHorseMovement.RidingJump</a></span>&nbsp;<span class="element-name">stepRidingJump</span><wbr><span class="parameters">(int&nbsp;ticks,
+ float&nbsp;scale,
+ boolean&nbsp;wasJumping,
+ boolean&nbsp;jumping)</span></div>
+<div class="block">One tick of the riding jump charge for a held, pressed or released jump. A new press keeps counting from the
+cooldown, so a release during the cooldown has a negative power, which native ignores.</div>
+</div>
+</section>
+</li>
+<li>
+<section class="detail" id="horizontalSpeedCutoff(net.minecraft.world.entity.Entity,double)">
+<h3>horizontalSpeedCutoff</h3>
+<div class="horizontal-scroll">
+<div class="member-signature"><span class="modifiers">public static</span>&nbsp;<span class="return-type">double</span>&nbsp;<span class="element-name">horizontalSpeedCutoff</span><wbr><span class="parameters">(net.minecraft.world.entity.Entity&nbsp;entity,
+ double&nbsp;javaCutoff)</span></div>
+<div class="block">Java zeroes each horizontal velocity axis below 0.003. A native predicted horse has no such cutoff: after the rider
+lets go, its speed keeps falling by the 0.546 friction until the steps drop below float precision.</div>
 </div>
 </section>
 </li>

@@ -111,6 +111,7 @@ loadScripts(document, 'script');</script>
 <li><a href="#setItem(int,net.raphimc.viabedrock.protocol.model.BedrockItem)" tabindex="0">setItem(int, BedrockItem)</a></li>
 <li><a href="#setItems(net.raphimc.viabedrock.protocol.model.BedrockItem%5B%5D)" tabindex="0">setItems(BedrockItem[])</a></li>
 <li><a href="#getFullContainerName(int)" tabindex="0">getFullContainerName(int)</a></li>
+<li><a href="#takeSlotInfo(int,int)" tabindex="0">takeSlotInfo(int, int)</a></li>
 <li><a href="#requestSlotInfo(int,int)" tabindex="0">requestSlotInfo(int, int)</a></li>
 <li><a href="#requestSlot(int)" tabindex="0">requestSlot(int)</a></li>
 <li><a href="#slotFromRequest(int)" tabindex="0">slotFromRequest(int)</a></li>
@@ -152,7 +153,7 @@ loadScripts(document, 'script');</script>
 <section class="class-description" id="class-description">
 <dl class="notes">
 <dt>Direct Known Subclasses:</dt>
-<dd><code><a href="block/AnvilContainer.html" title="class in net.raphimc.viabedrock.api.model.container.block">AnvilContainer</a>, <a href="block/BeaconContainer.html" title="class in net.raphimc.viabedrock.api.model.container.block">BeaconContainer</a>, <a href="block/BrewingStandContainer.html" title="class in net.raphimc.viabedrock.api.model.container.block">BrewingStandContainer</a>, <a href="dynamic/BundleContainer.html" title="class in net.raphimc.viabedrock.api.model.container.dynamic">BundleContainer</a>, <a href="ChestContainer.html" title="class in net.raphimc.viabedrock.api.model.container">ChestContainer</a>, <a href="block/CrafterContainer.html" title="class in net.raphimc.viabedrock.api.model.container.block">CrafterContainer</a>, <a href="block/CraftingTableContainer.html" title="class in net.raphimc.viabedrock.api.model.container.block">CraftingTableContainer</a>, <a href="block/EnchantmentContainer.html" title="class in net.raphimc.viabedrock.api.model.container.block">EnchantmentContainer</a>, <a href="block/FurnaceContainer.html" title="class in net.raphimc.viabedrock.api.model.container.block">FurnaceContainer</a>, <a href="block/Generic3x3Container.html" title="class in net.raphimc.viabedrock.api.model.container.block">Generic3x3Container</a>, <a href="block/GrindstoneContainer.html" title="class in net.raphimc.viabedrock.api.model.container.block">GrindstoneContainer</a>, <a href="block/HopperContainer.html" title="class in net.raphimc.viabedrock.api.model.container.block">HopperContainer</a>, <a href="HorseContainer.html" title="class in net.raphimc.viabedrock.api.model.container">HorseContainer</a>, <a href="InputContainer.html" title="class in net.raphimc.viabedrock.api.model.container">InputContainer</a>, <a href="player/InventoryContainer.html" title="class in net.raphimc.viabedrock.api.model.container.player">InventoryContainer</a>, <a href="player/InventoryRedirectContainer.html" title="class in net.raphimc.viabedrock.api.model.container.player">InventoryRedirectContainer</a>, <a href="block/LecternContainer.html" title="class in net.raphimc.viabedrock.api.model.container.block">LecternContainer</a>, <a href="block/SmithingContainer.html" title="class in net.raphimc.viabedrock.api.model.container.block">SmithingContainer</a>, <a href="block/StonecutterContainer.html" title="class in net.raphimc.viabedrock.api.model.container.block">StonecutterContainer</a></code></dd>
+<dd><code><a href="block/BeaconContainer.html" title="class in net.raphimc.viabedrock.api.model.container.block">BeaconContainer</a>, <a href="block/BrewingStandContainer.html" title="class in net.raphimc.viabedrock.api.model.container.block">BrewingStandContainer</a>, <a href="dynamic/BundleContainer.html" title="class in net.raphimc.viabedrock.api.model.container.dynamic">BundleContainer</a>, <a href="ChestContainer.html" title="class in net.raphimc.viabedrock.api.model.container">ChestContainer</a>, <a href="block/CrafterContainer.html" title="class in net.raphimc.viabedrock.api.model.container.block">CrafterContainer</a>, <a href="block/FurnaceContainer.html" title="class in net.raphimc.viabedrock.api.model.container.block">FurnaceContainer</a>, <a href="block/Generic3x3Container.html" title="class in net.raphimc.viabedrock.api.model.container.block">Generic3x3Container</a>, <a href="block/HopperContainer.html" title="class in net.raphimc.viabedrock.api.model.container.block">HopperContainer</a>, <a href="HorseContainer.html" title="class in net.raphimc.viabedrock.api.model.container">HorseContainer</a>, <a href="InputContainer.html" title="class in net.raphimc.viabedrock.api.model.container">InputContainer</a>, <a href="player/InventoryContainer.html" title="class in net.raphimc.viabedrock.api.model.container.player">InventoryContainer</a>, <a href="player/InventoryRedirectContainer.html" title="class in net.raphimc.viabedrock.api.model.container.player">InventoryRedirectContainer</a>, <a href="block/LecternContainer.html" title="class in net.raphimc.viabedrock.api.model.container.block">LecternContainer</a></code></dd>
 </dl>
 <hr>
 <div class="horizontal-scroll">
@@ -480,15 +481,21 @@ without one.</div>
 <div class="col-first odd-row-color method-summary-table method-summary-table-tab2 method-summary-table-tab4"><code>boolean</code></div>
 <div class="col-second odd-row-color method-summary-table method-summary-table-tab2 method-summary-table-tab4"><code><a href="#supportsIncrementalDrag()" class="member-name-link">supportsIncrementalDrag</a>()</code></div>
 <div class="col-last odd-row-color method-summary-table method-summary-table-tab2 method-summary-table-tab4">&nbsp;</div>
-<div class="col-first even-row-color method-summary-table method-summary-table-tab2 method-summary-table-tab4"><code>com.viaversion.viaversion.libs.mcstructs.text.TextComponent</code></div>
-<div class="col-second even-row-color method-summary-table method-summary-table-tab2 method-summary-table-tab4"><code><a href="#title()" class="member-name-link">title</a>()</code></div>
-<div class="col-last even-row-color method-summary-table method-summary-table-tab2 method-summary-table-tab4">&nbsp;</div>
-<div class="col-first odd-row-color method-summary-table method-summary-table-tab2 method-summary-table-tab4"><code>short</code></div>
-<div class="col-second odd-row-color method-summary-table method-summary-table-tab2 method-summary-table-tab4"><code><a href="#translateContainerData(int)" class="member-name-link">translateContainerData</a><wbr>(int&nbsp;containerData)</code></div>
+<div class="col-first even-row-color method-summary-table method-summary-table-tab2 method-summary-table-tab4"><code><a href="../../../protocol/model/inventory/ItemStackRequestSlotInfo.html" title="class in net.raphimc.viabedrock.protocol.model.inventory">ItemStackRequestSlotInfo</a></code></div>
+<div class="col-second even-row-color method-summary-table method-summary-table-tab2 method-summary-table-tab4"><code><a href="#takeSlotInfo(int,int)" class="member-name-link">takeSlotInfo</a><wbr>(int&nbsp;slot,
+ int&nbsp;stackNetworkId)</code></div>
+<div class="col-last even-row-color method-summary-table method-summary-table-tab2 method-summary-table-tab4">
+<div class="block">Name the source of a take onto the cursor; the player inventory names hotbar slots differently there.</div>
+</div>
+<div class="col-first odd-row-color method-summary-table method-summary-table-tab2 method-summary-table-tab4"><code>com.viaversion.viaversion.libs.mcstructs.text.TextComponent</code></div>
+<div class="col-second odd-row-color method-summary-table method-summary-table-tab2 method-summary-table-tab4"><code><a href="#title()" class="member-name-link">title</a>()</code></div>
 <div class="col-last odd-row-color method-summary-table method-summary-table-tab2 method-summary-table-tab4">&nbsp;</div>
-<div class="col-first even-row-color method-summary-table method-summary-table-tab2 method-summary-table-tab4"><code><a href="../../../protocol/data/enums/bedrock/generated/ContainerType.html" title="enum class in net.raphimc.viabedrock.protocol.data.enums.bedrock.generated">ContainerType</a></code></div>
-<div class="col-second even-row-color method-summary-table method-summary-table-tab2 method-summary-table-tab4"><code><a href="#type()" class="member-name-link">type</a>()</code></div>
+<div class="col-first even-row-color method-summary-table method-summary-table-tab2 method-summary-table-tab4"><code>short</code></div>
+<div class="col-second even-row-color method-summary-table method-summary-table-tab2 method-summary-table-tab4"><code><a href="#translateContainerData(int)" class="member-name-link">translateContainerData</a><wbr>(int&nbsp;containerData)</code></div>
 <div class="col-last even-row-color method-summary-table method-summary-table-tab2 method-summary-table-tab4">&nbsp;</div>
+<div class="col-first odd-row-color method-summary-table method-summary-table-tab2 method-summary-table-tab4"><code><a href="../../../protocol/data/enums/bedrock/generated/ContainerType.html" title="enum class in net.raphimc.viabedrock.protocol.data.enums.bedrock.generated">ContainerType</a></code></div>
+<div class="col-second odd-row-color method-summary-table method-summary-table-tab2 method-summary-table-tab4"><code><a href="#type()" class="member-name-link">type</a>()</code></div>
+<div class="col-last odd-row-color method-summary-table method-summary-table-tab2 method-summary-table-tab4">&nbsp;</div>
 </div>
 </div>
 </div>
@@ -921,6 +928,16 @@ network ID the response just assigned. Any other change takes the update as sent
 <h3>getFullContainerName</h3>
 <div class="horizontal-scroll">
 <div class="member-signature"><span class="modifiers">public</span>&nbsp;<span class="return-type"><a href="../../../protocol/model/FullContainerName.html" title="class in net.raphimc.viabedrock.protocol.model">FullContainerName</a></span>&nbsp;<span class="element-name">getFullContainerName</span><wbr><span class="parameters">(int&nbsp;slot)</span></div>
+</div>
+</section>
+</li>
+<li>
+<section class="detail" id="takeSlotInfo(int,int)">
+<h3>takeSlotInfo</h3>
+<div class="horizontal-scroll">
+<div class="member-signature"><span class="modifiers">public</span>&nbsp;<span class="return-type"><a href="../../../protocol/model/inventory/ItemStackRequestSlotInfo.html" title="class in net.raphimc.viabedrock.protocol.model.inventory">ItemStackRequestSlotInfo</a></span>&nbsp;<span class="element-name">takeSlotInfo</span><wbr><span class="parameters">(int&nbsp;slot,
+ int&nbsp;stackNetworkId)</span></div>
+<div class="block">Name the source of a take onto the cursor; the player inventory names hotbar slots differently there.</div>
 </div>
 </section>
 </li>

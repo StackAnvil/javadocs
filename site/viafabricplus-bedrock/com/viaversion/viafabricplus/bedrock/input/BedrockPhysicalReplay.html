@@ -64,6 +64,8 @@ loadScripts(document, 'script');</script>
 <li><a href="#correct(net.raphimc.viabedrock.api.model.PlayerCorrection)" tabindex="0">correct(PlayerCorrection)</a></li>
 <li><a href="#motion(net.raphimc.viabedrock.api.model.ActorMotionCommand)" tabindex="0">motion(ActorMotionCommand)</a></li>
 <li><a href="#mode(net.raphimc.viabedrock.api.model.PlayerModeMessage)" tabindex="0">mode(PlayerModeMessage)</a></li>
+<li><a href="#attributeTiming(net.raphimc.viabedrock.api.model.PlayerAttributeTiming)" tabindex="0">attributeTiming(PlayerAttributeTiming)</a></li>
+<li><a href="#attributes(net.minecraft.network.protocol.game.ClientboundUpdateAttributesPacket)" tabindex="0">attributes(ClientboundUpdateAttributesPacket)</a></li>
 <li><a href="#modeSnapshot(net.raphimc.viabedrock.api.model.PlayerModeMessage)" tabindex="0">modeSnapshot(PlayerModeMessage)</a></li>
 <li><a href="#synchronizeCorrectedPosition(net.minecraft.client.player.LocalPlayer)" tabindex="0">synchronizeCorrectedPosition(LocalPlayer)</a></li>
 <li><a href="#active()" tabindex="0">active()</a></li>
@@ -110,6 +112,16 @@ loadScripts(document, 'script');</script>
 <div class="col-first even-row-color method-summary-table method-summary-table-tab1 method-summary-table-tab4"><code>static boolean</code></div>
 <div class="col-second even-row-color method-summary-table method-summary-table-tab1 method-summary-table-tab4"><code><a href="#active()" class="member-name-link">active</a>()</code></div>
 <div class="col-last even-row-color method-summary-table method-summary-table-tab1 method-summary-table-tab4">&nbsp;</div>
+<div class="col-first odd-row-color method-summary-table method-summary-table-tab1 method-summary-table-tab4"><code>static void</code></div>
+<div class="col-second odd-row-color method-summary-table method-summary-table-tab1 method-summary-table-tab4"><code><a href="#attributes(net.minecraft.network.protocol.game.ClientboundUpdateAttributesPacket)" class="member-name-link">attributes</a><wbr>(net.minecraft.network.protocol.game.ClientboundUpdateAttributesPacket&nbsp;packet)</code></div>
+<div class="col-last odd-row-color method-summary-table method-summary-table-tab1 method-summary-table-tab4">
+<div class="block">Native history stores the server's update at its tick; the vanilla handler has already applied it live.</div>
+</div>
+<div class="col-first even-row-color method-summary-table method-summary-table-tab1 method-summary-table-tab4"><code>static void</code></div>
+<div class="col-second even-row-color method-summary-table method-summary-table-tab1 method-summary-table-tab4"><code><a href="#attributeTiming(net.raphimc.viabedrock.api.model.PlayerAttributeTiming)" class="member-name-link">attributeTiming</a><wbr>(net.raphimc.viabedrock.api.model.PlayerAttributeTiming&nbsp;timing)</code></div>
+<div class="col-last even-row-color method-summary-table method-summary-table-tab1 method-summary-table-tab4">
+<div class="block">The binding precedes its Java attribute update, which is the next one for the local player.</div>
+</div>
 <div class="col-first odd-row-color method-summary-table method-summary-table-tab1 method-summary-table-tab4"><code>static void</code></div>
 <div class="col-second odd-row-color method-summary-table method-summary-table-tab1 method-summary-table-tab4"><code><a href="#begin(net.minecraft.client.player.LocalPlayer,long)" class="member-name-link">begin</a><wbr>(net.minecraft.client.player.LocalPlayer&nbsp;player,
  long&nbsp;frame)</code></div>
@@ -255,6 +267,24 @@ loadScripts(document, 'script');</script>
 <h3>mode</h3>
 <div class="horizontal-scroll">
 <div class="member-signature"><span class="modifiers">public static</span>&nbsp;<span class="return-type">void</span>&nbsp;<span class="element-name">mode</span><wbr><span class="parameters">(net.raphimc.viabedrock.api.model.PlayerModeMessage&nbsp;message)</span></div>
+</div>
+</section>
+</li>
+<li>
+<section class="detail" id="attributeTiming(net.raphimc.viabedrock.api.model.PlayerAttributeTiming)">
+<h3>attributeTiming</h3>
+<div class="horizontal-scroll">
+<div class="member-signature"><span class="modifiers">public static</span>&nbsp;<span class="return-type">void</span>&nbsp;<span class="element-name">attributeTiming</span><wbr><span class="parameters">(net.raphimc.viabedrock.api.model.PlayerAttributeTiming&nbsp;timing)</span></div>
+<div class="block">The binding precedes its Java attribute update, which is the next one for the local player.</div>
+</div>
+</section>
+</li>
+<li>
+<section class="detail" id="attributes(net.minecraft.network.protocol.game.ClientboundUpdateAttributesPacket)">
+<h3>attributes</h3>
+<div class="horizontal-scroll">
+<div class="member-signature"><span class="modifiers">public static</span>&nbsp;<span class="return-type">void</span>&nbsp;<span class="element-name">attributes</span><wbr><span class="parameters">(net.minecraft.network.protocol.game.ClientboundUpdateAttributesPacket&nbsp;packet)</span></div>
+<div class="block">Native history stores the server's update at its tick; the vanilla handler has already applied it live.</div>
 </div>
 </section>
 </li>

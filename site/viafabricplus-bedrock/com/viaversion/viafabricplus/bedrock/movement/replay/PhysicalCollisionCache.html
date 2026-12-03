@@ -64,6 +64,7 @@ loadScripts(document, 'script');</script>
 <li><a href="#method-detail" tabindex="0">Method Details</a>
 <ol class="toc-list">
 <li><a href="#gather(net.raphimc.viabedrock.api.model.CollisionContact.Box,java.util.function.Function)" tabindex="0">gather(CollisionContact.Box, Function)</a></li>
+<li><a href="#platformLift(net.minecraft.world.phys.AABB,double)" tabindex="0">platformLift(AABB, double)</a></li>
 <li><a href="#snapshot()" tabindex="0">snapshot()</a></li>
 </ol>
 </li>
@@ -137,9 +138,15 @@ loadScripts(document, 'script');</script>
 <div class="col-second even-row-color method-summary-table method-summary-table-tab2 method-summary-table-tab4"><code><a href="#gather(net.raphimc.viabedrock.api.model.CollisionContact.Box,java.util.function.Function)" class="member-name-link">gather</a><wbr>(net.raphimc.viabedrock.api.model.CollisionContact.Box&nbsp;requested,
  <a href="https://docs.oracle.com/en/java/javase/25/docs/api/java.base/java/util/function/Function.html" title="class or interface in java.util.function" class="external-link">Function</a>&lt;net.raphimc.viabedrock.api.model.CollisionContact.Box, <a href="https://docs.oracle.com/en/java/javase/25/docs/api/java.base/java/util/List.html" title="class or interface in java.util" class="external-link">List</a>&lt;<a href="PhysicalCollisionCache.Shape.html" title="class in com.viaversion.viafabricplus.bedrock.movement.replay">PhysicalCollisionCache.Shape</a>&gt;&gt;&nbsp;fetch)</code></div>
 <div class="col-last even-row-color method-summary-table method-summary-table-tab2 method-summary-table-tab4">&nbsp;</div>
-<div class="col-first odd-row-color method-summary-table method-summary-table-tab2 method-summary-table-tab4"><code><a href="PhysicalCollisionCache.Snapshot.html" title="class in com.viaversion.viafabricplus.bedrock.movement.replay">PhysicalCollisionCache.Snapshot</a></code></div>
-<div class="col-second odd-row-color method-summary-table method-summary-table-tab2 method-summary-table-tab4"><code><a href="#snapshot()" class="member-name-link">snapshot</a>()</code></div>
-<div class="col-last odd-row-color method-summary-table method-summary-table-tab2 method-summary-table-tab4">&nbsp;</div>
+<div class="col-first odd-row-color method-summary-table method-summary-table-tab2 method-summary-table-tab4"><code>double</code></div>
+<div class="col-second odd-row-color method-summary-table method-summary-table-tab2 method-summary-table-tab4"><code><a href="#platformLift(net.minecraft.world.phys.AABB,double)" class="member-name-link">platformLift</a><wbr>(net.minecraft.world.phys.AABB&nbsp;body,
+ double&nbsp;limit)</code></div>
+<div class="col-last odd-row-color method-summary-table method-summary-table-tab2 method-summary-table-tab4">
+<div class="block">The rise that carries a player standing on a happy ghast whose top moved above the player's feet.</div>
+</div>
+<div class="col-first even-row-color method-summary-table method-summary-table-tab2 method-summary-table-tab4"><code><a href="PhysicalCollisionCache.Snapshot.html" title="class in com.viaversion.viafabricplus.bedrock.movement.replay">PhysicalCollisionCache.Snapshot</a></code></div>
+<div class="col-second even-row-color method-summary-table method-summary-table-tab2 method-summary-table-tab4"><code><a href="#snapshot()" class="member-name-link">snapshot</a>()</code></div>
+<div class="col-last even-row-color method-summary-table method-summary-table-tab2 method-summary-table-tab4">&nbsp;</div>
 </div>
 </div>
 </div>
@@ -180,6 +187,19 @@ loadScripts(document, 'script');</script>
 <div class="horizontal-scroll">
 <div class="member-signature"><span class="modifiers">public</span>&nbsp;<span class="return-type"><a href="https://docs.oracle.com/en/java/javase/25/docs/api/java.base/java/util/List.html" title="class or interface in java.util" class="external-link">List</a>&lt;net.minecraft.world.phys.shapes.VoxelShape&gt;</span>&nbsp;<span class="element-name">gather</span><wbr><span class="parameters">(net.raphimc.viabedrock.api.model.CollisionContact.Box&nbsp;requested,
  <a href="https://docs.oracle.com/en/java/javase/25/docs/api/java.base/java/util/function/Function.html" title="class or interface in java.util.function" class="external-link">Function</a>&lt;net.raphimc.viabedrock.api.model.CollisionContact.Box, <a href="https://docs.oracle.com/en/java/javase/25/docs/api/java.base/java/util/List.html" title="class or interface in java.util" class="external-link">List</a>&lt;<a href="PhysicalCollisionCache.Shape.html" title="class in com.viaversion.viafabricplus.bedrock.movement.replay">PhysicalCollisionCache.Shape</a>&gt;&gt;&nbsp;fetch)</span></div>
+</div>
+</section>
+</li>
+<li>
+<section class="detail" id="platformLift(net.minecraft.world.phys.AABB,double)">
+<h3>platformLift</h3>
+<div class="horizontal-scroll">
+<div class="member-signature"><span class="modifiers">public</span>&nbsp;<span class="return-type">double</span>&nbsp;<span class="element-name">platformLift</span><wbr><span class="parameters">(net.minecraft.world.phys.AABB&nbsp;body,
+ double&nbsp;limit)</span></div>
+<div class="block">The rise that carries a player standing on a happy ghast whose top moved above the player's feet. Java collides a
+player with a happy ghast only while the player's feet are at or above its top, so a rising ghast let a standing
+player fall through it. A native 1.26.60.5 player standing on a ghast that BDS raised by 0.05 block per tick rose
+with it by the same amount each tick. Replayed moves see the ghast at its recorded position.</div>
 </div>
 </section>
 </li>

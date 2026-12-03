@@ -64,6 +64,7 @@ loadScripts(document, 'script');</script>
 <li><a href="#method-detail" tabindex="0">Method Details</a>
 <ol class="toc-list">
 <li><a href="#get(java.lang.String)" tabindex="0">get(String)</a></li>
+<li><a href="#resolve(java.lang.String)" tabindex="0">resolve(String)</a></li>
 <li><a href="#hasOpaquePixels(net.raphimc.viabedrock.api.resourcepack.content.Content.LazyImage)" tabindex="0">hasOpaquePixels(Content.LazyImage)</a></li>
 <li><a href="#hasVisiblePixels(net.raphimc.viabedrock.api.resourcepack.content.Content.LazyImage,java.lang.String)" tabindex="0">hasVisiblePixels(Content.LazyImage, String)</a></li>
 </ol>
@@ -122,6 +123,11 @@ loadScripts(document, 'script');</script>
 <div class="col-second even-row-color method-summary-table method-summary-table-tab2 method-summary-table-tab4"><code><a href="#hasVisiblePixels(net.raphimc.viabedrock.api.resourcepack.content.Content.LazyImage,java.lang.String)" class="member-name-link">hasVisiblePixels</a><wbr>(<a href="../../../api/resourcepack/content/Content.LazyImage.html" title="class in net.raphimc.viabedrock.api.resourcepack.content">Content.LazyImage</a>&nbsp;texture,
  <a href="https://docs.oracle.com/en/java/javase/25/docs/api/java.base/java/lang/String.html" title="class or interface in java.lang" class="external-link">String</a>&nbsp;method)</code></div>
 <div class="col-last even-row-color method-summary-table method-summary-table-tab2 method-summary-table-tab4">&nbsp;</div>
+<div class="col-first odd-row-color method-summary-table method-summary-table-tab2 method-summary-table-tab4"><code><a href="../../../api/resourcepack/content/Content.LazyImage.html" title="class in net.raphimc.viabedrock.api.resourcepack.content">Content.LazyImage</a></code></div>
+<div class="col-second odd-row-color method-summary-table method-summary-table-tab2 method-summary-table-tab4"><code><a href="#resolve(java.lang.String)" class="member-name-link">resolve</a><wbr>(<a href="https://docs.oracle.com/en/java/javase/25/docs/api/java.base/java/lang/String.html" title="class or interface in java.lang" class="external-link">String</a>&nbsp;texture)</code></div>
+<div class="col-last odd-row-color method-summary-table method-summary-table-tab2 method-summary-table-tab4">
+<div class="block">Like <a href="#get(java.lang.String)"><code>get(String)</code></a>, but a texture that does not resolve becomes the vanilla <code>missing_tile</code> sprite.</div>
+</div>
 </div>
 </div>
 </div>
@@ -160,6 +166,17 @@ loadScripts(document, 'script');</script>
 <h3>get</h3>
 <div class="horizontal-scroll">
 <div class="member-signature"><span class="modifiers">public</span>&nbsp;<span class="return-type"><a href="../../../api/resourcepack/content/Content.LazyImage.html" title="class in net.raphimc.viabedrock.api.resourcepack.content">Content.LazyImage</a></span>&nbsp;<span class="element-name">get</span><wbr><span class="parameters">(<a href="https://docs.oracle.com/en/java/javase/25/docs/api/java.base/java/lang/String.html" title="class or interface in java.lang" class="external-link">String</a>&nbsp;texture)</span></div>
+</div>
+</section>
+</li>
+<li>
+<section class="detail" id="resolve(java.lang.String)">
+<h3>resolve</h3>
+<div class="horizontal-scroll">
+<div class="member-signature"><span class="modifiers">public</span>&nbsp;<span class="return-type"><a href="../../../api/resourcepack/content/Content.LazyImage.html" title="class in net.raphimc.viabedrock.api.resourcepack.content">Content.LazyImage</a></span>&nbsp;<span class="element-name">resolve</span><wbr><span class="parameters">(<a href="https://docs.oracle.com/en/java/javase/25/docs/api/java.base/java/lang/String.html" title="class or interface in java.lang" class="external-link">String</a>&nbsp;texture)</span></div>
+<div class="block">Like <a href="#get(java.lang.String)"><code>get(String)</code></a>, but a texture that does not resolve becomes the vanilla <code>missing_tile</code> sprite. Native
+1.26.60.5 drew that sprite for a material whose texture had no terrain entry and for one whose image file was
+absent. Texture names with a vanilla Java sprite stay unresolved here, and their callers use that sprite.</div>
 </div>
 </section>
 </li>

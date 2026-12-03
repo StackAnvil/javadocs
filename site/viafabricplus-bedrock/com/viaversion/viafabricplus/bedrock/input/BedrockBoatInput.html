@@ -53,11 +53,29 @@ loadScripts(document, 'script');</script>
 <div class="toc-header">Contents&nbsp;<input type="text" class="filter-input" disabled placeholder="Filter contents (type .)" aria-label="Filter table of contents" autocomplete="off" spellcheck="false"><input type="reset" class="reset-filter" disabled tabindex="-1" value="Reset"></div>
 <ol class="toc-list" tabindex="-1">
 <li><a href="#" tabindex="0">Description</a></li>
+<li><a href="#field-summary" tabindex="0">Field Summary</a></li>
 <li><a href="#method-summary" tabindex="0">Method Summary</a></li>
+<li><a href="#field-detail" tabindex="0">Field Details</a>
+<ol class="toc-list">
+<li><a href="#NATIVE_WATER_SLIP" tabindex="0">NATIVE_WATER_SLIP</a></li>
+<li><a href="#JAVA_AIR_FRICTION" tabindex="0">JAVA_AIR_FRICTION</a></li>
+</ol>
+</li>
 <li><a href="#method-detail" tabindex="0">Method Details</a>
 <ol class="toc-list">
+<li><a href="#nativeLandPhysics(net.minecraft.world.entity.vehicle.boat.AbstractBoat)" tabindex="0">nativeLandPhysics(AbstractBoat)</a></li>
+<li><a href="#nativeFriction(float,float)" tabindex="0">nativeFriction(float, float)</a></li>
+<li><a href="#nativeFall(double)" tabindex="0">nativeFall(double)</a></li>
+<li><a href="#nativeSlip(net.minecraft.world.level.block.state.BlockState)" tabindex="0">nativeSlip(BlockState)</a></li>
+<li><a href="#nativeShape(net.minecraft.world.entity.EntityDimensions)" tabindex="0">nativeShape(EntityDimensions)</a></li>
+<li><a href="#below(net.minecraft.world.entity.vehicle.boat.AbstractBoat)" tabindex="0">below(AbstractBoat)</a></li>
+<li><a href="#paddleForce(int)" tabindex="0">paddleForce(int)</a></li>
+<li><a href="#slow(double,float)" tabindex="0">slow(double, float)</a></li>
+<li><a href="#landForwardForce(float,int,boolean)" tabindex="0">landForwardForce(float, int, boolean)</a></li>
+<li><a href="#landTurnForce(float,int,boolean)" tabindex="0">landTurnForce(float, int, boolean)</a></li>
+<li><a href="#landReverseForce(float)" tabindex="0">landReverseForce(float)</a></li>
+<li><a href="#landTurnRate(float,int,boolean)" tabindex="0">landTurnRate(float, int, boolean)</a></li>
 <li><a href="#beforeTick(net.minecraft.world.entity.vehicle.boat.AbstractBoat)" tabindex="0">beforeTick(AbstractBoat)</a></li>
-<li><a href="#pushes(net.minecraft.world.entity.Entity)" tabindex="0">pushes(Entity)</a></li>
 </ol>
 </li>
 </ol>
@@ -80,6 +98,28 @@ loadScripts(document, 'script');</script>
 </section>
 <section class="summary">
 <ul class="summary-list">
+<!-- =========== FIELD SUMMARY =========== -->
+<li>
+<section class="field-summary" id="field-summary">
+<h2>Field Summary</h2>
+<div class="caption"><span>Fields</span></div>
+<div class="summary-table three-column-summary">
+<div class="table-header col-first">Modifier and Type</div>
+<div class="table-header col-second">Field</div>
+<div class="table-header col-last">Description</div>
+<div class="col-first even-row-color"><code>static final float</code></div>
+<div class="col-second even-row-color"><code><a href="#JAVA_AIR_FRICTION" class="member-name-link">JAVA_AIR_FRICTION</a></code></div>
+<div class="col-last even-row-color">
+<div class="block">Java's own horizontal friction for a boat in the air, and in water.</div>
+</div>
+<div class="col-first odd-row-color"><code>static final float</code></div>
+<div class="col-second odd-row-color"><code><a href="#NATIVE_WATER_SLIP" class="member-name-link">NATIVE_WATER_SLIP</a></code></div>
+<div class="col-last odd-row-color">
+<div class="block">The friction system's water branch slips 0.9 and keeps the paddles active.</div>
+</div>
+</div>
+</section>
+</li>
 <!-- ========== METHOD SUMMARY =========== -->
 <li>
 <section class="method-summary" id="method-summary">
@@ -94,10 +134,70 @@ loadScripts(document, 'script');</script>
 <div class="col-first even-row-color method-summary-table method-summary-table-tab1 method-summary-table-tab4"><code>static void</code></div>
 <div class="col-second even-row-color method-summary-table method-summary-table-tab1 method-summary-table-tab4"><code><a href="#beforeTick(net.minecraft.world.entity.vehicle.boat.AbstractBoat)" class="member-name-link">beforeTick</a><wbr>(net.minecraft.world.entity.vehicle.boat.AbstractBoat&nbsp;boat)</code></div>
 <div class="col-last even-row-color method-summary-table method-summary-table-tab1 method-summary-table-tab4">&nbsp;</div>
-<div class="col-first odd-row-color method-summary-table method-summary-table-tab1 method-summary-table-tab4"><code>static boolean</code></div>
-<div class="col-second odd-row-color method-summary-table method-summary-table-tab1 method-summary-table-tab4"><code><a href="#pushes(net.minecraft.world.entity.Entity)" class="member-name-link">pushes</a><wbr>(net.minecraft.world.entity.Entity&nbsp;entity)</code></div>
+<div class="col-first odd-row-color method-summary-table method-summary-table-tab1 method-summary-table-tab4"><code>static net.minecraft.core.BlockPos</code></div>
+<div class="col-second odd-row-color method-summary-table method-summary-table-tab1 method-summary-table-tab4"><code><a href="#below(net.minecraft.world.entity.vehicle.boat.AbstractBoat)" class="member-name-link">below</a><wbr>(net.minecraft.world.entity.vehicle.boat.AbstractBoat&nbsp;boat)</code></div>
+<div class="col-last odd-row-color method-summary-table method-summary-table-tab1 method-summary-table-tab4">&nbsp;</div>
+<div class="col-first even-row-color method-summary-table method-summary-table-tab1 method-summary-table-tab4"><code>static float</code></div>
+<div class="col-second even-row-color method-summary-table method-summary-table-tab1 method-summary-table-tab4"><code><a href="#landForwardForce(float,int,boolean)" class="member-name-link">landForwardForce</a><wbr>(float&nbsp;slip,
+ int&nbsp;strokeTick,
+ boolean&nbsp;slowTurn)</code></div>
+<div class="col-last even-row-color method-summary-table method-summary-table-tab1 method-summary-table-tab4">
+<div class="block">The forward force with both paddles, as Java velocity: native adds it before its second friction step.</div>
+</div>
+<div class="col-first odd-row-color method-summary-table method-summary-table-tab1 method-summary-table-tab4"><code>static float</code></div>
+<div class="col-second odd-row-color method-summary-table method-summary-table-tab1 method-summary-table-tab4"><code><a href="#landReverseForce(float)" class="member-name-link">landReverseForce</a><wbr>(float&nbsp;slip)</code></div>
+<div class="col-last odd-row-color method-summary-table method-summary-table-tab1 method-summary-table-tab4">&nbsp;</div>
+<div class="col-first even-row-color method-summary-table method-summary-table-tab1 method-summary-table-tab4"><code>static float</code></div>
+<div class="col-second even-row-color method-summary-table method-summary-table-tab1 method-summary-table-tab4"><code><a href="#landTurnForce(float,int,boolean)" class="member-name-link">landTurnForce</a><wbr>(float&nbsp;slip,
+ int&nbsp;strokeTick,
+ boolean&nbsp;slow)</code></div>
+<div class="col-last even-row-color method-summary-table method-summary-table-tab1 method-summary-table-tab4">
+<div class="block">The forward creep of a single turning paddle.</div>
+</div>
+<div class="col-first odd-row-color method-summary-table method-summary-table-tab1 method-summary-table-tab4"><code>static float</code></div>
+<div class="col-second odd-row-color method-summary-table method-summary-table-tab1 method-summary-table-tab4"><code><a href="#landTurnRate(float,int,boolean)" class="member-name-link">landTurnRate</a><wbr>(float&nbsp;slip,
+ int&nbsp;strokeTick,
+ boolean&nbsp;slow)</code></div>
 <div class="col-last odd-row-color method-summary-table method-summary-table-tab1 method-summary-table-tab4">
-<div class="block">Java boats push every entity within 0.2 blocks of their box on each tick.</div>
+<div class="block">The change of turn speed in degrees per tick for one turning paddle.</div>
+</div>
+<div class="col-first even-row-color method-summary-table method-summary-table-tab1 method-summary-table-tab4"><code>static double</code></div>
+<div class="col-second even-row-color method-summary-table method-summary-table-tab1 method-summary-table-tab4"><code><a href="#nativeFall(double)" class="member-name-link">nativeFall</a><wbr>(double&nbsp;javaVerticalSpeed)</code></div>
+<div class="col-last even-row-color method-summary-table method-summary-table-tab1 method-summary-table-tab4">
+<div class="block">The vertical speed after Java applied gravity.</div>
+</div>
+<div class="col-first odd-row-color method-summary-table method-summary-table-tab1 method-summary-table-tab4"><code>static float</code></div>
+<div class="col-second odd-row-color method-summary-table method-summary-table-tab1 method-summary-table-tab4"><code><a href="#nativeFriction(float,float)" class="member-name-link">nativeFriction</a><wbr>(float&nbsp;javaFriction,
+ float&nbsp;slip)</code></div>
+<div class="col-last odd-row-color method-summary-table method-summary-table-tab1 method-summary-table-tab4">
+<div class="block">The factor after Java's own friction that leaves the boat with native slip squared of its speed and turn speed.</div>
+</div>
+<div class="col-first even-row-color method-summary-table method-summary-table-tab1 method-summary-table-tab4"><code>static boolean</code></div>
+<div class="col-second even-row-color method-summary-table method-summary-table-tab1 method-summary-table-tab4"><code><a href="#nativeLandPhysics(net.minecraft.world.entity.vehicle.boat.AbstractBoat)" class="member-name-link">nativeLandPhysics</a><wbr>(net.minecraft.world.entity.vehicle.boat.AbstractBoat&nbsp;boat)</code></div>
+<div class="col-last even-row-color method-summary-table method-summary-table-tab1 method-summary-table-tab4">
+<div class="block">Whether the local player steers this boat on a Bedrock connection.</div>
+</div>
+<div class="col-first odd-row-color method-summary-table method-summary-table-tab1 method-summary-table-tab4"><code>static net.minecraft.world.entity.EntityDimensions</code></div>
+<div class="col-second odd-row-color method-summary-table method-summary-table-tab1 method-summary-table-tab4"><code><a href="#nativeShape(net.minecraft.world.entity.EntityDimensions)" class="member-name-link">nativeShape</a><wbr>(net.minecraft.world.entity.EntityDimensions&nbsp;dimensions)</code></div>
+<div class="col-last odd-row-color method-summary-table method-summary-table-tab1 method-summary-table-tab4">
+<div class="block">Native 1.26.60.5 boats and chest boats collide in a 1.4 by 0.455 box (their <code>minecraft:collision_box</code>); Java's
+is 1.375 by 0.5625.</div>
+</div>
+<div class="col-first even-row-color method-summary-table method-summary-table-tab1 method-summary-table-tab4"><code>static float</code></div>
+<div class="col-second even-row-color method-summary-table method-summary-table-tab1 method-summary-table-tab4"><code><a href="#nativeSlip(net.minecraft.world.level.block.state.BlockState)" class="member-name-link">nativeSlip</a><wbr>(net.minecraft.world.level.block.state.BlockState&nbsp;below)</code></div>
+<div class="col-last even-row-color method-summary-table method-summary-table-tab1 method-summary-table-tab4">
+<div class="block">The native slip of the block under the boat's center.</div>
+</div>
+<div class="col-first odd-row-color method-summary-table method-summary-table-tab1 method-summary-table-tab4"><code>static float</code></div>
+<div class="col-second odd-row-color method-summary-table method-summary-table-tab1 method-summary-table-tab4"><code><a href="#paddleForce(int)" class="member-name-link">paddleForce</a><wbr>(int&nbsp;strokeTick)</code></div>
+<div class="col-last odd-row-color method-summary-table method-summary-table-tab1 method-summary-table-tab4">
+<div class="block">One paddle's force on its stroke tick, counting from 0 at the first tick with paddle input.</div>
+</div>
+<div class="col-first even-row-color method-summary-table method-summary-table-tab1 method-summary-table-tab4"><code>static boolean</code></div>
+<div class="col-second even-row-color method-summary-table method-summary-table-tab1 method-summary-table-tab4"><code><a href="#slow(double,float)" class="member-name-link">slow</a><wbr>(double&nbsp;javaSpeed,
+ float&nbsp;slip)</code></div>
+<div class="col-last even-row-color method-summary-table method-summary-table-tab1 method-summary-table-tab4">
+<div class="block">Whether native treats the boat as slow.</div>
 </div>
 </div>
 </div>
@@ -111,27 +211,178 @@ loadScripts(document, 'script');</script>
 </section>
 <section class="details">
 <ul class="details-list">
+<!-- ============ FIELD DETAIL =========== -->
+<li>
+<section class="field-details" id="field-detail">
+<h2>Field Details</h2>
+<ul class="member-list">
+<li>
+<section class="detail" id="NATIVE_WATER_SLIP">
+<h3>NATIVE_WATER_SLIP</h3>
+<div class="horizontal-scroll">
+<div class="member-signature"><span class="modifiers">public static final</span>&nbsp;<span class="return-type">float</span>&nbsp;<span class="element-name">NATIVE_WATER_SLIP</span></div>
+<div class="block">The friction system's water branch slips 0.9 and keeps the paddles active. Native water paddling from rest moved
+0.07425, 0.13192 and 0.17863 blocks per tick and levelled off at 0.3775, which is this model with slip 0.9.</div>
+<dl class="notes">
+<dt>See Also:</dt>
+<dd>
+<ul class="tag-list">
+<li><a href="../../../../../constant-values.html#com.viaversion.viafabricplus.bedrock.input.BedrockBoatInput.NATIVE_WATER_SLIP">Constant Field Values</a></li>
+</ul>
+</dd>
+</dl>
+</div>
+</section>
+</li>
+<li>
+<section class="detail" id="JAVA_AIR_FRICTION">
+<h3>JAVA_AIR_FRICTION</h3>
+<div class="horizontal-scroll">
+<div class="member-signature"><span class="modifiers">public static final</span>&nbsp;<span class="return-type">float</span>&nbsp;<span class="element-name">JAVA_AIR_FRICTION</span></div>
+<div class="block">Java's own horizontal friction for a boat in the air, and in water.</div>
+<dl class="notes">
+<dt>See Also:</dt>
+<dd>
+<ul class="tag-list">
+<li><a href="../../../../../constant-values.html#com.viaversion.viafabricplus.bedrock.input.BedrockBoatInput.JAVA_AIR_FRICTION">Constant Field Values</a></li>
+</ul>
+</dd>
+</dl>
+</div>
+</section>
+</li>
+</ul>
+</section>
+</li>
 <!-- ============ METHOD DETAIL ========== -->
 <li>
 <section class="method-details" id="method-detail">
 <h2>Method Details</h2>
 <ul class="member-list">
 <li>
-<section class="detail" id="beforeTick(net.minecraft.world.entity.vehicle.boat.AbstractBoat)">
-<h3>beforeTick</h3>
+<section class="detail" id="nativeLandPhysics(net.minecraft.world.entity.vehicle.boat.AbstractBoat)">
+<h3>nativeLandPhysics</h3>
 <div class="horizontal-scroll">
-<div class="member-signature"><span class="modifiers">public static</span>&nbsp;<span class="return-type">void</span>&nbsp;<span class="element-name">beforeTick</span><wbr><span class="parameters">(net.minecraft.world.entity.vehicle.boat.AbstractBoat&nbsp;boat)</span></div>
+<div class="member-signature"><span class="modifiers">public static</span>&nbsp;<span class="return-type">boolean</span>&nbsp;<span class="element-name">nativeLandPhysics</span><wbr><span class="parameters">(net.minecraft.world.entity.vehicle.boat.AbstractBoat&nbsp;boat)</span></div>
+<div class="block">Whether the local player steers this boat on a Bedrock connection.</div>
 </div>
 </section>
 </li>
 <li>
-<section class="detail" id="pushes(net.minecraft.world.entity.Entity)">
-<h3>pushes</h3>
+<section class="detail" id="nativeFriction(float,float)">
+<h3>nativeFriction</h3>
 <div class="horizontal-scroll">
-<div class="member-signature"><span class="modifiers">public static</span>&nbsp;<span class="return-type">boolean</span>&nbsp;<span class="element-name">pushes</span><wbr><span class="parameters">(net.minecraft.world.entity.Entity&nbsp;entity)</span></div>
-<div class="block">Java boats push every entity within 0.2 blocks of their box on each tick. A native 1.26.60.5 player who leaves a
-boat stands touching its hull and is not pushed, so the local player keeps its place beside a Bedrock boat. Contact
-pushes from the player's own collision still apply.</div>
+<div class="member-signature"><span class="modifiers">public static</span>&nbsp;<span class="return-type">float</span>&nbsp;<span class="element-name">nativeFriction</span><wbr><span class="parameters">(float&nbsp;javaFriction,
+ float&nbsp;slip)</span></div>
+<div class="block">The factor after Java's own friction that leaves the boat with native slip squared of its speed and turn speed. A
+boat without ground contact passes a slip of 1.</div>
+</div>
+</section>
+</li>
+<li>
+<section class="detail" id="nativeFall(double)">
+<h3>nativeFall</h3>
+<div class="horizontal-scroll">
+<div class="member-signature"><span class="modifiers">public static</span>&nbsp;<span class="return-type">double</span>&nbsp;<span class="element-name">nativeFall</span><wbr><span class="parameters">(double&nbsp;javaVerticalSpeed)</span></div>
+<div class="block">The vertical speed after Java applied gravity.</div>
+</div>
+</section>
+</li>
+<li>
+<section class="detail" id="nativeSlip(net.minecraft.world.level.block.state.BlockState)">
+<h3>nativeSlip</h3>
+<div class="horizontal-scroll">
+<div class="member-signature"><span class="modifiers">public static</span>&nbsp;<span class="return-type">float</span>&nbsp;<span class="element-name">nativeSlip</span><wbr><span class="parameters">(net.minecraft.world.level.block.state.BlockState&nbsp;below)</span></div>
+<div class="block">The native slip of the block under the boat's center.</div>
+</div>
+</section>
+</li>
+<li>
+<section class="detail" id="nativeShape(net.minecraft.world.entity.EntityDimensions)">
+<h3>nativeShape</h3>
+<div class="horizontal-scroll">
+<div class="member-signature"><span class="modifiers">public static</span>&nbsp;<span class="return-type">net.minecraft.world.entity.EntityDimensions</span>&nbsp;<span class="element-name">nativeShape</span><wbr><span class="parameters">(net.minecraft.world.entity.EntityDimensions&nbsp;dimensions)</span></div>
+<div class="block">Native 1.26.60.5 boats and chest boats collide in a 1.4 by 0.455 box (their <code>minecraft:collision_box</code>); Java's
+is 1.375 by 0.5625. With Java's box, a boat that flew into a wall stopped 0.0125 blocks short of the native position.
+A player the server placed on a native boat's top stood inside Java's taller box and fell through it, and Java's
+buoyancy, which floats a boat by its box height, held the boat 0.07 block lower on water than native.</div>
+</div>
+</section>
+</li>
+<li>
+<section class="detail" id="below(net.minecraft.world.entity.vehicle.boat.AbstractBoat)">
+<h3>below</h3>
+<div class="horizontal-scroll">
+<div class="member-signature"><span class="modifiers">public static</span>&nbsp;<span class="return-type">net.minecraft.core.BlockPos</span>&nbsp;<span class="element-name">below</span><wbr><span class="parameters">(net.minecraft.world.entity.vehicle.boat.AbstractBoat&nbsp;boat)</span></div>
+</div>
+</section>
+</li>
+<li>
+<section class="detail" id="paddleForce(int)">
+<h3>paddleForce</h3>
+<div class="horizontal-scroll">
+<div class="member-signature"><span class="modifiers">public static</span>&nbsp;<span class="return-type">float</span>&nbsp;<span class="element-name">paddleForce</span><wbr><span class="parameters">(int&nbsp;strokeTick)</span></div>
+<div class="block">One paddle's force on its stroke tick, counting from 0 at the first tick with paddle input.</div>
+</div>
+</section>
+</li>
+<li>
+<section class="detail" id="slow(double,float)">
+<h3>slow</h3>
+<div class="horizontal-scroll">
+<div class="member-signature"><span class="modifiers">public static</span>&nbsp;<span class="return-type">boolean</span>&nbsp;<span class="element-name">slow</span><wbr><span class="parameters">(double&nbsp;javaSpeed,
+ float&nbsp;slip)</span></div>
+<div class="block">Whether native treats the boat as slow. Native measures the velocity after its first friction step; Java's velocity
+at the force step has passed both friction steps, so it is divided by slip once.</div>
+</div>
+</section>
+</li>
+<li>
+<section class="detail" id="landForwardForce(float,int,boolean)">
+<h3>landForwardForce</h3>
+<div class="horizontal-scroll">
+<div class="member-signature"><span class="modifiers">public static</span>&nbsp;<span class="return-type">float</span>&nbsp;<span class="element-name">landForwardForce</span><wbr><span class="parameters">(float&nbsp;slip,
+ int&nbsp;strokeTick,
+ boolean&nbsp;slowTurn)</span></div>
+<div class="block">The forward force with both paddles, as Java velocity: native adds it before its second friction step.</div>
+</div>
+</section>
+</li>
+<li>
+<section class="detail" id="landTurnForce(float,int,boolean)">
+<h3>landTurnForce</h3>
+<div class="horizontal-scroll">
+<div class="member-signature"><span class="modifiers">public static</span>&nbsp;<span class="return-type">float</span>&nbsp;<span class="element-name">landTurnForce</span><wbr><span class="parameters">(float&nbsp;slip,
+ int&nbsp;strokeTick,
+ boolean&nbsp;slow)</span></div>
+<div class="block">The forward creep of a single turning paddle.</div>
+</div>
+</section>
+</li>
+<li>
+<section class="detail" id="landReverseForce(float)">
+<h3>landReverseForce</h3>
+<div class="horizontal-scroll">
+<div class="member-signature"><span class="modifiers">public static</span>&nbsp;<span class="return-type">float</span>&nbsp;<span class="element-name">landReverseForce</span><wbr><span class="parameters">(float&nbsp;slip)</span></div>
+</div>
+</section>
+</li>
+<li>
+<section class="detail" id="landTurnRate(float,int,boolean)">
+<h3>landTurnRate</h3>
+<div class="horizontal-scroll">
+<div class="member-signature"><span class="modifiers">public static</span>&nbsp;<span class="return-type">float</span>&nbsp;<span class="element-name">landTurnRate</span><wbr><span class="parameters">(float&nbsp;slip,
+ int&nbsp;strokeTick,
+ boolean&nbsp;slow)</span></div>
+<div class="block">The change of turn speed in degrees per tick for one turning paddle.</div>
+</div>
+</section>
+</li>
+<li>
+<section class="detail" id="beforeTick(net.minecraft.world.entity.vehicle.boat.AbstractBoat)">
+<h3>beforeTick</h3>
+<div class="horizontal-scroll">
+<div class="member-signature"><span class="modifiers">public static</span>&nbsp;<span class="return-type">void</span>&nbsp;<span class="element-name">beforeTick</span><wbr><span class="parameters">(net.minecraft.world.entity.vehicle.boat.AbstractBoat&nbsp;boat)</span></div>
 </div>
 </section>
 </li>

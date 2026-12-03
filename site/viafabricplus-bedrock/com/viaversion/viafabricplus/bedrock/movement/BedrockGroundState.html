@@ -58,6 +58,7 @@ loadScripts(document, 'script');</script>
 <ol class="toc-list">
 <li><a href="#applies(net.minecraft.client.player.LocalPlayer)" tabindex="0">applies(LocalPlayer)</a></li>
 <li><a href="#ground(boolean,float,float)" tabindex="0">ground(boolean, float, float)</a></li>
+<li><a href="#contact(float,float)" tabindex="0">contact(float, float)</a></li>
 </ol>
 </li>
 </ol>
@@ -75,7 +76,7 @@ loadScripts(document, 'script');</script>
 <div class="horizontal-scroll">
 <div class="type-signature"><span class="modifiers">public final class </span><span class="element-name type-name-label">BedrockGroundState</span>
 <span class="extends-implements">extends <a href="https://docs.oracle.com/en/java/javase/25/docs/api/java.base/java/lang/Object.html" title="class or interface in java.lang" class="external-link">Object</a></span></div>
-<div class="block">Native FinalizeMove callback 0x145dd9980 ground membership update.</div>
+<div class="block">Native FinalizeMove callback 0x145dd9980 ground membership and collision axes.</div>
 </div>
 </section>
 <section class="summary">
@@ -95,10 +96,16 @@ loadScripts(document, 'script');</script>
 <div class="col-second even-row-color method-summary-table method-summary-table-tab1 method-summary-table-tab4"><code><a href="#applies(net.minecraft.client.player.LocalPlayer)" class="member-name-link">applies</a><wbr>(net.minecraft.client.player.LocalPlayer&nbsp;player)</code></div>
 <div class="col-last even-row-color method-summary-table method-summary-table-tab1 method-summary-table-tab4">&nbsp;</div>
 <div class="col-first odd-row-color method-summary-table method-summary-table-tab1 method-summary-table-tab4"><code>static boolean</code></div>
-<div class="col-second odd-row-color method-summary-table method-summary-table-tab1 method-summary-table-tab4"><code><a href="#ground(boolean,float,float)" class="member-name-link">ground</a><wbr>(boolean&nbsp;previous,
+<div class="col-second odd-row-color method-summary-table method-summary-table-tab1 method-summary-table-tab4"><code><a href="#contact(float,float)" class="member-name-link">contact</a><wbr>(float&nbsp;requested,
+ float&nbsp;resolved)</code></div>
+<div class="col-last odd-row-color method-summary-table method-summary-table-tab1 method-summary-table-tab4">
+<div class="block">An axis collides when collision changed its request by more than 2^-23, as FinalizeMove compares each axis.</div>
+</div>
+<div class="col-first even-row-color method-summary-table method-summary-table-tab1 method-summary-table-tab4"><code>static boolean</code></div>
+<div class="col-second even-row-color method-summary-table method-summary-table-tab1 method-summary-table-tab4"><code><a href="#ground(boolean,float,float)" class="member-name-link">ground</a><wbr>(boolean&nbsp;previous,
  float&nbsp;requestedY,
  float&nbsp;resolvedY)</code></div>
-<div class="col-last odd-row-color method-summary-table method-summary-table-tab1 method-summary-table-tab4">
+<div class="col-last even-row-color method-summary-table method-summary-table-tab1 method-summary-table-tab4">
 <div class="block">A vertical contact sets ground only when moving down.</div>
 </div>
 </div>
@@ -135,6 +142,16 @@ loadScripts(document, 'script');</script>
  float&nbsp;resolvedY)</span></div>
 <div class="block">A vertical contact sets ground only when moving down. Without one, an exactly zero
 request keeps the previous state, including negative zero. Any other request clears it.</div>
+</div>
+</section>
+</li>
+<li>
+<section class="detail" id="contact(float,float)">
+<h3>contact</h3>
+<div class="horizontal-scroll">
+<div class="member-signature"><span class="modifiers">public static</span>&nbsp;<span class="return-type">boolean</span>&nbsp;<span class="element-name">contact</span><wbr><span class="parameters">(float&nbsp;requested,
+ float&nbsp;resolved)</span></div>
+<div class="block">An axis collides when collision changed its request by more than 2^-23, as FinalizeMove compares each axis.</div>
 </div>
 </section>
 </li>

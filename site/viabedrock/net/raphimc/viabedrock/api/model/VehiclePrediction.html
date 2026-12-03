@@ -66,6 +66,7 @@ loadScripts(document, 'script');</script>
 <li><a href="#constructor-detail" tabindex="0">Constructor Details</a>
 <ol class="toc-list">
 <li><a href="#%3Cinit%3E(long,net.raphimc.viabedrock.api.model.VehiclePredictionContext,net.raphimc.viabedrock.protocol.model.Position3f,net.raphimc.viabedrock.protocol.model.Position3f)" tabindex="0">VehiclePrediction(long, VehiclePredictionContext, Position3f, Position3f)</a></li>
+<li><a href="#%3Cinit%3E(long,net.raphimc.viabedrock.api.model.VehiclePredictionContext,net.raphimc.viabedrock.protocol.model.Position3f,net.raphimc.viabedrock.protocol.model.Position3f,boolean)" tabindex="0">VehiclePrediction(long, VehiclePredictionContext, Position3f, Position3f, boolean)</a></li>
 </ol>
 </li>
 <li><a href="#method-detail" tabindex="0">Method Details</a>
@@ -78,6 +79,7 @@ loadScripts(document, 'script');</script>
 <li><a href="#context()" tabindex="0">context()</a></li>
 <li><a href="#position()" tabindex="0">position()</a></li>
 <li><a href="#motion()" tabindex="0">motion()</a></li>
+<li><a href="#verticalCollision()" tabindex="0">verticalCollision()</a></li>
 </ol>
 </li>
 </ol>
@@ -93,9 +95,13 @@ loadScripts(document, 'script');</script>
 </div>
 </div>
 <section class="class-description" id="class-description">
+<dl class="notes">
+<dt>Record Components:</dt>
+<dd><code><span id="param-verticalCollision">verticalCollision</span></code> - whether the vehicle's last move hit a block vertically; native sends it with the rider's input</dd>
+</dl>
 <hr>
 <div class="horizontal-scroll">
-<div class="type-signature"><span class="modifiers">public record </span><span class="element-name type-name-label">VehiclePrediction</span>(long&nbsp;frameId, <a href="VehiclePredictionContext.html" title="class in net.raphimc.viabedrock.api.model">VehiclePredictionContext</a>&nbsp;context, <a href="../../protocol/model/Position3f.html" title="class in net.raphimc.viabedrock.protocol.model">Position3f</a>&nbsp;position, <a href="../../protocol/model/Position3f.html" title="class in net.raphimc.viabedrock.protocol.model">Position3f</a>&nbsp;motion)
+<div class="type-signature"><span class="modifiers">public record </span><span class="element-name type-name-label">VehiclePrediction</span>(long&nbsp;frameId, <a href="VehiclePredictionContext.html" title="class in net.raphimc.viabedrock.api.model">VehiclePredictionContext</a>&nbsp;context, <a href="../../protocol/model/Position3f.html" title="class in net.raphimc.viabedrock.protocol.model">Position3f</a>&nbsp;position, <a href="../../protocol/model/Position3f.html" title="class in net.raphimc.viabedrock.protocol.model">Position3f</a>&nbsp;motion, boolean&nbsp;verticalCollision)
 <span class="extends-implements">extends <a href="https://docs.oracle.com/en/java/javase/25/docs/api/java.base/java/lang/Record.html" title="class or interface in java.lang" class="external-link">Record</a></span></div>
 <div class="block">Completed motion of the controlling local vehicle, paired with a player frame.</div>
 </div>
@@ -132,7 +138,13 @@ loadScripts(document, 'script');</script>
  <a href="VehiclePredictionContext.html" title="class in net.raphimc.viabedrock.api.model">VehiclePredictionContext</a>&nbsp;context,
  <a href="../../protocol/model/Position3f.html" title="class in net.raphimc.viabedrock.protocol.model">Position3f</a>&nbsp;position,
  <a href="../../protocol/model/Position3f.html" title="class in net.raphimc.viabedrock.protocol.model">Position3f</a>&nbsp;motion)</code></div>
-<div class="col-last even-row-color">
+<div class="col-last even-row-color">&nbsp;</div>
+<div class="col-constructor-name odd-row-color"><code><a href="#%3Cinit%3E(long,net.raphimc.viabedrock.api.model.VehiclePredictionContext,net.raphimc.viabedrock.protocol.model.Position3f,net.raphimc.viabedrock.protocol.model.Position3f,boolean)" class="member-name-link">VehiclePrediction</a><wbr>(long&nbsp;frameId,
+ <a href="VehiclePredictionContext.html" title="class in net.raphimc.viabedrock.api.model">VehiclePredictionContext</a>&nbsp;context,
+ <a href="../../protocol/model/Position3f.html" title="class in net.raphimc.viabedrock.protocol.model">Position3f</a>&nbsp;position,
+ <a href="../../protocol/model/Position3f.html" title="class in net.raphimc.viabedrock.protocol.model">Position3f</a>&nbsp;motion,
+ boolean&nbsp;verticalCollision)</code></div>
+<div class="col-last odd-row-color">
 <div class="block">Creates an instance of a <code>VehiclePrediction</code> record class.</div>
 </div>
 </div>
@@ -186,6 +198,11 @@ loadScripts(document, 'script');</script>
 <div class="col-second odd-row-color method-summary-table method-summary-table-tab2 method-summary-table-tab4"><code><a href="#toString()" class="member-name-link">toString</a>()</code></div>
 <div class="col-last odd-row-color method-summary-table method-summary-table-tab2 method-summary-table-tab4">
 <div class="block">Returns a string representation of this record class.</div>
+</div>
+<div class="col-first even-row-color method-summary-table method-summary-table-tab2 method-summary-table-tab4"><code>boolean</code></div>
+<div class="col-second even-row-color method-summary-table method-summary-table-tab2 method-summary-table-tab4"><code><a href="#verticalCollision()" class="member-name-link">verticalCollision</a>()</code></div>
+<div class="col-last even-row-color method-summary-table method-summary-table-tab2 method-summary-table-tab4">
+<div class="block">Returns the value of the <a href="#param-verticalCollision"><code>verticalCollision</code></a> record component.</div>
 </div>
 </div>
 </div>
@@ -244,6 +261,18 @@ loadScripts(document, 'script');</script>
  <a href="VehiclePredictionContext.html" title="class in net.raphimc.viabedrock.api.model">VehiclePredictionContext</a>&nbsp;context,
  <a href="../../protocol/model/Position3f.html" title="class in net.raphimc.viabedrock.protocol.model">Position3f</a>&nbsp;position,
  <a href="../../protocol/model/Position3f.html" title="class in net.raphimc.viabedrock.protocol.model">Position3f</a>&nbsp;motion)</span></div>
+</div>
+</section>
+</li>
+<li>
+<section class="detail" id="&lt;init&gt;(long,net.raphimc.viabedrock.api.model.VehiclePredictionContext,net.raphimc.viabedrock.protocol.model.Position3f,net.raphimc.viabedrock.protocol.model.Position3f,boolean)">
+<h3>VehiclePrediction</h3>
+<div class="horizontal-scroll">
+<div class="member-signature"><span class="modifiers">public</span>&nbsp;<span class="element-name">VehiclePrediction</span><wbr><span class="parameters">(long&nbsp;frameId,
+ <a href="VehiclePredictionContext.html" title="class in net.raphimc.viabedrock.api.model">VehiclePredictionContext</a>&nbsp;context,
+ <a href="../../protocol/model/Position3f.html" title="class in net.raphimc.viabedrock.protocol.model">Position3f</a>&nbsp;position,
+ <a href="../../protocol/model/Position3f.html" title="class in net.raphimc.viabedrock.protocol.model">Position3f</a>&nbsp;motion,
+ boolean&nbsp;verticalCollision)</span></div>
 <div class="block">Creates an instance of a <code>VehiclePrediction</code> record class.</div>
 <dl class="notes">
 <dt>Parameters:</dt>
@@ -251,6 +280,7 @@ loadScripts(document, 'script');</script>
 <dd><code>context</code> - the value for the <code>context</code> record component</dd>
 <dd><code>position</code> - the value for the <code>position</code> record component</dd>
 <dd><code>motion</code> - the value for the <code>motion</code> record component</dd>
+<dd><code>verticalCollision</code> - the value for the <a href="#param-verticalCollision"><code>verticalCollision</code></a> record component</dd>
 </dl>
 </div>
 </section>
@@ -366,6 +396,19 @@ loadScripts(document, 'script');</script>
 <dl class="notes">
 <dt>Returns:</dt>
 <dd>the value of the <code>motion</code> record component</dd>
+</dl>
+</div>
+</section>
+</li>
+<li>
+<section class="detail" id="verticalCollision()">
+<h3>verticalCollision</h3>
+<div class="horizontal-scroll">
+<div class="member-signature"><span class="modifiers">public</span>&nbsp;<span class="return-type">boolean</span>&nbsp;<span class="element-name">verticalCollision</span>()</div>
+<div class="block">Returns the value of the <a href="#param-verticalCollision"><code>verticalCollision</code></a> record component.</div>
+<dl class="notes">
+<dt>Returns:</dt>
+<dd>the value of the <a href="#param-verticalCollision"><code>verticalCollision</code></a> record component</dd>
 </dl>
 </div>
 </section>

@@ -60,6 +60,7 @@ loadScripts(document, 'script');</script>
 <li><a href="#lockToVehicle(net.minecraft.world.entity.LivingEntity,net.minecraft.world.entity.Entity)" tabindex="0">lockToVehicle(LivingEntity, Entity)</a></li>
 <li><a href="#seatLock(java.util.Map)" tabindex="0">seatLock(Map)</a></li>
 <li><a href="#cameraRadius(java.util.Map)" tabindex="0">cameraRadius(Map)</a></li>
+<li><a href="#cameraRelaxSpring(java.util.Map)" tabindex="0">cameraRelaxSpring(Map)</a></li>
 <li><a href="#applySeatLock(net.minecraft.world.entity.LivingEntity,net.minecraft.world.entity.Entity,com.viaversion.viafabricplus.bedrock.input.BedrockRiderRotation.SeatLock,boolean)" tabindex="0">applySeatLock(LivingEntity, Entity, BedrockRiderRotation.SeatLock, boolean)</a></li>
 <li><a href="#lockedYaw(float,float,float,float)" tabindex="0">lockedYaw(float, float, float, float)</a></li>
 </ol>
@@ -126,23 +127,28 @@ loadScripts(document, 'script');</script>
 <div class="block">The seat's third-person camera radius, or 0 when the seat does not override it (native 0x146f2d480 keeps only values above 0).</div>
 </div>
 <div class="col-first even-row-color method-summary-table method-summary-table-tab1 method-summary-table-tab4"><code>static float</code></div>
-<div class="col-second even-row-color method-summary-table method-summary-table-tab1 method-summary-table-tab4"><code><a href="#lockedYaw(float,float,float,float)" class="member-name-link">lockedYaw</a><wbr>(float&nbsp;yaw,
+<div class="col-second even-row-color method-summary-table method-summary-table-tab1 method-summary-table-tab4"><code><a href="#cameraRelaxSpring(java.util.Map)" class="member-name-link">cameraRelaxSpring</a><wbr>(<a href="https://docs.oracle.com/en/java/javase/25/docs/api/java.base/java/util/Map.html" title="class or interface in java.util" class="external-link">Map</a>&lt;net.raphimc.viabedrock.protocol.data.enums.bedrock.ActorDataIds, <a href="https://docs.oracle.com/en/java/javase/25/docs/api/java.base/java/lang/Number.html" title="class or interface in java.lang" class="external-link">Number</a>&gt;&nbsp;data)</code></div>
+<div class="col-last even-row-color method-summary-table method-summary-table-tab1 method-summary-table-tab4">
+<div class="block">The seat's SEAT_CAMERA_RELAX_DISTANCE_SMOOTHING spring, or 0 when the seat does not override the camera's spring.</div>
+</div>
+<div class="col-first odd-row-color method-summary-table method-summary-table-tab1 method-summary-table-tab4"><code>static float</code></div>
+<div class="col-second odd-row-color method-summary-table method-summary-table-tab1 method-summary-table-tab4"><code><a href="#lockedYaw(float,float,float,float)" class="member-name-link">lockedYaw</a><wbr>(float&nbsp;yaw,
  float&nbsp;center,
  float&nbsp;limit,
  float&nbsp;vehicleYawChange)</code></div>
-<div class="col-last even-row-color method-summary-table method-summary-table-tab1 method-summary-table-tab4">
+<div class="col-last odd-row-color method-summary-table method-summary-table-tab1 method-summary-table-tab4">
 <div class="block">Native CameraVehicleRotationLookSystem (lambda 0x146f2fec0): the camera yaw relative to the lock centre, plus the vehicle's
 yaw change, is clamped to the limit on each side of the centre.</div>
 </div>
-<div class="col-first odd-row-color method-summary-table method-summary-table-tab1 method-summary-table-tab4"><code>static void</code></div>
-<div class="col-second odd-row-color method-summary-table method-summary-table-tab1 method-summary-table-tab4"><code><a href="#lockToVehicle(net.minecraft.world.entity.LivingEntity,net.minecraft.world.entity.Entity)" class="member-name-link">lockToVehicle</a><wbr>(net.minecraft.world.entity.LivingEntity&nbsp;rider,
+<div class="col-first even-row-color method-summary-table method-summary-table-tab1 method-summary-table-tab4"><code>static void</code></div>
+<div class="col-second even-row-color method-summary-table method-summary-table-tab1 method-summary-table-tab4"><code><a href="#lockToVehicle(net.minecraft.world.entity.LivingEntity,net.minecraft.world.entity.Entity)" class="member-name-link">lockToVehicle</a><wbr>(net.minecraft.world.entity.LivingEntity&nbsp;rider,
  net.minecraft.world.entity.Entity&nbsp;vehicle)</code></div>
-<div class="col-last odd-row-color method-summary-table method-summary-table-tab1 method-summary-table-tab4">
+<div class="col-last even-row-color method-summary-table method-summary-table-tab1 method-summary-table-tab4">
 <div class="block">Native MobPassengerRotationSystem (0x14ad6d110) copies the vehicle's yaw to the rider each tick.</div>
 </div>
-<div class="col-first even-row-color method-summary-table method-summary-table-tab1 method-summary-table-tab4"><code>static <a href="BedrockRiderRotation.SeatLock.html" title="class in com.viaversion.viafabricplus.bedrock.input">BedrockRiderRotation.SeatLock</a></code></div>
-<div class="col-second even-row-color method-summary-table method-summary-table-tab1 method-summary-table-tab4"><code><a href="#seatLock(java.util.Map)" class="member-name-link">seatLock</a><wbr>(<a href="https://docs.oracle.com/en/java/javase/25/docs/api/java.base/java/util/Map.html" title="class or interface in java.util" class="external-link">Map</a>&lt;net.raphimc.viabedrock.protocol.data.enums.bedrock.ActorDataIds, <a href="https://docs.oracle.com/en/java/javase/25/docs/api/java.base/java/lang/Number.html" title="class or interface in java.lang" class="external-link">Number</a>&gt;&nbsp;data)</code></div>
-<div class="col-last even-row-color method-summary-table method-summary-table-tab1 method-summary-table-tab4">
+<div class="col-first odd-row-color method-summary-table method-summary-table-tab1 method-summary-table-tab4"><code>static <a href="BedrockRiderRotation.SeatLock.html" title="class in com.viaversion.viafabricplus.bedrock.input">BedrockRiderRotation.SeatLock</a></code></div>
+<div class="col-second odd-row-color method-summary-table method-summary-table-tab1 method-summary-table-tab4"><code><a href="#seatLock(java.util.Map)" class="member-name-link">seatLock</a><wbr>(<a href="https://docs.oracle.com/en/java/javase/25/docs/api/java.base/java/util/Map.html" title="class or interface in java.util" class="external-link">Map</a>&lt;net.raphimc.viabedrock.protocol.data.enums.bedrock.ActorDataIds, <a href="https://docs.oracle.com/en/java/javase/25/docs/api/java.base/java/lang/Number.html" title="class or interface in java.lang" class="external-link">Number</a>&gt;&nbsp;data)</code></div>
+<div class="col-last odd-row-color method-summary-table method-summary-table-tab1 method-summary-table-tab4">
 <div class="block">The rider's seat lock, or null when SEAT_LOCK_PASSENGER_ROTATION is not a non-zero BYTE.</div>
 </div>
 </div>
@@ -189,6 +195,15 @@ data count as zero, as in the native passenger systems (0x142d25650, 0x142cee650
 <div class="horizontal-scroll">
 <div class="member-signature"><span class="modifiers">public static</span>&nbsp;<span class="return-type">float</span>&nbsp;<span class="element-name">cameraRadius</span><wbr><span class="parameters">(<a href="https://docs.oracle.com/en/java/javase/25/docs/api/java.base/java/util/Map.html" title="class or interface in java.util" class="external-link">Map</a>&lt;net.raphimc.viabedrock.protocol.data.enums.bedrock.ActorDataIds, <a href="https://docs.oracle.com/en/java/javase/25/docs/api/java.base/java/lang/Number.html" title="class or interface in java.lang" class="external-link">Number</a>&gt;&nbsp;data)</span></div>
 <div class="block">The seat's third-person camera radius, or 0 when the seat does not override it (native 0x146f2d480 keeps only values above 0).</div>
+</div>
+</section>
+</li>
+<li>
+<section class="detail" id="cameraRelaxSpring(java.util.Map)">
+<h3>cameraRelaxSpring</h3>
+<div class="horizontal-scroll">
+<div class="member-signature"><span class="modifiers">public static</span>&nbsp;<span class="return-type">float</span>&nbsp;<span class="element-name">cameraRelaxSpring</span><wbr><span class="parameters">(<a href="https://docs.oracle.com/en/java/javase/25/docs/api/java.base/java/util/Map.html" title="class or interface in java.util" class="external-link">Map</a>&lt;net.raphimc.viabedrock.protocol.data.enums.bedrock.ActorDataIds, <a href="https://docs.oracle.com/en/java/javase/25/docs/api/java.base/java/lang/Number.html" title="class or interface in java.lang" class="external-link">Number</a>&gt;&nbsp;data)</span></div>
+<div class="block">The seat's SEAT_CAMERA_RELAX_DISTANCE_SMOOTHING spring, or 0 when the seat does not override the camera's spring.</div>
 </div>
 </section>
 </li>

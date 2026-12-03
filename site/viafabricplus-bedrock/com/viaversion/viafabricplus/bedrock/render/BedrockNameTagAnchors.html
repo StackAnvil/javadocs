@@ -65,6 +65,7 @@ loadScripts(document, 'script');</script>
 <li><a href="#proxyAttachment(boolean,boolean,boolean,float,net.minecraft.world.phys.Vec3)" tabindex="0">proxyAttachment(boolean, boolean, boolean, float, Vec3)</a></li>
 <li><a href="#light(boolean,int)" tabindex="0">light(boolean, int)</a></li>
 <li><a href="#hidesName(com.viaversion.viafabricplus.bedrock.render.BedrockNameTagAnchors.Snapshot,boolean,boolean,double)" tabindex="0">hidesName(BedrockNameTagAnchors.Snapshot, boolean, boolean, double)</a></li>
+<li><a href="#lookedAt(T,java.util.function.UnaryOperator)" tabindex="0">lookedAt(T, UnaryOperator)</a></li>
 </ol>
 </li>
 </ol>
@@ -138,26 +139,32 @@ implements com.viaversion.viaversion.api.connection.StorableObject</span></div>
 <div class="col-second odd-row-color method-summary-table method-summary-table-tab1 method-summary-table-tab4"><code><a href="#light(boolean,int)" class="member-name-link">light</a><wbr>(boolean&nbsp;depthTested,
  int&nbsp;worldLight)</code></div>
 <div class="col-last odd-row-color method-summary-table method-summary-table-tab1 method-summary-table-tab4">&nbsp;</div>
-<div class="col-first even-row-color method-summary-table method-summary-table-tab1 method-summary-table-tab4"><code>static net.minecraft.world.phys.Vec3</code></div>
-<div class="col-second even-row-color method-summary-table method-summary-table-tab1 method-summary-table-tab4"><code><a href="#proxyAttachment(boolean,boolean,boolean,float,net.minecraft.world.phys.Vec3)" class="member-name-link">proxyAttachment</a><wbr>(boolean&nbsp;nativeContext,
+<div class="col-first even-row-color method-summary-table method-summary-table-tab1 method-summary-table-tab4"><code>static &lt;T&gt;&nbsp;T</code></div>
+<div class="col-second even-row-color method-summary-table method-summary-table-tab1 method-summary-table-tab4"><code><a href="#lookedAt(T,java.util.function.UnaryOperator)" class="member-name-link">lookedAt</a><wbr>(T&nbsp;picked,
+ <a href="https://docs.oracle.com/en/java/javase/25/docs/api/java.base/java/util/function/UnaryOperator.html" title="class or interface in java.util.function" class="external-link">UnaryOperator</a>&lt;T&gt;&nbsp;owner)</code></div>
+<div class="col-last even-row-color method-summary-table method-summary-table-tab1 method-summary-table-tab4">
+<div class="block">The actor the crosshair looks at.</div>
+</div>
+<div class="col-first odd-row-color method-summary-table method-summary-table-tab1 method-summary-table-tab4"><code>static net.minecraft.world.phys.Vec3</code></div>
+<div class="col-second odd-row-color method-summary-table method-summary-table-tab1 method-summary-table-tab4"><code><a href="#proxyAttachment(boolean,boolean,boolean,float,net.minecraft.world.phys.Vec3)" class="member-name-link">proxyAttachment</a><wbr>(boolean&nbsp;nativeContext,
  boolean&nbsp;interaction,
  boolean&nbsp;markerArmorStand,
  float&nbsp;height,
  net.minecraft.world.phys.Vec3&nbsp;fallback)</code></div>
-<div class="col-last even-row-color method-summary-table method-summary-table-tab1 method-summary-table-tab4">&nbsp;</div>
-<div class="col-first odd-row-color method-summary-table method-summary-table-tab1 method-summary-table-tab4"><code>static void</code></div>
-<div class="col-second odd-row-color method-summary-table method-summary-table-tab1 method-summary-table-tab4"><code><a href="#remove(com.viaversion.viaversion.api.connection.UserConnection,net.raphimc.viabedrock.api.model.entity.Entity)" class="member-name-link">remove</a><wbr>(com.viaversion.viaversion.api.connection.UserConnection&nbsp;connection,
- net.raphimc.viabedrock.api.model.entity.Entity&nbsp;actor)</code></div>
 <div class="col-last odd-row-color method-summary-table method-summary-table-tab1 method-summary-table-tab4">&nbsp;</div>
-<div class="col-first even-row-color method-summary-table method-summary-table-tab1 method-summary-table-tab4"><code>static boolean</code></div>
-<div class="col-second even-row-color method-summary-table method-summary-table-tab1 method-summary-table-tab4"><code><a href="#styled(boolean)" class="member-name-link">styled</a><wbr>(boolean&nbsp;directBedrock)</code></div>
-<div class="col-last even-row-color method-summary-table method-summary-table-tab1 method-summary-table-tab4">
+<div class="col-first even-row-color method-summary-table method-summary-table-tab1 method-summary-table-tab4"><code>static void</code></div>
+<div class="col-second even-row-color method-summary-table method-summary-table-tab1 method-summary-table-tab4"><code><a href="#remove(com.viaversion.viaversion.api.connection.UserConnection,net.raphimc.viabedrock.api.model.entity.Entity)" class="member-name-link">remove</a><wbr>(com.viaversion.viaversion.api.connection.UserConnection&nbsp;connection,
+ net.raphimc.viabedrock.api.model.entity.Entity&nbsp;actor)</code></div>
+<div class="col-last even-row-color method-summary-table method-summary-table-tab1 method-summary-table-tab4">&nbsp;</div>
+<div class="col-first odd-row-color method-summary-table method-summary-table-tab1 method-summary-table-tab4"><code>static boolean</code></div>
+<div class="col-second odd-row-color method-summary-table method-summary-table-tab1 method-summary-table-tab4"><code><a href="#styled(boolean)" class="member-name-link">styled</a><wbr>(boolean&nbsp;directBedrock)</code></div>
+<div class="col-last odd-row-color method-summary-table method-summary-table-tab1 method-summary-table-tab4">
 <div class="block">Whether name tags use the native anchor, scale, colors and light.</div>
 </div>
-<div class="col-first odd-row-color method-summary-table method-summary-table-tab1 method-summary-table-tab4"><code>static void</code></div>
-<div class="col-second odd-row-color method-summary-table method-summary-table-tab1 method-summary-table-tab4"><code><a href="#update(com.viaversion.viaversion.api.connection.UserConnection,net.raphimc.viabedrock.api.model.entity.Entity)" class="member-name-link">update</a><wbr>(com.viaversion.viaversion.api.connection.UserConnection&nbsp;connection,
+<div class="col-first even-row-color method-summary-table method-summary-table-tab1 method-summary-table-tab4"><code>static void</code></div>
+<div class="col-second even-row-color method-summary-table method-summary-table-tab1 method-summary-table-tab4"><code><a href="#update(com.viaversion.viaversion.api.connection.UserConnection,net.raphimc.viabedrock.api.model.entity.Entity)" class="member-name-link">update</a><wbr>(com.viaversion.viaversion.api.connection.UserConnection&nbsp;connection,
  net.raphimc.viabedrock.api.model.entity.Entity&nbsp;actor)</code></div>
-<div class="col-last odd-row-color method-summary-table method-summary-table-tab1 method-summary-table-tab4">&nbsp;</div>
+<div class="col-last even-row-color method-summary-table method-summary-table-tab1 method-summary-table-tab4">&nbsp;</div>
 </div>
 </div>
 </div>
@@ -258,7 +265,20 @@ player looks at it (0x143d28730). The description builder (0x1459500e0) then dro
 camera than actor data 140, and draws sneaking actors (flag 1) and actors with flag 129 depth tested only.
 Java already hides a named mob unless it is looked at or its name is always visible, so only players need
 the looked-at rule here. It applies when the server sends data 81 as zero, and the distance rule when it
-sends data 140: the client-side defaults of both are not established. Java's 64 block limit applies first.</div>
+sends data 140. A native named pig without either shows its tag only while picked: in creative to 6 blocks
+and not at 6.5, and in survival not at 4.5, so the pick reach ends it before any distance default would.
+The player defaults of both remain unestablished. Java's 64 block limit applies first.</div>
+</div>
+</section>
+</li>
+<li>
+<section class="detail" id="lookedAt(T,java.util.function.UnaryOperator)">
+<h3 id="lookedAt(java.lang.Object,java.util.function.UnaryOperator)">lookedAt</h3>
+<div class="horizontal-scroll">
+<div class="member-signature"><span class="modifiers">public static</span>&nbsp;<span class="type-parameters">&lt;T&gt;</span>&nbsp;<span class="return-type">T</span>&nbsp;<span class="element-name">lookedAt</span><wbr><span class="parameters">(T&nbsp;picked,
+ <a href="https://docs.oracle.com/en/java/javase/25/docs/api/java.base/java/util/function/UnaryOperator.html" title="class or interface in java.util.function" class="external-link">UnaryOperator</a>&lt;T&gt;&nbsp;owner)</span></div>
+<div class="block">The actor the crosshair looks at. Native picking aims at an interaction proxy for each picking box, so a picked
+proxy stands for its owner, both for Java's named-mob rule and for the native player rule above.</div>
 </div>
 </section>
 </li>
