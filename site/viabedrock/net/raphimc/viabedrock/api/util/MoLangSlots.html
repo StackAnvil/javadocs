@@ -70,7 +70,6 @@ loadScripts(document, 'script');</script>
 <li><a href="#value(int)" tabindex="0">value(int)</a></li>
 <li><a href="#set(int,float)" tabindex="0">set(int, float)</a></li>
 <li><a href="#set(int,org.redlance.mocha.runtime.value.Value)" tabindex="0">set(int, Value)</a></li>
-<li><a href="#setAll(net.raphimc.viabedrock.api.util.MoLangSlots,java.util.function.UnaryOperator)" tabindex="0">setAll(MoLangSlots, UnaryOperator)</a></li>
 <li><a href="#putAll(net.raphimc.viabedrock.api.util.MoLangSlots,java.util.function.UnaryOperator)" tabindex="0">putAll(MoLangSlots, UnaryOperator)</a></li>
 </ol>
 </li>
@@ -92,7 +91,8 @@ loadScripts(document, 'script');</script>
 <div class="block">Members stored at fixed indices, for <a href="MoLangEngine.SlottedMembers.html" title="interface in net.raphimc.viabedrock.api.util"><code>MoLangEngine.SlottedMembers</code></a>. A <a href="MoLangSlots.Registry.html" title="class in net.raphimc.viabedrock.api.util"><code>MoLangSlots.Registry</code></a> gives each member
 name one index for the whole process, so compiled expressions resolve a name once and then read an array.
 Storage is paged: an instance allocates only the pages of the indices it uses, which keeps short-lived owners
-such as particles small even when many packs have registered names.</div>
+such as particles small even when many packs have registered names. The first page also sits in fields, so hosts
+that register their per-frame names first, such as particle clocks, write them without walking the page table.</div>
 </div>
 </section>
 <section class="summary">
@@ -164,20 +164,14 @@ such as particles small even when many packs have registered names.</div>
 <div class="col-last even-row-color method-summary-table method-summary-table-tab2 method-summary-table-tab4">
 <div class="block">Stores a member, or empties the slot for <code>null</code>.</div>
 </div>
-<div class="col-first odd-row-color method-summary-table method-summary-table-tab2 method-summary-table-tab4"><code>void</code></div>
-<div class="col-second odd-row-color method-summary-table method-summary-table-tab2 method-summary-table-tab4"><code><a href="#setAll(net.raphimc.viabedrock.api.util.MoLangSlots,java.util.function.UnaryOperator)" class="member-name-link">setAll</a><wbr>(<a href="MoLangSlots.html" title="class in net.raphimc.viabedrock.api.util">MoLangSlots</a>&nbsp;source,
- <a href="https://docs.oracle.com/en/java/javase/25/docs/api/java.base/java/util/function/UnaryOperator.html" title="class or interface in java.util.function" class="external-link">UnaryOperator</a>&lt;org.redlance.mocha.runtime.value.Value&gt;&nbsp;copy)</code></div>
+<div class="col-first odd-row-color method-summary-table method-summary-table-tab2 method-summary-table-tab4"><code>boolean</code></div>
+<div class="col-second odd-row-color method-summary-table method-summary-table-tab2 method-summary-table-tab4"><code><a href="#test(int)" class="member-name-link">test</a><wbr>(int&nbsp;slot)</code></div>
 <div class="col-last odd-row-color method-summary-table method-summary-table-tab2 method-summary-table-tab4">
-<div class="block">Replaces this storage with the members of another, passing each non-number member through <code>copy</code>.</div>
-</div>
-<div class="col-first even-row-color method-summary-table method-summary-table-tab2 method-summary-table-tab4"><code>boolean</code></div>
-<div class="col-second even-row-color method-summary-table method-summary-table-tab2 method-summary-table-tab4"><code><a href="#test(int)" class="member-name-link">test</a><wbr>(int&nbsp;slot)</code></div>
-<div class="col-last even-row-color method-summary-table method-summary-table-tab2 method-summary-table-tab4">
 <div class="block">The member's <code>Value.getAsBoolean()</code>, or false for an empty slot.</div>
 </div>
-<div class="col-first odd-row-color method-summary-table method-summary-table-tab2 method-summary-table-tab4"><code>org.redlance.mocha.runtime.value.Value</code></div>
-<div class="col-second odd-row-color method-summary-table method-summary-table-tab2 method-summary-table-tab4"><code><a href="#value(int)" class="member-name-link">value</a><wbr>(int&nbsp;slot)</code></div>
-<div class="col-last odd-row-color method-summary-table method-summary-table-tab2 method-summary-table-tab4">
+<div class="col-first even-row-color method-summary-table method-summary-table-tab2 method-summary-table-tab4"><code>org.redlance.mocha.runtime.value.Value</code></div>
+<div class="col-second even-row-color method-summary-table method-summary-table-tab2 method-summary-table-tab4"><code><a href="#value(int)" class="member-name-link">value</a><wbr>(int&nbsp;slot)</code></div>
+<div class="col-last even-row-color method-summary-table method-summary-table-tab2 method-summary-table-tab4">
 <div class="block">The member, or <code>null</code> for an empty slot.</div>
 </div>
 </div>
@@ -265,16 +259,6 @@ such as particles small even when many packs have registered names.</div>
 <div class="member-signature"><span class="modifiers">public</span>&nbsp;<span class="return-type">void</span>&nbsp;<span class="element-name">set</span><wbr><span class="parameters">(int&nbsp;slot,
  org.redlance.mocha.runtime.value.Value&nbsp;value)</span></div>
 <div class="block">Stores a member, or empties the slot for <code>null</code>. Numbers keep their float without the box.</div>
-</div>
-</section>
-</li>
-<li>
-<section class="detail" id="setAll(net.raphimc.viabedrock.api.util.MoLangSlots,java.util.function.UnaryOperator)">
-<h3>setAll</h3>
-<div class="horizontal-scroll">
-<div class="member-signature"><span class="modifiers">public</span>&nbsp;<span class="return-type">void</span>&nbsp;<span class="element-name">setAll</span><wbr><span class="parameters">(<a href="MoLangSlots.html" title="class in net.raphimc.viabedrock.api.util">MoLangSlots</a>&nbsp;source,
- <a href="https://docs.oracle.com/en/java/javase/25/docs/api/java.base/java/util/function/UnaryOperator.html" title="class or interface in java.util.function" class="external-link">UnaryOperator</a>&lt;org.redlance.mocha.runtime.value.Value&gt;&nbsp;copy)</span></div>
-<div class="block">Replaces this storage with the members of another, passing each non-number member through <code>copy</code>.</div>
 </div>
 </section>
 </li>

@@ -64,6 +64,7 @@ loadScripts(document, 'script');</script>
 <li><a href="#method-detail" tabindex="0">Method Details</a>
 <ol class="toc-list">
 <li><a href="#send(com.viaversion.viaversion.api.connection.UserConnection,boolean,long)" tabindex="0">send(UserConnection, boolean, long)</a></li>
+<li><a href="#effectChanged(com.viaversion.viaversion.api.connection.UserConnection,long,long)" tabindex="0">effectChanged(UserConnection, long, long)</a></li>
 <li><a href="#sendAttributeTiming(com.viaversion.viaversion.api.connection.UserConnection,long,long)" tabindex="0">sendAttributeTiming(UserConnection, long, long)</a></li>
 </ol>
 </li>
@@ -116,18 +117,25 @@ implements com.viaversion.viaversion.api.connection.StorableObject</span></div>
 <div class="table-header col-first">Modifier and Type</div>
 <div class="table-header col-second">Method</div>
 <div class="table-header col-last">Description</div>
-<div class="col-first even-row-color method-summary-table method-summary-table-tab2 method-summary-table-tab4"><code>void</code></div>
-<div class="col-second even-row-color method-summary-table method-summary-table-tab2 method-summary-table-tab4"><code><a href="#send(com.viaversion.viaversion.api.connection.UserConnection,boolean,long)" class="member-name-link">send</a><wbr>(com.viaversion.viaversion.api.connection.UserConnection&nbsp;user,
- boolean&nbsp;change,
- long&nbsp;tick)</code></div>
-<div class="col-last even-row-color method-summary-table method-summary-table-tab2 method-summary-table-tab4">&nbsp;</div>
-<div class="col-first odd-row-color method-summary-table method-summary-table-tab1 method-summary-table-tab4"><code>static void</code></div>
-<div class="col-second odd-row-color method-summary-table method-summary-table-tab1 method-summary-table-tab4"><code><a href="#sendAttributeTiming(com.viaversion.viaversion.api.connection.UserConnection,long,long)" class="member-name-link">sendAttributeTiming</a><wbr>(com.viaversion.viaversion.api.connection.UserConnection&nbsp;user,
+<div class="col-first even-row-color method-summary-table method-summary-table-tab1 method-summary-table-tab4"><code>static void</code></div>
+<div class="col-second even-row-color method-summary-table method-summary-table-tab1 method-summary-table-tab4"><code><a href="#effectChanged(com.viaversion.viaversion.api.connection.UserConnection,long,long)" class="member-name-link">effectChanged</a><wbr>(com.viaversion.viaversion.api.connection.UserConnection&nbsp;user,
  long&nbsp;runtimeId,
  long&nbsp;tick)</code></div>
-<div class="col-last odd-row-color method-summary-table method-summary-table-tab1 method-summary-table-tab4">
-<div class="block">Native clients store a local UpdateAttributes at its server tick in retained history and replay later
-frames.</div>
+<div class="col-last even-row-color method-summary-table method-summary-table-tab1 method-summary-table-tab4">
+<div class="block">Remembers the server tick of the local player's latest MobEffect, which native replays from that tick.</div>
+</div>
+<div class="col-first odd-row-color method-summary-table method-summary-table-tab2 method-summary-table-tab4"><code>void</code></div>
+<div class="col-second odd-row-color method-summary-table method-summary-table-tab2 method-summary-table-tab4"><code><a href="#send(com.viaversion.viaversion.api.connection.UserConnection,boolean,long)" class="member-name-link">send</a><wbr>(com.viaversion.viaversion.api.connection.UserConnection&nbsp;user,
+ boolean&nbsp;change,
+ long&nbsp;tick)</code></div>
+<div class="col-last odd-row-color method-summary-table method-summary-table-tab2 method-summary-table-tab4">&nbsp;</div>
+<div class="col-first even-row-color method-summary-table method-summary-table-tab1 method-summary-table-tab4"><code>static void</code></div>
+<div class="col-second even-row-color method-summary-table method-summary-table-tab1 method-summary-table-tab4"><code><a href="#sendAttributeTiming(com.viaversion.viaversion.api.connection.UserConnection,long,long)" class="member-name-link">sendAttributeTiming</a><wbr>(com.viaversion.viaversion.api.connection.UserConnection&nbsp;user,
+ long&nbsp;runtimeId,
+ long&nbsp;tick)</code></div>
+<div class="col-last even-row-color method-summary-table method-summary-table-tab1 method-summary-table-tab4">
+<div class="block">Native clients store a MobEffect at its server tick in retained history and replay later frames, so the
+movement values of an UpdateAttributes for that tick first move the input after it.</div>
 </div>
 </div>
 </div>
@@ -176,14 +184,27 @@ frames.</div>
 </section>
 </li>
 <li>
+<section class="detail" id="effectChanged(com.viaversion.viaversion.api.connection.UserConnection,long,long)">
+<h3>effectChanged</h3>
+<div class="horizontal-scroll">
+<div class="member-signature"><span class="modifiers">public static</span>&nbsp;<span class="return-type">void</span>&nbsp;<span class="element-name">effectChanged</span><wbr><span class="parameters">(com.viaversion.viaversion.api.connection.UserConnection&nbsp;user,
+ long&nbsp;runtimeId,
+ long&nbsp;tick)</span></div>
+<div class="block">Remembers the server tick of the local player's latest MobEffect, which native replays from that tick.</div>
+</div>
+</section>
+</li>
+<li>
 <section class="detail" id="sendAttributeTiming(com.viaversion.viaversion.api.connection.UserConnection,long,long)">
 <h3>sendAttributeTiming</h3>
 <div class="horizontal-scroll">
 <div class="member-signature"><span class="modifiers">public static</span>&nbsp;<span class="return-type">void</span>&nbsp;<span class="element-name">sendAttributeTiming</span><wbr><span class="parameters">(com.viaversion.viaversion.api.connection.UserConnection&nbsp;user,
  long&nbsp;runtimeId,
  long&nbsp;tick)</span></div>
-<div class="block">Native clients store a local UpdateAttributes at its server tick in retained history and replay later
-frames. Send the binding before the Java update so that the client can place that update in its history.</div>
+<div class="block">Native clients store a MobEffect at its server tick in retained history and replay later frames, so the
+movement values of an UpdateAttributes for that tick first move the input after it. Send the binding before the
+Java update so that the client can place that update in its history. An UpdateAttributes without an effect
+change, such as the powder snow freeze modifier, moves only the inputs simulated after it arrives.</div>
 </div>
 </section>
 </li>
