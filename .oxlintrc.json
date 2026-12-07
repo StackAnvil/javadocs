@@ -1,5 +1,16 @@
 {
+  "categories": { "nursery": "error" },
   "$schema": "./node_modules/@effect/tsgo/oxlint-schema.json",
   "extends": ["./node_modules/@effect/tsgo/oxlint-presets/recommended.json"],
-  "ignorePatterns": ["site/**", ".source/**", ".generated-site/**"]
+  "ignorePatterns": ["site/**", ".source/**", ".generated-site/**"],
+  "overrides": [
+    {
+      "files": [
+        "**/*.{ts,tsx,mts,cts}"
+      ],
+      "rules": {
+        "eslint/no-undef": "off"
+      }
+    }
+  ]
 }
