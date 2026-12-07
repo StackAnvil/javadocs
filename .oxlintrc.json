@@ -1,7 +1,10 @@
 {
   "categories": { "nursery": "error" },
   "$schema": "./node_modules/@effect/tsgo/oxlint-schema.json",
-  "extends": ["./node_modules/@effect/tsgo/oxlint-presets/recommended.json"],
+  "extends": [
+    "./node_modules/@effect/tsgo/oxlint-presets/strict.json",
+    "./node_modules/@effect/tsgo/oxlint-presets/antipattern.json"
+  ],
   "ignorePatterns": ["site/**", ".source/**", ".generated-site/**"],
   "overrides": [
     {
