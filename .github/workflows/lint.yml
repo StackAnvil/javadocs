@@ -1,0 +1,20 @@
+name: Lint
+
+on:
+  push:
+    paths-ignore:
+      - site/**
+      - published.json
+  pull_request:
+
+permissions:
+  contents: read
+
+jobs:
+  lint:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v7
+      - uses: oven-sh/setup-bun@v2
+      - run: bun install --frozen-lockfile
+      - run: bun run lint
