@@ -59,7 +59,8 @@ loadScripts(document, 'script');</script>
 <ol class="toc-list">
 <li><a href="#clear()" tabindex="0">clear()</a></li>
 <li><a href="#current(net.minecraft.world.level.block.state.BlockState)" tabindex="0">current(BlockState)</a></li>
-<li><a href="#hasExtendedCollision()" tabindex="0">hasExtendedCollision()</a></li>
+<li><a href="#extendedCollisions()" tabindex="0">extendedCollisions()</a></li>
+<li><a href="#generation()" tabindex="0">generation()</a></li>
 <li><a href="#cameraShape(net.raphimc.viabedrock.api.model.NativeBlockGeometry,net.minecraft.core.BlockPos)" tabindex="0">cameraShape(NativeBlockGeometry, BlockPos)</a></li>
 </ol>
 </li>
@@ -127,9 +128,17 @@ loadScripts(document, 'script');</script>
 <div class="col-first even-row-color method-summary-table method-summary-table-tab1 method-summary-table-tab4"><code>static @Nullable <a href="BedrockCustomBlocks.Visual.html" title="class in com.viaversion.viafabricplus.bedrock.block">BedrockCustomBlocks.Visual</a></code></div>
 <div class="col-second even-row-color method-summary-table method-summary-table-tab1 method-summary-table-tab4"><code><a href="#current(net.minecraft.world.level.block.state.BlockState)" class="member-name-link">current</a><wbr>(net.minecraft.world.level.block.state.BlockState&nbsp;state)</code></div>
 <div class="col-last even-row-color method-summary-table method-summary-table-tab1 method-summary-table-tab4">&nbsp;</div>
-<div class="col-first odd-row-color method-summary-table method-summary-table-tab1 method-summary-table-tab4"><code>static boolean</code></div>
-<div class="col-second odd-row-color method-summary-table method-summary-table-tab1 method-summary-table-tab4"><code><a href="#hasExtendedCollision()" class="member-name-link">hasExtendedCollision</a>()</code></div>
-<div class="col-last odd-row-color method-summary-table method-summary-table-tab1 method-summary-table-tab4">&nbsp;</div>
+<div class="col-first odd-row-color method-summary-table method-summary-table-tab1 method-summary-table-tab4"><code>static @Nullable <a href="https://docs.oracle.com/en/java/javase/25/docs/api/java.base/java/util/function/Predicate.html" title="class or interface in java.util.function" class="external-link">Predicate</a><wbr>&lt;net.minecraft.world.level.block.state.BlockState&gt;</code></div>
+<div class="col-second odd-row-color method-summary-table method-summary-table-tab1 method-summary-table-tab4"><code><a href="#extendedCollisions()" class="member-name-link">extendedCollisions</a>()</code></div>
+<div class="col-last odd-row-color method-summary-table method-summary-table-tab1 method-summary-table-tab4">
+<div class="block">Whether a state's custom collision leaves its block, resolved against the current session once, or null when no
+custom block's collision does.</div>
+</div>
+<div class="col-first even-row-color method-summary-table method-summary-table-tab1 method-summary-table-tab4"><code>static <a href="https://docs.oracle.com/en/java/javase/25/docs/api/java.base/java/lang/Object.html" title="class or interface in java.lang" class="external-link">Object</a></code></div>
+<div class="col-second even-row-color method-summary-table method-summary-table-tab1 method-summary-table-tab4"><code><a href="#generation()" class="member-name-link">generation</a>()</code></div>
+<div class="col-last even-row-color method-summary-table method-summary-table-tab1 method-summary-table-tab4">
+<div class="block">An object that changes whenever the custom block definitions do.</div>
+</div>
 </div>
 </div>
 </div>
@@ -165,10 +174,22 @@ loadScripts(document, 'script');</script>
 </section>
 </li>
 <li>
-<section class="detail" id="hasExtendedCollision()">
-<h3>hasExtendedCollision</h3>
+<section class="detail" id="extendedCollisions()">
+<h3>extendedCollisions</h3>
 <div class="horizontal-scroll">
-<div class="member-signature"><span class="modifiers">public static</span>&nbsp;<span class="return-type">boolean</span>&nbsp;<span class="element-name">hasExtendedCollision</span>()</div>
+<div class="member-signature"><span class="annotations">@Nullable
+</span><span class="modifiers">public static</span>&nbsp;<span class="return-type">@Nullable <a href="https://docs.oracle.com/en/java/javase/25/docs/api/java.base/java/util/function/Predicate.html" title="class or interface in java.util.function" class="external-link">Predicate</a>&lt;net.minecraft.world.level.block.state.BlockState&gt;</span>&nbsp;<span class="element-name">extendedCollisions</span>()</div>
+<div class="block">Whether a state's custom collision leaves its block, resolved against the current session once, or null when no
+custom block's collision does. A collision query asks this for every cell it walks.</div>
+</div>
+</section>
+</li>
+<li>
+<section class="detail" id="generation()">
+<h3>generation</h3>
+<div class="horizontal-scroll">
+<div class="member-signature"><span class="modifiers">public static</span>&nbsp;<span class="return-type"><a href="https://docs.oracle.com/en/java/javase/25/docs/api/java.base/java/lang/Object.html" title="class or interface in java.lang" class="external-link">Object</a></span>&nbsp;<span class="element-name">generation</span>()</div>
+<div class="block">An object that changes whenever the custom block definitions do.</div>
 </div>
 </section>
 </li>

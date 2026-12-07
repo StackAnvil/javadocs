@@ -64,6 +64,10 @@ loadScripts(document, 'script');</script>
 <ol class="toc-list">
 <li><a href="#markTeleported()" tabindex="0">markTeleported()</a></li>
 <li><a href="#skipsTravel()" tabindex="0">skipsTravel()</a></li>
+<li><a href="#waitsForChunk(net.minecraft.world.entity.Entity)" tabindex="0">waitsForChunk(Entity)</a></li>
+<li><a href="#hasBedrockColumn(net.minecraft.world.level.Level,int,int)" tabindex="0">hasBedrockColumn(Level, int, int)</a></li>
+<li><a href="#acceptColumn(net.minecraft.world.level.Level,net.raphimc.viabedrock.api.model.ChunkColumnState)" tabindex="0">acceptColumn(Level, ChunkColumnState)</a></li>
+<li><a href="#clearColumns()" tabindex="0">clearColumns()</a></li>
 <li><a href="#runTick(java.lang.Runnable)" tabindex="0">runTick(Runnable)</a></li>
 <li><a href="#capture(com.viaversion.viafabricplus.bedrock.movement.replay.PhysicalState.Builder)" tabindex="0">capture(PhysicalState.Builder)</a></li>
 </ol>
@@ -106,24 +110,45 @@ loadScripts(document, 'script');</script>
 <section class="method-summary" id="method-summary">
 <h2>Method Summary</h2>
 <div id="method-summary-table">
-<div class="table-tabs" role="tablist" aria-orientation="horizontal"><button id="method-summary-table-tab0" role="tab" aria-selected="true" aria-controls="method-summary-table.tabpanel" tabindex="0" onkeydown="switchTab(event)" onclick="show('method-summary-table', 'method-summary-table', 3)" class="active-table-tab">All Methods</button><button id="method-summary-table-tab2" role="tab" aria-selected="false" aria-controls="method-summary-table.tabpanel" tabindex="-1" onkeydown="switchTab(event)" onclick="show('method-summary-table', 'method-summary-table-tab2', 3)" class="table-tab">Instance Methods</button><button id="method-summary-table-tab4" role="tab" aria-selected="false" aria-controls="method-summary-table.tabpanel" tabindex="-1" onkeydown="switchTab(event)" onclick="show('method-summary-table', 'method-summary-table-tab4', 3)" class="table-tab">Concrete Methods</button></div>
+<div class="table-tabs" role="tablist" aria-orientation="horizontal"><button id="method-summary-table-tab0" role="tab" aria-selected="true" aria-controls="method-summary-table.tabpanel" tabindex="0" onkeydown="switchTab(event)" onclick="show('method-summary-table', 'method-summary-table', 3)" class="active-table-tab">All Methods</button><button id="method-summary-table-tab1" role="tab" aria-selected="false" aria-controls="method-summary-table.tabpanel" tabindex="-1" onkeydown="switchTab(event)" onclick="show('method-summary-table', 'method-summary-table-tab1', 3)" class="table-tab">Static Methods</button><button id="method-summary-table-tab2" role="tab" aria-selected="false" aria-controls="method-summary-table.tabpanel" tabindex="-1" onkeydown="switchTab(event)" onclick="show('method-summary-table', 'method-summary-table-tab2', 3)" class="table-tab">Instance Methods</button><button id="method-summary-table-tab4" role="tab" aria-selected="false" aria-controls="method-summary-table.tabpanel" tabindex="-1" onkeydown="switchTab(event)" onclick="show('method-summary-table', 'method-summary-table-tab4', 3)" class="table-tab">Concrete Methods</button></div>
 <div id="method-summary-table.tabpanel" role="tabpanel" aria-labelledby="method-summary-table-tab0">
 <div class="summary-table three-column-summary">
 <div class="table-header col-first">Modifier and Type</div>
 <div class="table-header col-second">Method</div>
 <div class="table-header col-last">Description</div>
+<div class="col-first even-row-color method-summary-table method-summary-table-tab1 method-summary-table-tab4"><code>static void</code></div>
+<div class="col-second even-row-color method-summary-table method-summary-table-tab1 method-summary-table-tab4"><code><a href="#acceptColumn(net.minecraft.world.level.Level,net.raphimc.viabedrock.api.model.ChunkColumnState)" class="member-name-link">acceptColumn</a><wbr>(net.minecraft.world.level.Level&nbsp;level,
+ net.raphimc.viabedrock.api.model.ChunkColumnState&nbsp;state)</code></div>
+<div class="col-last even-row-color method-summary-table method-summary-table-tab1 method-summary-table-tab4">
+<div class="block">Columns belong to the level that was current when they arrived; a new level starts with none.</div>
+</div>
+<div class="col-first odd-row-color method-summary-table method-summary-table-tab2 method-summary-table-tab4"><code>void</code></div>
+<div class="col-second odd-row-color method-summary-table method-summary-table-tab2 method-summary-table-tab4"><code><a href="#capture(com.viaversion.viafabricplus.bedrock.movement.replay.PhysicalState.Builder)" class="member-name-link">capture</a><wbr>(<a href="replay/PhysicalState.Builder.html" title="class in com.viaversion.viafabricplus.bedrock.movement.replay">PhysicalState.Builder</a>&nbsp;state)</code></div>
+<div class="col-last odd-row-color method-summary-table method-summary-table-tab2 method-summary-table-tab4">&nbsp;</div>
+<div class="col-first even-row-color method-summary-table method-summary-table-tab1 method-summary-table-tab4"><code>static void</code></div>
+<div class="col-second even-row-color method-summary-table method-summary-table-tab1 method-summary-table-tab4"><code><a href="#clearColumns()" class="member-name-link">clearColumns</a>()</code></div>
+<div class="col-last even-row-color method-summary-table method-summary-table-tab1 method-summary-table-tab4">&nbsp;</div>
+<div class="col-first odd-row-color method-summary-table method-summary-table-tab1 method-summary-table-tab4"><code>static boolean</code></div>
+<div class="col-second odd-row-color method-summary-table method-summary-table-tab1 method-summary-table-tab4"><code><a href="#hasBedrockColumn(net.minecraft.world.level.Level,int,int)" class="member-name-link">hasBedrockColumn</a><wbr>(net.minecraft.world.level.Level&nbsp;level,
+ int&nbsp;chunkX,
+ int&nbsp;chunkZ)</code></div>
+<div class="col-last odd-row-color method-summary-table method-summary-table-tab1 method-summary-table-tab4">
+<div class="block">Whether ViaBedrock loaded this Bedrock column in the given level, whether or not Java has it yet.</div>
+</div>
 <div class="col-first even-row-color method-summary-table method-summary-table-tab2 method-summary-table-tab4"><code>void</code></div>
-<div class="col-second even-row-color method-summary-table method-summary-table-tab2 method-summary-table-tab4"><code><a href="#capture(com.viaversion.viafabricplus.bedrock.movement.replay.PhysicalState.Builder)" class="member-name-link">capture</a><wbr>(<a href="replay/PhysicalState.Builder.html" title="class in com.viaversion.viafabricplus.bedrock.movement.replay">PhysicalState.Builder</a>&nbsp;state)</code></div>
+<div class="col-second even-row-color method-summary-table method-summary-table-tab2 method-summary-table-tab4"><code><a href="#markTeleported()" class="member-name-link">markTeleported</a>()</code></div>
 <div class="col-last even-row-color method-summary-table method-summary-table-tab2 method-summary-table-tab4">&nbsp;</div>
 <div class="col-first odd-row-color method-summary-table method-summary-table-tab2 method-summary-table-tab4"><code>void</code></div>
-<div class="col-second odd-row-color method-summary-table method-summary-table-tab2 method-summary-table-tab4"><code><a href="#markTeleported()" class="member-name-link">markTeleported</a>()</code></div>
+<div class="col-second odd-row-color method-summary-table method-summary-table-tab2 method-summary-table-tab4"><code><a href="#runTick(java.lang.Runnable)" class="member-name-link">runTick</a><wbr>(<a href="https://docs.oracle.com/en/java/javase/25/docs/api/java.base/java/lang/Runnable.html" title="class or interface in java.lang" class="external-link">Runnable</a>&nbsp;tick)</code></div>
 <div class="col-last odd-row-color method-summary-table method-summary-table-tab2 method-summary-table-tab4">&nbsp;</div>
-<div class="col-first even-row-color method-summary-table method-summary-table-tab2 method-summary-table-tab4"><code>void</code></div>
-<div class="col-second even-row-color method-summary-table method-summary-table-tab2 method-summary-table-tab4"><code><a href="#runTick(java.lang.Runnable)" class="member-name-link">runTick</a><wbr>(<a href="https://docs.oracle.com/en/java/javase/25/docs/api/java.base/java/lang/Runnable.html" title="class or interface in java.lang" class="external-link">Runnable</a>&nbsp;tick)</code></div>
+<div class="col-first even-row-color method-summary-table method-summary-table-tab2 method-summary-table-tab4"><code>boolean</code></div>
+<div class="col-second even-row-color method-summary-table method-summary-table-tab2 method-summary-table-tab4"><code><a href="#skipsTravel()" class="member-name-link">skipsTravel</a>()</code></div>
 <div class="col-last even-row-color method-summary-table method-summary-table-tab2 method-summary-table-tab4">&nbsp;</div>
-<div class="col-first odd-row-color method-summary-table method-summary-table-tab2 method-summary-table-tab4"><code>boolean</code></div>
-<div class="col-second odd-row-color method-summary-table method-summary-table-tab2 method-summary-table-tab4"><code><a href="#skipsTravel()" class="member-name-link">skipsTravel</a>()</code></div>
-<div class="col-last odd-row-color method-summary-table method-summary-table-tab2 method-summary-table-tab4">&nbsp;</div>
+<div class="col-first odd-row-color method-summary-table method-summary-table-tab1 method-summary-table-tab4"><code>static boolean</code></div>
+<div class="col-second odd-row-color method-summary-table method-summary-table-tab1 method-summary-table-tab4"><code><a href="#waitsForChunk(net.minecraft.world.entity.Entity)" class="member-name-link">waitsForChunk</a><wbr>(net.minecraft.world.entity.Entity&nbsp;player)</code></div>
+<div class="col-last odd-row-color method-summary-table method-summary-table-tab1 method-summary-table-tab4">
+<div class="block">Native 1.26.60.5 holds the local player, without travel or gravity, while its chunk column is missing.</div>
+</div>
 </div>
 </div>
 </div>
@@ -170,6 +195,48 @@ loadScripts(document, 'script');</script>
 <h3>skipsTravel</h3>
 <div class="horizontal-scroll">
 <div class="member-signature"><span class="modifiers">public</span>&nbsp;<span class="return-type">boolean</span>&nbsp;<span class="element-name">skipsTravel</span>()</div>
+</div>
+</section>
+</li>
+<li>
+<section class="detail" id="waitsForChunk(net.minecraft.world.entity.Entity)">
+<h3>waitsForChunk</h3>
+<div class="horizontal-scroll">
+<div class="member-signature"><span class="modifiers">public static</span>&nbsp;<span class="return-type">boolean</span>&nbsp;<span class="element-name">waitsForChunk</span><wbr><span class="parameters">(net.minecraft.world.entity.Entity&nbsp;player)</span></div>
+<div class="block">Native 1.26.60.5 holds the local player, without travel or gravity, while its chunk column is missing. It reports
+the same position with zero motion until the LevelChunk arrives and then moves on the next tick, before any of the
+column's subchunks arrive. Java receives the column only after all of them, so the Bedrock column also ends the
+hold. A replayed frame checks the column again, so a correction received during the wait replays the held frames
+as normal travel.</div>
+</div>
+</section>
+</li>
+<li>
+<section class="detail" id="hasBedrockColumn(net.minecraft.world.level.Level,int,int)">
+<h3>hasBedrockColumn</h3>
+<div class="horizontal-scroll">
+<div class="member-signature"><span class="modifiers">public static</span>&nbsp;<span class="return-type">boolean</span>&nbsp;<span class="element-name">hasBedrockColumn</span><wbr><span class="parameters">(net.minecraft.world.level.Level&nbsp;level,
+ int&nbsp;chunkX,
+ int&nbsp;chunkZ)</span></div>
+<div class="block">Whether ViaBedrock loaded this Bedrock column in the given level, whether or not Java has it yet.</div>
+</div>
+</section>
+</li>
+<li>
+<section class="detail" id="acceptColumn(net.minecraft.world.level.Level,net.raphimc.viabedrock.api.model.ChunkColumnState)">
+<h3>acceptColumn</h3>
+<div class="horizontal-scroll">
+<div class="member-signature"><span class="modifiers">public static</span>&nbsp;<span class="return-type">void</span>&nbsp;<span class="element-name">acceptColumn</span><wbr><span class="parameters">(net.minecraft.world.level.Level&nbsp;level,
+ net.raphimc.viabedrock.api.model.ChunkColumnState&nbsp;state)</span></div>
+<div class="block">Columns belong to the level that was current when they arrived; a new level starts with none.</div>
+</div>
+</section>
+</li>
+<li>
+<section class="detail" id="clearColumns()">
+<h3>clearColumns</h3>
+<div class="horizontal-scroll">
+<div class="member-signature"><span class="modifiers">public static</span>&nbsp;<span class="return-type">void</span>&nbsp;<span class="element-name">clearColumns</span>()</div>
 </div>
 </section>
 </li>

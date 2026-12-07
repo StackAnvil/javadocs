@@ -58,6 +58,7 @@ loadScripts(document, 'script');</script>
 <ol class="toc-list">
 <li><a href="#register()" tabindex="0">register()</a></li>
 <li><a href="#frameColor(net.minecraft.client.Camera,net.minecraft.client.multiplayer.ClientLevel,int)" tabindex="0">frameColor(Camera, ClientLevel, int)</a></li>
+<li><a href="#underwaterLightVision()" tabindex="0">underwaterLightVision()</a></li>
 <li><a href="#nativeWater(net.minecraft.client.Camera)" tabindex="0">nativeWater(Camera)</a></li>
 <li><a href="#endSky()" tabindex="0">endSky()</a></li>
 <li><a href="#color(org.joml.Vector3f,net.raphimc.viabedrock.protocol.data.enums.Dimension,long)" tabindex="0">color(Vector3f, Dimension, long)</a></li>
@@ -123,6 +124,11 @@ loadScripts(document, 'script');</script>
 <div class="col-first odd-row-color method-summary-table method-summary-table-tab1 method-summary-table-tab4"><code>static void</code></div>
 <div class="col-second odd-row-color method-summary-table method-summary-table-tab1 method-summary-table-tab4"><code><a href="#register()" class="member-name-link">register</a>()</code></div>
 <div class="col-last odd-row-color method-summary-table method-summary-table-tab1 method-summary-table-tab4">&nbsp;</div>
+<div class="col-first even-row-color method-summary-table method-summary-table-tab1 method-summary-table-tab4"><code>static float</code></div>
+<div class="col-second even-row-color method-summary-table method-summary-table-tab1 method-summary-table-tab4"><code><a href="#underwaterLightVision()" class="member-name-link">underwaterLightVision</a>()</code></div>
+<div class="col-last even-row-color method-summary-table method-summary-table-tab1 method-summary-table-tab4">
+<div class="block">Returns the underwater strength of the light image.</div>
+</div>
 </div>
 </div>
 </div>
@@ -161,6 +167,17 @@ loadScripts(document, 'script');</script>
 <dt>Returns:</dt>
 <dd>the blended color, or null to keep Java's fog for this frame</dd>
 </dl>
+</div>
+</section>
+</li>
+<li>
+<section class="detail" id="underwaterLightVision()">
+<h3>underwaterLightVision</h3>
+<div class="horizontal-scroll">
+<div class="member-signature"><span class="modifiers">public static</span>&nbsp;<span class="return-type">float</span>&nbsp;<span class="element-name">underwaterLightVision</span>()</div>
+<div class="block">Returns the underwater strength of the light image. Native input builder 0x145aeca80 copies the underwater flag
+(player +0x968) and the eased visibility (player +0x1060) that also brightens the fog, and the per-pixel builder
+0x145aee4c0 normalizes each texel toward its brightest channel by that visibility while the flag is set.</div>
 </div>
 </section>
 </li>

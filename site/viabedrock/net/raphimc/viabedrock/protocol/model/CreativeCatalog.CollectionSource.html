@@ -59,6 +59,7 @@ loadScripts(document, 'script');</script>
 <li><a href="#method-detail" tabindex="0">Method Details</a>
 <ol class="toc-list">
 <li><a href="#populate(net.raphimc.viabedrock.protocol.model.BedrockItem)" tabindex="0">populate(BedrockItem)</a></li>
+<li><a href="#populate(net.raphimc.viabedrock.protocol.model.CreativeCatalog.Entry)" tabindex="0">populate(CreativeCatalog.Entry)</a></li>
 <li><a href="#evaluate(net.raphimc.viabedrock.protocol.model.CreativeCatalog.CollectionEntry)" tabindex="0">evaluate(CreativeCatalog.CollectionEntry)</a></li>
 <li><a href="#valid(net.raphimc.viabedrock.protocol.model.CreativeCatalog.CollectionEntry)" tabindex="0">valid(CreativeCatalog.CollectionEntry)</a></li>
 <li><a href="#group(net.raphimc.viabedrock.protocol.model.CreativeCatalog.CollectionEntry)" tabindex="0">group(CreativeCatalog.CollectionEntry)</a></li>
@@ -117,13 +118,18 @@ implements <a href="../../api/resourcepack/ui/RecipeCollection.Source.html" titl
 <div class="col-last even-row-color method-summary-table method-summary-table-tab2 method-summary-table-tab4">
 <div class="block">Copy the source stack and retain the first matching catalog entry once, before evaluation.</div>
 </div>
-<div class="col-first odd-row-color method-summary-table method-summary-table-tab2 method-summary-table-tab4"><code>boolean</code></div>
-<div class="col-second odd-row-color method-summary-table method-summary-table-tab2 method-summary-table-tab4"><code><a href="#sameHeader(net.raphimc.viabedrock.protocol.model.CreativeCatalog.Group,net.raphimc.viabedrock.protocol.model.CreativeCatalog.Group)" class="member-name-link">sameHeader</a><wbr>(<a href="CreativeCatalog.Group.html" title="class in net.raphimc.viabedrock.protocol.model">CreativeCatalog.Group</a>&nbsp;first,
- <a href="CreativeCatalog.Group.html" title="class in net.raphimc.viabedrock.protocol.model">CreativeCatalog.Group</a>&nbsp;second)</code></div>
-<div class="col-last odd-row-color method-summary-table method-summary-table-tab2 method-summary-table-tab4">&nbsp;</div>
+<div class="col-first odd-row-color method-summary-table method-summary-table-tab2 method-summary-table-tab4"><code><a href="CreativeCatalog.CollectionEntry.html" title="class in net.raphimc.viabedrock.protocol.model">CreativeCatalog.CollectionEntry</a></code></div>
+<div class="col-second odd-row-color method-summary-table method-summary-table-tab2 method-summary-table-tab4"><code><a href="#populate(net.raphimc.viabedrock.protocol.model.CreativeCatalog.Entry)" class="member-name-link">populate</a><wbr>(<a href="CreativeCatalog.Entry.html" title="class in net.raphimc.viabedrock.protocol.model">CreativeCatalog.Entry</a>&nbsp;source)</code></div>
+<div class="col-last odd-row-color method-summary-table method-summary-table-tab2 method-summary-table-tab4">
+<div class="block"><a href="#populate(net.raphimc.viabedrock.protocol.model.BedrockItem)"><code>populate(BedrockItem)</code></a> for one of this catalog's entries.</div>
+</div>
 <div class="col-first even-row-color method-summary-table method-summary-table-tab2 method-summary-table-tab4"><code>boolean</code></div>
-<div class="col-second even-row-color method-summary-table method-summary-table-tab2 method-summary-table-tab4"><code><a href="#valid(net.raphimc.viabedrock.protocol.model.CreativeCatalog.CollectionEntry)" class="member-name-link">valid</a><wbr>(<a href="CreativeCatalog.CollectionEntry.html" title="class in net.raphimc.viabedrock.protocol.model">CreativeCatalog.CollectionEntry</a>&nbsp;entry)</code></div>
+<div class="col-second even-row-color method-summary-table method-summary-table-tab2 method-summary-table-tab4"><code><a href="#sameHeader(net.raphimc.viabedrock.protocol.model.CreativeCatalog.Group,net.raphimc.viabedrock.protocol.model.CreativeCatalog.Group)" class="member-name-link">sameHeader</a><wbr>(<a href="CreativeCatalog.Group.html" title="class in net.raphimc.viabedrock.protocol.model">CreativeCatalog.Group</a>&nbsp;first,
+ <a href="CreativeCatalog.Group.html" title="class in net.raphimc.viabedrock.protocol.model">CreativeCatalog.Group</a>&nbsp;second)</code></div>
 <div class="col-last even-row-color method-summary-table method-summary-table-tab2 method-summary-table-tab4">&nbsp;</div>
+<div class="col-first odd-row-color method-summary-table method-summary-table-tab2 method-summary-table-tab4"><code>boolean</code></div>
+<div class="col-second odd-row-color method-summary-table method-summary-table-tab2 method-summary-table-tab4"><code><a href="#valid(net.raphimc.viabedrock.protocol.model.CreativeCatalog.CollectionEntry)" class="member-name-link">valid</a><wbr>(<a href="CreativeCatalog.CollectionEntry.html" title="class in net.raphimc.viabedrock.protocol.model">CreativeCatalog.CollectionEntry</a>&nbsp;entry)</code></div>
+<div class="col-last odd-row-color method-summary-table method-summary-table-tab2 method-summary-table-tab4">&nbsp;</div>
 </div>
 </div>
 </div>
@@ -147,6 +153,16 @@ implements <a href="../../api/resourcepack/ui/RecipeCollection.Source.html" titl
 <div class="horizontal-scroll">
 <div class="member-signature"><span class="modifiers">public</span>&nbsp;<span class="return-type"><a href="CreativeCatalog.CollectionEntry.html" title="class in net.raphimc.viabedrock.protocol.model">CreativeCatalog.CollectionEntry</a></span>&nbsp;<span class="element-name">populate</span><wbr><span class="parameters">(<a href="BedrockItem.html" title="class in net.raphimc.viabedrock.protocol.model">BedrockItem</a>&nbsp;item)</span></div>
 <div class="block">Copy the source stack and retain the first matching catalog entry once, before evaluation.</div>
+</div>
+</section>
+</li>
+<li>
+<section class="detail" id="populate(net.raphimc.viabedrock.protocol.model.CreativeCatalog.Entry)">
+<h3>populate</h3>
+<div class="horizontal-scroll">
+<div class="member-signature"><span class="modifiers">public</span>&nbsp;<span class="return-type"><a href="CreativeCatalog.CollectionEntry.html" title="class in net.raphimc.viabedrock.protocol.model">CreativeCatalog.CollectionEntry</a></span>&nbsp;<span class="element-name">populate</span><wbr><span class="parameters">(<a href="CreativeCatalog.Entry.html" title="class in net.raphimc.viabedrock.protocol.model">CreativeCatalog.Entry</a>&nbsp;source)</span></div>
+<div class="block"><a href="#populate(net.raphimc.viabedrock.protocol.model.BedrockItem)"><code>populate(BedrockItem)</code></a> for one of this catalog's entries. The catalog keeps each entry's first match
+for the identity comparator, so later models reuse it instead of scanning the catalog again.</div>
 </div>
 </section>
 </li>

@@ -59,6 +59,7 @@ loadScripts(document, 'script');</script>
 <ol class="toc-list">
 <li><a href="#of(java.util.Map,java.util.Map)" tabindex="0">of(Map, Map)</a></li>
 <li><a href="#owning(java.util.Map,java.util.Map)" tabindex="0">owning(Map, Map)</a></li>
+<li><a href="#owning(java.util.Map,java.util.Set,java.util.Map)" tabindex="0">owning(Map, Set, Map)</a></li>
 <li><a href="#get(java.lang.Object)" tabindex="0">get(Object)</a></li>
 <li><a href="#containsKey(java.lang.Object)" tabindex="0">containsKey(Object)</a></li>
 <li><a href="#isEmpty()" tabindex="0">isEmpty()</a></li>
@@ -91,7 +92,8 @@ loadScripts(document, 'script');</script>
 
 <p>Each rendered actor builds many frames per draw, such as one per equipment slot. Those frames differ from the
 actor's queries in only a few entries, so copying the full query map for each one dominated render time. Lookups
-check the top layer first. Iteration, which Molang evaluation does not need, merges the layers once on demand.</div>
+check the top layer first. A layer can also hide base keys that the frame no longer answers. Iteration, which Molang
+evaluation does not need, merges the layers once on demand.</div>
 </div>
 </section>
 <section class="summary">
@@ -143,9 +145,17 @@ check the top layer first. Iteration, which Molang evaluation does not need, mer
 <div class="col-last odd-row-color method-summary-table method-summary-table-tab1 method-summary-table-tab4">
 <div class="block">Like <a href="#of(java.util.Map,java.util.Map)"><code>of(Map, Map)</code></a>, for a <code>top</code> map the caller built for this frame and does not change afterwards.</div>
 </div>
-<div class="col-first even-row-color method-summary-table method-summary-table-tab2 method-summary-table-tab4"><code>int</code></div>
-<div class="col-second even-row-color method-summary-table method-summary-table-tab2 method-summary-table-tab4"><code><a href="#size()" class="member-name-link">size</a>()</code></div>
-<div class="col-last even-row-color method-summary-table method-summary-table-tab2 method-summary-table-tab4">&nbsp;</div>
+<div class="col-first even-row-color method-summary-table method-summary-table-tab1 method-summary-table-tab4"><code>static <a href="https://docs.oracle.com/en/java/javase/25/docs/api/java.base/java/util/Map.html" title="class or interface in java.util" class="external-link">Map</a><wbr>&lt;<a href="https://docs.oracle.com/en/java/javase/25/docs/api/java.base/java/lang/String.html" title="class or interface in java.lang" class="external-link">String</a>,<wbr><a href="https://docs.oracle.com/en/java/javase/25/docs/api/java.base/java/lang/Object.html" title="class or interface in java.lang" class="external-link">Object</a>&gt;</code></div>
+<div class="col-second even-row-color method-summary-table method-summary-table-tab1 method-summary-table-tab4"><code><a href="#owning(java.util.Map,java.util.Set,java.util.Map)" class="member-name-link">owning</a><wbr>(<a href="https://docs.oracle.com/en/java/javase/25/docs/api/java.base/java/util/Map.html" title="class or interface in java.util" class="external-link">Map</a>&lt;<a href="https://docs.oracle.com/en/java/javase/25/docs/api/java.base/java/lang/String.html" title="class or interface in java.lang" class="external-link">String</a>,<wbr>?&gt;&nbsp;base,
+ <a href="https://docs.oracle.com/en/java/javase/25/docs/api/java.base/java/util/Set.html" title="class or interface in java.util" class="external-link">Set</a>&lt;<a href="https://docs.oracle.com/en/java/javase/25/docs/api/java.base/java/lang/String.html" title="class or interface in java.lang" class="external-link">String</a>&gt;&nbsp;hidden,
+ <a href="https://docs.oracle.com/en/java/javase/25/docs/api/java.base/java/util/Map.html" title="class or interface in java.util" class="external-link">Map</a>&lt;<a href="https://docs.oracle.com/en/java/javase/25/docs/api/java.base/java/lang/String.html" title="class or interface in java.lang" class="external-link">String</a>,<wbr>?&gt;&nbsp;top)</code></div>
+<div class="col-last even-row-color method-summary-table method-summary-table-tab1 method-summary-table-tab4">
+<div class="block">Like <a href="#owning(java.util.Map,java.util.Map)"><code>owning(Map, Map)</code></a>, but keys in <code>hidden</code> that <code>top</code> does not set are absent instead of read from
+<code>base</code>.</div>
+</div>
+<div class="col-first odd-row-color method-summary-table method-summary-table-tab2 method-summary-table-tab4"><code>int</code></div>
+<div class="col-second odd-row-color method-summary-table method-summary-table-tab2 method-summary-table-tab4"><code><a href="#size()" class="member-name-link">size</a>()</code></div>
+<div class="col-last odd-row-color method-summary-table method-summary-table-tab2 method-summary-table-tab4">&nbsp;</div>
 </div>
 </div>
 </div>
@@ -187,6 +197,18 @@ check the top layer first. Iteration, which Molang evaluation does not need, mer
  <a href="https://docs.oracle.com/en/java/javase/25/docs/api/java.base/java/util/Map.html" title="class or interface in java.util" class="external-link">Map</a>&lt;<a href="https://docs.oracle.com/en/java/javase/25/docs/api/java.base/java/lang/String.html" title="class or interface in java.lang" class="external-link">String</a>,<wbr>?&gt;&nbsp;top)</span></div>
 <div class="block">Like <a href="#of(java.util.Map,java.util.Map)"><code>of(Map, Map)</code></a>, for a <code>top</code> map the caller built for this frame and does not change afterwards. It is
 wrapped instead of copied, since actor frames build several of these maps for every rendered actor.</div>
+</div>
+</section>
+</li>
+<li>
+<section class="detail" id="owning(java.util.Map,java.util.Set,java.util.Map)">
+<h3>owning</h3>
+<div class="horizontal-scroll">
+<div class="member-signature"><span class="modifiers">public static</span>&nbsp;<span class="return-type"><a href="https://docs.oracle.com/en/java/javase/25/docs/api/java.base/java/util/Map.html" title="class or interface in java.util" class="external-link">Map</a>&lt;<a href="https://docs.oracle.com/en/java/javase/25/docs/api/java.base/java/lang/String.html" title="class or interface in java.lang" class="external-link">String</a>,<wbr><a href="https://docs.oracle.com/en/java/javase/25/docs/api/java.base/java/lang/Object.html" title="class or interface in java.lang" class="external-link">Object</a>&gt;</span>&nbsp;<span class="element-name">owning</span><wbr><span class="parameters">(<a href="https://docs.oracle.com/en/java/javase/25/docs/api/java.base/java/util/Map.html" title="class or interface in java.util" class="external-link">Map</a>&lt;<a href="https://docs.oracle.com/en/java/javase/25/docs/api/java.base/java/lang/String.html" title="class or interface in java.lang" class="external-link">String</a>,<wbr>?&gt;&nbsp;base,
+ <a href="https://docs.oracle.com/en/java/javase/25/docs/api/java.base/java/util/Set.html" title="class or interface in java.util" class="external-link">Set</a>&lt;<a href="https://docs.oracle.com/en/java/javase/25/docs/api/java.base/java/lang/String.html" title="class or interface in java.lang" class="external-link">String</a>&gt;&nbsp;hidden,
+ <a href="https://docs.oracle.com/en/java/javase/25/docs/api/java.base/java/util/Map.html" title="class or interface in java.util" class="external-link">Map</a>&lt;<a href="https://docs.oracle.com/en/java/javase/25/docs/api/java.base/java/lang/String.html" title="class or interface in java.lang" class="external-link">String</a>,<wbr>?&gt;&nbsp;top)</span></div>
+<div class="block">Like <a href="#owning(java.util.Map,java.util.Map)"><code>owning(Map, Map)</code></a>, but keys in <code>hidden</code> that <code>top</code> does not set are absent instead of read from
+<code>base</code>. <code>hidden</code> must not change afterwards.</div>
 </div>
 </section>
 </li>

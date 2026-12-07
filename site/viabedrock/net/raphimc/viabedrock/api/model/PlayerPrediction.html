@@ -65,7 +65,7 @@ loadScripts(document, 'script');</script>
 </li>
 <li><a href="#constructor-detail" tabindex="0">Constructor Details</a>
 <ol class="toc-list">
-<li><a href="#%3Cinit%3E(long,net.raphimc.viabedrock.protocol.model.Position3f,net.raphimc.viabedrock.protocol.model.Position3f,net.raphimc.viabedrock.api.model.PlayerPosture,boolean,boolean,boolean,boolean,float,boolean)" tabindex="0">PlayerPrediction(long, Position3f, Position3f, PlayerPosture, boolean, boolean, boolean, boolean, float, boolean)</a></li>
+<li><a href="#%3Cinit%3E(long,net.raphimc.viabedrock.protocol.model.Position3f,net.raphimc.viabedrock.protocol.model.Position3f,net.raphimc.viabedrock.api.model.PlayerPosture,boolean,boolean,boolean,boolean,float,boolean,boolean)" tabindex="0">PlayerPrediction(long, Position3f, Position3f, PlayerPosture, boolean, boolean, boolean, boolean, float, boolean, boolean)</a></li>
 </ol>
 </li>
 <li><a href="#method-detail" tabindex="0">Method Details</a>
@@ -84,6 +84,7 @@ loadScripts(document, 'script');</script>
 <li><a href="#inWater()" tabindex="0">inWater()</a></li>
 <li><a href="#itemUseScale()" tabindex="0">itemUseScale()</a></li>
 <li><a href="#serverCrawling()" tabindex="0">serverCrawling()</a></li>
+<li><a href="#stopGliding()" tabindex="0">stopGliding()</a></li>
 </ol>
 </li>
 </ol>
@@ -101,10 +102,11 @@ loadScripts(document, 'script');</script>
 <section class="class-description" id="class-description">
 <hr>
 <div class="horizontal-scroll">
-<div class="type-signature"><span class="modifiers">public record </span><span class="element-name type-name-label">PlayerPrediction</span>(long&nbsp;frameId, <a href="../../protocol/model/Position3f.html" title="class in net.raphimc.viabedrock.protocol.model">Position3f</a>&nbsp;position, <a href="../../protocol/model/Position3f.html" title="class in net.raphimc.viabedrock.protocol.model">Position3f</a>&nbsp;motion, <a href="PlayerPosture.html" title="class in net.raphimc.viabedrock.api.model">PlayerPosture</a>&nbsp;posture, boolean&nbsp;horizontalCollision, boolean&nbsp;verticalCollision, boolean&nbsp;groundJump, boolean&nbsp;inWater, float&nbsp;itemUseScale, boolean&nbsp;serverCrawling)
+<div class="type-signature"><span class="modifiers">public record </span><span class="element-name type-name-label">PlayerPrediction</span>(long&nbsp;frameId, <a href="../../protocol/model/Position3f.html" title="class in net.raphimc.viabedrock.protocol.model">Position3f</a>&nbsp;position, <a href="../../protocol/model/Position3f.html" title="class in net.raphimc.viabedrock.protocol.model">Position3f</a>&nbsp;motion, <a href="PlayerPosture.html" title="class in net.raphimc.viabedrock.api.model">PlayerPosture</a>&nbsp;posture, boolean&nbsp;horizontalCollision, boolean&nbsp;verticalCollision, boolean&nbsp;groundJump, boolean&nbsp;inWater, float&nbsp;itemUseScale, boolean&nbsp;serverCrawling, boolean&nbsp;stopGliding)
 <span class="extends-implements">extends <a href="https://docs.oracle.com/en/java/javase/25/docs/api/java.base/java/lang/Record.html" title="class or interface in java.lang" class="external-link">Record</a></span></div>
 <div class="block">Completed local physics for one Java movement frame, admitted through the Java movement gates.
-<code>serverCrawling</code> is the CRAWLING actor flag that the client had received from the server when it evaluated the frame.</div>
+<code>serverCrawling</code> is the CRAWLING actor flag that the client had received from the server when it evaluated the frame.
+<code>stopGliding</code> reports that the frame ended a glide locally, before its travel, as native StopGlidingIntentSystem does.</div>
 </div>
 </section>
 <section class="summary">
@@ -135,7 +137,7 @@ loadScripts(document, 'script');</script>
 <div class="summary-table two-column-summary">
 <div class="table-header col-first">Constructor</div>
 <div class="table-header col-last">Description</div>
-<div class="col-constructor-name even-row-color"><code><a href="#%3Cinit%3E(long,net.raphimc.viabedrock.protocol.model.Position3f,net.raphimc.viabedrock.protocol.model.Position3f,net.raphimc.viabedrock.api.model.PlayerPosture,boolean,boolean,boolean,boolean,float,boolean)" class="member-name-link">PlayerPrediction</a><wbr>(long&nbsp;frameId,
+<div class="col-constructor-name even-row-color"><code><a href="#%3Cinit%3E(long,net.raphimc.viabedrock.protocol.model.Position3f,net.raphimc.viabedrock.protocol.model.Position3f,net.raphimc.viabedrock.api.model.PlayerPosture,boolean,boolean,boolean,boolean,float,boolean,boolean)" class="member-name-link">PlayerPrediction</a><wbr>(long&nbsp;frameId,
  <a href="../../protocol/model/Position3f.html" title="class in net.raphimc.viabedrock.protocol.model">Position3f</a>&nbsp;position,
  <a href="../../protocol/model/Position3f.html" title="class in net.raphimc.viabedrock.protocol.model">Position3f</a>&nbsp;motion,
  <a href="PlayerPosture.html" title="class in net.raphimc.viabedrock.api.model">PlayerPosture</a>&nbsp;posture,
@@ -144,7 +146,8 @@ loadScripts(document, 'script');</script>
  boolean&nbsp;groundJump,
  boolean&nbsp;inWater,
  float&nbsp;itemUseScale,
- boolean&nbsp;serverCrawling)</code></div>
+ boolean&nbsp;serverCrawling,
+ boolean&nbsp;stopGliding)</code></div>
 <div class="col-last even-row-color">
 <div class="block">Creates an instance of a <code>PlayerPrediction</code> record class.</div>
 </div>
@@ -220,14 +223,19 @@ loadScripts(document, 'script');</script>
 <div class="col-last odd-row-color method-summary-table method-summary-table-tab2 method-summary-table-tab4">
 <div class="block">Returns the value of the <code>serverCrawling</code> record component.</div>
 </div>
-<div class="col-first even-row-color method-summary-table method-summary-table-tab2 method-summary-table-tab4"><code>final <a href="https://docs.oracle.com/en/java/javase/25/docs/api/java.base/java/lang/String.html" title="class or interface in java.lang" class="external-link">String</a></code></div>
-<div class="col-second even-row-color method-summary-table method-summary-table-tab2 method-summary-table-tab4"><code><a href="#toString()" class="member-name-link">toString</a>()</code></div>
+<div class="col-first even-row-color method-summary-table method-summary-table-tab2 method-summary-table-tab4"><code>boolean</code></div>
+<div class="col-second even-row-color method-summary-table method-summary-table-tab2 method-summary-table-tab4"><code><a href="#stopGliding()" class="member-name-link">stopGliding</a>()</code></div>
 <div class="col-last even-row-color method-summary-table method-summary-table-tab2 method-summary-table-tab4">
+<div class="block">Returns the value of the <code>stopGliding</code> record component.</div>
+</div>
+<div class="col-first odd-row-color method-summary-table method-summary-table-tab2 method-summary-table-tab4"><code>final <a href="https://docs.oracle.com/en/java/javase/25/docs/api/java.base/java/lang/String.html" title="class or interface in java.lang" class="external-link">String</a></code></div>
+<div class="col-second odd-row-color method-summary-table method-summary-table-tab2 method-summary-table-tab4"><code><a href="#toString()" class="member-name-link">toString</a>()</code></div>
+<div class="col-last odd-row-color method-summary-table method-summary-table-tab2 method-summary-table-tab4">
 <div class="block">Returns a string representation of this record class.</div>
 </div>
-<div class="col-first odd-row-color method-summary-table method-summary-table-tab2 method-summary-table-tab4"><code>boolean</code></div>
-<div class="col-second odd-row-color method-summary-table method-summary-table-tab2 method-summary-table-tab4"><code><a href="#verticalCollision()" class="member-name-link">verticalCollision</a>()</code></div>
-<div class="col-last odd-row-color method-summary-table method-summary-table-tab2 method-summary-table-tab4">
+<div class="col-first even-row-color method-summary-table method-summary-table-tab2 method-summary-table-tab4"><code>boolean</code></div>
+<div class="col-second even-row-color method-summary-table method-summary-table-tab2 method-summary-table-tab4"><code><a href="#verticalCollision()" class="member-name-link">verticalCollision</a>()</code></div>
+<div class="col-last even-row-color method-summary-table method-summary-table-tab2 method-summary-table-tab4">
 <div class="block">Returns the value of the <code>verticalCollision</code> record component.</div>
 </div>
 </div>
@@ -280,7 +288,7 @@ loadScripts(document, 'script');</script>
 <h2>Constructor Details</h2>
 <ul class="member-list">
 <li>
-<section class="detail" id="&lt;init&gt;(long,net.raphimc.viabedrock.protocol.model.Position3f,net.raphimc.viabedrock.protocol.model.Position3f,net.raphimc.viabedrock.api.model.PlayerPosture,boolean,boolean,boolean,boolean,float,boolean)">
+<section class="detail" id="&lt;init&gt;(long,net.raphimc.viabedrock.protocol.model.Position3f,net.raphimc.viabedrock.protocol.model.Position3f,net.raphimc.viabedrock.api.model.PlayerPosture,boolean,boolean,boolean,boolean,float,boolean,boolean)">
 <h3>PlayerPrediction</h3>
 <div class="horizontal-scroll">
 <div class="member-signature"><span class="modifiers">public</span>&nbsp;<span class="element-name">PlayerPrediction</span><wbr><span class="parameters">(long&nbsp;frameId,
@@ -292,7 +300,8 @@ loadScripts(document, 'script');</script>
  boolean&nbsp;groundJump,
  boolean&nbsp;inWater,
  float&nbsp;itemUseScale,
- boolean&nbsp;serverCrawling)</span></div>
+ boolean&nbsp;serverCrawling,
+ boolean&nbsp;stopGliding)</span></div>
 <div class="block">Creates an instance of a <code>PlayerPrediction</code> record class.</div>
 <dl class="notes">
 <dt>Parameters:</dt>
@@ -306,6 +315,7 @@ loadScripts(document, 'script');</script>
 <dd><code>inWater</code> - the value for the <code>inWater</code> record component</dd>
 <dd><code>itemUseScale</code> - the value for the <code>itemUseScale</code> record component</dd>
 <dd><code>serverCrawling</code> - the value for the <code>serverCrawling</code> record component</dd>
+<dd><code>stopGliding</code> - the value for the <code>stopGliding</code> record component</dd>
 </dl>
 </div>
 </section>
@@ -499,6 +509,19 @@ loadScripts(document, 'script');</script>
 <dl class="notes">
 <dt>Returns:</dt>
 <dd>the value of the <code>serverCrawling</code> record component</dd>
+</dl>
+</div>
+</section>
+</li>
+<li>
+<section class="detail" id="stopGliding()">
+<h3>stopGliding</h3>
+<div class="horizontal-scroll">
+<div class="member-signature"><span class="modifiers">public</span>&nbsp;<span class="return-type">boolean</span>&nbsp;<span class="element-name">stopGliding</span>()</div>
+<div class="block">Returns the value of the <code>stopGliding</code> record component.</div>
+<dl class="notes">
+<dt>Returns:</dt>
+<dd>the value of the <code>stopGliding</code> record component</dd>
 </dl>
 </div>
 </section>

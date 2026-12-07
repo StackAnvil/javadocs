@@ -53,7 +53,13 @@ loadScripts(document, 'script');</script>
 <div class="toc-header">Contents&nbsp;<input type="text" class="filter-input" disabled placeholder="Filter contents (type .)" aria-label="Filter table of contents" autocomplete="off" spellcheck="false"><input type="reset" class="reset-filter" disabled tabindex="-1" value="Reset"></div>
 <ol class="toc-list" tabindex="-1">
 <li><a href="#" tabindex="0">Description</a></li>
+<li><a href="#field-summary" tabindex="0">Field Summary</a></li>
 <li><a href="#method-summary" tabindex="0">Method Summary</a></li>
+<li><a href="#field-detail" tabindex="0">Field Details</a>
+<ol class="toc-list">
+<li><a href="#BOUNCE_SPEED" tabindex="0">BOUNCE_SPEED</a></li>
+</ol>
+</li>
 <li><a href="#method-detail" tabindex="0">Method Details</a>
 <ol class="toc-list">
 <li><a href="#applies(net.minecraft.client.player.LocalPlayer)" tabindex="0">applies(LocalPlayer)</a></li>
@@ -62,6 +68,7 @@ loadScripts(document, 'script');</script>
 <li><a href="#effectiveGravity(double,double,double)" tabindex="0">effectiveGravity(double, double, double)</a></li>
 <li><a href="#afterGravity(double,double)" tabindex="0">afterGravity(double, double)</a></li>
 <li><a href="#afterVerticalDrag(double,float)" tabindex="0">afterVerticalDrag(double, float)</a></li>
+<li><a href="#afterBounceGravity(double,double,float,float)" tabindex="0">afterBounceGravity(double, double, float, float)</a></li>
 </ol>
 </li>
 </ol>
@@ -84,6 +91,23 @@ loadScripts(document, 'script');</script>
 </section>
 <section class="summary">
 <ul class="summary-list">
+<!-- =========== FIELD SUMMARY =========== -->
+<li>
+<section class="field-summary" id="field-summary">
+<h2>Field Summary</h2>
+<div class="caption"><span>Fields</span></div>
+<div class="summary-table three-column-summary">
+<div class="table-header col-first">Modifier and Type</div>
+<div class="table-header col-second">Field</div>
+<div class="table-header col-last">Description</div>
+<div class="col-first even-row-color"><code>static final float</code></div>
+<div class="col-second even-row-color"><code><a href="#BOUNCE_SPEED" class="member-name-link">BOUNCE_SPEED</a></code></div>
+<div class="col-last even-row-color">
+<div class="block">ComputeRestitution bounces only a fall faster than this fixed speed.</div>
+</div>
+</div>
+</section>
+</li>
 <!-- ========== METHOD SUMMARY =========== -->
 <li>
 <section class="method-summary" id="method-summary">
@@ -95,30 +119,38 @@ loadScripts(document, 'script');</script>
 <div class="table-header col-first">Modifier and Type</div>
 <div class="table-header col-second">Method</div>
 <div class="table-header col-last">Description</div>
-<div class="col-first even-row-color method-summary-table method-summary-table-tab1 method-summary-table-tab4"><code>static net.minecraft.world.phys.Vec3</code></div>
-<div class="col-second even-row-color method-summary-table method-summary-table-tab1 method-summary-table-tab4"><code><a href="#afterCollision(net.minecraft.world.phys.Vec3)" class="member-name-link">afterCollision</a><wbr>(net.minecraft.world.phys.Vec3&nbsp;motion)</code></div>
-<div class="col-last even-row-color method-summary-table method-summary-table-tab1 method-summary-table-tab4">&nbsp;</div>
-<div class="col-first odd-row-color method-summary-table method-summary-table-tab1 method-summary-table-tab4"><code>static float</code></div>
-<div class="col-second odd-row-color method-summary-table method-summary-table-tab1 method-summary-table-tab4"><code><a href="#afterGravity(double,double)" class="member-name-link">afterGravity</a><wbr>(double&nbsp;motionY,
- double&nbsp;gravity)</code></div>
+<div class="col-first even-row-color method-summary-table method-summary-table-tab1 method-summary-table-tab4"><code>static float</code></div>
+<div class="col-second even-row-color method-summary-table method-summary-table-tab1 method-summary-table-tab4"><code><a href="#afterBounceGravity(double,double,float,float)" class="member-name-link">afterBounceGravity</a><wbr>(double&nbsp;motionY,
+ double&nbsp;gravity,
+ float&nbsp;fallSpeed,
+ float&nbsp;fallen)</code></div>
+<div class="col-last even-row-color method-summary-table method-summary-table-tab1 method-summary-table-tab4">
+<div class="block">Native restitution reflects the fall speed alone.</div>
+</div>
+<div class="col-first odd-row-color method-summary-table method-summary-table-tab1 method-summary-table-tab4"><code>static net.minecraft.world.phys.Vec3</code></div>
+<div class="col-second odd-row-color method-summary-table method-summary-table-tab1 method-summary-table-tab4"><code><a href="#afterCollision(net.minecraft.world.phys.Vec3)" class="member-name-link">afterCollision</a><wbr>(net.minecraft.world.phys.Vec3&nbsp;motion)</code></div>
 <div class="col-last odd-row-color method-summary-table method-summary-table-tab1 method-summary-table-tab4">&nbsp;</div>
 <div class="col-first even-row-color method-summary-table method-summary-table-tab1 method-summary-table-tab4"><code>static float</code></div>
-<div class="col-second even-row-color method-summary-table method-summary-table-tab1 method-summary-table-tab4"><code><a href="#afterVerticalDrag(double,float)" class="member-name-link">afterVerticalDrag</a><wbr>(double&nbsp;motionY,
- float&nbsp;friction)</code></div>
+<div class="col-second even-row-color method-summary-table method-summary-table-tab1 method-summary-table-tab4"><code><a href="#afterGravity(double,double)" class="member-name-link">afterGravity</a><wbr>(double&nbsp;motionY,
+ double&nbsp;gravity)</code></div>
 <div class="col-last even-row-color method-summary-table method-summary-table-tab1 method-summary-table-tab4">&nbsp;</div>
-<div class="col-first odd-row-color method-summary-table method-summary-table-tab1 method-summary-table-tab4"><code>static boolean</code></div>
-<div class="col-second odd-row-color method-summary-table method-summary-table-tab1 method-summary-table-tab4"><code><a href="#applies(net.minecraft.client.player.LocalPlayer)" class="member-name-link">applies</a><wbr>(net.minecraft.client.player.LocalPlayer&nbsp;player)</code></div>
+<div class="col-first odd-row-color method-summary-table method-summary-table-tab1 method-summary-table-tab4"><code>static float</code></div>
+<div class="col-second odd-row-color method-summary-table method-summary-table-tab1 method-summary-table-tab4"><code><a href="#afterVerticalDrag(double,float)" class="member-name-link">afterVerticalDrag</a><wbr>(double&nbsp;motionY,
+ float&nbsp;friction)</code></div>
 <div class="col-last odd-row-color method-summary-table method-summary-table-tab1 method-summary-table-tab4">&nbsp;</div>
-<div class="col-first even-row-color method-summary-table method-summary-table-tab1 method-summary-table-tab4"><code>static double</code></div>
-<div class="col-second even-row-color method-summary-table method-summary-table-tab1 method-summary-table-tab4"><code><a href="#effectiveGravity(double,double,double)" class="member-name-link">effectiveGravity</a><wbr>(double&nbsp;motionY,
+<div class="col-first even-row-color method-summary-table method-summary-table-tab1 method-summary-table-tab4"><code>static boolean</code></div>
+<div class="col-second even-row-color method-summary-table method-summary-table-tab1 method-summary-table-tab4"><code><a href="#applies(net.minecraft.client.player.LocalPlayer)" class="member-name-link">applies</a><wbr>(net.minecraft.client.player.LocalPlayer&nbsp;player)</code></div>
+<div class="col-last even-row-color method-summary-table method-summary-table-tab1 method-summary-table-tab4">&nbsp;</div>
+<div class="col-first odd-row-color method-summary-table method-summary-table-tab1 method-summary-table-tab4"><code>static double</code></div>
+<div class="col-second odd-row-color method-summary-table method-summary-table-tab1 method-summary-table-tab4"><code><a href="#effectiveGravity(double,double,double)" class="member-name-link">effectiveGravity</a><wbr>(double&nbsp;motionY,
  double&nbsp;baseGravity,
  double&nbsp;javaGravity)</code></div>
-<div class="col-last even-row-color method-summary-table method-summary-table-tab1 method-summary-table-tab4">
+<div class="col-last odd-row-color method-summary-table method-summary-table-tab1 method-summary-table-tab4">
 <div class="block">Native slow falling lowers gravity only while the player already moves down.</div>
 </div>
-<div class="col-first odd-row-color method-summary-table method-summary-table-tab1 method-summary-table-tab4"><code>static boolean</code></div>
-<div class="col-second odd-row-color method-summary-table method-summary-table-tab1 method-summary-table-tab4"><code><a href="#usesNativeMotionCutoff(net.minecraft.client.player.LocalPlayer)" class="member-name-link">usesNativeMotionCutoff</a><wbr>(net.minecraft.client.player.LocalPlayer&nbsp;player)</code></div>
-<div class="col-last odd-row-color method-summary-table method-summary-table-tab1 method-summary-table-tab4">
+<div class="col-first even-row-color method-summary-table method-summary-table-tab1 method-summary-table-tab4"><code>static boolean</code></div>
+<div class="col-second even-row-color method-summary-table method-summary-table-tab1 method-summary-table-tab4"><code><a href="#usesNativeMotionCutoff(net.minecraft.client.player.LocalPlayer)" class="member-name-link">usesNativeMotionCutoff</a><wbr>(net.minecraft.client.player.LocalPlayer&nbsp;player)</code></div>
+<div class="col-last even-row-color method-summary-table method-summary-table-tab1 method-summary-table-tab4">
 <div class="block">Native walking and swimming keep only the post-collision 2^-23 cutoff of <a href="#afterCollision(net.minecraft.world.phys.Vec3)"><code>afterCollision(Vec3)</code></a>.</div>
 </div>
 </div>
@@ -133,6 +165,32 @@ loadScripts(document, 'script');</script>
 </section>
 <section class="details">
 <ul class="details-list">
+<!-- ============ FIELD DETAIL =========== -->
+<li>
+<section class="field-details" id="field-detail">
+<h2>Field Details</h2>
+<ul class="member-list">
+<li>
+<section class="detail" id="BOUNCE_SPEED">
+<h3>BOUNCE_SPEED</h3>
+<div class="horizontal-scroll">
+<div class="member-signature"><span class="modifiers">public static final</span>&nbsp;<span class="return-type">float</span>&nbsp;<span class="element-name">BOUNCE_SPEED</span></div>
+<div class="block">ComputeRestitution bounces only a fall faster than this fixed speed. Java compares the fall with the entity's
+effective gravity instead.</div>
+<dl class="notes">
+<dt>See Also:</dt>
+<dd>
+<ul class="tag-list">
+<li><a href="../../../../../constant-values.html#com.viaversion.viafabricplus.bedrock.movement.BedrockAirMovement.BOUNCE_SPEED">Constant Field Values</a></li>
+</ul>
+</dd>
+</dl>
+</div>
+</section>
+</li>
+</ul>
+</section>
+</li>
 <!-- ============ METHOD DETAIL ========== -->
 <li>
 <section class="method-details" id="method-detail">
@@ -191,6 +249,21 @@ full gravity; Java also lowers it at zero vertical motion.</div>
 <div class="horizontal-scroll">
 <div class="member-signature"><span class="modifiers">public static</span>&nbsp;<span class="return-type">float</span>&nbsp;<span class="element-name">afterVerticalDrag</span><wbr><span class="parameters">(double&nbsp;motionY,
  float&nbsp;friction)</span></div>
+</div>
+</section>
+</li>
+<li>
+<section class="detail" id="afterBounceGravity(double,double,float,float)">
+<h3>afterBounceGravity</h3>
+<div class="horizontal-scroll">
+<div class="member-signature"><span class="modifiers">public static</span>&nbsp;<span class="return-type">float</span>&nbsp;<span class="element-name">afterBounceGravity</span><wbr><span class="parameters">(double&nbsp;motionY,
+ double&nbsp;gravity,
+ float&nbsp;fallSpeed,
+ float&nbsp;fallen)</span></div>
+<div class="block">Native restitution reflects the fall speed alone. ApplyGravityWithBounceCorrection then replaces gravity for the
+bounce tick: it solves the contact time from the distance fallen under constant gravity and applies gravity only
+for the rest of the tick. Java instead adds linear sub-tick gravity and drag to the reflection, then applies full
+gravity, so its bounce starts lower.</div>
 </div>
 </section>
 </li>

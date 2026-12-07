@@ -64,7 +64,7 @@ loadScripts(document, 'script');</script>
 </li>
 <li><a href="#method-detail" tabindex="0">Method Details</a>
 <ol class="toc-list">
-<li><a href="#tick(int,boolean,boolean)" tabindex="0">tick(int, boolean, boolean)</a></li>
+<li><a href="#settle(int,boolean,boolean)" tabindex="0">settle(int, boolean, boolean)</a></li>
 <li><a href="#ready()" tabindex="0">ready()</a></li>
 <li><a href="#settled()" tabindex="0">settled()</a></li>
 <li><a href="#refresh(net.raphimc.viabedrock.protocol.model.CreativeInventoryModel.View,boolean,boolean,boolean)" tabindex="0">refresh(CreativeInventoryModel.View, boolean, boolean, boolean)</a></li>
@@ -159,17 +159,17 @@ loadScripts(document, 'script');</script>
 <div class="block">A direct model notification refreshes a collection without advancing population or consuming dirty tabs.</div>
 </div>
 <div class="col-first even-row-color method-summary-table method-summary-table-tab2 method-summary-table-tab4"><code>boolean</code></div>
-<div class="col-second even-row-color method-summary-table method-summary-table-tab2 method-summary-table-tab4"><code><a href="#settled()" class="member-name-link">settled</a>()</code></div>
-<div class="col-last even-row-color method-summary-table method-summary-table-tab2 method-summary-table-tab4">
-<div class="block">Native never populates combined totals below eight, and the player screen still opens over those placeholder
-rows.</div>
-</div>
-<div class="col-first odd-row-color method-summary-table method-summary-table-tab2 method-summary-table-tab4"><code>boolean</code></div>
-<div class="col-second odd-row-color method-summary-table method-summary-table-tab2 method-summary-table-tab4"><code><a href="#tick(int,boolean,boolean)" class="member-name-link">tick</a><wbr>(int&nbsp;leftTab,
+<div class="col-second even-row-color method-summary-table method-summary-table-tab2 method-summary-table-tab4"><code><a href="#settle(int,boolean,boolean)" class="member-name-link">settle</a><wbr>(int&nbsp;leftTab,
  boolean&nbsp;grouping,
  boolean&nbsp;filtering)</code></div>
+<div class="col-last even-row-color method-summary-table method-summary-table-tab2 method-summary-table-tab4">
+<div class="block">Runs the remaining population budgets in one call, then the same active-tab refresh as <code>tick(int, boolean, boolean)</code>.</div>
+</div>
+<div class="col-first odd-row-color method-summary-table method-summary-table-tab2 method-summary-table-tab4"><code>boolean</code></div>
+<div class="col-second odd-row-color method-summary-table method-summary-table-tab2 method-summary-table-tab4"><code><a href="#settled()" class="member-name-link">settled</a>()</code></div>
 <div class="col-last odd-row-color method-summary-table method-summary-table-tab2 method-summary-table-tab4">
-<div class="block">Population completion dirties the active tab once, on the call after the final write phase.</div>
+<div class="block">Native never populates combined totals below eight, and the player screen still opens over those placeholder
+rows.</div>
 </div>
 </div>
 </div>
@@ -207,13 +207,13 @@ rows.</div>
 <h2>Method Details</h2>
 <ul class="member-list">
 <li>
-<section class="detail" id="tick(int,boolean,boolean)">
-<h3>tick</h3>
+<section class="detail" id="settle(int,boolean,boolean)">
+<h3>settle</h3>
 <div class="horizontal-scroll">
-<div class="member-signature"><span class="modifiers">public</span>&nbsp;<span class="return-type">boolean</span>&nbsp;<span class="element-name">tick</span><wbr><span class="parameters">(int&nbsp;leftTab,
+<div class="member-signature"><span class="modifiers">public</span>&nbsp;<span class="return-type">boolean</span>&nbsp;<span class="element-name">settle</span><wbr><span class="parameters">(int&nbsp;leftTab,
  boolean&nbsp;grouping,
  boolean&nbsp;filtering)</span></div>
-<div class="block">Population completion dirties the active tab once, on the call after the final write phase.</div>
+<div class="block">Runs the remaining population budgets in one call, then the same active-tab refresh as <code>tick(int, boolean, boolean)</code>.</div>
 </div>
 </section>
 </li>

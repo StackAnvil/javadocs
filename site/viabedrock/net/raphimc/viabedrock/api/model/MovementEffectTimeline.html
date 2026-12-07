@@ -82,6 +82,7 @@ loadScripts(document, 'script');</script>
 <li><a href="#hasGeyserBoost(int,long)" tabindex="0">hasGeyserBoost(int, long)</a></li>
 <li><a href="#predictGeyserBoost(int)" tabindex="0">predictGeyserBoost(int)</a></li>
 <li><a href="#predictGeyserBoost(int,long)" tabindex="0">predictGeyserBoost(int, long)</a></li>
+<li><a href="#predictGlideBoost(int,long)" tabindex="0">predictGlideBoost(int, long)</a></li>
 <li><a href="#replayCorrections()" tabindex="0">replayCorrections()</a></li>
 <li><a href="#retainEntities(java.util.function.IntPredicate)" tabindex="0">retainEntities(IntPredicate)</a></li>
 <li><a href="#clear()" tabindex="0">clear()</a></li>
@@ -212,27 +213,33 @@ loadScripts(document, 'script');</script>
  long&nbsp;frame)</code></div>
 <div class="col-last even-row-color method-summary-table method-summary-table-tab2 method-summary-table-tab4">&nbsp;</div>
 <div class="col-first odd-row-color method-summary-table method-summary-table-tab2 method-summary-table-tab4"><code>void</code></div>
-<div class="col-second odd-row-color method-summary-table method-summary-table-tab2 method-summary-table-tab4"><code><a href="#replayCorrections()" class="member-name-link">replayCorrections</a>()</code></div>
+<div class="col-second odd-row-color method-summary-table method-summary-table-tab2 method-summary-table-tab4"><code><a href="#predictGlideBoost(int,long)" class="member-name-link">predictGlideBoost</a><wbr>(int&nbsp;entityId,
+ long&nbsp;frame)</code></div>
 <div class="col-last odd-row-color method-summary-table method-summary-table-tab2 method-summary-table-tab4">
+<div class="block">Native admits a local glide boost when a rocket is used during a glide, before the server confirms it.</div>
+</div>
+<div class="col-first even-row-color method-summary-table method-summary-table-tab2 method-summary-table-tab4"><code>void</code></div>
+<div class="col-second even-row-color method-summary-table method-summary-table-tab2 method-summary-table-tab4"><code><a href="#replayCorrections()" class="member-name-link">replayCorrections</a>()</code></div>
+<div class="col-last even-row-color method-summary-table method-summary-table-tab2 method-summary-table-tab4">
 <div class="block">Replay mutable effect values in native command/input/countdown order, before current physics.</div>
 </div>
-<div class="col-first even-row-color method-summary-table method-summary-table-tab2 method-summary-table-tab4"><code>void</code></div>
-<div class="col-second even-row-color method-summary-table method-summary-table-tab2 method-summary-table-tab4"><code><a href="#resetHistory()" class="member-name-link">resetHistory</a>()</code></div>
-<div class="col-last even-row-color method-summary-table method-summary-table-tab2 method-summary-table-tab4">
+<div class="col-first odd-row-color method-summary-table method-summary-table-tab2 method-summary-table-tab4"><code>void</code></div>
+<div class="col-second odd-row-color method-summary-table method-summary-table-tab2 method-summary-table-tab4"><code><a href="#resetHistory()" class="member-name-link">resetHistory</a>()</code></div>
+<div class="col-last odd-row-color method-summary-table method-summary-table-tab2 method-summary-table-tab4">
 <div class="block">A replacement play listener discards actor state without reusing the connection's completed frame IDs.</div>
 </div>
-<div class="col-first odd-row-color method-summary-table method-summary-table-tab2 method-summary-table-tab4"><code>void</code></div>
-<div class="col-second odd-row-color method-summary-table method-summary-table-tab2 method-summary-table-tab4"><code><a href="#restoreValues(int,net.raphimc.viabedrock.api.model.MovementEffectTimeline.EffectValues)" class="member-name-link">restoreValues</a><wbr>(int&nbsp;entityId,
- <a href="MovementEffectTimeline.EffectValues.html" title="class in net.raphimc.viabedrock.api.model">MovementEffectTimeline.EffectValues</a>&nbsp;snapshot)</code></div>
-<div class="col-last odd-row-color method-summary-table method-summary-table-tab2 method-summary-table-tab4">&nbsp;</div>
 <div class="col-first even-row-color method-summary-table method-summary-table-tab2 method-summary-table-tab4"><code>void</code></div>
-<div class="col-second even-row-color method-summary-table method-summary-table-tab2 method-summary-table-tab4"><code><a href="#retainEntities(java.util.function.IntPredicate)" class="member-name-link">retainEntities</a><wbr>(<a href="https://docs.oracle.com/en/java/javase/25/docs/api/java.base/java/util/function/IntPredicate.html" title="class or interface in java.util.function" class="external-link">IntPredicate</a>&nbsp;present)</code></div>
+<div class="col-second even-row-color method-summary-table method-summary-table-tab2 method-summary-table-tab4"><code><a href="#restoreValues(int,net.raphimc.viabedrock.api.model.MovementEffectTimeline.EffectValues)" class="member-name-link">restoreValues</a><wbr>(int&nbsp;entityId,
+ <a href="MovementEffectTimeline.EffectValues.html" title="class in net.raphimc.viabedrock.api.model">MovementEffectTimeline.EffectValues</a>&nbsp;snapshot)</code></div>
 <div class="col-last even-row-color method-summary-table method-summary-table-tab2 method-summary-table-tab4">&nbsp;</div>
-<div class="col-first odd-row-color method-summary-table method-summary-table-tab2 method-summary-table-tab4"><code>float</code></div>
-<div class="col-second odd-row-color method-summary-table method-summary-table-tab2 method-summary-table-tab4"><code><a href="#swimSpeedMultiplier(int,boolean,long)" class="member-name-link">swimSpeedMultiplier</a><wbr>(int&nbsp;entityId,
+<div class="col-first odd-row-color method-summary-table method-summary-table-tab2 method-summary-table-tab4"><code>void</code></div>
+<div class="col-second odd-row-color method-summary-table method-summary-table-tab2 method-summary-table-tab4"><code><a href="#retainEntities(java.util.function.IntPredicate)" class="member-name-link">retainEntities</a><wbr>(<a href="https://docs.oracle.com/en/java/javase/25/docs/api/java.base/java/util/function/IntPredicate.html" title="class or interface in java.util.function" class="external-link">IntPredicate</a>&nbsp;present)</code></div>
+<div class="col-last odd-row-color method-summary-table method-summary-table-tab2 method-summary-table-tab4">&nbsp;</div>
+<div class="col-first even-row-color method-summary-table method-summary-table-tab2 method-summary-table-tab4"><code>float</code></div>
+<div class="col-second even-row-color method-summary-table method-summary-table-tab2 method-summary-table-tab4"><code><a href="#swimSpeedMultiplier(int,boolean,long)" class="member-name-link">swimSpeedMultiplier</a><wbr>(int&nbsp;entityId,
  boolean&nbsp;swimming,
  long&nbsp;completedFrame)</code></div>
-<div class="col-last odd-row-color method-summary-table method-summary-table-tab2 method-summary-table-tab4">
+<div class="col-last even-row-color method-summary-table method-summary-table-tab2 method-summary-table-tab4">
 <div class="block">Native SwimSpeedMultiplier uses marker presence, including the final zero-duration frame.</div>
 </div>
 </div>
@@ -422,6 +429,19 @@ loadScripts(document, 'script');</script>
 <div class="horizontal-scroll">
 <div class="member-signature"><span class="modifiers">public</span>&nbsp;<span class="return-type">void</span>&nbsp;<span class="element-name">predictGeyserBoost</span><wbr><span class="parameters">(int&nbsp;entityId,
  long&nbsp;frame)</span></div>
+</div>
+</section>
+</li>
+<li>
+<section class="detail" id="predictGlideBoost(int,long)">
+<h3>predictGlideBoost</h3>
+<div class="horizontal-scroll">
+<div class="member-signature"><span class="modifiers">public</span>&nbsp;<span class="return-type">void</span>&nbsp;<span class="element-name">predictGlideBoost</span><wbr><span class="parameters">(int&nbsp;entityId,
+ long&nbsp;frame)</span></div>
+<div class="block">Native admits a local glide boost when a rocket is used during a glide, before the server confirms it. Without a
+confirmation it moves the 19 inputs from <code>frame</code>, the first input after the use. Its timestamp is the input
+before, which carries the server's MovementEffect tick, so that confirmation replaces it at once with the
+rocket's real duration.</div>
 </div>
 </section>
 </li>

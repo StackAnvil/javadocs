@@ -58,6 +58,11 @@ loadScripts(document, 'script');</script>
 <ol class="toc-list">
 <li><a href="#accept(net.minecraft.network.Connection,net.raphimc.viabedrock.api.model.NativeActorPickingMessage)" tabindex="0">accept(Connection, NativeActorPickingMessage)</a></li>
 <li><a href="#bounds(net.minecraft.world.entity.Entity)" tabindex="0">bounds(Entity)</a></li>
+<li><a href="#tickEye(net.minecraft.world.entity.Entity)" tabindex="0">tickEye(Entity)</a></li>
+<li><a href="#pickingEye(net.minecraft.world.entity.Entity,float)" tabindex="0">pickingEye(Entity, float)</a></li>
+<li><a href="#withPickingEye(java.util.function.Supplier)" tabindex="0">withPickingEye(Supplier)</a></li>
+<li><a href="#pickBeforeBlock(boolean,net.minecraft.world.phys.Vec3,net.minecraft.world.phys.Vec3,java.util.function.Supplier)" tabindex="0">pickBeforeBlock(boolean, Vec3, Vec3, Supplier)</a></li>
+<li><a href="#nativeShape(net.minecraft.world.entity.Entity,net.minecraft.world.phys.AABB)" tabindex="0">nativeShape(Entity, AABB)</a></li>
 <li><a href="#owner(net.minecraft.world.entity.Entity)" tabindex="0">owner(Entity)</a></li>
 <li><a href="#filter(java.util.function.Predicate,net.minecraft.world.entity.Entity,net.minecraft.world.phys.Vec3,net.minecraft.world.phys.Vec3)" tabindex="0">filter(Predicate, Entity, Vec3, Vec3)</a></li>
 <li><a href="#filterBlockHit(net.minecraft.world.phys.HitResult,net.minecraft.world.phys.Vec3,double)" tabindex="0">filterBlockHit(HitResult, Vec3, double)</a></li>
@@ -129,13 +134,43 @@ loadScripts(document, 'script');</script>
 <div class="col-first even-row-color method-summary-table method-summary-table-tab1 method-summary-table-tab4"><code>static boolean</code></div>
 <div class="col-second even-row-color method-summary-table method-summary-table-tab1 method-summary-table-tab4"><code><a href="#nativeCamera(net.minecraft.world.entity.Entity)" class="member-name-link">nativeCamera</a><wbr>(net.minecraft.world.entity.Entity&nbsp;entity)</code></div>
 <div class="col-last even-row-color method-summary-table method-summary-table-tab1 method-summary-table-tab4">&nbsp;</div>
-<div class="col-first odd-row-color method-summary-table method-summary-table-tab1 method-summary-table-tab4"><code>static net.minecraft.world.entity.Entity</code></div>
-<div class="col-second odd-row-color method-summary-table method-summary-table-tab1 method-summary-table-tab4"><code><a href="#owner(net.minecraft.world.entity.Entity)" class="member-name-link">owner</a><wbr>(net.minecraft.world.entity.Entity&nbsp;proxy)</code></div>
-<div class="col-last odd-row-color method-summary-table method-summary-table-tab1 method-summary-table-tab4">&nbsp;</div>
+<div class="col-first odd-row-color method-summary-table method-summary-table-tab1 method-summary-table-tab4"><code>static net.minecraft.world.phys.AABB</code></div>
+<div class="col-second odd-row-color method-summary-table method-summary-table-tab1 method-summary-table-tab4"><code><a href="#nativeShape(net.minecraft.world.entity.Entity,net.minecraft.world.phys.AABB)" class="member-name-link">nativeShape</a><wbr>(net.minecraft.world.entity.Entity&nbsp;entity,
+ net.minecraft.world.phys.AABB&nbsp;box)</code></div>
+<div class="col-last odd-row-color method-summary-table method-summary-table-tab1 method-summary-table-tab4">
+<div class="block">The box that native picks for a Java entity whose own box differs from the native shape, during a pick.</div>
+</div>
+<div class="col-first even-row-color method-summary-table method-summary-table-tab1 method-summary-table-tab4"><code>static net.minecraft.world.entity.Entity</code></div>
+<div class="col-second even-row-color method-summary-table method-summary-table-tab1 method-summary-table-tab4"><code><a href="#owner(net.minecraft.world.entity.Entity)" class="member-name-link">owner</a><wbr>(net.minecraft.world.entity.Entity&nbsp;proxy)</code></div>
+<div class="col-last even-row-color method-summary-table method-summary-table-tab1 method-summary-table-tab4">&nbsp;</div>
+<div class="col-first odd-row-color method-summary-table method-summary-table-tab1 method-summary-table-tab4"><code>static net.minecraft.world.phys.EntityHitResult</code></div>
+<div class="col-second odd-row-color method-summary-table method-summary-table-tab1 method-summary-table-tab4"><code><a href="#pickBeforeBlock(boolean,net.minecraft.world.phys.Vec3,net.minecraft.world.phys.Vec3,java.util.function.Supplier)" class="member-name-link">pickBeforeBlock</a><wbr>(boolean&nbsp;blockInReach,
+ net.minecraft.world.phys.Vec3&nbsp;from,
+ net.minecraft.world.phys.Vec3&nbsp;to,
+ <a href="https://docs.oracle.com/en/java/javase/25/docs/api/java.base/java/util/function/Supplier.html" title="class or interface in java.util.function" class="external-link">Supplier</a>&lt;net.minecraft.world.phys.EntityHitResult&gt;&nbsp;pick)</code></div>
+<div class="col-last odd-row-color method-summary-table method-summary-table-tab1 method-summary-table-tab4">
+<div class="block">Run one entity pick with the boxes that native uses when the block ray found a block within reach.</div>
+</div>
+<div class="col-first even-row-color method-summary-table method-summary-table-tab1 method-summary-table-tab4"><code>static net.minecraft.world.phys.Vec3</code></div>
+<div class="col-second even-row-color method-summary-table method-summary-table-tab1 method-summary-table-tab4"><code><a href="#pickingEye(net.minecraft.world.entity.Entity,float)" class="member-name-link">pickingEye</a><wbr>(net.minecraft.world.entity.Entity&nbsp;entity,
+ float&nbsp;partialTick)</code></div>
+<div class="col-last even-row-color method-summary-table method-summary-table-tab1 method-summary-table-tab4">
+<div class="block">The eye position for a pick inside <a href="#withPickingEye(java.util.function.Supplier)"><code>withPickingEye(Supplier)</code></a>, or null to keep Java's.</div>
+</div>
+<div class="col-first odd-row-color method-summary-table method-summary-table-tab1 method-summary-table-tab4"><code>static void</code></div>
+<div class="col-second odd-row-color method-summary-table method-summary-table-tab1 method-summary-table-tab4"><code><a href="#tickEye(net.minecraft.world.entity.Entity)" class="member-name-link">tickEye</a><wbr>(net.minecraft.world.entity.Entity&nbsp;camera)</code></div>
+<div class="col-last odd-row-color method-summary-table method-summary-table-tab1 method-summary-table-tab4">
+<div class="block">Advance the native picking eye once per tick, after the local player tick that can change the pose.</div>
+</div>
 <div class="col-first even-row-color method-summary-table method-summary-table-tab1 method-summary-table-tab4"><code>static net.minecraft.world.phys.Vec3</code></div>
 <div class="col-second even-row-color method-summary-table method-summary-table-tab1 method-summary-table-tab4"><code><a href="#viewDirection(float,float)" class="member-name-link">viewDirection</a><wbr>(float&nbsp;pitch,
  float&nbsp;yaw)</code></div>
 <div class="col-last even-row-color method-summary-table method-summary-table-tab1 method-summary-table-tab4">&nbsp;</div>
+<div class="col-first odd-row-color method-summary-table method-summary-table-tab1 method-summary-table-tab4"><code>static &lt;T&gt;&nbsp;T</code></div>
+<div class="col-second odd-row-color method-summary-table method-summary-table-tab1 method-summary-table-tab4"><code><a href="#withPickingEye(java.util.function.Supplier)" class="member-name-link">withPickingEye</a><wbr>(<a href="https://docs.oracle.com/en/java/javase/25/docs/api/java.base/java/util/function/Supplier.html" title="class or interface in java.util.function" class="external-link">Supplier</a>&lt;T&gt;&nbsp;pick)</code></div>
+<div class="col-last odd-row-color method-summary-table method-summary-table-tab1 method-summary-table-tab4">
+<div class="block">Run the crosshair pick from the native picking eye.</div>
+</div>
 </div>
 </div>
 </div>
@@ -170,7 +205,66 @@ loadScripts(document, 'script');</script>
 <div class="block">Proxies snap to the newest server position, but native picks the actor where it is drawn. Paired BDS 1.26.60.5
 runs drove a husk across a fixed ray at 0.1 block per tick and logged the server position of every hit: native
 hits trailed the server by 0.5 block, and unshifted proxies by 0.2 block. Shifting each part by its owner's
-interpolation lag (drawn position minus the last received position) closes that difference.</div>
+interpolation lag (drawn position minus the last received position) closes that difference. A block-attached
+owner such as a leash knot never draws at its received position: Java snaps it 0.375 above the block's floor, so
+its proxy stays where the server put it. Paired probes put the knot proxy 0.375 too high with the lag applied.</div>
+</div>
+</section>
+</li>
+<li>
+<section class="detail" id="tickEye(net.minecraft.world.entity.Entity)">
+<h3>tickEye</h3>
+<div class="horizontal-scroll">
+<div class="member-signature"><span class="modifiers">public static</span>&nbsp;<span class="return-type">void</span>&nbsp;<span class="element-name">tickEye</span><wbr><span class="parameters">(net.minecraft.world.entity.Entity&nbsp;camera)</span></div>
+<div class="block">Advance the native picking eye once per tick, after the local player tick that can change the pose. Paired BDS
+1.26.66.1 probes held the eye on the top edge of a husk 4 blocks ahead for an eye height between the standing
+1.62 and the sneaking 1.27 and pressed sneak. Native hovered the husk 1 tick after the sneak started for edge
+eye heights down to 1.46, 2 ticks for 1.44 to 1.365, 3 for 1.36 to 1.32, 4 for 1.30, 5 for 1.29, 6 for 1.28 and
+7 for 1.275, while Java's eye reached 1.27 in the first tick.</div>
+</div>
+</section>
+</li>
+<li>
+<section class="detail" id="pickingEye(net.minecraft.world.entity.Entity,float)">
+<h3>pickingEye</h3>
+<div class="horizontal-scroll">
+<div class="member-signature"><span class="modifiers">public static</span>&nbsp;<span class="return-type">net.minecraft.world.phys.Vec3</span>&nbsp;<span class="element-name">pickingEye</span><wbr><span class="parameters">(net.minecraft.world.entity.Entity&nbsp;entity,
+ float&nbsp;partialTick)</span></div>
+<div class="block">The eye position for a pick inside <a href="#withPickingEye(java.util.function.Supplier)"><code>withPickingEye(Supplier)</code></a>, or null to keep Java's.</div>
+</div>
+</section>
+</li>
+<li>
+<section class="detail" id="withPickingEye(java.util.function.Supplier)">
+<h3>withPickingEye</h3>
+<div class="horizontal-scroll">
+<div class="member-signature"><span class="modifiers">public static</span>&nbsp;<span class="type-parameters">&lt;T&gt;</span>&nbsp;<span class="return-type">T</span>&nbsp;<span class="element-name">withPickingEye</span><wbr><span class="parameters">(<a href="https://docs.oracle.com/en/java/javase/25/docs/api/java.base/java/util/function/Supplier.html" title="class or interface in java.util.function" class="external-link">Supplier</a>&lt;T&gt;&nbsp;pick)</span></div>
+<div class="block">Run the crosshair pick from the native picking eye.</div>
+</div>
+</section>
+</li>
+<li>
+<section class="detail" id="pickBeforeBlock(boolean,net.minecraft.world.phys.Vec3,net.minecraft.world.phys.Vec3,java.util.function.Supplier)">
+<h3>pickBeforeBlock</h3>
+<div class="horizontal-scroll">
+<div class="member-signature"><span class="modifiers">public static</span>&nbsp;<span class="return-type">net.minecraft.world.phys.EntityHitResult</span>&nbsp;<span class="element-name">pickBeforeBlock</span><wbr><span class="parameters">(boolean&nbsp;blockInReach,
+ net.minecraft.world.phys.Vec3&nbsp;from,
+ net.minecraft.world.phys.Vec3&nbsp;to,
+ <a href="https://docs.oracle.com/en/java/javase/25/docs/api/java.base/java/util/function/Supplier.html" title="class or interface in java.util.function" class="external-link">Supplier</a>&lt;net.minecraft.world.phys.EntityHitResult&gt;&nbsp;pick)</span></div>
+<div class="block">Run one entity pick with the boxes that native uses when the block ray found a block within reach. Native drops
+the padding only to decide the hit: the hit point it reports stays on the padded box. Paired BDS 1.26.66.1 probes
+with the wall 4.5 blocks away hit a husk 0.3 blocks wide of center and reported its front at 28.1, the padded
+face of a husk at z 28.5, and the same point with the wall out of reach.</div>
+</div>
+</section>
+</li>
+<li>
+<section class="detail" id="nativeShape(net.minecraft.world.entity.Entity,net.minecraft.world.phys.AABB)">
+<h3>nativeShape</h3>
+<div class="horizontal-scroll">
+<div class="member-signature"><span class="modifiers">public static</span>&nbsp;<span class="return-type">net.minecraft.world.phys.AABB</span>&nbsp;<span class="element-name">nativeShape</span><wbr><span class="parameters">(net.minecraft.world.entity.Entity&nbsp;entity,
+ net.minecraft.world.phys.AABB&nbsp;box)</span></div>
+<div class="block">The box that native picks for a Java entity whose own box differs from the native shape, during a pick.</div>
 </div>
 </section>
 </li>

@@ -69,6 +69,7 @@ loadScripts(document, 'script');</script>
 <li><a href="#setRadius(int)" tabindex="0">setRadius(int)</a></li>
 <li><a href="#createChunk(int,int,int)" tabindex="0">createChunk(int, int, int)</a></li>
 <li><a href="#unloadChunk(com.viaversion.viaversion.api.minecraft.ChunkPosition)" tabindex="0">unloadChunk(ChunkPosition)</a></li>
+<li><a href="#announceColumn(com.viaversion.viaversion.api.connection.UserConnection,int,int,boolean)" tabindex="0">announceColumn(UserConnection, int, int, boolean)</a></li>
 <li><a href="#getChunk(int,int)" tabindex="0">getChunk(int, int)</a></li>
 <li><a href="#getChunkSection(int,int,int)" tabindex="0">getChunkSection(int, int, int)</a></li>
 <li><a href="#getChunkSection(com.viaversion.viaversion.api.minecraft.BlockPosition)" tabindex="0">getChunkSection(BlockPosition)</a></li>
@@ -167,7 +168,7 @@ loadScripts(document, 'script');</script>
 <section class="method-summary" id="method-summary">
 <h2>Method Summary</h2>
 <div id="method-summary-table">
-<div class="table-tabs" role="tablist" aria-orientation="horizontal"><button id="method-summary-table-tab0" role="tab" aria-selected="true" aria-controls="method-summary-table.tabpanel" tabindex="0" onkeydown="switchTab(event)" onclick="show('method-summary-table', 'method-summary-table', 3)" class="active-table-tab">All Methods</button><button id="method-summary-table-tab2" role="tab" aria-selected="false" aria-controls="method-summary-table.tabpanel" tabindex="-1" onkeydown="switchTab(event)" onclick="show('method-summary-table', 'method-summary-table-tab2', 3)" class="table-tab">Instance Methods</button><button id="method-summary-table-tab4" role="tab" aria-selected="false" aria-controls="method-summary-table.tabpanel" tabindex="-1" onkeydown="switchTab(event)" onclick="show('method-summary-table', 'method-summary-table-tab4', 3)" class="table-tab">Concrete Methods</button></div>
+<div class="table-tabs" role="tablist" aria-orientation="horizontal"><button id="method-summary-table-tab0" role="tab" aria-selected="true" aria-controls="method-summary-table.tabpanel" tabindex="0" onkeydown="switchTab(event)" onclick="show('method-summary-table', 'method-summary-table', 3)" class="active-table-tab">All Methods</button><button id="method-summary-table-tab1" role="tab" aria-selected="false" aria-controls="method-summary-table.tabpanel" tabindex="-1" onkeydown="switchTab(event)" onclick="show('method-summary-table', 'method-summary-table-tab1', 3)" class="table-tab">Static Methods</button><button id="method-summary-table-tab2" role="tab" aria-selected="false" aria-controls="method-summary-table.tabpanel" tabindex="-1" onkeydown="switchTab(event)" onclick="show('method-summary-table', 'method-summary-table-tab2', 3)" class="table-tab">Instance Methods</button><button id="method-summary-table-tab4" role="tab" aria-selected="false" aria-controls="method-summary-table.tabpanel" tabindex="-1" onkeydown="switchTab(event)" onclick="show('method-summary-table', 'method-summary-table-tab4', 3)" class="table-tab">Concrete Methods</button></div>
 <div id="method-summary-table.tabpanel" role="tabpanel" aria-labelledby="method-summary-table-tab0">
 <div class="summary-table three-column-summary">
 <div class="table-header col-first">Modifier and Type</div>
@@ -176,169 +177,180 @@ loadScripts(document, 'script');</script>
 <div class="col-first even-row-color method-summary-table method-summary-table-tab2 method-summary-table-tab4"><code>void</code></div>
 <div class="col-second even-row-color method-summary-table method-summary-table-tab2 method-summary-table-tab4"><code><a href="#addBlockEntity(net.raphimc.viabedrock.api.chunk.BedrockBlockEntity)" class="member-name-link">addBlockEntity</a><wbr>(<a href="../../api/chunk/BedrockBlockEntity.html" title="class in net.raphimc.viabedrock.api.chunk">BedrockBlockEntity</a>&nbsp;bedrockBlockEntity)</code></div>
 <div class="col-last even-row-color method-summary-table method-summary-table-tab2 method-summary-table-tab4">&nbsp;</div>
-<div class="col-first odd-row-color method-summary-table method-summary-table-tab2 method-summary-table-tab4"><code>int</code></div>
-<div class="col-second odd-row-color method-summary-table method-summary-table-tab2 method-summary-table-tab4"><code><a href="#bedrockAirId()" class="member-name-link">bedrockAirId</a>()</code></div>
-<div class="col-last odd-row-color method-summary-table method-summary-table-tab2 method-summary-table-tab4">&nbsp;</div>
-<div class="col-first even-row-color method-summary-table method-summary-table-tab2 method-summary-table-tab4"><code><a href="../../api/chunk/BedrockChunk.html" title="class in net.raphimc.viabedrock.api.chunk">BedrockChunk</a></code></div>
-<div class="col-second even-row-color method-summary-table method-summary-table-tab2 method-summary-table-tab4"><code><a href="#createChunk(int,int,int)" class="member-name-link">createChunk</a><wbr>(int&nbsp;chunkX,
+<div class="col-first odd-row-color method-summary-table method-summary-table-tab1 method-summary-table-tab4"><code>static void</code></div>
+<div class="col-second odd-row-color method-summary-table method-summary-table-tab1 method-summary-table-tab4"><code><a href="#announceColumn(com.viaversion.viaversion.api.connection.UserConnection,int,int,boolean)" class="member-name-link">announceColumn</a><wbr>(com.viaversion.viaversion.api.connection.UserConnection&nbsp;user,
+ int&nbsp;chunkX,
  int&nbsp;chunkZ,
- int&nbsp;nonNullSectionCount)</code></div>
-<div class="col-last even-row-color method-summary-table method-summary-table-tab2 method-summary-table-tab4">&nbsp;</div>
-<div class="col-first odd-row-color method-summary-table method-summary-table-tab2 method-summary-table-tab4"><code>boolean</code></div>
-<div class="col-second odd-row-color method-summary-table method-summary-table-tab2 method-summary-table-tab4"><code><a href="#deferContainerOpen(com.viaversion.viaversion.api.minecraft.BlockPosition,byte%5B%5D)" class="member-name-link">deferContainerOpen</a><wbr>(com.viaversion.viaversion.api.minecraft.BlockPosition&nbsp;position,
- byte[]&nbsp;packet)</code></div>
-<div class="col-last odd-row-color method-summary-table method-summary-table-tab2 method-summary-table-tab4">
-<div class="block">Holds a ContainerOpen packet until the subchunk at its position arrives.</div>
+ boolean&nbsp;loaded)</code></div>
+<div class="col-last odd-row-color method-summary-table method-summary-table-tab1 method-summary-table-tab4">
+<div class="block">Native 1.26.60.5 ends a far-teleport hold in the first frame after the player's LevelChunk column is loaded,
+before any of its requested subchunks arrive.</div>
 </div>
-<div class="col-first even-row-color method-summary-table method-summary-table-tab2 method-summary-table-tab4"><code><a href="../../api/chunk/BedrockBlockEntity.html" title="class in net.raphimc.viabedrock.api.chunk">BedrockBlockEntity</a></code></div>
-<div class="col-second even-row-color method-summary-table method-summary-table-tab2 method-summary-table-tab4"><code><a href="#getBlockEntity(com.viaversion.viaversion.api.minecraft.BlockPosition)" class="member-name-link">getBlockEntity</a><wbr>(com.viaversion.viaversion.api.minecraft.BlockPosition&nbsp;blockPosition)</code></div>
-<div class="col-last even-row-color method-summary-table method-summary-table-tab2 method-summary-table-tab4">&nbsp;</div>
-<div class="col-first odd-row-color method-summary-table method-summary-table-tab2 method-summary-table-tab4"><code>int</code></div>
-<div class="col-second odd-row-color method-summary-table method-summary-table-tab2 method-summary-table-tab4"><code><a href="#getBlockState(int,com.viaversion.viaversion.api.minecraft.BlockPosition)" class="member-name-link">getBlockState</a><wbr>(int&nbsp;layer,
- com.viaversion.viaversion.api.minecraft.BlockPosition&nbsp;blockPosition)</code></div>
-<div class="col-last odd-row-color method-summary-table method-summary-table-tab2 method-summary-table-tab4">&nbsp;</div>
 <div class="col-first even-row-color method-summary-table method-summary-table-tab2 method-summary-table-tab4"><code>int</code></div>
-<div class="col-second even-row-color method-summary-table method-summary-table-tab2 method-summary-table-tab4"><code><a href="#getBlockState(com.viaversion.viaversion.api.minecraft.BlockPosition)" class="member-name-link">getBlockState</a><wbr>(com.viaversion.viaversion.api.minecraft.BlockPosition&nbsp;blockPosition)</code></div>
+<div class="col-second even-row-color method-summary-table method-summary-table-tab2 method-summary-table-tab4"><code><a href="#bedrockAirId()" class="member-name-link">bedrockAirId</a>()</code></div>
 <div class="col-last even-row-color method-summary-table method-summary-table-tab2 method-summary-table-tab4">&nbsp;</div>
 <div class="col-first odd-row-color method-summary-table method-summary-table-tab2 method-summary-table-tab4"><code><a href="../../api/chunk/BedrockChunk.html" title="class in net.raphimc.viabedrock.api.chunk">BedrockChunk</a></code></div>
-<div class="col-second odd-row-color method-summary-table method-summary-table-tab2 method-summary-table-tab4"><code><a href="#getChunk(int,int)" class="member-name-link">getChunk</a><wbr>(int&nbsp;chunkX,
+<div class="col-second odd-row-color method-summary-table method-summary-table-tab2 method-summary-table-tab4"><code><a href="#createChunk(int,int,int)" class="member-name-link">createChunk</a><wbr>(int&nbsp;chunkX,
+ int&nbsp;chunkZ,
+ int&nbsp;nonNullSectionCount)</code></div>
+<div class="col-last odd-row-color method-summary-table method-summary-table-tab2 method-summary-table-tab4">&nbsp;</div>
+<div class="col-first even-row-color method-summary-table method-summary-table-tab2 method-summary-table-tab4"><code>boolean</code></div>
+<div class="col-second even-row-color method-summary-table method-summary-table-tab2 method-summary-table-tab4"><code><a href="#deferContainerOpen(com.viaversion.viaversion.api.minecraft.BlockPosition,byte%5B%5D)" class="member-name-link">deferContainerOpen</a><wbr>(com.viaversion.viaversion.api.minecraft.BlockPosition&nbsp;position,
+ byte[]&nbsp;packet)</code></div>
+<div class="col-last even-row-color method-summary-table method-summary-table-tab2 method-summary-table-tab4">
+<div class="block">Holds a ContainerOpen packet until the subchunk at its position arrives.</div>
+</div>
+<div class="col-first odd-row-color method-summary-table method-summary-table-tab2 method-summary-table-tab4"><code><a href="../../api/chunk/BedrockBlockEntity.html" title="class in net.raphimc.viabedrock.api.chunk">BedrockBlockEntity</a></code></div>
+<div class="col-second odd-row-color method-summary-table method-summary-table-tab2 method-summary-table-tab4"><code><a href="#getBlockEntity(com.viaversion.viaversion.api.minecraft.BlockPosition)" class="member-name-link">getBlockEntity</a><wbr>(com.viaversion.viaversion.api.minecraft.BlockPosition&nbsp;blockPosition)</code></div>
+<div class="col-last odd-row-color method-summary-table method-summary-table-tab2 method-summary-table-tab4">&nbsp;</div>
+<div class="col-first even-row-color method-summary-table method-summary-table-tab2 method-summary-table-tab4"><code>int</code></div>
+<div class="col-second even-row-color method-summary-table method-summary-table-tab2 method-summary-table-tab4"><code><a href="#getBlockState(int,com.viaversion.viaversion.api.minecraft.BlockPosition)" class="member-name-link">getBlockState</a><wbr>(int&nbsp;layer,
+ com.viaversion.viaversion.api.minecraft.BlockPosition&nbsp;blockPosition)</code></div>
+<div class="col-last even-row-color method-summary-table method-summary-table-tab2 method-summary-table-tab4">&nbsp;</div>
+<div class="col-first odd-row-color method-summary-table method-summary-table-tab2 method-summary-table-tab4"><code>int</code></div>
+<div class="col-second odd-row-color method-summary-table method-summary-table-tab2 method-summary-table-tab4"><code><a href="#getBlockState(com.viaversion.viaversion.api.minecraft.BlockPosition)" class="member-name-link">getBlockState</a><wbr>(com.viaversion.viaversion.api.minecraft.BlockPosition&nbsp;blockPosition)</code></div>
+<div class="col-last odd-row-color method-summary-table method-summary-table-tab2 method-summary-table-tab4">&nbsp;</div>
+<div class="col-first even-row-color method-summary-table method-summary-table-tab2 method-summary-table-tab4"><code><a href="../../api/chunk/BedrockChunk.html" title="class in net.raphimc.viabedrock.api.chunk">BedrockChunk</a></code></div>
+<div class="col-second even-row-color method-summary-table method-summary-table-tab2 method-summary-table-tab4"><code><a href="#getChunk(int,int)" class="member-name-link">getChunk</a><wbr>(int&nbsp;chunkX,
+ int&nbsp;chunkZ)</code></div>
+<div class="col-last even-row-color method-summary-table method-summary-table-tab2 method-summary-table-tab4">&nbsp;</div>
+<div class="col-first odd-row-color method-summary-table method-summary-table-tab2 method-summary-table-tab4"><code><a href="../../api/chunk/section/BedrockChunkSection.html" title="interface in net.raphimc.viabedrock.api.chunk.section">BedrockChunkSection</a></code></div>
+<div class="col-second odd-row-color method-summary-table method-summary-table-tab2 method-summary-table-tab4"><code><a href="#getChunkSection(int,int,int)" class="member-name-link">getChunkSection</a><wbr>(int&nbsp;chunkX,
+ int&nbsp;subChunkY,
  int&nbsp;chunkZ)</code></div>
 <div class="col-last odd-row-color method-summary-table method-summary-table-tab2 method-summary-table-tab4">&nbsp;</div>
 <div class="col-first even-row-color method-summary-table method-summary-table-tab2 method-summary-table-tab4"><code><a href="../../api/chunk/section/BedrockChunkSection.html" title="interface in net.raphimc.viabedrock.api.chunk.section">BedrockChunkSection</a></code></div>
-<div class="col-second even-row-color method-summary-table method-summary-table-tab2 method-summary-table-tab4"><code><a href="#getChunkSection(int,int,int)" class="member-name-link">getChunkSection</a><wbr>(int&nbsp;chunkX,
- int&nbsp;subChunkY,
- int&nbsp;chunkZ)</code></div>
+<div class="col-second even-row-color method-summary-table method-summary-table-tab2 method-summary-table-tab4"><code><a href="#getChunkSection(com.viaversion.viaversion.api.minecraft.BlockPosition)" class="member-name-link">getChunkSection</a><wbr>(com.viaversion.viaversion.api.minecraft.BlockPosition&nbsp;blockPosition)</code></div>
 <div class="col-last even-row-color method-summary-table method-summary-table-tab2 method-summary-table-tab4">&nbsp;</div>
-<div class="col-first odd-row-color method-summary-table method-summary-table-tab2 method-summary-table-tab4"><code><a href="../../api/chunk/section/BedrockChunkSection.html" title="interface in net.raphimc.viabedrock.api.chunk.section">BedrockChunkSection</a></code></div>
-<div class="col-second odd-row-color method-summary-table method-summary-table-tab2 method-summary-table-tab4"><code><a href="#getChunkSection(com.viaversion.viaversion.api.minecraft.BlockPosition)" class="member-name-link">getChunkSection</a><wbr>(com.viaversion.viaversion.api.minecraft.BlockPosition&nbsp;blockPosition)</code></div>
-<div class="col-last odd-row-color method-summary-table method-summary-table-tab2 method-summary-table-tab4">&nbsp;</div>
-<div class="col-first even-row-color method-summary-table method-summary-table-tab2 method-summary-table-tab4"><code><a href="../data/enums/Dimension.html" title="enum class in net.raphimc.viabedrock.protocol.data.enums">Dimension</a></code></div>
-<div class="col-second even-row-color method-summary-table method-summary-table-tab2 method-summary-table-tab4"><code><a href="#getDimension()" class="member-name-link">getDimension</a>()</code></div>
-<div class="col-last even-row-color method-summary-table method-summary-table-tab2 method-summary-table-tab4">&nbsp;</div>
-<div class="col-first odd-row-color method-summary-table method-summary-table-tab2 method-summary-table-tab4"><code>int</code></div>
-<div class="col-second odd-row-color method-summary-table method-summary-table-tab2 method-summary-table-tab4"><code><a href="#getJavaBlockState(com.viaversion.viaversion.api.minecraft.BlockPosition)" class="member-name-link">getJavaBlockState</a><wbr>(com.viaversion.viaversion.api.minecraft.BlockPosition&nbsp;blockPosition)</code></div>
+<div class="col-first odd-row-color method-summary-table method-summary-table-tab2 method-summary-table-tab4"><code><a href="../data/enums/Dimension.html" title="enum class in net.raphimc.viabedrock.protocol.data.enums">Dimension</a></code></div>
+<div class="col-second odd-row-color method-summary-table method-summary-table-tab2 method-summary-table-tab4"><code><a href="#getDimension()" class="member-name-link">getDimension</a>()</code></div>
 <div class="col-last odd-row-color method-summary-table method-summary-table-tab2 method-summary-table-tab4">&nbsp;</div>
 <div class="col-first even-row-color method-summary-table method-summary-table-tab2 method-summary-table-tab4"><code>int</code></div>
-<div class="col-second even-row-color method-summary-table method-summary-table-tab2 method-summary-table-tab4"><code><a href="#getJavaBlockState(net.raphimc.viabedrock.api.chunk.section.BedrockChunkSection,int,int,int)" class="member-name-link">getJavaBlockState</a><wbr>(<a href="../../api/chunk/section/BedrockChunkSection.html" title="interface in net.raphimc.viabedrock.api.chunk.section">BedrockChunkSection</a>&nbsp;section,
+<div class="col-second even-row-color method-summary-table method-summary-table-tab2 method-summary-table-tab4"><code><a href="#getJavaBlockState(com.viaversion.viaversion.api.minecraft.BlockPosition)" class="member-name-link">getJavaBlockState</a><wbr>(com.viaversion.viaversion.api.minecraft.BlockPosition&nbsp;blockPosition)</code></div>
+<div class="col-last even-row-color method-summary-table method-summary-table-tab2 method-summary-table-tab4">&nbsp;</div>
+<div class="col-first odd-row-color method-summary-table method-summary-table-tab2 method-summary-table-tab4"><code>int</code></div>
+<div class="col-second odd-row-color method-summary-table method-summary-table-tab2 method-summary-table-tab4"><code><a href="#getJavaBlockState(net.raphimc.viabedrock.api.chunk.section.BedrockChunkSection,int,int,int)" class="member-name-link">getJavaBlockState</a><wbr>(<a href="../../api/chunk/section/BedrockChunkSection.html" title="interface in net.raphimc.viabedrock.api.chunk.section">BedrockChunkSection</a>&nbsp;section,
  int&nbsp;sectionX,
  int&nbsp;sectionY,
  int&nbsp;sectionZ)</code></div>
-<div class="col-last even-row-color method-summary-table method-summary-table-tab2 method-summary-table-tab4">&nbsp;</div>
-<div class="col-first odd-row-color method-summary-table method-summary-table-tab2 method-summary-table-tab4"><code>int</code></div>
-<div class="col-second odd-row-color method-summary-table method-summary-table-tab2 method-summary-table-tab4"><code><a href="#getMaxY()" class="member-name-link">getMaxY</a>()</code></div>
 <div class="col-last odd-row-color method-summary-table method-summary-table-tab2 method-summary-table-tab4">&nbsp;</div>
 <div class="col-first even-row-color method-summary-table method-summary-table-tab2 method-summary-table-tab4"><code>int</code></div>
-<div class="col-second even-row-color method-summary-table method-summary-table-tab2 method-summary-table-tab4"><code><a href="#getMinY()" class="member-name-link">getMinY</a>()</code></div>
+<div class="col-second even-row-color method-summary-table method-summary-table-tab2 method-summary-table-tab4"><code><a href="#getMaxY()" class="member-name-link">getMaxY</a>()</code></div>
 <div class="col-last even-row-color method-summary-table method-summary-table-tab2 method-summary-table-tab4">&nbsp;</div>
 <div class="col-first odd-row-color method-summary-table method-summary-table-tab2 method-summary-table-tab4"><code>int</code></div>
-<div class="col-second odd-row-color method-summary-table method-summary-table-tab2 method-summary-table-tab4"><code><a href="#getWorldHeight()" class="member-name-link">getWorldHeight</a>()</code></div>
+<div class="col-second odd-row-color method-summary-table method-summary-table-tab2 method-summary-table-tab4"><code><a href="#getMinY()" class="member-name-link">getMinY</a>()</code></div>
 <div class="col-last odd-row-color method-summary-table method-summary-table-tab2 method-summary-table-tab4">&nbsp;</div>
-<div class="col-first even-row-color method-summary-table method-summary-table-tab2 method-summary-table-tab4"><code>com.viaversion.viaversion.libs.fastutil.ints.IntObjectPair<wbr>&lt;com.viaversion.viaversion.api.minecraft.blockentity.BlockEntity&gt;</code></div>
-<div class="col-second even-row-color method-summary-table method-summary-table-tab2 method-summary-table-tab4"><code><a href="#handleBlockChange(com.viaversion.viaversion.api.minecraft.BlockPosition,int,int)" class="member-name-link">handleBlockChange</a><wbr>(com.viaversion.viaversion.api.minecraft.BlockPosition&nbsp;blockPosition,
+<div class="col-first even-row-color method-summary-table method-summary-table-tab2 method-summary-table-tab4"><code>int</code></div>
+<div class="col-second even-row-color method-summary-table method-summary-table-tab2 method-summary-table-tab4"><code><a href="#getWorldHeight()" class="member-name-link">getWorldHeight</a>()</code></div>
+<div class="col-last even-row-color method-summary-table method-summary-table-tab2 method-summary-table-tab4">&nbsp;</div>
+<div class="col-first odd-row-color method-summary-table method-summary-table-tab2 method-summary-table-tab4"><code>com.viaversion.viaversion.libs.fastutil.ints.IntObjectPair<wbr>&lt;com.viaversion.viaversion.api.minecraft.blockentity.BlockEntity&gt;</code></div>
+<div class="col-second odd-row-color method-summary-table method-summary-table-tab2 method-summary-table-tab4"><code><a href="#handleBlockChange(com.viaversion.viaversion.api.minecraft.BlockPosition,int,int)" class="member-name-link">handleBlockChange</a><wbr>(com.viaversion.viaversion.api.minecraft.BlockPosition&nbsp;blockPosition,
  int&nbsp;layer,
  int&nbsp;blockState)</code></div>
-<div class="col-last even-row-color method-summary-table method-summary-table-tab2 method-summary-table-tab4">&nbsp;</div>
-<div class="col-first odd-row-color method-summary-table method-summary-table-tab2 method-summary-table-tab4"><code><a href="../../api/chunk/section/BedrockChunkSection.html" title="interface in net.raphimc.viabedrock.api.chunk.section">BedrockChunkSection</a></code></div>
-<div class="col-second odd-row-color method-summary-table method-summary-table-tab2 method-summary-table-tab4"><code><a href="#handleBlockPalette(net.raphimc.viabedrock.api.chunk.section.BedrockChunkSection)" class="member-name-link">handleBlockPalette</a><wbr>(<a href="../../api/chunk/section/BedrockChunkSection.html" title="interface in net.raphimc.viabedrock.api.chunk.section">BedrockChunkSection</a>&nbsp;section)</code></div>
 <div class="col-last odd-row-color method-summary-table method-summary-table-tab2 method-summary-table-tab4">&nbsp;</div>
-<div class="col-first even-row-color method-summary-table method-summary-table-tab2 method-summary-table-tab4"><code>boolean</code></div>
-<div class="col-second even-row-color method-summary-table method-summary-table-tab2 method-summary-table-tab4"><code><a href="#isChunkLoaded(com.viaversion.viaversion.api.minecraft.ChunkPosition)" class="member-name-link">isChunkLoaded</a><wbr>(com.viaversion.viaversion.api.minecraft.ChunkPosition&nbsp;chunkPos)</code></div>
+<div class="col-first even-row-color method-summary-table method-summary-table-tab2 method-summary-table-tab4"><code><a href="../../api/chunk/section/BedrockChunkSection.html" title="interface in net.raphimc.viabedrock.api.chunk.section">BedrockChunkSection</a></code></div>
+<div class="col-second even-row-color method-summary-table method-summary-table-tab2 method-summary-table-tab4"><code><a href="#handleBlockPalette(net.raphimc.viabedrock.api.chunk.section.BedrockChunkSection)" class="member-name-link">handleBlockPalette</a><wbr>(<a href="../../api/chunk/section/BedrockChunkSection.html" title="interface in net.raphimc.viabedrock.api.chunk.section">BedrockChunkSection</a>&nbsp;section)</code></div>
 <div class="col-last even-row-color method-summary-table method-summary-table-tab2 method-summary-table-tab4">&nbsp;</div>
 <div class="col-first odd-row-color method-summary-table method-summary-table-tab2 method-summary-table-tab4"><code>boolean</code></div>
-<div class="col-second odd-row-color method-summary-table method-summary-table-tab2 method-summary-table-tab4"><code><a href="#isConnectedBlock(com.viaversion.viaversion.api.minecraft.BlockPosition)" class="member-name-link">isConnectedBlock</a><wbr>(com.viaversion.viaversion.api.minecraft.BlockPosition&nbsp;position)</code></div>
+<div class="col-second odd-row-color method-summary-table method-summary-table-tab2 method-summary-table-tab4"><code><a href="#isChunkLoaded(com.viaversion.viaversion.api.minecraft.ChunkPosition)" class="member-name-link">isChunkLoaded</a><wbr>(com.viaversion.viaversion.api.minecraft.ChunkPosition&nbsp;chunkPos)</code></div>
 <div class="col-last odd-row-color method-summary-table method-summary-table-tab2 method-summary-table-tab4">&nbsp;</div>
 <div class="col-first even-row-color method-summary-table method-summary-table-tab2 method-summary-table-tab4"><code>boolean</code></div>
-<div class="col-second even-row-color method-summary-table method-summary-table-tab2 method-summary-table-tab4"><code><a href="#isEmpty()" class="member-name-link">isEmpty</a>()</code></div>
+<div class="col-second even-row-color method-summary-table method-summary-table-tab2 method-summary-table-tab4"><code><a href="#isConnectedBlock(com.viaversion.viaversion.api.minecraft.BlockPosition)" class="member-name-link">isConnectedBlock</a><wbr>(com.viaversion.viaversion.api.minecraft.BlockPosition&nbsp;position)</code></div>
 <div class="col-last even-row-color method-summary-table method-summary-table-tab2 method-summary-table-tab4">&nbsp;</div>
 <div class="col-first odd-row-color method-summary-table method-summary-table-tab2 method-summary-table-tab4"><code>boolean</code></div>
-<div class="col-second odd-row-color method-summary-table method-summary-table-tab2 method-summary-table-tab4"><code><a href="#isInLoadDistance(int,int)" class="member-name-link">isInLoadDistance</a><wbr>(int&nbsp;chunkX,
- int&nbsp;chunkZ)</code></div>
+<div class="col-second odd-row-color method-summary-table method-summary-table-tab2 method-summary-table-tab4"><code><a href="#isEmpty()" class="member-name-link">isEmpty</a>()</code></div>
 <div class="col-last odd-row-color method-summary-table method-summary-table-tab2 method-summary-table-tab4">&nbsp;</div>
 <div class="col-first even-row-color method-summary-table method-summary-table-tab2 method-summary-table-tab4"><code>boolean</code></div>
-<div class="col-second even-row-color method-summary-table method-summary-table-tab2 method-summary-table-tab4"><code><a href="#isInRenderDistance(int,int)" class="member-name-link">isInRenderDistance</a><wbr>(int&nbsp;chunkX,
+<div class="col-second even-row-color method-summary-table method-summary-table-tab2 method-summary-table-tab4"><code><a href="#isInLoadDistance(int,int)" class="member-name-link">isInLoadDistance</a><wbr>(int&nbsp;chunkX,
  int&nbsp;chunkZ)</code></div>
 <div class="col-last even-row-color method-summary-table method-summary-table-tab2 method-summary-table-tab4">&nbsp;</div>
 <div class="col-first odd-row-color method-summary-table method-summary-table-tab2 method-summary-table-tab4"><code>boolean</code></div>
-<div class="col-second odd-row-color method-summary-table method-summary-table-tab2 method-summary-table-tab4"><code><a href="#isInUnloadedChunkSection(net.raphimc.viabedrock.protocol.model.Position3f)" class="member-name-link">isInUnloadedChunkSection</a><wbr>(<a href="../model/Position3f.html" title="class in net.raphimc.viabedrock.protocol.model">Position3f</a>&nbsp;playerPosition)</code></div>
+<div class="col-second odd-row-color method-summary-table method-summary-table-tab2 method-summary-table-tab4"><code><a href="#isInRenderDistance(int,int)" class="member-name-link">isInRenderDistance</a><wbr>(int&nbsp;chunkX,
+ int&nbsp;chunkZ)</code></div>
 <div class="col-last odd-row-color method-summary-table method-summary-table-tab2 method-summary-table-tab4">&nbsp;</div>
-<div class="col-first even-row-color method-summary-table method-summary-table-tab2 method-summary-table-tab4"><code>void</code></div>
-<div class="col-second even-row-color method-summary-table method-summary-table-tab2 method-summary-table-tab4"><code><a href="#keepChunkAheadOfCenter(int,int,byte%5B%5D)" class="member-name-link">keepChunkAheadOfCenter</a><wbr>(int&nbsp;chunkX,
+<div class="col-first even-row-color method-summary-table method-summary-table-tab2 method-summary-table-tab4"><code>boolean</code></div>
+<div class="col-second even-row-color method-summary-table method-summary-table-tab2 method-summary-table-tab4"><code><a href="#isInUnloadedChunkSection(net.raphimc.viabedrock.protocol.model.Position3f)" class="member-name-link">isInUnloadedChunkSection</a><wbr>(<a href="../model/Position3f.html" title="class in net.raphimc.viabedrock.protocol.model">Position3f</a>&nbsp;playerPosition)</code></div>
+<div class="col-last even-row-color method-summary-table method-summary-table-tab2 method-summary-table-tab4">&nbsp;</div>
+<div class="col-first odd-row-color method-summary-table method-summary-table-tab2 method-summary-table-tab4"><code>void</code></div>
+<div class="col-second odd-row-color method-summary-table method-summary-table-tab2 method-summary-table-tab4"><code><a href="#keepChunkAheadOfCenter(int,int,byte%5B%5D)" class="member-name-link">keepChunkAheadOfCenter</a><wbr>(int&nbsp;chunkX,
  int&nbsp;chunkZ,
  byte[]&nbsp;packet)</code></div>
-<div class="col-last even-row-color method-summary-table method-summary-table-tab2 method-summary-table-tab4">
+<div class="col-last odd-row-color method-summary-table method-summary-table-tab2 method-summary-table-tab4">
 <div class="block">Keeps a level chunk received outside the load range until the next center update decides whether to load it.</div>
 </div>
-<div class="col-first odd-row-color method-summary-table method-summary-table-tab2 method-summary-table-tab4"><code>boolean</code></div>
-<div class="col-second odd-row-color method-summary-table method-summary-table-tab2 method-summary-table-tab4"><code><a href="#mergeSubChunk(int,int,int,net.raphimc.viabedrock.api.chunk.section.BedrockChunkSection,java.util.List)" class="member-name-link">mergeSubChunk</a><wbr>(int&nbsp;chunkX,
+<div class="col-first even-row-color method-summary-table method-summary-table-tab2 method-summary-table-tab4"><code>boolean</code></div>
+<div class="col-second even-row-color method-summary-table method-summary-table-tab2 method-summary-table-tab4"><code><a href="#mergeSubChunk(int,int,int,net.raphimc.viabedrock.api.chunk.section.BedrockChunkSection,java.util.List)" class="member-name-link">mergeSubChunk</a><wbr>(int&nbsp;chunkX,
  int&nbsp;subChunkY,
  int&nbsp;chunkZ,
  <a href="../../api/chunk/section/BedrockChunkSection.html" title="interface in net.raphimc.viabedrock.api.chunk.section">BedrockChunkSection</a>&nbsp;other,
  <a href="https://docs.oracle.com/en/java/javase/25/docs/api/java.base/java/util/List.html" title="class or interface in java.util" class="external-link">List</a>&lt;<a href="../../api/chunk/BedrockBlockEntity.html" title="class in net.raphimc.viabedrock.api.chunk">BedrockBlockEntity</a>&gt;&nbsp;blockEntities)</code></div>
-<div class="col-last odd-row-color method-summary-table method-summary-table-tab2 method-summary-table-tab4">&nbsp;</div>
-<div class="col-first even-row-color method-summary-table method-summary-table-tab2 method-summary-table-tab4"><code>void</code></div>
-<div class="col-second even-row-color method-summary-table method-summary-table-tab2 method-summary-table-tab4"><code><a href="#observeBlockUpdates(java.util.Collection)" class="member-name-link">observeBlockUpdates</a><wbr>(<a href="https://docs.oracle.com/en/java/javase/25/docs/api/java.base/java/util/Collection.html" title="class or interface in java.util" class="external-link">Collection</a>&lt;com.viaversion.viaversion.api.minecraft.BlockPosition&gt;&nbsp;positions)</code></div>
 <div class="col-last even-row-color method-summary-table method-summary-table-tab2 method-summary-table-tab4">&nbsp;</div>
 <div class="col-first odd-row-color method-summary-table method-summary-table-tab2 method-summary-table-tab4"><code>void</code></div>
-<div class="col-second odd-row-color method-summary-table method-summary-table-tab2 method-summary-table-tab4"><code><a href="#removeOutOfLoadDistanceChunks()" class="member-name-link">removeOutOfLoadDistanceChunks</a>()</code></div>
+<div class="col-second odd-row-color method-summary-table method-summary-table-tab2 method-summary-table-tab4"><code><a href="#observeBlockUpdates(java.util.Collection)" class="member-name-link">observeBlockUpdates</a><wbr>(<a href="https://docs.oracle.com/en/java/javase/25/docs/api/java.base/java/util/Collection.html" title="class or interface in java.util" class="external-link">Collection</a>&lt;com.viaversion.viaversion.api.minecraft.BlockPosition&gt;&nbsp;positions)</code></div>
 <div class="col-last odd-row-color method-summary-table method-summary-table-tab2 method-summary-table-tab4">&nbsp;</div>
 <div class="col-first even-row-color method-summary-table method-summary-table-tab2 method-summary-table-tab4"><code>void</code></div>
-<div class="col-second even-row-color method-summary-table method-summary-table-tab2 method-summary-table-tab4"><code><a href="#requestSubChunk(int,int,int)" class="member-name-link">requestSubChunk</a><wbr>(int&nbsp;chunkX,
+<div class="col-second even-row-color method-summary-table method-summary-table-tab2 method-summary-table-tab4"><code><a href="#removeOutOfLoadDistanceChunks()" class="member-name-link">removeOutOfLoadDistanceChunks</a>()</code></div>
+<div class="col-last even-row-color method-summary-table method-summary-table-tab2 method-summary-table-tab4">&nbsp;</div>
+<div class="col-first odd-row-color method-summary-table method-summary-table-tab2 method-summary-table-tab4"><code>void</code></div>
+<div class="col-second odd-row-color method-summary-table method-summary-table-tab2 method-summary-table-tab4"><code><a href="#requestSubChunk(int,int,int)" class="member-name-link">requestSubChunk</a><wbr>(int&nbsp;chunkX,
  int&nbsp;subChunkY,
  int&nbsp;chunkZ)</code></div>
-<div class="col-last even-row-color method-summary-table method-summary-table-tab2 method-summary-table-tab4">&nbsp;</div>
-<div class="col-first odd-row-color method-summary-table method-summary-table-tab2 method-summary-table-tab4"><code>void</code></div>
-<div class="col-second odd-row-color method-summary-table method-summary-table-tab2 method-summary-table-tab4"><code><a href="#requestSubChunks(int,int,int,int)" class="member-name-link">requestSubChunks</a><wbr>(int&nbsp;chunkX,
+<div class="col-last odd-row-color method-summary-table method-summary-table-tab2 method-summary-table-tab4">&nbsp;</div>
+<div class="col-first even-row-color method-summary-table method-summary-table-tab2 method-summary-table-tab4"><code>void</code></div>
+<div class="col-second even-row-color method-summary-table method-summary-table-tab2 method-summary-table-tab4"><code><a href="#requestSubChunks(int,int,int,int)" class="member-name-link">requestSubChunks</a><wbr>(int&nbsp;chunkX,
  int&nbsp;chunkZ,
  int&nbsp;from,
  int&nbsp;to)</code></div>
-<div class="col-last odd-row-color method-summary-table method-summary-table-tab2 method-summary-table-tab4">&nbsp;</div>
-<div class="col-first even-row-color method-summary-table method-summary-table-tab2 method-summary-table-tab4"><code>void</code></div>
-<div class="col-second even-row-color method-summary-table method-summary-table-tab2 method-summary-table-tab4"><code><a href="#retrySubChunk(int,int,int)" class="member-name-link">retrySubChunk</a><wbr>(int&nbsp;chunkX,
+<div class="col-last even-row-color method-summary-table method-summary-table-tab2 method-summary-table-tab4">&nbsp;</div>
+<div class="col-first odd-row-color method-summary-table method-summary-table-tab2 method-summary-table-tab4"><code>void</code></div>
+<div class="col-second odd-row-color method-summary-table method-summary-table-tab2 method-summary-table-tab4"><code><a href="#retrySubChunk(int,int,int)" class="member-name-link">retrySubChunk</a><wbr>(int&nbsp;chunkX,
  int&nbsp;subChunkY,
  int&nbsp;chunkZ)</code></div>
+<div class="col-last odd-row-color method-summary-table method-summary-table-tab2 method-summary-table-tab4">&nbsp;</div>
+<div class="col-first even-row-color method-summary-table method-summary-table-tab2 method-summary-table-tab4"><code>void</code></div>
+<div class="col-second even-row-color method-summary-table method-summary-table-tab2 method-summary-table-tab4"><code><a href="#sendChunk(int,int)" class="member-name-link">sendChunk</a><wbr>(int&nbsp;chunkX,
+ int&nbsp;chunkZ)</code></div>
 <div class="col-last even-row-color method-summary-table method-summary-table-tab2 method-summary-table-tab4">&nbsp;</div>
 <div class="col-first odd-row-color method-summary-table method-summary-table-tab2 method-summary-table-tab4"><code>void</code></div>
-<div class="col-second odd-row-color method-summary-table method-summary-table-tab2 method-summary-table-tab4"><code><a href="#sendChunk(int,int)" class="member-name-link">sendChunk</a><wbr>(int&nbsp;chunkX,
+<div class="col-second odd-row-color method-summary-table method-summary-table-tab2 method-summary-table-tab4"><code><a href="#sendChunkInNextTick(int,int)" class="member-name-link">sendChunkInNextTick</a><wbr>(int&nbsp;chunkX,
  int&nbsp;chunkZ)</code></div>
 <div class="col-last odd-row-color method-summary-table method-summary-table-tab2 method-summary-table-tab4">&nbsp;</div>
 <div class="col-first even-row-color method-summary-table method-summary-table-tab2 method-summary-table-tab4"><code>void</code></div>
-<div class="col-second even-row-color method-summary-table method-summary-table-tab2 method-summary-table-tab4"><code><a href="#sendChunkInNextTick(int,int)" class="member-name-link">sendChunkInNextTick</a><wbr>(int&nbsp;chunkX,
- int&nbsp;chunkZ)</code></div>
-<div class="col-last even-row-color method-summary-table method-summary-table-tab2 method-summary-table-tab4">&nbsp;</div>
-<div class="col-first odd-row-color method-summary-table method-summary-table-tab2 method-summary-table-tab4"><code>void</code></div>
-<div class="col-second odd-row-color method-summary-table method-summary-table-tab2 method-summary-table-tab4"><code><a href="#sendNativeBlockSnapshot()" class="member-name-link">sendNativeBlockSnapshot</a>()</code></div>
-<div class="col-last odd-row-color method-summary-table method-summary-table-tab2 method-summary-table-tab4">
+<div class="col-second even-row-color method-summary-table method-summary-table-tab2 method-summary-table-tab4"><code><a href="#sendNativeBlockSnapshot()" class="member-name-link">sendNativeBlockSnapshot</a>()</code></div>
+<div class="col-last even-row-color method-summary-table method-summary-table-tab2 method-summary-table-tab4">
 <div class="block">Replay the authoritative state when a client advertises native support after chunk loading.</div>
 </div>
-<div class="col-first even-row-color method-summary-table method-summary-table-tab2 method-summary-table-tab4"><code>void</code></div>
-<div class="col-second even-row-color method-summary-table method-summary-table-tab2 method-summary-table-tab4"><code><a href="#sendNearbyConnectedUpdates(java.util.Collection)" class="member-name-link">sendNearbyConnectedUpdates</a><wbr>(<a href="https://docs.oracle.com/en/java/javase/25/docs/api/java.base/java/util/Collection.html" title="class or interface in java.util" class="external-link">Collection</a>&lt;com.viaversion.viaversion.api.minecraft.BlockPosition&gt;&nbsp;changedPositions)</code></div>
-<div class="col-last even-row-color method-summary-table method-summary-table-tab2 method-summary-table-tab4">&nbsp;</div>
 <div class="col-first odd-row-color method-summary-table method-summary-table-tab2 method-summary-table-tab4"><code>void</code></div>
-<div class="col-second odd-row-color method-summary-table method-summary-table-tab2 method-summary-table-tab4"><code><a href="#sendUpperDoorUpdates(java.util.Collection)" class="member-name-link">sendUpperDoorUpdates</a><wbr>(<a href="https://docs.oracle.com/en/java/javase/25/docs/api/java.base/java/util/Collection.html" title="class or interface in java.util" class="external-link">Collection</a>&lt;com.viaversion.viaversion.api.minecraft.BlockPosition&gt;&nbsp;changedPositions)</code></div>
+<div class="col-second odd-row-color method-summary-table method-summary-table-tab2 method-summary-table-tab4"><code><a href="#sendNearbyConnectedUpdates(java.util.Collection)" class="member-name-link">sendNearbyConnectedUpdates</a><wbr>(<a href="https://docs.oracle.com/en/java/javase/25/docs/api/java.base/java/util/Collection.html" title="class or interface in java.util" class="external-link">Collection</a>&lt;com.viaversion.viaversion.api.minecraft.BlockPosition&gt;&nbsp;changedPositions)</code></div>
 <div class="col-last odd-row-color method-summary-table method-summary-table-tab2 method-summary-table-tab4">&nbsp;</div>
 <div class="col-first even-row-color method-summary-table method-summary-table-tab2 method-summary-table-tab4"><code>void</code></div>
-<div class="col-second even-row-color method-summary-table method-summary-table-tab2 method-summary-table-tab4"><code><a href="#setCenter(int,int)" class="member-name-link">setCenter</a><wbr>(int&nbsp;x,
+<div class="col-second even-row-color method-summary-table method-summary-table-tab2 method-summary-table-tab4"><code><a href="#sendUpperDoorUpdates(java.util.Collection)" class="member-name-link">sendUpperDoorUpdates</a><wbr>(<a href="https://docs.oracle.com/en/java/javase/25/docs/api/java.base/java/util/Collection.html" title="class or interface in java.util" class="external-link">Collection</a>&lt;com.viaversion.viaversion.api.minecraft.BlockPosition&gt;&nbsp;changedPositions)</code></div>
+<div class="col-last even-row-color method-summary-table method-summary-table-tab2 method-summary-table-tab4">&nbsp;</div>
+<div class="col-first odd-row-color method-summary-table method-summary-table-tab2 method-summary-table-tab4"><code>void</code></div>
+<div class="col-second odd-row-color method-summary-table method-summary-table-tab2 method-summary-table-tab4"><code><a href="#setCenter(int,int)" class="member-name-link">setCenter</a><wbr>(int&nbsp;x,
  int&nbsp;z)</code></div>
-<div class="col-last even-row-color method-summary-table method-summary-table-tab2 method-summary-table-tab4">&nbsp;</div>
-<div class="col-first odd-row-color method-summary-table method-summary-table-tab2 method-summary-table-tab4"><code>void</code></div>
-<div class="col-second odd-row-color method-summary-table method-summary-table-tab2 method-summary-table-tab4"><code><a href="#setRadius(int)" class="member-name-link">setRadius</a><wbr>(int&nbsp;radius)</code></div>
 <div class="col-last odd-row-color method-summary-table method-summary-table-tab2 method-summary-table-tab4">&nbsp;</div>
-<div class="col-first even-row-color method-summary-table method-summary-table-tab2 method-summary-table-tab4"><code><a href="ChunkTracker.Statistics.html" title="class in net.raphimc.viabedrock.protocol.storage">ChunkTracker.Statistics</a></code></div>
-<div class="col-second even-row-color method-summary-table method-summary-table-tab2 method-summary-table-tab4"><code><a href="#statistics()" class="member-name-link">statistics</a>()</code></div>
-<div class="col-last even-row-color method-summary-table method-summary-table-tab2 method-summary-table-tab4">
+<div class="col-first even-row-color method-summary-table method-summary-table-tab2 method-summary-table-tab4"><code>void</code></div>
+<div class="col-second even-row-color method-summary-table method-summary-table-tab2 method-summary-table-tab4"><code><a href="#setRadius(int)" class="member-name-link">setRadius</a><wbr>(int&nbsp;radius)</code></div>
+<div class="col-last even-row-color method-summary-table method-summary-table-tab2 method-summary-table-tab4">&nbsp;</div>
+<div class="col-first odd-row-color method-summary-table method-summary-table-tab2 method-summary-table-tab4"><code><a href="ChunkTracker.Statistics.html" title="class in net.raphimc.viabedrock.protocol.storage">ChunkTracker.Statistics</a></code></div>
+<div class="col-second odd-row-color method-summary-table method-summary-table-tab2 method-summary-table-tab4"><code><a href="#statistics()" class="member-name-link">statistics</a>()</code></div>
+<div class="col-last odd-row-color method-summary-table method-summary-table-tab2 method-summary-table-tab4">
 <div class="block">Approximate diagnostics without exposing the tracker's collection implementation.</div>
 </div>
+<div class="col-first even-row-color method-summary-table method-summary-table-tab2 method-summary-table-tab4"><code>boolean</code></div>
+<div class="col-second even-row-color method-summary-table method-summary-table-tab2 method-summary-table-tab4"><code><a href="#tick()" class="member-name-link">tick</a>()</code></div>
+<div class="col-last even-row-color method-summary-table method-summary-table-tab2 method-summary-table-tab4">
+<div class="block">Runs one time-limited slice of chunk work.</div>
+</div>
 <div class="col-first odd-row-color method-summary-table method-summary-table-tab2 method-summary-table-tab4"><code>void</code></div>
-<div class="col-second odd-row-color method-summary-table method-summary-table-tab2 method-summary-table-tab4"><code><a href="#tick()" class="member-name-link">tick</a>()</code></div>
-<div class="col-last odd-row-color method-summary-table method-summary-table-tab2 method-summary-table-tab4">&nbsp;</div>
-<div class="col-first even-row-color method-summary-table method-summary-table-tab2 method-summary-table-tab4"><code>void</code></div>
-<div class="col-second even-row-color method-summary-table method-summary-table-tab2 method-summary-table-tab4"><code><a href="#trackBlockPrediction(int,com.viaversion.viaversion.api.minecraft.BlockPosition,com.viaversion.viaversion.api.minecraft.BlockPosition)" class="member-name-link">trackBlockPrediction</a><wbr>(int&nbsp;sequence,
+<div class="col-second odd-row-color method-summary-table method-summary-table-tab2 method-summary-table-tab4"><code><a href="#trackBlockPrediction(int,com.viaversion.viaversion.api.minecraft.BlockPosition,com.viaversion.viaversion.api.minecraft.BlockPosition)" class="member-name-link">trackBlockPrediction</a><wbr>(int&nbsp;sequence,
  com.viaversion.viaversion.api.minecraft.BlockPosition&nbsp;clickedPosition,
  com.viaversion.viaversion.api.minecraft.BlockPosition&nbsp;placedPosition)</code></div>
-<div class="col-last even-row-color method-summary-table method-summary-table-tab2 method-summary-table-tab4">&nbsp;</div>
-<div class="col-first odd-row-color method-summary-table method-summary-table-tab2 method-summary-table-tab4"><code>void</code></div>
-<div class="col-second odd-row-color method-summary-table method-summary-table-tab2 method-summary-table-tab4"><code><a href="#unloadChunk(com.viaversion.viaversion.api.minecraft.ChunkPosition)" class="member-name-link">unloadChunk</a><wbr>(com.viaversion.viaversion.api.minecraft.ChunkPosition&nbsp;chunkPos)</code></div>
 <div class="col-last odd-row-color method-summary-table method-summary-table-tab2 method-summary-table-tab4">&nbsp;</div>
+<div class="col-first even-row-color method-summary-table method-summary-table-tab2 method-summary-table-tab4"><code>void</code></div>
+<div class="col-second even-row-color method-summary-table method-summary-table-tab2 method-summary-table-tab4"><code><a href="#unloadChunk(com.viaversion.viaversion.api.minecraft.ChunkPosition)" class="member-name-link">unloadChunk</a><wbr>(com.viaversion.viaversion.api.minecraft.ChunkPosition&nbsp;chunkPos)</code></div>
+<div class="col-last even-row-color method-summary-table method-summary-table-tab2 method-summary-table-tab4">&nbsp;</div>
 </div>
 </div>
 </div>
@@ -422,6 +434,20 @@ loadScripts(document, 'script');</script>
 <h3>unloadChunk</h3>
 <div class="horizontal-scroll">
 <div class="member-signature"><span class="modifiers">public</span>&nbsp;<span class="return-type">void</span>&nbsp;<span class="element-name">unloadChunk</span><wbr><span class="parameters">(com.viaversion.viaversion.api.minecraft.ChunkPosition&nbsp;chunkPos)</span></div>
+</div>
+</section>
+</li>
+<li>
+<section class="detail" id="announceColumn(com.viaversion.viaversion.api.connection.UserConnection,int,int,boolean)">
+<h3>announceColumn</h3>
+<div class="horizontal-scroll">
+<div class="member-signature"><span class="modifiers">public static</span>&nbsp;<span class="return-type">void</span>&nbsp;<span class="element-name">announceColumn</span><wbr><span class="parameters">(com.viaversion.viaversion.api.connection.UserConnection&nbsp;user,
+ int&nbsp;chunkX,
+ int&nbsp;chunkZ,
+ boolean&nbsp;loaded)</span></div>
+<div class="block">Native 1.26.60.5 ends a far-teleport hold in the first frame after the player's LevelChunk column is loaded,
+before any of its requested subchunks arrive. Java receives the column only after all of them, so a client that
+holds its own physics learns from this message when the Bedrock column exists.</div>
 </div>
 </section>
 </li>
@@ -754,7 +780,12 @@ the chunk is missing or its subchunk is loaded, and otherwise queues it until th
 <section class="detail" id="tick()">
 <h3>tick</h3>
 <div class="horizontal-scroll">
-<div class="member-signature"><span class="modifiers">public</span>&nbsp;<span class="return-type">void</span>&nbsp;<span class="element-name">tick</span>()</div>
+<div class="member-signature"><span class="modifiers">public</span>&nbsp;<span class="return-type">boolean</span>&nbsp;<span class="element-name">tick</span>()</div>
+<div class="block">Runs one time-limited slice of chunk work.</div>
+<dl class="notes">
+<dt>Returns:</dt>
+<dd>whether ready chunks are still waiting for the Java client after this slice</dd>
+</dl>
 </div>
 </section>
 </li>

@@ -69,6 +69,8 @@ loadScripts(document, 'script');</script>
 <li><a href="#recipeCatalog(java.util.function.Predicate)" tabindex="0">recipeCatalog(Predicate)</a></li>
 <li><a href="#getDisplayedRecipe(int)" tabindex="0">getDisplayedRecipe(int)</a></li>
 <li><a href="#isOutputUnlocked(net.raphimc.viabedrock.protocol.model.BedrockItem,java.util.List)" tabindex="0">isOutputUnlocked(BedrockItem, List)</a></li>
+<li><a href="#isPlayerOutputUnlocked(net.raphimc.viabedrock.protocol.model.BedrockItem,net.raphimc.viabedrock.protocol.model.PlayerRecipeContext)" tabindex="0">isPlayerOutputUnlocked(BedrockItem, PlayerRecipeContext)</a></li>
+<li><a href="#playerOutputCandidates(net.raphimc.viabedrock.protocol.model.BedrockItem,net.raphimc.viabedrock.protocol.model.PlayerRecipeContext)" tabindex="0">playerOutputCandidates(BedrockItem, PlayerRecipeContext)</a></li>
 <li><a href="#outputCandidates(net.raphimc.viabedrock.protocol.model.BedrockItem,java.util.List)" tabindex="0">outputCandidates(BedrockItem, List)</a></li>
 <li><a href="#playerRecipeAvailability(net.raphimc.viabedrock.protocol.model.BedrockItem,net.raphimc.viabedrock.protocol.model.BedrockItem,net.raphimc.viabedrock.api.model.container.Container,boolean,boolean)" tabindex="0">playerRecipeAvailability(BedrockItem, BedrockItem, Container, boolean, boolean)</a></li>
 <li><a href="#playerRecipeAvailability(net.raphimc.viabedrock.protocol.model.BedrockItem,net.raphimc.viabedrock.protocol.model.BedrockItem,net.raphimc.viabedrock.protocol.model.PlayerRecipeContext,boolean,boolean)" tabindex="0">playerRecipeAvailability(BedrockItem, BedrockItem, PlayerRecipeContext, boolean, boolean)</a></li>
@@ -200,11 +202,23 @@ loadScripts(document, 'script');</script>
 <div class="col-last even-row-color method-summary-table method-summary-table-tab2 method-summary-table-tab4">
 <div class="block">Query the current native output index without depending on displayed recipes or placement capacity.</div>
 </div>
-<div class="col-first odd-row-color method-summary-table method-summary-table-tab2 method-summary-table-tab4"><code><a href="https://docs.oracle.com/en/java/javase/25/docs/api/java.base/java/util/List.html" title="class or interface in java.util" class="external-link">List</a><wbr>&lt;<a href="CraftingDataStorage.html" title="class in net.raphimc.viabedrock.protocol.storage">CraftingDataStorage</a>&gt;</code></div>
-<div class="col-second odd-row-color method-summary-table method-summary-table-tab2 method-summary-table-tab4"><code><a href="#outputCandidates(net.raphimc.viabedrock.protocol.model.BedrockItem,java.util.List)" class="member-name-link">outputCandidates</a><wbr>(<a href="../model/BedrockItem.html" title="class in net.raphimc.viabedrock.protocol.model">BedrockItem</a>&nbsp;query,
- <a href="https://docs.oracle.com/en/java/javase/25/docs/api/java.base/java/util/List.html" title="class or interface in java.util" class="external-link">List</a>&lt;<a href="https://docs.oracle.com/en/java/javase/25/docs/api/java.base/java/lang/String.html" title="class or interface in java.lang" class="external-link">String</a>&gt;&nbsp;contexts)</code></div>
+<div class="col-first odd-row-color method-summary-table method-summary-table-tab2 method-summary-table-tab4"><code>boolean</code></div>
+<div class="col-second odd-row-color method-summary-table method-summary-table-tab2 method-summary-table-tab4"><code><a href="#isPlayerOutputUnlocked(net.raphimc.viabedrock.protocol.model.BedrockItem,net.raphimc.viabedrock.protocol.model.PlayerRecipeContext)" class="member-name-link">isPlayerOutputUnlocked</a><wbr>(<a href="../model/BedrockItem.html" title="class in net.raphimc.viabedrock.protocol.model">BedrockItem</a>&nbsp;query,
+ <a href="../model/PlayerRecipeContext.html" title="class in net.raphimc.viabedrock.protocol.model">PlayerRecipeContext</a>&nbsp;owner)</code></div>
 <div class="col-last odd-row-color method-summary-table method-summary-table-tab2 method-summary-table-tab4">
+<div class="block">The player model's unlock query, through its prepared output lookup.</div>
+</div>
+<div class="col-first even-row-color method-summary-table method-summary-table-tab2 method-summary-table-tab4"><code><a href="https://docs.oracle.com/en/java/javase/25/docs/api/java.base/java/util/List.html" title="class or interface in java.util" class="external-link">List</a><wbr>&lt;<a href="CraftingDataStorage.html" title="class in net.raphimc.viabedrock.protocol.storage">CraftingDataStorage</a>&gt;</code></div>
+<div class="col-second even-row-color method-summary-table method-summary-table-tab2 method-summary-table-tab4"><code><a href="#outputCandidates(net.raphimc.viabedrock.protocol.model.BedrockItem,java.util.List)" class="member-name-link">outputCandidates</a><wbr>(<a href="../model/BedrockItem.html" title="class in net.raphimc.viabedrock.protocol.model">BedrockItem</a>&nbsp;query,
+ <a href="https://docs.oracle.com/en/java/javase/25/docs/api/java.base/java/util/List.html" title="class or interface in java.util" class="external-link">List</a>&lt;<a href="https://docs.oracle.com/en/java/javase/25/docs/api/java.base/java/lang/String.html" title="class or interface in java.lang" class="external-link">String</a>&gt;&nbsp;contexts)</code></div>
+<div class="col-last even-row-color method-summary-table method-summary-table-tab2 method-summary-table-tab4">
 <div class="block">Retain native output-index order, context order and recipe-ID deduplication before caller filtering.</div>
+</div>
+<div class="col-first odd-row-color method-summary-table method-summary-table-tab2 method-summary-table-tab4"><code><a href="https://docs.oracle.com/en/java/javase/25/docs/api/java.base/java/util/List.html" title="class or interface in java.util" class="external-link">List</a><wbr>&lt;<a href="CraftingDataStorage.html" title="class in net.raphimc.viabedrock.protocol.storage">CraftingDataStorage</a>&gt;</code></div>
+<div class="col-second odd-row-color method-summary-table method-summary-table-tab2 method-summary-table-tab4"><code><a href="#playerOutputCandidates(net.raphimc.viabedrock.protocol.model.BedrockItem,net.raphimc.viabedrock.protocol.model.PlayerRecipeContext)" class="member-name-link">playerOutputCandidates</a><wbr>(<a href="../model/BedrockItem.html" title="class in net.raphimc.viabedrock.protocol.model">BedrockItem</a>&nbsp;query,
+ <a href="../model/PlayerRecipeContext.html" title="class in net.raphimc.viabedrock.protocol.model">PlayerRecipeContext</a>&nbsp;owner)</code></div>
+<div class="col-last odd-row-color method-summary-table method-summary-table-tab2 method-summary-table-tab4">
+<div class="block"><a href="#outputCandidates(net.raphimc.viabedrock.protocol.model.BedrockItem,java.util.List)"><code>outputCandidates(BedrockItem, List)</code></a> for the owner's recipe tags, read once per output during a preparation.</div>
 </div>
 <div class="col-first even-row-color method-summary-table method-summary-table-tab2 method-summary-table-tab4"><code>int</code></div>
 <div class="col-second even-row-color method-summary-table method-summary-table-tab2 method-summary-table-tab4"><code><a href="#playerRecipeAvailability(net.raphimc.viabedrock.protocol.model.BedrockItem,net.raphimc.viabedrock.protocol.model.BedrockItem,net.raphimc.viabedrock.api.model.container.Container,boolean,boolean)" class="member-name-link">playerRecipeAvailability</a><wbr>(<a href="../model/BedrockItem.html" title="class in net.raphimc.viabedrock.protocol.model">BedrockItem</a>&nbsp;output,
@@ -389,6 +403,26 @@ loadScripts(document, 'script');</script>
 <div class="member-signature"><span class="modifiers">public</span>&nbsp;<span class="return-type">boolean</span>&nbsp;<span class="element-name">isOutputUnlocked</span><wbr><span class="parameters">(<a href="../model/BedrockItem.html" title="class in net.raphimc.viabedrock.protocol.model">BedrockItem</a>&nbsp;query,
  <a href="https://docs.oracle.com/en/java/javase/25/docs/api/java.base/java/util/List.html" title="class or interface in java.util" class="external-link">List</a>&lt;<a href="https://docs.oracle.com/en/java/javase/25/docs/api/java.base/java/lang/String.html" title="class or interface in java.lang" class="external-link">String</a>&gt;&nbsp;contexts)</span></div>
 <div class="block">Query the current native output index without depending on displayed recipes or placement capacity.</div>
+</div>
+</section>
+</li>
+<li>
+<section class="detail" id="isPlayerOutputUnlocked(net.raphimc.viabedrock.protocol.model.BedrockItem,net.raphimc.viabedrock.protocol.model.PlayerRecipeContext)">
+<h3>isPlayerOutputUnlocked</h3>
+<div class="horizontal-scroll">
+<div class="member-signature"><span class="modifiers">public</span>&nbsp;<span class="return-type">boolean</span>&nbsp;<span class="element-name">isPlayerOutputUnlocked</span><wbr><span class="parameters">(<a href="../model/BedrockItem.html" title="class in net.raphimc.viabedrock.protocol.model">BedrockItem</a>&nbsp;query,
+ <a href="../model/PlayerRecipeContext.html" title="class in net.raphimc.viabedrock.protocol.model">PlayerRecipeContext</a>&nbsp;owner)</span></div>
+<div class="block">The player model's unlock query, through its prepared output lookup.</div>
+</div>
+</section>
+</li>
+<li>
+<section class="detail" id="playerOutputCandidates(net.raphimc.viabedrock.protocol.model.BedrockItem,net.raphimc.viabedrock.protocol.model.PlayerRecipeContext)">
+<h3>playerOutputCandidates</h3>
+<div class="horizontal-scroll">
+<div class="member-signature"><span class="modifiers">public</span>&nbsp;<span class="return-type"><a href="https://docs.oracle.com/en/java/javase/25/docs/api/java.base/java/util/List.html" title="class or interface in java.util" class="external-link">List</a>&lt;<a href="CraftingDataStorage.html" title="class in net.raphimc.viabedrock.protocol.storage">CraftingDataStorage</a>&gt;</span>&nbsp;<span class="element-name">playerOutputCandidates</span><wbr><span class="parameters">(<a href="../model/BedrockItem.html" title="class in net.raphimc.viabedrock.protocol.model">BedrockItem</a>&nbsp;query,
+ <a href="../model/PlayerRecipeContext.html" title="class in net.raphimc.viabedrock.protocol.model">PlayerRecipeContext</a>&nbsp;owner)</span></div>
+<div class="block"><a href="#outputCandidates(net.raphimc.viabedrock.protocol.model.BedrockItem,java.util.List)"><code>outputCandidates(BedrockItem, List)</code></a> for the owner's recipe tags, read once per output during a preparation.</div>
 </div>
 </section>
 </li>

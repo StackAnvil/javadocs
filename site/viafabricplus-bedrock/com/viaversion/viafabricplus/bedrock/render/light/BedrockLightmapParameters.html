@@ -64,7 +64,7 @@ loadScripts(document, 'script');</script>
 </li>
 <li><a href="#constructor-detail" tabindex="0">Constructor Details</a>
 <ol class="toc-list">
-<li><a href="#%3Cinit%3E(com.viaversion.viafabricplus.bedrock.render.light.BedrockLightmapParameters.Levels,com.viaversion.viafabricplus.bedrock.render.light.BedrockLightmapParameters.Color,float,float,float,float,boolean,boolean,float)" tabindex="0">BedrockLightmapParameters(BedrockLightmapParameters.Levels, BedrockLightmapParameters.Color, float, float, float, float, boolean, boolean, float)</a></li>
+<li><a href="#%3Cinit%3E(com.viaversion.viafabricplus.bedrock.render.light.BedrockLightmapParameters.Levels,com.viaversion.viafabricplus.bedrock.render.light.BedrockLightmapParameters.Color,float,float,float,float,boolean,boolean,float,float)" tabindex="0">BedrockLightmapParameters(BedrockLightmapParameters.Levels, BedrockLightmapParameters.Color, float, float, float, float, boolean, boolean, float, float)</a></li>
 </ol>
 </li>
 <li><a href="#method-detail" tabindex="0">Method Details</a>
@@ -82,6 +82,7 @@ loadScripts(document, 'script');</script>
 <li><a href="#neutralSky()" tabindex="0">neutralSky()</a></li>
 <li><a href="#end()" tabindex="0">end()</a></li>
 <li><a href="#endFlash()" tabindex="0">endFlash()</a></li>
+<li><a href="#underwater()" tabindex="0">underwater()</a></li>
 </ol>
 </li>
 </ol>
@@ -99,7 +100,7 @@ loadScripts(document, 'script');</script>
 <section class="class-description" id="class-description">
 <hr>
 <div class="horizontal-scroll">
-<div class="type-signature"><span class="modifiers">public record </span><span class="element-name type-name-label">BedrockLightmapParameters</span>(<a href="BedrockLightmapParameters.Levels.html" title="class in com.viaversion.viafabricplus.bedrock.render.light">BedrockLightmapParameters.Levels</a>&nbsp;levels, <a href="BedrockLightmapParameters.Color.html" title="class in com.viaversion.viafabricplus.bedrock.render.light">BedrockLightmapParameters.Color</a>&nbsp;skyColor, float&nbsp;skyFactor, float&nbsp;gammaFactor, float&nbsp;darknessPulse, float&nbsp;nightVision, boolean&nbsp;neutralSky, boolean&nbsp;end, float&nbsp;endFlash)
+<div class="type-signature"><span class="modifiers">public record </span><span class="element-name type-name-label">BedrockLightmapParameters</span>(<a href="BedrockLightmapParameters.Levels.html" title="class in com.viaversion.viafabricplus.bedrock.render.light">BedrockLightmapParameters.Levels</a>&nbsp;levels, <a href="BedrockLightmapParameters.Color.html" title="class in com.viaversion.viafabricplus.bedrock.render.light">BedrockLightmapParameters.Color</a>&nbsp;skyColor, float&nbsp;skyFactor, float&nbsp;gammaFactor, float&nbsp;darknessPulse, float&nbsp;nightVision, boolean&nbsp;neutralSky, boolean&nbsp;end, float&nbsp;endFlash, float&nbsp;underwater)
 <span class="extends-implements">extends <a href="https://docs.oracle.com/en/java/javase/25/docs/api/java.base/java/lang/Record.html" title="class or interface in java.lang" class="external-link">Record</a></span></div>
 <div class="block">A render-thread snapshot of the native light-image builder inputs.</div>
 </div>
@@ -147,7 +148,7 @@ loadScripts(document, 'script');</script>
 <div class="summary-table two-column-summary">
 <div class="table-header col-first">Constructor</div>
 <div class="table-header col-last">Description</div>
-<div class="col-constructor-name even-row-color"><code><a href="#%3Cinit%3E(com.viaversion.viafabricplus.bedrock.render.light.BedrockLightmapParameters.Levels,com.viaversion.viafabricplus.bedrock.render.light.BedrockLightmapParameters.Color,float,float,float,float,boolean,boolean,float)" class="member-name-link">BedrockLightmapParameters</a><wbr>(<a href="BedrockLightmapParameters.Levels.html" title="class in com.viaversion.viafabricplus.bedrock.render.light">BedrockLightmapParameters.Levels</a>&nbsp;levels,
+<div class="col-constructor-name even-row-color"><code><a href="#%3Cinit%3E(com.viaversion.viafabricplus.bedrock.render.light.BedrockLightmapParameters.Levels,com.viaversion.viafabricplus.bedrock.render.light.BedrockLightmapParameters.Color,float,float,float,float,boolean,boolean,float,float)" class="member-name-link">BedrockLightmapParameters</a><wbr>(<a href="BedrockLightmapParameters.Levels.html" title="class in com.viaversion.viafabricplus.bedrock.render.light">BedrockLightmapParameters.Levels</a>&nbsp;levels,
  <a href="BedrockLightmapParameters.Color.html" title="class in com.viaversion.viafabricplus.bedrock.render.light">BedrockLightmapParameters.Color</a>&nbsp;skyColor,
  float&nbsp;skyFactor,
  float&nbsp;gammaFactor,
@@ -155,7 +156,8 @@ loadScripts(document, 'script');</script>
  float&nbsp;nightVision,
  boolean&nbsp;neutralSky,
  boolean&nbsp;end,
- float&nbsp;endFlash)</code></div>
+ float&nbsp;endFlash,
+ float&nbsp;underwater)</code></div>
 <div class="col-last even-row-color">
 <div class="block">Creates an instance of a <code>BedrockLightmapParameters</code> record class.</div>
 </div>
@@ -233,9 +235,14 @@ loadScripts(document, 'script');</script>
 <div class="col-last odd-row-color method-summary-table method-summary-table-tab2 method-summary-table-tab4">
 <div class="block">Returns a string representation of this record class.</div>
 </div>
-<div class="col-first even-row-color method-summary-table method-summary-table-tab2 method-summary-table-tab4"><code>void</code></div>
-<div class="col-second even-row-color method-summary-table method-summary-table-tab2 method-summary-table-tab4"><code><a href="#write(java.nio.ByteBuffer)" class="member-name-link">write</a><wbr>(<a href="https://docs.oracle.com/en/java/javase/25/docs/api/java.base/java/nio/ByteBuffer.html" title="class or interface in java.nio" class="external-link">ByteBuffer</a>&nbsp;buffer)</code></div>
-<div class="col-last even-row-color method-summary-table method-summary-table-tab2 method-summary-table-tab4">&nbsp;</div>
+<div class="col-first even-row-color method-summary-table method-summary-table-tab2 method-summary-table-tab4"><code>float</code></div>
+<div class="col-second even-row-color method-summary-table method-summary-table-tab2 method-summary-table-tab4"><code><a href="#underwater()" class="member-name-link">underwater</a>()</code></div>
+<div class="col-last even-row-color method-summary-table method-summary-table-tab2 method-summary-table-tab4">
+<div class="block">Returns the value of the <code>underwater</code> record component.</div>
+</div>
+<div class="col-first odd-row-color method-summary-table method-summary-table-tab2 method-summary-table-tab4"><code>void</code></div>
+<div class="col-second odd-row-color method-summary-table method-summary-table-tab2 method-summary-table-tab4"><code><a href="#write(java.nio.ByteBuffer)" class="member-name-link">write</a><wbr>(<a href="https://docs.oracle.com/en/java/javase/25/docs/api/java.base/java/nio/ByteBuffer.html" title="class or interface in java.nio" class="external-link">ByteBuffer</a>&nbsp;buffer)</code></div>
+<div class="col-last odd-row-color method-summary-table method-summary-table-tab2 method-summary-table-tab4">&nbsp;</div>
 </div>
 </div>
 </div>
@@ -270,7 +277,7 @@ loadScripts(document, 'script');</script>
 <h2>Constructor Details</h2>
 <ul class="member-list">
 <li>
-<section class="detail" id="&lt;init&gt;(com.viaversion.viafabricplus.bedrock.render.light.BedrockLightmapParameters.Levels,com.viaversion.viafabricplus.bedrock.render.light.BedrockLightmapParameters.Color,float,float,float,float,boolean,boolean,float)">
+<section class="detail" id="&lt;init&gt;(com.viaversion.viafabricplus.bedrock.render.light.BedrockLightmapParameters.Levels,com.viaversion.viafabricplus.bedrock.render.light.BedrockLightmapParameters.Color,float,float,float,float,boolean,boolean,float,float)">
 <h3>BedrockLightmapParameters</h3>
 <div class="horizontal-scroll">
 <div class="member-signature"><span class="modifiers">public</span>&nbsp;<span class="element-name">BedrockLightmapParameters</span><wbr><span class="parameters">(<a href="BedrockLightmapParameters.Levels.html" title="class in com.viaversion.viafabricplus.bedrock.render.light">BedrockLightmapParameters.Levels</a>&nbsp;levels,
@@ -281,7 +288,8 @@ loadScripts(document, 'script');</script>
  float&nbsp;nightVision,
  boolean&nbsp;neutralSky,
  boolean&nbsp;end,
- float&nbsp;endFlash)</span></div>
+ float&nbsp;endFlash,
+ float&nbsp;underwater)</span></div>
 <div class="block">Creates an instance of a <code>BedrockLightmapParameters</code> record class.</div>
 <dl class="notes">
 <dt>Parameters:</dt>
@@ -294,6 +302,7 @@ loadScripts(document, 'script');</script>
 <dd><code>neutralSky</code> - the value for the <code>neutralSky</code> record component</dd>
 <dd><code>end</code> - the value for the <code>end</code> record component</dd>
 <dd><code>endFlash</code> - the value for the <code>endFlash</code> record component</dd>
+<dd><code>underwater</code> - the value for the <code>underwater</code> record component</dd>
 </dl>
 </div>
 </section>
@@ -474,6 +483,19 @@ loadScripts(document, 'script');</script>
 <dl class="notes">
 <dt>Returns:</dt>
 <dd>the value of the <code>endFlash</code> record component</dd>
+</dl>
+</div>
+</section>
+</li>
+<li>
+<section class="detail" id="underwater()">
+<h3>underwater</h3>
+<div class="horizontal-scroll">
+<div class="member-signature"><span class="modifiers">public</span>&nbsp;<span class="return-type">float</span>&nbsp;<span class="element-name">underwater</span>()</div>
+<div class="block">Returns the value of the <code>underwater</code> record component.</div>
+<dl class="notes">
+<dt>Returns:</dt>
+<dd>the value of the <code>underwater</code> record component</dd>
 </dl>
 </div>
 </section>

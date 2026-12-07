@@ -77,7 +77,7 @@ loadScripts(document, 'script');</script>
 <li><a href="#updateAttributes(net.raphimc.viabedrock.protocol.model.EntityAttribute%5B%5D,com.viaversion.viaversion.api.protocol.packet.PacketWrapper)" tabindex="0">updateAttributes(EntityAttribute[], PacketWrapper)</a></li>
 <li><a href="#sendUnderwaterMovementSnapshot()" tabindex="0">sendUnderwaterMovementSnapshot()</a></li>
 <li><a href="#sendEffects()" tabindex="0">sendEffects()</a></li>
-<li><a href="#updateEffect(net.raphimc.viabedrock.protocol.model.EntityEffect,com.viaversion.viaversion.api.protocol.packet.PacketWrapper)" tabindex="0">updateEffect(EntityEffect, PacketWrapper)</a></li>
+<li><a href="#updateEffect(net.raphimc.viabedrock.protocol.model.EntityEffect,com.viaversion.viaversion.api.protocol.packet.PacketWrapper,boolean)" tabindex="0">updateEffect(EntityEffect, PacketWrapper, boolean)</a></li>
 <li><a href="#removeEffect(java.lang.String,com.viaversion.viaversion.api.protocol.packet.PacketWrapper)" tabindex="0">removeEffect(String, PacketWrapper)</a></li>
 <li><a href="#clearEffects()" tabindex="0">clearEffects()</a></li>
 <li><a href="#startDeath()" tabindex="0">startDeath()</a></li>
@@ -229,8 +229,9 @@ loadScripts(document, 'script');</script>
  com.viaversion.viaversion.api.protocol.packet.PacketWrapper&nbsp;javaAttributes)</code></div>
 <div class="col-last even-row-color method-summary-table method-summary-table-tab2 method-summary-table-tab4">&nbsp;</div>
 <div class="col-first odd-row-color method-summary-table method-summary-table-tab2 method-summary-table-tab4"><code>final void</code></div>
-<div class="col-second odd-row-color method-summary-table method-summary-table-tab2 method-summary-table-tab4"><code><a href="#updateEffect(net.raphimc.viabedrock.protocol.model.EntityEffect,com.viaversion.viaversion.api.protocol.packet.PacketWrapper)" class="member-name-link">updateEffect</a><wbr>(<a href="../../../protocol/model/EntityEffect.html" title="class in net.raphimc.viabedrock.protocol.model">EntityEffect</a>&nbsp;effect,
- com.viaversion.viaversion.api.protocol.packet.PacketWrapper&nbsp;javaEffect)</code></div>
+<div class="col-second odd-row-color method-summary-table method-summary-table-tab2 method-summary-table-tab4"><code><a href="#updateEffect(net.raphimc.viabedrock.protocol.model.EntityEffect,com.viaversion.viaversion.api.protocol.packet.PacketWrapper,boolean)" class="member-name-link">updateEffect</a><wbr>(<a href="../../../protocol/model/EntityEffect.html" title="class in net.raphimc.viabedrock.protocol.model">EntityEffect</a>&nbsp;effect,
+ com.viaversion.viaversion.api.protocol.packet.PacketWrapper&nbsp;javaEffect,
+ boolean&nbsp;blend)</code></div>
 <div class="col-last odd-row-color method-summary-table method-summary-table-tab2 method-summary-table-tab4">&nbsp;</div>
 </div>
 </div>
@@ -352,11 +353,17 @@ loadScripts(document, 'script');</script>
 </section>
 </li>
 <li>
-<section class="detail" id="updateEffect(net.raphimc.viabedrock.protocol.model.EntityEffect,com.viaversion.viaversion.api.protocol.packet.PacketWrapper)">
+<section class="detail" id="updateEffect(net.raphimc.viabedrock.protocol.model.EntityEffect,com.viaversion.viaversion.api.protocol.packet.PacketWrapper,boolean)">
 <h3>updateEffect</h3>
 <div class="horizontal-scroll">
 <div class="member-signature"><span class="modifiers">public final</span>&nbsp;<span class="return-type">void</span>&nbsp;<span class="element-name">updateEffect</span><wbr><span class="parameters">(<a href="../../../protocol/model/EntityEffect.html" title="class in net.raphimc.viabedrock.protocol.model">EntityEffect</a>&nbsp;effect,
- com.viaversion.viaversion.api.protocol.packet.PacketWrapper&nbsp;javaEffect)</span></div>
+ com.viaversion.viaversion.api.protocol.packet.PacketWrapper&nbsp;javaEffect,
+ boolean&nbsp;blend)</span></div>
+<dl class="notes">
+<dt>Parameters:</dt>
+<dd><code>blend</code> - whether the client fades the effect in, as for a newly added effect. Native 1.26.60.5 fades
+             darkness in over about one second and nausea over several seconds after an add event.</dd>
+</dl>
 </div>
 </section>
 </li>

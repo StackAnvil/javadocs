@@ -62,6 +62,8 @@ loadScripts(document, 'script');</script>
 <li><a href="#emptyIngredient(int)" tabindex="0">emptyIngredient(int)</a></li>
 <li><a href="#matchesIngredient(int,net.raphimc.viabedrock.protocol.model.BedrockItem)" tabindex="0">matchesIngredient(int, BedrockItem)</a></li>
 <li><a href="#ingredientAmount(int)" tabindex="0">ingredientAmount(int)</a></li>
+<li><a href="#identity()" tabindex="0">identity()</a></li>
+<li><a href="#ingredientKey(int)" tabindex="0">ingredientKey(int)</a></li>
 </ol>
 </li>
 </ol>
@@ -98,12 +100,22 @@ loadScripts(document, 'script');</script>
 <div class="col-first even-row-color method-summary-table method-summary-table-tab2 method-summary-table-tab3"><code>boolean</code></div>
 <div class="col-second even-row-color method-summary-table method-summary-table-tab2 method-summary-table-tab3"><code><a href="#emptyIngredient(int)" class="member-name-link">emptyIngredient</a><wbr>(int&nbsp;index)</code></div>
 <div class="col-last even-row-color method-summary-table method-summary-table-tab2 method-summary-table-tab3">&nbsp;</div>
-<div class="col-first odd-row-color method-summary-table method-summary-table-tab2 method-summary-table-tab5"><code>default int</code></div>
-<div class="col-second odd-row-color method-summary-table method-summary-table-tab2 method-summary-table-tab5"><code><a href="#ingredientAmount(int)" class="member-name-link">ingredientAmount</a><wbr>(int&nbsp;index)</code></div>
-<div class="col-last odd-row-color method-summary-table method-summary-table-tab2 method-summary-table-tab5">&nbsp;</div>
-<div class="col-first even-row-color method-summary-table method-summary-table-tab2 method-summary-table-tab3"><code>int</code></div>
-<div class="col-second even-row-color method-summary-table method-summary-table-tab2 method-summary-table-tab3"><code><a href="#ingredientCount()" class="member-name-link">ingredientCount</a>()</code></div>
-<div class="col-last even-row-color method-summary-table method-summary-table-tab2 method-summary-table-tab3">&nbsp;</div>
+<div class="col-first odd-row-color method-summary-table method-summary-table-tab2 method-summary-table-tab5"><code>default <a href="https://docs.oracle.com/en/java/javase/25/docs/api/java.base/java/lang/Object.html" title="class or interface in java.lang" class="external-link">Object</a></code></div>
+<div class="col-second odd-row-color method-summary-table method-summary-table-tab2 method-summary-table-tab5"><code><a href="#identity()" class="member-name-link">identity</a>()</code></div>
+<div class="col-last odd-row-color method-summary-table method-summary-table-tab2 method-summary-table-tab5">
+<div class="block">A non-null value identifies this recipe's count within one <a href="NativeRecipeCounter.Inventory.html" title="class in net.raphimc.viabedrock.api.model.container"><code>NativeRecipeCounter.Inventory</code></a>.</div>
+</div>
+<div class="col-first even-row-color method-summary-table method-summary-table-tab2 method-summary-table-tab5"><code>default int</code></div>
+<div class="col-second even-row-color method-summary-table method-summary-table-tab2 method-summary-table-tab5"><code><a href="#ingredientAmount(int)" class="member-name-link">ingredientAmount</a><wbr>(int&nbsp;index)</code></div>
+<div class="col-last even-row-color method-summary-table method-summary-table-tab2 method-summary-table-tab5">&nbsp;</div>
+<div class="col-first odd-row-color method-summary-table method-summary-table-tab2 method-summary-table-tab3"><code>int</code></div>
+<div class="col-second odd-row-color method-summary-table method-summary-table-tab2 method-summary-table-tab3"><code><a href="#ingredientCount()" class="member-name-link">ingredientCount</a>()</code></div>
+<div class="col-last odd-row-color method-summary-table method-summary-table-tab2 method-summary-table-tab3">&nbsp;</div>
+<div class="col-first even-row-color method-summary-table method-summary-table-tab2 method-summary-table-tab5"><code>default <a href="https://docs.oracle.com/en/java/javase/25/docs/api/java.base/java/lang/Object.html" title="class or interface in java.lang" class="external-link">Object</a></code></div>
+<div class="col-second even-row-color method-summary-table method-summary-table-tab2 method-summary-table-tab5"><code><a href="#ingredientKey(int)" class="member-name-link">ingredientKey</a><wbr>(int&nbsp;index)</code></div>
+<div class="col-last even-row-color method-summary-table method-summary-table-tab2 method-summary-table-tab5">
+<div class="block">A non-null value shares one position's match results with every position that has an equal value.</div>
+</div>
 <div class="col-first odd-row-color method-summary-table method-summary-table-tab2 method-summary-table-tab3"><code>boolean</code></div>
 <div class="col-second odd-row-color method-summary-table method-summary-table-tab2 method-summary-table-tab3"><code><a href="#matchesIngredient(int,net.raphimc.viabedrock.protocol.model.BedrockItem)" class="member-name-link">matchesIngredient</a><wbr>(int&nbsp;index,
  <a href="../../../protocol/model/BedrockItem.html" title="class in net.raphimc.viabedrock.protocol.model">BedrockItem</a>&nbsp;item)</code></div>
@@ -152,6 +164,25 @@ loadScripts(document, 'script');</script>
 <h3>ingredientAmount</h3>
 <div class="horizontal-scroll">
 <div class="member-signature"><span class="modifiers">default</span>&nbsp;<span class="return-type">int</span>&nbsp;<span class="element-name">ingredientAmount</span><wbr><span class="parameters">(int&nbsp;index)</span></div>
+</div>
+</section>
+</li>
+<li>
+<section class="detail" id="identity()">
+<h3>identity</h3>
+<div class="horizontal-scroll">
+<div class="member-signature"><span class="modifiers">default</span>&nbsp;<span class="return-type"><a href="https://docs.oracle.com/en/java/javase/25/docs/api/java.base/java/lang/Object.html" title="class or interface in java.lang" class="external-link">Object</a></span>&nbsp;<span class="element-name">identity</span>()</div>
+<div class="block">A non-null value identifies this recipe's count within one <a href="NativeRecipeCounter.Inventory.html" title="class in net.raphimc.viabedrock.api.model.container"><code>NativeRecipeCounter.Inventory</code></a>. Equal values must count the
+same ingredients the same way.</div>
+</div>
+</section>
+</li>
+<li>
+<section class="detail" id="ingredientKey(int)">
+<h3>ingredientKey</h3>
+<div class="horizontal-scroll">
+<div class="member-signature"><span class="modifiers">default</span>&nbsp;<span class="return-type"><a href="https://docs.oracle.com/en/java/javase/25/docs/api/java.base/java/lang/Object.html" title="class or interface in java.lang" class="external-link">Object</a></span>&nbsp;<span class="element-name">ingredientKey</span><wbr><span class="parameters">(int&nbsp;index)</span></div>
+<div class="block">A non-null value shares one position's match results with every position that has an equal value.</div>
 </div>
 </section>
 </li>

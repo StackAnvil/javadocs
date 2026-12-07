@@ -122,7 +122,8 @@ implements com.viaversion.viaversion.api.connection.StorableObject</span></div>
  long&nbsp;runtimeId,
  long&nbsp;tick)</code></div>
 <div class="col-last even-row-color method-summary-table method-summary-table-tab1 method-summary-table-tab4">
-<div class="block">Remembers the server tick of the local player's latest MobEffect, which native replays from that tick.</div>
+<div class="block">Native clients store a local MobEffect at its server tick in retained history and replay the later frames, so
+a Levitation or Slow Falling change first acts on the input after that tick, even when it arrives later.</div>
 </div>
 <div class="col-first odd-row-color method-summary-table method-summary-table-tab2 method-summary-table-tab4"><code>void</code></div>
 <div class="col-second odd-row-color method-summary-table method-summary-table-tab2 method-summary-table-tab4"><code><a href="#send(com.viaversion.viaversion.api.connection.UserConnection,boolean,long)" class="member-name-link">send</a><wbr>(com.viaversion.viaversion.api.connection.UserConnection&nbsp;user,
@@ -134,8 +135,8 @@ implements com.viaversion.viaversion.api.connection.StorableObject</span></div>
  long&nbsp;runtimeId,
  long&nbsp;tick)</code></div>
 <div class="col-last even-row-color method-summary-table method-summary-table-tab1 method-summary-table-tab4">
-<div class="block">Native clients store a MobEffect at its server tick in retained history and replay later frames, so the
-movement values of an UpdateAttributes for that tick first move the input after it.</div>
+<div class="block">The movement values of an UpdateAttributes for the tick of the latest local MobEffect also replay from the input
+after that tick.</div>
 </div>
 </div>
 </div>
@@ -190,7 +191,9 @@ movement values of an UpdateAttributes for that tick first move the input after 
 <div class="member-signature"><span class="modifiers">public static</span>&nbsp;<span class="return-type">void</span>&nbsp;<span class="element-name">effectChanged</span><wbr><span class="parameters">(com.viaversion.viaversion.api.connection.UserConnection&nbsp;user,
  long&nbsp;runtimeId,
  long&nbsp;tick)</span></div>
-<div class="block">Remembers the server tick of the local player's latest MobEffect, which native replays from that tick.</div>
+<div class="block">Native clients store a local MobEffect at its server tick in retained history and replay the later frames, so
+a Levitation or Slow Falling change first acts on the input after that tick, even when it arrives later. Send
+the binding before the Java effect update so that the client can place that update in its history.</div>
 </div>
 </section>
 </li>
@@ -201,10 +204,9 @@ movement values of an UpdateAttributes for that tick first move the input after 
 <div class="member-signature"><span class="modifiers">public static</span>&nbsp;<span class="return-type">void</span>&nbsp;<span class="element-name">sendAttributeTiming</span><wbr><span class="parameters">(com.viaversion.viaversion.api.connection.UserConnection&nbsp;user,
  long&nbsp;runtimeId,
  long&nbsp;tick)</span></div>
-<div class="block">Native clients store a MobEffect at its server tick in retained history and replay later frames, so the
-movement values of an UpdateAttributes for that tick first move the input after it. Send the binding before the
-Java update so that the client can place that update in its history. An UpdateAttributes without an effect
-change, such as the powder snow freeze modifier, moves only the inputs simulated after it arrives.</div>
+<div class="block">The movement values of an UpdateAttributes for the tick of the latest local MobEffect also replay from the input
+after that tick. An UpdateAttributes without an effect change, such as the powder snow freeze modifier, moves only
+the inputs simulated after it arrives.</div>
 </div>
 </section>
 </li>

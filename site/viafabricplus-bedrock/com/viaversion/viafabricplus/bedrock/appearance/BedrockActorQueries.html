@@ -160,7 +160,9 @@ loadScripts(document, 'script');</script>
 <div class="col-second odd-row-color method-summary-table method-summary-table-tab1 method-summary-table-tab4"><code><a href="#sample(net.minecraft.world.entity.Entity,net.raphimc.viabedrock.api.model.NativeActorMessage.Snapshot,java.util.Map)" class="member-name-link">sample</a><wbr>(net.minecraft.world.entity.Entity&nbsp;actor,
  net.raphimc.viabedrock.api.model.NativeActorMessage.Snapshot&nbsp;state,
  <a href="https://docs.oracle.com/en/java/javase/25/docs/api/java.base/java/util/Map.html" title="class or interface in java.util" class="external-link">Map</a>&lt;<a href="https://docs.oracle.com/en/java/javase/25/docs/api/java.base/java/lang/String.html" title="class or interface in java.lang" class="external-link">String</a>,<wbr>?&gt;&nbsp;rendered)</code></div>
-<div class="col-last odd-row-color method-summary-table method-summary-table-tab1 method-summary-table-tab4">&nbsp;</div>
+<div class="col-last odd-row-color method-summary-table method-summary-table-tab1 method-summary-table-tab4">
+<div class="block">The rendered queries with live actor state on top.</div>
+</div>
 </div>
 </div>
 </div>
@@ -185,6 +187,8 @@ loadScripts(document, 'script');</script>
 <div class="member-signature"><span class="modifiers">public static</span>&nbsp;<span class="return-type"><a href="https://docs.oracle.com/en/java/javase/25/docs/api/java.base/java/util/Map.html" title="class or interface in java.util" class="external-link">Map</a>&lt;<a href="https://docs.oracle.com/en/java/javase/25/docs/api/java.base/java/lang/String.html" title="class or interface in java.lang" class="external-link">String</a>,<wbr><a href="https://docs.oracle.com/en/java/javase/25/docs/api/java.base/java/lang/Object.html" title="class or interface in java.lang" class="external-link">Object</a>&gt;</span>&nbsp;<span class="element-name">sample</span><wbr><span class="parameters">(net.minecraft.world.entity.Entity&nbsp;actor,
  net.raphimc.viabedrock.api.model.NativeActorMessage.Snapshot&nbsp;state,
  <a href="https://docs.oracle.com/en/java/javase/25/docs/api/java.base/java/util/Map.html" title="class or interface in java.util" class="external-link">Map</a>&lt;<a href="https://docs.oracle.com/en/java/javase/25/docs/api/java.base/java/lang/String.html" title="class or interface in java.lang" class="external-link">String</a>,<wbr>?&gt;&nbsp;rendered)</span></div>
+<div class="block">The rendered queries with live actor state on top. The result layers the new state over <code>rendered</code>
+instead of copying it, since attached emitters sample every rendered actor each frame.</div>
 </div>
 </section>
 </li>

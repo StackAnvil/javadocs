@@ -55,8 +55,14 @@ loadScripts(document, 'script');</script>
 <ol class="toc-list" tabindex="-1">
 <li><a href="#" tabindex="0">Description</a></li>
 <li><a href="#nested-class-summary" tabindex="0">Nested Class Summary</a></li>
+<li><a href="#field-summary" tabindex="0">Field Summary</a></li>
 <li><a href="#constructor-summary" tabindex="0">Constructor Summary</a></li>
 <li><a href="#method-summary" tabindex="0">Method Summary</a></li>
+<li><a href="#field-detail" tabindex="0">Field Details</a>
+<ol class="toc-list">
+<li><a href="#BEACON_BUTTONS" tabindex="0">BEACON_BUTTONS</a></li>
+</ol>
+</li>
 <li><a href="#constructor-detail" tabindex="0">Constructor Details</a>
 <ol class="toc-list">
 <li><a href="#%3Cinit%3E(net.raphimc.viabedrock.api.resourcepack.ui.JsonUiProgram)" tabindex="0">ContainerUi(JsonUiProgram)</a></li>
@@ -72,6 +78,8 @@ loadScripts(document, 'script');</script>
 <li><a href="#resolve(net.raphimc.viabedrock.api.resourcepack.ui.ContainerUi.MenuView,net.raphimc.viabedrock.api.resourcepack.ui.BundleTooltipUi.View,java.util.Map)" tabindex="0">resolve(ContainerUi.MenuView, BundleTooltipUi.View, Map)</a></li>
 <li><a href="#actionScope(com.viaversion.viaversion.libs.gson.JsonObject,int)" tabindex="0">actionScope(JsonObject, int)</a></li>
 <li><a href="#help(int)" tabindex="0">help(int)</a></li>
+<li><a href="#beaconState(int,java.util.List,boolean)" tabindex="0">beaconState(int, List, boolean)</a></li>
+<li><a href="#beaconLevel(int)" tabindex="0">beaconLevel(int)</a></li>
 </ol>
 </li>
 </ol>
@@ -130,6 +138,23 @@ loadScripts(document, 'script');</script>
 </div>
 </section>
 </li>
+<!-- =========== FIELD SUMMARY =========== -->
+<li>
+<section class="field-summary" id="field-summary">
+<h2>Field Summary</h2>
+<div class="caption"><span>Fields</span></div>
+<div class="summary-table three-column-summary">
+<div class="table-header col-first">Modifier and Type</div>
+<div class="table-header col-second">Field</div>
+<div class="table-header col-last">Description</div>
+<div class="col-first even-row-color"><code>static final <a href="https://docs.oracle.com/en/java/javase/25/docs/api/java.base/java/util/List.html" title="class or interface in java.util" class="external-link">List</a><wbr>&lt;<a href="https://docs.oracle.com/en/java/javase/25/docs/api/java.base/java/lang/String.html" title="class or interface in java.lang" class="external-link">String</a>&gt;</code></div>
+<div class="col-second even-row-color"><code><a href="#BEACON_BUTTONS" class="member-name-link">BEACON_BUTTONS</a></code></div>
+<div class="col-last even-row-color">
+<div class="block">Native beacon controller button names, in the order of its name lookup (0x14cc9cd90).</div>
+</div>
+</div>
+</section>
+</li>
 <!-- ======== CONSTRUCTOR SUMMARY ======== -->
 <li>
 <section class="constructor-summary" id="constructor-summary">
@@ -159,6 +184,18 @@ loadScripts(document, 'script');</script>
  int&nbsp;containerSize)</code></div>
 <div class="col-last even-row-color method-summary-table method-summary-table-tab1 method-summary-table-tab4">
 <div class="block">Explicit manual scopes can omit slots, but never inherit generic Java inventory shortcuts.</div>
+</div>
+<div class="col-first odd-row-color method-summary-table method-summary-table-tab1 method-summary-table-tab4"><code>static int</code></div>
+<div class="col-second odd-row-color method-summary-table method-summary-table-tab1 method-summary-table-tab4"><code><a href="#beaconLevel(int)" class="member-name-link">beaconLevel</a><wbr>(int&nbsp;effect)</code></div>
+<div class="col-last odd-row-color method-summary-table method-summary-table-tab1 method-summary-table-tab4">
+<div class="block">The pyramid level an effect code needs: speed and haste 1, resistance and jump boost 2, strength 3, regeneration 4.</div>
+</div>
+<div class="col-first even-row-color method-summary-table method-summary-table-tab1 method-summary-table-tab4"><code>static int</code></div>
+<div class="col-second even-row-color method-summary-table method-summary-table-tab1 method-summary-table-tab4"><code><a href="#beaconState(int,java.util.List,boolean)" class="member-name-link">beaconState</a><wbr>(int&nbsp;index,
+ <a href="https://docs.oracle.com/en/java/javase/25/docs/api/java.base/java/util/List.html" title="class or interface in java.util" class="external-link">List</a>&lt;<a href="https://docs.oracle.com/en/java/javase/25/docs/api/java.base/java/lang/Integer.html" title="class or interface in java.lang" class="external-link">Integer</a>&gt;&nbsp;data,
+ boolean&nbsp;payment)</code></div>
+<div class="col-last even-row-color method-summary-table method-summary-table-tab1 method-summary-table-tab4">
+<div class="block">The beacon button state (0x14cc9cb10): 0 active, 1 locked, 2 hidden, 3 selected.</div>
 </div>
 <div class="col-first odd-row-color method-summary-table method-summary-table-tab1 method-summary-table-tab4"><code>static <a href="ContainerUi.html" title="class in net.raphimc.viabedrock.api.resourcepack.ui">ContainerUi</a></code></div>
 <div class="col-second odd-row-color method-summary-table method-summary-table-tab1 method-summary-table-tab4"><code><a href="#forContext(net.raphimc.viabedrock.api.resourcepack.ui.JsonUiProgram,net.raphimc.viabedrock.api.resourcepack.ui.ContainerUi.Title,boolean)" class="member-name-link">forContext</a><wbr>(<a href="JsonUiProgram.html" title="class in net.raphimc.viabedrock.api.resourcepack.ui">JsonUiProgram</a>&nbsp;program,
@@ -207,6 +244,23 @@ loadScripts(document, 'script');</script>
 </section>
 <section class="details">
 <ul class="details-list">
+<!-- ============ FIELD DETAIL =========== -->
+<li>
+<section class="field-details" id="field-detail">
+<h2>Field Details</h2>
+<ul class="member-list">
+<li>
+<section class="detail" id="BEACON_BUTTONS">
+<h3>BEACON_BUTTONS</h3>
+<div class="horizontal-scroll">
+<div class="member-signature"><span class="modifiers">public static final</span>&nbsp;<span class="return-type"><a href="https://docs.oracle.com/en/java/javase/25/docs/api/java.base/java/util/List.html" title="class or interface in java.util" class="external-link">List</a>&lt;<a href="https://docs.oracle.com/en/java/javase/25/docs/api/java.base/java/lang/String.html" title="class or interface in java.lang" class="external-link">String</a>&gt;</span>&nbsp;<span class="element-name">BEACON_BUTTONS</span></div>
+<div class="block">Native beacon controller button names, in the order of its name lookup (0x14cc9cd90).</div>
+</div>
+</section>
+</li>
+</ul>
+</section>
+</li>
 <!-- ========= CONSTRUCTOR DETAIL ======== -->
 <li>
 <section class="constructor-details" id="constructor-detail">
@@ -301,6 +355,29 @@ loadScripts(document, 'script');</script>
 <div class="horizontal-scroll">
 <div class="member-signature"><span class="modifiers">public</span>&nbsp;<span class="return-type">com.viaversion.viaversion.libs.gson.JsonObject</span>&nbsp;<span class="element-name">help</span><wbr><span class="parameters">(int&nbsp;topic)</span></div>
 <div class="block">Resolve the encyclopedia topic a container screen's help button opens.</div>
+</div>
+</section>
+</li>
+<li>
+<section class="detail" id="beaconState(int,java.util.List,boolean)">
+<h3>beaconState</h3>
+<div class="horizontal-scroll">
+<div class="member-signature"><span class="modifiers">public static</span>&nbsp;<span class="return-type">int</span>&nbsp;<span class="element-name">beaconState</span><wbr><span class="parameters">(int&nbsp;index,
+ <a href="https://docs.oracle.com/en/java/javase/25/docs/api/java.base/java/util/List.html" title="class or interface in java.util" class="external-link">List</a>&lt;<a href="https://docs.oracle.com/en/java/javase/25/docs/api/java.base/java/lang/Integer.html" title="class or interface in java.lang" class="external-link">Integer</a>&gt;&nbsp;data,
+ boolean&nbsp;payment)</span></div>
+<div class="block">The beacon button state (0x14cc9cb10): 0 active, 1 locked, 2 hidden, 3 selected. Confirm needs a payment and
+a changed selection, and checks the selection after dropping effects the pyramid cannot power. A primary
+effect unlocks at its pyramid level (0x14cc6ad40); the secondary column needs a primary effect and a full
+pyramid, and hides its extra button without a primary.</div>
+</div>
+</section>
+</li>
+<li>
+<section class="detail" id="beaconLevel(int)">
+<h3>beaconLevel</h3>
+<div class="horizontal-scroll">
+<div class="member-signature"><span class="modifiers">public static</span>&nbsp;<span class="return-type">int</span>&nbsp;<span class="element-name">beaconLevel</span><wbr><span class="parameters">(int&nbsp;effect)</span></div>
+<div class="block">The pyramid level an effect code needs: speed and haste 1, resistance and jump boost 2, strength 3, regeneration 4.</div>
 </div>
 </section>
 </li>

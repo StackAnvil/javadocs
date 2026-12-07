@@ -66,8 +66,10 @@ loadScripts(document, 'script');</script>
 <ol class="toc-list">
 <li><a href="#replaceCatalog(net.raphimc.viabedrock.protocol.rewriter.ItemRewriter)" tabindex="0">replaceCatalog(ItemRewriter)</a></li>
 <li><a href="#availability(net.raphimc.viabedrock.protocol.model.CreativeInventoryModel.View,net.raphimc.viabedrock.protocol.model.BedrockItem)" tabindex="0">availability(CreativeInventoryModel.View, BedrockItem)</a></li>
+<li><a href="#prepare()" tabindex="0">prepare()</a></li>
+<li><a href="#release()" tabindex="0">release()</a></li>
 <li><a href="#reinstallPolicies(boolean)" tabindex="0">reinstallPolicies(boolean)</a></li>
-<li><a href="#tick(int)" tabindex="0">tick(int)</a></li>
+<li><a href="#settle(int)" tabindex="0">settle(int)</a></li>
 <li><a href="#refresh(net.raphimc.viabedrock.protocol.model.CreativeInventoryModel.View,boolean)" tabindex="0">refresh(CreativeInventoryModel.View, boolean)</a></li>
 <li><a href="#updateQuery(java.lang.String)" tabindex="0">updateQuery(String)</a></li>
 <li><a href="#updateQuery(byte%5B%5D)" tabindex="0">updateQuery(byte[])</a></li>
@@ -148,18 +150,26 @@ loadScripts(document, 'script');</script>
 <div class="col-last even-row-color method-summary-table method-summary-table-tab2 method-summary-table-tab4">
 <div class="block">Native count text reads output quantity, never the collection's availability state.</div>
 </div>
-<div class="col-first odd-row-color method-summary-table method-summary-table-tab2 method-summary-table-tab4"><code>byte[]</code></div>
-<div class="col-second odd-row-color method-summary-table method-summary-table-tab2 method-summary-table-tab4"><code><a href="#query()" class="member-name-link">query</a>()</code></div>
-<div class="col-last odd-row-color method-summary-table method-summary-table-tab2 method-summary-table-tab4">&nbsp;</div>
-<div class="col-first even-row-color method-summary-table method-summary-table-tab2 method-summary-table-tab4"><code>void</code></div>
-<div class="col-second even-row-color method-summary-table method-summary-table-tab2 method-summary-table-tab4"><code><a href="#refresh(net.raphimc.viabedrock.protocol.model.CreativeInventoryModel.View,boolean)" class="member-name-link">refresh</a><wbr>(<a href="CreativeInventoryModel.View.html" title="enum class in net.raphimc.viabedrock.protocol.model">CreativeInventoryModel.View</a>&nbsp;view,
- boolean&nbsp;resetExpansion)</code></div>
+<div class="col-first odd-row-color method-summary-table method-summary-table-tab2 method-summary-table-tab4"><code>void</code></div>
+<div class="col-second odd-row-color method-summary-table method-summary-table-tab2 method-summary-table-tab4"><code><a href="#prepare()" class="member-name-link">prepare</a>()</code></div>
+<div class="col-last odd-row-color method-summary-table method-summary-table-tab2 method-summary-table-tab4">
+<div class="block">Reads sources, tags and output candidates once, and keeps each row's state, until <a href="#release()"><code>release()</code></a>.</div>
+</div>
+<div class="col-first even-row-color method-summary-table method-summary-table-tab2 method-summary-table-tab4"><code>byte[]</code></div>
+<div class="col-second even-row-color method-summary-table method-summary-table-tab2 method-summary-table-tab4"><code><a href="#query()" class="member-name-link">query</a>()</code></div>
 <div class="col-last even-row-color method-summary-table method-summary-table-tab2 method-summary-table-tab4">&nbsp;</div>
 <div class="col-first odd-row-color method-summary-table method-summary-table-tab2 method-summary-table-tab4"><code>void</code></div>
-<div class="col-second odd-row-color method-summary-table method-summary-table-tab2 method-summary-table-tab4"><code><a href="#reinstallPolicies(boolean)" class="member-name-link">reinstallPolicies</a><wbr>(boolean&nbsp;filtering)</code></div>
-<div class="col-last odd-row-color method-summary-table method-summary-table-tab2 method-summary-table-tab4">
+<div class="col-second odd-row-color method-summary-table method-summary-table-tab2 method-summary-table-tab4"><code><a href="#refresh(net.raphimc.viabedrock.protocol.model.CreativeInventoryModel.View,boolean)" class="member-name-link">refresh</a><wbr>(<a href="CreativeInventoryModel.View.html" title="enum class in net.raphimc.viabedrock.protocol.model">CreativeInventoryModel.View</a>&nbsp;view,
+ boolean&nbsp;resetExpansion)</code></div>
+<div class="col-last odd-row-color method-summary-table method-summary-table-tab2 method-summary-table-tab4">&nbsp;</div>
+<div class="col-first even-row-color method-summary-table method-summary-table-tab2 method-summary-table-tab4"><code>void</code></div>
+<div class="col-second even-row-color method-summary-table method-summary-table-tab2 method-summary-table-tab4"><code><a href="#reinstallPolicies(boolean)" class="member-name-link">reinstallPolicies</a><wbr>(boolean&nbsp;filtering)</code></div>
+<div class="col-last even-row-color method-summary-table method-summary-table-tab2 method-summary-table-tab4">
 <div class="block">Explicit callback installation captures current search abilities without replacing collection sources or expansion.</div>
 </div>
+<div class="col-first odd-row-color method-summary-table method-summary-table-tab2 method-summary-table-tab4"><code>void</code></div>
+<div class="col-second odd-row-color method-summary-table method-summary-table-tab2 method-summary-table-tab4"><code><a href="#release()" class="member-name-link">release</a>()</code></div>
+<div class="col-last odd-row-color method-summary-table method-summary-table-tab2 method-summary-table-tab4">&nbsp;</div>
 <div class="col-first even-row-color method-summary-table method-summary-table-tab2 method-summary-table-tab4"><code>void</code></div>
 <div class="col-second even-row-color method-summary-table method-summary-table-tab2 method-summary-table-tab4"><code><a href="#replaceCatalog(net.raphimc.viabedrock.protocol.rewriter.ItemRewriter)" class="member-name-link">replaceCatalog</a><wbr>(<a href="../rewriter/ItemRewriter.html" title="class in net.raphimc.viabedrock.protocol.rewriter">ItemRewriter</a>&nbsp;items)</code></div>
 <div class="col-last even-row-color method-summary-table method-summary-table-tab2 method-summary-table-tab4">
@@ -172,8 +182,10 @@ loadScripts(document, 'script');</script>
 <div class="col-second even-row-color method-summary-table method-summary-table-tab2 method-summary-table-tab4"><code><a href="#selectOutput(net.raphimc.viabedrock.protocol.model.BedrockItem)" class="member-name-link">selectOutput</a><wbr>(<a href="BedrockItem.html" title="class in net.raphimc.viabedrock.protocol.model">BedrockItem</a>&nbsp;output)</code></div>
 <div class="col-last even-row-color method-summary-table method-summary-table-tab2 method-summary-table-tab4">&nbsp;</div>
 <div class="col-first odd-row-color method-summary-table method-summary-table-tab2 method-summary-table-tab4"><code>boolean</code></div>
-<div class="col-second odd-row-color method-summary-table method-summary-table-tab2 method-summary-table-tab4"><code><a href="#tick(int)" class="member-name-link">tick</a><wbr>(int&nbsp;leftTab)</code></div>
-<div class="col-last odd-row-color method-summary-table method-summary-table-tab2 method-summary-table-tab4">&nbsp;</div>
+<div class="col-second odd-row-color method-summary-table method-summary-table-tab2 method-summary-table-tab4"><code><a href="#settle(int)" class="member-name-link">settle</a><wbr>(int&nbsp;leftTab)</code></div>
+<div class="col-last odd-row-color method-summary-table method-summary-table-tab2 method-summary-table-tab4">
+<div class="block">Runs every remaining population budget at once.</div>
+</div>
 <div class="col-first even-row-color method-summary-table method-summary-table-tab2 method-summary-table-tab4"><code>boolean</code></div>
 <div class="col-second even-row-color method-summary-table method-summary-table-tab2 method-summary-table-tab4"><code><a href="#updateQuery(byte%5B%5D)" class="member-name-link">updateQuery</a><wbr>(byte[]&nbsp;query)</code></div>
 <div class="col-last even-row-color method-summary-table method-summary-table-tab2 method-summary-table-tab4">
@@ -253,6 +265,25 @@ loadScripts(document, 'script');</script>
 </section>
 </li>
 <li>
+<section class="detail" id="prepare()">
+<h3>prepare</h3>
+<div class="horizontal-scroll">
+<div class="member-signature"><span class="modifiers">public</span>&nbsp;<span class="return-type">void</span>&nbsp;<span class="element-name">prepare</span>()</div>
+<div class="block">Reads sources, tags and output candidates once, and keeps each row's state, until <a href="#release()"><code>release()</code></a>. A row
+repeats in collection refreshes, tab counts and published cells. The caller holds the preparation only while
+no inventory, recipe, rule or ability can change, such as one inventory tick on the network thread.</div>
+</div>
+</section>
+</li>
+<li>
+<section class="detail" id="release()">
+<h3>release</h3>
+<div class="horizontal-scroll">
+<div class="member-signature"><span class="modifiers">public</span>&nbsp;<span class="return-type">void</span>&nbsp;<span class="element-name">release</span>()</div>
+</div>
+</section>
+</li>
+<li>
 <section class="detail" id="reinstallPolicies(boolean)">
 <h3>reinstallPolicies</h3>
 <div class="horizontal-scroll">
@@ -262,10 +293,13 @@ loadScripts(document, 'script');</script>
 </section>
 </li>
 <li>
-<section class="detail" id="tick(int)">
-<h3>tick</h3>
+<section class="detail" id="settle(int)">
+<h3>settle</h3>
 <div class="horizontal-scroll">
-<div class="member-signature"><span class="modifiers">public</span>&nbsp;<span class="return-type">boolean</span>&nbsp;<span class="element-name">tick</span><wbr><span class="parameters">(int&nbsp;leftTab)</span></div>
+<div class="member-signature"><span class="modifiers">public</span>&nbsp;<span class="return-type">boolean</span>&nbsp;<span class="element-name">settle</span><wbr><span class="parameters">(int&nbsp;leftTab)</span></div>
+<div class="block">Runs every remaining population budget at once. Native spends one budget per rendered frame and presents the
+collections only after they settle. Spreading the budgets over 50 ms game ticks delayed every workbench and
+player presentation by three to four ticks without showing any intermediate state.</div>
 </div>
 </section>
 </li>

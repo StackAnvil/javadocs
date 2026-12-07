@@ -70,6 +70,7 @@ loadScripts(document, 'script');</script>
 <li><a href="#missing()" tabindex="0">missing()</a></li>
 <li><a href="#close()" tabindex="0">close()</a></li>
 <li><a href="#image(java.lang.String)" tabindex="0">image(String)</a></li>
+<li><a href="#optionalImage(java.lang.String)" tabindex="0">optionalImage(String)</a></li>
 <li><a href="#draw(net.minecraft.client.gui.GuiGraphicsExtractor,com.viaversion.viafabricplus.bedrock.screen.ui.NativeUiLayout.Box,int,com.viaversion.viafabricplus.bedrock.screen.ui.NativeUiAnimations)" tabindex="0">draw(GuiGraphicsExtractor, NativeUiLayout.Box, int, NativeUiAnimations)</a></li>
 </ol>
 </li>
@@ -160,14 +161,19 @@ implements <a href="https://docs.oracle.com/en/java/javase/25/docs/api/java.base
 <div class="col-last odd-row-color method-summary-table method-summary-table-tab2 method-summary-table-tab4">
 <div class="block">The latest absent pack image drawn as missing_texture, or null.</div>
 </div>
-<div class="col-first even-row-color method-summary-table method-summary-table-tab1 method-summary-table-tab4"><code>static <a href="https://docs.oracle.com/en/java/javase/25/docs/api/java.base/java/util/concurrent/CompletableFuture.html" title="class or interface in java.util.concurrent" class="external-link">CompletableFuture</a><wbr>&lt;?&gt;</code></div>
-<div class="col-second even-row-color method-summary-table method-summary-table-tab1 method-summary-table-tab4"><code><a href="#preload(java.lang.String)" class="member-name-link">preload</a><wbr>(<a href="https://docs.oracle.com/en/java/javase/25/docs/api/java.base/java/lang/String.html" title="class or interface in java.lang" class="external-link">String</a>&nbsp;url)</code></div>
-<div class="col-last even-row-color method-summary-table method-summary-table-tab1 method-summary-table-tab4">
+<div class="col-first even-row-color method-summary-table method-summary-table-tab2 method-summary-table-tab4"><code><a href="NativeUiImages.Image.html" title="class in com.viaversion.viafabricplus.bedrock.screen.ui">NativeUiImages.Image</a></code></div>
+<div class="col-second even-row-color method-summary-table method-summary-table-tab2 method-summary-table-tab4"><code><a href="#optionalImage(java.lang.String)" class="member-name-link">optionalImage</a><wbr>(<a href="https://docs.oracle.com/en/java/javase/25/docs/api/java.base/java/lang/String.html" title="class or interface in java.lang" class="external-link">String</a>&nbsp;texture)</code></div>
+<div class="col-last even-row-color method-summary-table method-summary-table-tab2 method-summary-table-tab4">
+<div class="block">Returns an accepted pack texture, or null when no layer has a usable image.</div>
+</div>
+<div class="col-first odd-row-color method-summary-table method-summary-table-tab1 method-summary-table-tab4"><code>static <a href="https://docs.oracle.com/en/java/javase/25/docs/api/java.base/java/util/concurrent/CompletableFuture.html" title="class or interface in java.util.concurrent" class="external-link">CompletableFuture</a><wbr>&lt;?&gt;</code></div>
+<div class="col-second odd-row-color method-summary-table method-summary-table-tab1 method-summary-table-tab4"><code><a href="#preload(java.lang.String)" class="member-name-link">preload</a><wbr>(<a href="https://docs.oracle.com/en/java/javase/25/docs/api/java.base/java/lang/String.html" title="class or interface in java.lang" class="external-link">String</a>&nbsp;url)</code></div>
+<div class="col-last odd-row-color method-summary-table method-summary-table-tab1 method-summary-table-tab4">
 <div class="block">Starts or joins the shared download of a public menu image, which completes when its pixels decode.</div>
 </div>
-<div class="col-first odd-row-color method-summary-table method-summary-table-tab2 method-summary-table-tab4"><code>long</code></div>
-<div class="col-second odd-row-color method-summary-table method-summary-table-tab2 method-summary-table-tab4"><code><a href="#revision()" class="member-name-link">revision</a>()</code></div>
-<div class="col-last odd-row-color method-summary-table method-summary-table-tab2 method-summary-table-tab4">&nbsp;</div>
+<div class="col-first even-row-color method-summary-table method-summary-table-tab2 method-summary-table-tab4"><code>long</code></div>
+<div class="col-second even-row-color method-summary-table method-summary-table-tab2 method-summary-table-tab4"><code><a href="#revision()" class="member-name-link">revision</a>()</code></div>
+<div class="col-last even-row-color method-summary-table method-summary-table-tab2 method-summary-table-tab4">&nbsp;</div>
 </div>
 </div>
 </div>
@@ -260,6 +266,15 @@ implements <a href="https://docs.oracle.com/en/java/javase/25/docs/api/java.base
 <h3>image</h3>
 <div class="horizontal-scroll">
 <div class="member-signature"><span class="modifiers">public</span>&nbsp;<span class="return-type"><a href="NativeUiImages.Image.html" title="class in com.viaversion.viafabricplus.bedrock.screen.ui">NativeUiImages.Image</a></span>&nbsp;<span class="element-name">image</span><wbr><span class="parameters">(<a href="https://docs.oracle.com/en/java/javase/25/docs/api/java.base/java/lang/String.html" title="class or interface in java.lang" class="external-link">String</a>&nbsp;texture)</span></div>
+</div>
+</section>
+</li>
+<li>
+<section class="detail" id="optionalImage(java.lang.String)">
+<h3>optionalImage</h3>
+<div class="horizontal-scroll">
+<div class="member-signature"><span class="modifiers">public</span>&nbsp;<span class="return-type"><a href="NativeUiImages.Image.html" title="class in com.viaversion.viafabricplus.bedrock.screen.ui">NativeUiImages.Image</a></span>&nbsp;<span class="element-name">optionalImage</span><wbr><span class="parameters">(<a href="https://docs.oracle.com/en/java/javase/25/docs/api/java.base/java/lang/String.html" title="class or interface in java.lang" class="external-link">String</a>&nbsp;texture)</span></div>
+<div class="block">Returns an accepted pack texture, or null when no layer has a usable image.</div>
 </div>
 </section>
 </li>

@@ -63,6 +63,7 @@ loadScripts(document, 'script');</script>
 <li><a href="#skyFactor(float,float,float)" tabindex="0">skyFactor(float, float, float)</a></li>
 <li><a href="#sunrise(float)" tabindex="0">sunrise(float)</a></li>
 <li><a href="#nightVision(int)" tabindex="0">nightVision(int)</a></li>
+<li><a href="#lavaNightVision(org.joml.Vector4f,float)" tabindex="0">lavaNightVision(Vector4f, float)</a></li>
 <li><a href="#darknessPulse(long,float,float)" tabindex="0">darknessPulse(long, float, float)</a></li>
 <li><a href="#darknessPulse(long,float,float,boolean)" tabindex="0">darknessPulse(long, float, float, boolean)</a></li>
 </ol>
@@ -126,30 +127,36 @@ loadScripts(document, 'script');</script>
 <div class="col-last odd-row-color method-summary-table method-summary-table-tab1 method-summary-table-tab4">
 <div class="block">The End image builder scales the same cosine pulse by 0.2 instead of 0.45.</div>
 </div>
-<div class="col-first even-row-color method-summary-table method-summary-table-tab1 method-summary-table-tab4"><code>static <a href="BedrockLightmapParameters.Levels.html" title="class in com.viaversion.viafabricplus.bedrock.render.light">BedrockLightmapParameters.Levels</a></code></div>
-<div class="col-second even-row-color method-summary-table method-summary-table-tab1 method-summary-table-tab4"><code><a href="#levels(boolean)" class="member-name-link">levels</a><wbr>(boolean&nbsp;nether)</code></div>
-<div class="col-last even-row-color method-summary-table method-summary-table-tab1 method-summary-table-tab4">&nbsp;</div>
-<div class="col-first odd-row-color method-summary-table method-summary-table-tab1 method-summary-table-tab4"><code>static float</code></div>
-<div class="col-second odd-row-color method-summary-table method-summary-table-tab1 method-summary-table-tab4"><code><a href="#nightVision(int)" class="member-name-link">nightVision</a><wbr>(int&nbsp;duration)</code></div>
+<div class="col-first even-row-color method-summary-table method-summary-table-tab1 method-summary-table-tab4"><code>static void</code></div>
+<div class="col-second even-row-color method-summary-table method-summary-table-tab1 method-summary-table-tab4"><code><a href="#lavaNightVision(org.joml.Vector4f,float)" class="member-name-link">lavaNightVision</a><wbr>(org.joml.Vector4f&nbsp;color,
+ float&nbsp;strength)</code></div>
+<div class="col-last even-row-color method-summary-table method-summary-table-tab1 method-summary-table-tab4">
+<div class="block">Brightens lava fog by night vision.</div>
+</div>
+<div class="col-first odd-row-color method-summary-table method-summary-table-tab1 method-summary-table-tab4"><code>static <a href="BedrockLightmapParameters.Levels.html" title="class in com.viaversion.viafabricplus.bedrock.render.light">BedrockLightmapParameters.Levels</a></code></div>
+<div class="col-second odd-row-color method-summary-table method-summary-table-tab1 method-summary-table-tab4"><code><a href="#levels(boolean)" class="member-name-link">levels</a><wbr>(boolean&nbsp;nether)</code></div>
 <div class="col-last odd-row-color method-summary-table method-summary-table-tab1 method-summary-table-tab4">&nbsp;</div>
 <div class="col-first even-row-color method-summary-table method-summary-table-tab1 method-summary-table-tab4"><code>static float</code></div>
-<div class="col-second even-row-color method-summary-table method-summary-table-tab1 method-summary-table-tab4"><code><a href="#overworldAngle(long,float)" class="member-name-link">overworldAngle</a><wbr>(long&nbsp;time,
- float&nbsp;partialTick)</code></div>
+<div class="col-second even-row-color method-summary-table method-summary-table-tab1 method-summary-table-tab4"><code><a href="#nightVision(int)" class="member-name-link">nightVision</a><wbr>(int&nbsp;duration)</code></div>
 <div class="col-last even-row-color method-summary-table method-summary-table-tab1 method-summary-table-tab4">&nbsp;</div>
-<div class="col-first odd-row-color method-summary-table method-summary-table-tab1 method-summary-table-tab4"><code>static <a href="BedrockLightmapMath.Sky.html" title="class in com.viaversion.viafabricplus.bedrock.render.light">BedrockLightmapMath.Sky</a></code></div>
-<div class="col-second odd-row-color method-summary-table method-summary-table-tab1 method-summary-table-tab4"><code><a href="#sky(boolean,long,float,float)" class="member-name-link">sky</a><wbr>(boolean&nbsp;nether,
+<div class="col-first odd-row-color method-summary-table method-summary-table-tab1 method-summary-table-tab4"><code>static float</code></div>
+<div class="col-second odd-row-color method-summary-table method-summary-table-tab1 method-summary-table-tab4"><code><a href="#overworldAngle(long,float)" class="member-name-link">overworldAngle</a><wbr>(long&nbsp;time,
+ float&nbsp;partialTick)</code></div>
+<div class="col-last odd-row-color method-summary-table method-summary-table-tab1 method-summary-table-tab4">&nbsp;</div>
+<div class="col-first even-row-color method-summary-table method-summary-table-tab1 method-summary-table-tab4"><code>static <a href="BedrockLightmapMath.Sky.html" title="class in com.viaversion.viafabricplus.bedrock.render.light">BedrockLightmapMath.Sky</a></code></div>
+<div class="col-second even-row-color method-summary-table method-summary-table-tab1 method-summary-table-tab4"><code><a href="#sky(boolean,long,float,float)" class="member-name-link">sky</a><wbr>(boolean&nbsp;nether,
  long&nbsp;time,
  float&nbsp;rain,
  float&nbsp;thunder)</code></div>
-<div class="col-last odd-row-color method-summary-table method-summary-table-tab1 method-summary-table-tab4">&nbsp;</div>
-<div class="col-first even-row-color method-summary-table method-summary-table-tab1 method-summary-table-tab4"><code>static float</code></div>
-<div class="col-second even-row-color method-summary-table method-summary-table-tab1 method-summary-table-tab4"><code><a href="#skyFactor(float,float,float)" class="member-name-link">skyFactor</a><wbr>(float&nbsp;angle,
+<div class="col-last even-row-color method-summary-table method-summary-table-tab1 method-summary-table-tab4">&nbsp;</div>
+<div class="col-first odd-row-color method-summary-table method-summary-table-tab1 method-summary-table-tab4"><code>static float</code></div>
+<div class="col-second odd-row-color method-summary-table method-summary-table-tab1 method-summary-table-tab4"><code><a href="#skyFactor(float,float,float)" class="member-name-link">skyFactor</a><wbr>(float&nbsp;angle,
  float&nbsp;rain,
  float&nbsp;thunder)</code></div>
-<div class="col-last even-row-color method-summary-table method-summary-table-tab1 method-summary-table-tab4">&nbsp;</div>
-<div class="col-first odd-row-color method-summary-table method-summary-table-tab1 method-summary-table-tab4"><code>static <a href="BedrockLightmapParameters.Color.html" title="class in com.viaversion.viafabricplus.bedrock.render.light">BedrockLightmapParameters.Color</a></code></div>
-<div class="col-second odd-row-color method-summary-table method-summary-table-tab1 method-summary-table-tab4"><code><a href="#sunrise(float)" class="member-name-link">sunrise</a><wbr>(float&nbsp;angle)</code></div>
 <div class="col-last odd-row-color method-summary-table method-summary-table-tab1 method-summary-table-tab4">&nbsp;</div>
+<div class="col-first even-row-color method-summary-table method-summary-table-tab1 method-summary-table-tab4"><code>static <a href="BedrockLightmapParameters.Color.html" title="class in com.viaversion.viafabricplus.bedrock.render.light">BedrockLightmapParameters.Color</a></code></div>
+<div class="col-second even-row-color method-summary-table method-summary-table-tab1 method-summary-table-tab4"><code><a href="#sunrise(float)" class="member-name-link">sunrise</a><wbr>(float&nbsp;angle)</code></div>
+<div class="col-last even-row-color method-summary-table method-summary-table-tab1 method-summary-table-tab4">&nbsp;</div>
 </div>
 </div>
 </div>
@@ -218,6 +225,18 @@ loadScripts(document, 'script');</script>
 <h3>nightVision</h3>
 <div class="horizontal-scroll">
 <div class="member-signature"><span class="modifiers">public static</span>&nbsp;<span class="return-type">float</span>&nbsp;<span class="element-name">nightVision</span><wbr><span class="parameters">(int&nbsp;duration)</span></div>
+</div>
+</section>
+</li>
+<li>
+<section class="detail" id="lavaNightVision(org.joml.Vector4f,float)">
+<h3>lavaNightVision</h3>
+<div class="horizontal-scroll">
+<div class="member-signature"><span class="modifiers">public static</span>&nbsp;<span class="return-type">void</span>&nbsp;<span class="element-name">lavaNightVision</span><wbr><span class="parameters">(org.joml.Vector4f&nbsp;color,
+ float&nbsp;strength)</span></div>
+<div class="block">Brightens lava fog by night vision. Unlike Java, native normalizes a fog color with a zero channel and ignores
+blindness and darkness here: paired 1.26.60.5 Fancy frames draw lava fog (76, 13, 0) as (255, 43, 0) with night
+vision alone and with either effect.</div>
 </div>
 </section>
 </li>

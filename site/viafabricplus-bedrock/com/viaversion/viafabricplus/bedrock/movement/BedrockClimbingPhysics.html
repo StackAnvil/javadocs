@@ -57,8 +57,14 @@ loadScripts(document, 'script');</script>
 <li><a href="#method-detail" tabindex="0">Method Details</a>
 <ol class="toc-list">
 <li><a href="#applies(net.minecraft.client.player.LocalPlayer)" tabindex="0">applies(LocalPlayer)</a></li>
+<li><a href="#inScaffolding(net.minecraft.client.player.LocalPlayer)" tabindex="0">inScaffolding(LocalPlayer)</a></li>
+<li><a href="#overScaffolding(net.minecraft.client.player.LocalPlayer)" tabindex="0">overScaffolding(LocalPlayer)</a></li>
 <li><a href="#beforeMovement(double,boolean,boolean)" tabindex="0">beforeMovement(double, boolean, boolean)</a></li>
 <li><a href="#afterGravity(double,boolean)" tabindex="0">afterGravity(double, boolean)</a></li>
+<li><a href="#beforeScaffoldingMovement(double,boolean,boolean,boolean,boolean)" tabindex="0">beforeScaffoldingMovement(double, boolean, boolean, boolean, boolean)</a></li>
+<li><a href="#descendsScaffolding(boolean,boolean,boolean,boolean)" tabindex="0">descendsScaffolding(boolean, boolean, boolean, boolean)</a></li>
+<li><a href="#scaffoldingJumpTicks(int,boolean)" tabindex="0">scaffoldingJumpTicks(int, boolean)</a></li>
+<li><a href="#releasesScaffoldingJump(int)" tabindex="0">releasesScaffoldingJump(int)</a></li>
 </ol>
 </li>
 </ol>
@@ -104,6 +110,38 @@ loadScripts(document, 'script');</script>
  boolean&nbsp;jumping,
  boolean&nbsp;sneaking)</code></div>
 <div class="col-last even-row-color method-summary-table method-summary-table-tab1 method-summary-table-tab4">&nbsp;</div>
+<div class="col-first odd-row-color method-summary-table method-summary-table-tab1 method-summary-table-tab4"><code>static double</code></div>
+<div class="col-second odd-row-color method-summary-table method-summary-table-tab1 method-summary-table-tab4"><code><a href="#beforeScaffoldingMovement(double,boolean,boolean,boolean,boolean)" class="member-name-link">beforeScaffoldingMovement</a><wbr>(double&nbsp;verticalMotion,
+ boolean&nbsp;jumping,
+ boolean&nbsp;sneaking,
+ boolean&nbsp;inScaffolding,
+ boolean&nbsp;overScaffolding)</code></div>
+<div class="col-last odd-row-color method-summary-table method-summary-table-tab1 method-summary-table-tab4">
+<div class="block">Native scaffolding sets its speed before the move and does not clamp a fall or horizontal motion.</div>
+</div>
+<div class="col-first even-row-color method-summary-table method-summary-table-tab1 method-summary-table-tab4"><code>static boolean</code></div>
+<div class="col-second even-row-color method-summary-table method-summary-table-tab1 method-summary-table-tab4"><code><a href="#descendsScaffolding(boolean,boolean,boolean,boolean)" class="member-name-link">descendsScaffolding</a><wbr>(boolean&nbsp;jumping,
+ boolean&nbsp;sneaking,
+ boolean&nbsp;inScaffolding,
+ boolean&nbsp;overScaffolding)</code></div>
+<div class="col-last even-row-color method-summary-table method-summary-table-tab1 method-summary-table-tab4">
+<div class="block">A native scaffolding descent skips gravity for that tick; only drag applies after the move.</div>
+</div>
+<div class="col-first odd-row-color method-summary-table method-summary-table-tab1 method-summary-table-tab4"><code>static boolean</code></div>
+<div class="col-second odd-row-color method-summary-table method-summary-table-tab1 method-summary-table-tab4"><code><a href="#inScaffolding(net.minecraft.client.player.LocalPlayer)" class="member-name-link">inScaffolding</a><wbr>(net.minecraft.client.player.LocalPlayer&nbsp;player)</code></div>
+<div class="col-last odd-row-color method-summary-table method-summary-table-tab1 method-summary-table-tab4">&nbsp;</div>
+<div class="col-first even-row-color method-summary-table method-summary-table-tab1 method-summary-table-tab4"><code>static boolean</code></div>
+<div class="col-second even-row-color method-summary-table method-summary-table-tab1 method-summary-table-tab4"><code><a href="#overScaffolding(net.minecraft.client.player.LocalPlayer)" class="member-name-link">overScaffolding</a><wbr>(net.minecraft.client.player.LocalPlayer&nbsp;player)</code></div>
+<div class="col-last even-row-color method-summary-table method-summary-table-tab1 method-summary-table-tab4">&nbsp;</div>
+<div class="col-first odd-row-color method-summary-table method-summary-table-tab1 method-summary-table-tab4"><code>static boolean</code></div>
+<div class="col-second odd-row-color method-summary-table method-summary-table-tab1 method-summary-table-tab4"><code><a href="#releasesScaffoldingJump(int)" class="member-name-link">releasesScaffoldingJump</a><wbr>(int&nbsp;ticks)</code></div>
+<div class="col-last odd-row-color method-summary-table method-summary-table-tab1 method-summary-table-tab4">
+<div class="block">Native jumps from a scaffolding top only on the sixth grounded tick with jump held.</div>
+</div>
+<div class="col-first even-row-color method-summary-table method-summary-table-tab1 method-summary-table-tab4"><code>static int</code></div>
+<div class="col-second even-row-color method-summary-table method-summary-table-tab1 method-summary-table-tab4"><code><a href="#scaffoldingJumpTicks(int,boolean)" class="member-name-link">scaffoldingJumpTicks</a><wbr>(int&nbsp;previousTicks,
+ boolean&nbsp;holdingOnScaffolding)</code></div>
+<div class="col-last even-row-color method-summary-table method-summary-table-tab1 method-summary-table-tab4">&nbsp;</div>
 </div>
 </div>
 </div>
@@ -130,6 +168,22 @@ loadScripts(document, 'script');</script>
 </section>
 </li>
 <li>
+<section class="detail" id="inScaffolding(net.minecraft.client.player.LocalPlayer)">
+<h3>inScaffolding</h3>
+<div class="horizontal-scroll">
+<div class="member-signature"><span class="modifiers">public static</span>&nbsp;<span class="return-type">boolean</span>&nbsp;<span class="element-name">inScaffolding</span><wbr><span class="parameters">(net.minecraft.client.player.LocalPlayer&nbsp;player)</span></div>
+</div>
+</section>
+</li>
+<li>
+<section class="detail" id="overScaffolding(net.minecraft.client.player.LocalPlayer)">
+<h3>overScaffolding</h3>
+<div class="horizontal-scroll">
+<div class="member-signature"><span class="modifiers">public static</span>&nbsp;<span class="return-type">boolean</span>&nbsp;<span class="element-name">overScaffolding</span><wbr><span class="parameters">(net.minecraft.client.player.LocalPlayer&nbsp;player)</span></div>
+</div>
+</section>
+</li>
+<li>
 <section class="detail" id="beforeMovement(double,boolean,boolean)">
 <h3>beforeMovement</h3>
 <div class="horizontal-scroll">
@@ -145,6 +199,49 @@ loadScripts(document, 'script');</script>
 <div class="horizontal-scroll">
 <div class="member-signature"><span class="modifiers">public static</span>&nbsp;<span class="return-type">double</span>&nbsp;<span class="element-name">afterGravity</span><wbr><span class="parameters">(double&nbsp;verticalMotion,
  boolean&nbsp;horizontalCollision)</span></div>
+</div>
+</section>
+</li>
+<li>
+<section class="detail" id="beforeScaffoldingMovement(double,boolean,boolean,boolean,boolean)">
+<h3>beforeScaffoldingMovement</h3>
+<div class="horizontal-scroll">
+<div class="member-signature"><span class="modifiers">public static</span>&nbsp;<span class="return-type">double</span>&nbsp;<span class="element-name">beforeScaffoldingMovement</span><wbr><span class="parameters">(double&nbsp;verticalMotion,
+ boolean&nbsp;jumping,
+ boolean&nbsp;sneaking,
+ boolean&nbsp;inScaffolding,
+ boolean&nbsp;overScaffolding)</span></div>
+<div class="block">Native scaffolding sets its speed before the move and does not clamp a fall or horizontal motion.</div>
+</div>
+</section>
+</li>
+<li>
+<section class="detail" id="descendsScaffolding(boolean,boolean,boolean,boolean)">
+<h3>descendsScaffolding</h3>
+<div class="horizontal-scroll">
+<div class="member-signature"><span class="modifiers">public static</span>&nbsp;<span class="return-type">boolean</span>&nbsp;<span class="element-name">descendsScaffolding</span><wbr><span class="parameters">(boolean&nbsp;jumping,
+ boolean&nbsp;sneaking,
+ boolean&nbsp;inScaffolding,
+ boolean&nbsp;overScaffolding)</span></div>
+<div class="block">A native scaffolding descent skips gravity for that tick; only drag applies after the move.</div>
+</div>
+</section>
+</li>
+<li>
+<section class="detail" id="scaffoldingJumpTicks(int,boolean)">
+<h3>scaffoldingJumpTicks</h3>
+<div class="horizontal-scroll">
+<div class="member-signature"><span class="modifiers">public static</span>&nbsp;<span class="return-type">int</span>&nbsp;<span class="element-name">scaffoldingJumpTicks</span><wbr><span class="parameters">(int&nbsp;previousTicks,
+ boolean&nbsp;holdingOnScaffolding)</span></div>
+</div>
+</section>
+</li>
+<li>
+<section class="detail" id="releasesScaffoldingJump(int)">
+<h3>releasesScaffoldingJump</h3>
+<div class="horizontal-scroll">
+<div class="member-signature"><span class="modifiers">public static</span>&nbsp;<span class="return-type">boolean</span>&nbsp;<span class="element-name">releasesScaffoldingJump</span><wbr><span class="parameters">(int&nbsp;ticks)</span></div>
+<div class="block">Native jumps from a scaffolding top only on the sixth grounded tick with jump held.</div>
 </div>
 </section>
 </li>
