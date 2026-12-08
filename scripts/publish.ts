@@ -1,4 +1,3 @@
-import { spawn } from "node:child_process";
 import { existsSync } from "node:fs";
 import { copyFile, cp, mkdir, readFile, readdir, rename, rm, writeFile } from "node:fs/promises";
 import { join } from "node:path";
@@ -17,30 +16,16 @@ const projects = [
 ] as const;
 
 async function run(program: string, args: string[], cwd = root, env = process.env): Promise<void> {
-  await new Promise<void>((resolve, reject) => {
-    const child = spawn(program, args, { cwd, env, stdio: "inherit" });
-    child.once("error", reject);
-    child.once("exit", (code) => {
-      if (code === 0) resolve();
-      else reject(new Error(`${program} exited with code ${code}`));
-    });
-  });
+  const child = Bun.spawn([program, ...args], { cwd, env, stdio: ["inherit", "inherit", "inherit"] });
+  const code = await child.exited;
+  if (code !== 0) throw new Error(`${program} exited with code ${code}`);
 }
 
 async function capture(program: string, args: string[]): Promise<string> {
-  const output: Buffer[] = [];
-  await new Promise<void>((resolve, reject) => {
-    const child = spawn(program, args, { cwd: root, stdio: ["ignore", "pipe", "inherit"] });
-    child.stdout.on("data", (chunk: Buffer) => {
-      output.push(chunk);
-    });
-    child.once("error", reject);
-    child.once("exit", (code) => {
-      if (code === 0) resolve();
-      else reject(new Error(`${program} exited with code ${code}`));
-    });
-  });
-  return Buffer.concat(output).toString("utf8").trim();
+  const child = Bun.spawn([program, ...args], { cwd: root, stdio: ["ignore", "pipe", "inherit"] });
+  const [output, code] = await Promise.all([new Response(child.stdout).text(), child.exited]);
+  if (code !== 0) throw new Error(`${program} exited with code ${code}`);
+  return output.trim();
 }
 
 // Release builds embed the native OreUI shaping libraries, which only the patches release
