@@ -20,7 +20,10 @@ async function run(program: string, args: string[], cwd = root, env = process.en
   await new Promise<void>((resolve, reject) => {
     const child = spawn(program, args, { cwd, env, stdio: "inherit" });
     child.once("error", reject);
-    child.once("exit", (code) => code === 0 ? resolve() : reject(new Error(`${program} exited with code ${code}`)));
+    child.once("exit", (code) => {
+      if (code === 0) resolve();
+      else reject(new Error(`${program} exited with code ${code}`));
+    });
   });
 }
 
@@ -28,9 +31,14 @@ async function capture(program: string, args: string[]): Promise<string> {
   const output: Buffer[] = [];
   await new Promise<void>((resolve, reject) => {
     const child = spawn(program, args, { cwd: root, stdio: ["ignore", "pipe", "inherit"] });
-    child.stdout.on("data", (chunk: Buffer) => output.push(chunk));
+    child.stdout.on("data", (chunk: Buffer) => {
+      output.push(chunk);
+    });
     child.once("error", reject);
-    child.once("exit", (code) => code === 0 ? resolve() : reject(new Error(`${program} exited with code ${code}`)));
+    child.once("exit", (code) => {
+      if (code === 0) resolve();
+      else reject(new Error(`${program} exited with code ${code}`));
+    });
   });
   return Buffer.concat(output).toString("utf8").trim();
 }
@@ -41,7 +49,7 @@ async function prepareOreUiShaper(tag: string): Promise<void> {
   const downloads = join(source, ".stackanvil", "release-assets");
   await run("gh", ["release", "download", tag, "--repo", sourceRepository,
     "--pattern", "viafabricplus-bedrock-*-StackAnvil.jar", "--dir", downloads]);
-  const [jar] = (await readdir(downloads)).filter((name) => name.endsWith(".jar"));
+  const jar = (await readdir(downloads)).find((name) => name.endsWith(".jar"));
   if (!jar) throw new Error(`No ViaFabricPlus Bedrock add-on JAR in ${tag}`);
   const resources = join(source, ".stackanvil", "tools", "oreui-shaper-resources");
   await mkdir(resources, { recursive: true });
@@ -108,14 +116,26 @@ ${rows}
 `;
 }
 
+function stringField(json: string, field: string, label: string): string {
+  const value: unknown = JSON.parse(json);
+  if (typeof value === "object" && value !== null) {
+    const fieldValue: unknown = Reflect.get(value, field);
+    if (typeof fieldValue === "string") return fieldValue;
+  }
+  throw new Error(`${label} has no string "${field}" field`);
+}
+
 async function publish(): Promise<void> {
-  const release = JSON.parse(await capture("gh", ["release", "view", "--repo", sourceRepository, "--json", "tagName"])) as { tagName: string };
-  const tag = release.tagName;
-  if (!/^stack-v\d+\.\d+\.\d+$/.test(tag)) throw new Error(`Unexpected release tag: ${tag}`);
-  const published = existsSync(publishedFile)
-    ? JSON.parse(await readFile(publishedFile, "utf8")) as { tag: string }
+  const tag = stringField(
+    await capture("gh", ["release", "view", "--repo", sourceRepository, "--json", "tagName"]),
+    "tagName",
+    "gh release view output",
+  );
+  if (!/^stack-v\d+\.\d+\.\d+$/u.test(tag)) throw new Error(`Unexpected release tag: ${tag}`);
+  const publishedTag = existsSync(publishedFile)
+    ? stringField(await readFile(publishedFile, "utf8"), "tag", publishedFile)
     : undefined;
-  if (published?.tag === tag && existsSync(join(site, "index.html"))
+  if (publishedTag === tag && existsSync(join(site, "index.html"))
     && projects.every(({ id }) => existsSync(join(site, id, "index.html")))) {
     console.log(`${tag} is already published`);
     return;
@@ -129,13 +149,17 @@ async function publish(): Promise<void> {
     await run("bun", ["install", "--frozen-lockfile"], source);
     await prepareOreUiShaper(tag);
     await run("bun", ["run", "build", "all"], source);
-    const viaFabricPlus = JSON.parse(await readFile(join(source, "viafabricplus.json"), "utf8")) as { version: string };
+    const viaFabricPlusVersion = stringField(
+      await readFile(join(source, "viafabricplus.json"), "utf8"),
+      "version",
+      "viafabricplus.json",
+    );
     await mkdir(stage, { recursive: true });
     for (const project of projects) {
       const home = javaHome(project.java);
       const dir = join(source, ".worktrees", project.id);
       const args = ["./gradlew", "--no-daemon", `-PstackanvilMavenRepo=${join(source, ".stackanvil", "maven")}`];
-      if (project.id === "viafabricplus-bedrock") args.push(`-PstackanvilViaFabricPlusVersion=${viaFabricPlus.version}`);
+      if (project.id === "viafabricplus-bedrock") args.push(`-PstackanvilViaFabricPlusVersion=${viaFabricPlusVersion}`);
       if (project.id === "viaproxy") args.push("-I", join(root, "scripts", "viaproxy-javadoc.init.gradle"));
       args.push("javadoc");
       await run("bash", args, dir, { ...process.env, JAVA_HOME: home, PATH: `${join(home, "bin")}:${process.env.PATH ?? ""}` });
