@@ -147,7 +147,7 @@ async function publish(): Promise<void> {
       if (project.id === "viafabricplus-bedrock") args.push(`-PstackanvilViaFabricPlusVersion=${viaFabricPlusVersion}`);
       if (project.id === "viaproxy") args.push("-I", join(root, "scripts", "viaproxy-javadoc.init.gradle"));
       args.push("javadoc");
-      await run("bash", args, dir, { ...process.env, JAVA_HOME: home, PATH: `${join(home, "bin")}:${process.env.PATH ?? ""}` });
+      await run("bash", args, dir, { ...process.env, JAVA_HOME: home, PATH: `${join(home, "bin")}:${process.env["PATH"] ?? ""}` });
       const docs = join(dir, "build", "docs", "javadoc");
       if (!existsSync(join(docs, "index.html"))) throw new Error(`No Javadocs generated for ${project.id}`);
       await cp(docs, join(stage, project.id), { recursive: true });
