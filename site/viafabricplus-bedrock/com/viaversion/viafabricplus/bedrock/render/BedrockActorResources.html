@@ -56,6 +56,7 @@ loadScripts(document, 'script');</script>
 <li><a href="#method-summary" tabindex="0">Method Summary</a></li>
 <li><a href="#method-detail" tabindex="0">Method Details</a>
 <ol class="toc-list">
+<li><a href="#prepare(net.minecraft.server.packs.resources.ResourceManager)" tabindex="0">prepare(ResourceManager)</a></li>
 <li><a href="#get()" tabindex="0">get()</a></li>
 <li><a href="#clear()" tabindex="0">clear()</a></li>
 </ol>
@@ -99,6 +100,11 @@ loadScripts(document, 'script');</script>
 <div class="col-last odd-row-color method-summary-table method-summary-table-tab1 method-summary-table-tab4">
 <div class="block">Called on the Minecraft thread.</div>
 </div>
+<div class="col-first even-row-color method-summary-table method-summary-table-tab1 method-summary-table-tab4"><code>static void</code></div>
+<div class="col-second even-row-color method-summary-table method-summary-table-tab1 method-summary-table-tab4"><code><a href="#prepare(net.minecraft.server.packs.resources.ResourceManager)" class="member-name-link">prepare</a><wbr>(net.minecraft.server.packs.resources.ResourceManager&nbsp;resources)</code></div>
+<div class="col-last even-row-color method-summary-table method-summary-table-tab1 method-summary-table-tab4">
+<div class="block">Called on the Minecraft thread when resources reload.</div>
+</div>
 </div>
 </div>
 </div>
@@ -116,6 +122,17 @@ loadScripts(document, 'script');</script>
 <section class="method-details" id="method-detail">
 <h2>Method Details</h2>
 <ul class="member-list">
+<li>
+<section class="detail" id="prepare(net.minecraft.server.packs.resources.ResourceManager)">
+<h3>prepare</h3>
+<div class="horizontal-scroll">
+<div class="member-signature"><span class="modifiers">public static</span>&nbsp;<span class="return-type">void</span>&nbsp;<span class="element-name">prepare</span><wbr><span class="parameters">(net.minecraft.server.packs.resources.ResourceManager&nbsp;resources)</span></div>
+<div class="block">Called on the Minecraft thread when resources reload. Starts reading the accepted assets on a worker. The first
+actor packet after a join otherwise decoded the archive and parsed its definitions on the render thread, inside
+the longest frame of the join.</div>
+</div>
+</section>
+</li>
 <li>
 <section class="detail" id="get()">
 <h3>get</h3>

@@ -60,6 +60,7 @@ loadScripts(document, 'script');</script>
 <li><a href="#active(boolean)" tabindex="0">active(boolean)</a></li>
 <li><a href="#vertexLight(int,int,int,int)" tabindex="0">vertexLight(int, int, int, int)</a></li>
 <li><a href="#vertexLight(int,int,int,int,boolean,boolean,boolean,boolean)" tabindex="0">vertexLight(int, int, int, int, boolean, boolean, boolean, boolean)</a></li>
+<li><a href="#quadVertex(net.minecraft.core.Direction,int)" tabindex="0">quadVertex(Direction, int)</a></li>
 <li><a href="#sampleCoords(int)" tabindex="0">sampleCoords(int)</a></li>
 </ol>
 </li>
@@ -105,21 +106,27 @@ samples at texel centers, so block-lit and partly sky-lit terrain drew darker an
 <div class="block">Returns true when the state changed, so compiled terrain must be rebuilt.</div>
 </div>
 <div class="col-first even-row-color method-summary-table method-summary-table-tab1 method-summary-table-tab4"><code>static int</code></div>
-<div class="col-second even-row-color method-summary-table method-summary-table-tab1 method-summary-table-tab4"><code><a href="#sampleCoords(int)" class="member-name-link">sampleCoords</a><wbr>(int&nbsp;lightCoords)</code></div>
+<div class="col-second even-row-color method-summary-table method-summary-table-tab1 method-summary-table-tab4"><code><a href="#quadVertex(net.minecraft.core.Direction,int)" class="member-name-link">quadVertex</a><wbr>(net.minecraft.core.Direction&nbsp;face,
+ int&nbsp;vertex)</code></div>
 <div class="col-last even-row-color method-summary-table method-summary-table-tab1 method-summary-table-tab4">
+<div class="block">The quad vertex to emit at <code>vertex</code>.</div>
+</div>
+<div class="col-first odd-row-color method-summary-table method-summary-table-tab1 method-summary-table-tab4"><code>static int</code></div>
+<div class="col-second odd-row-color method-summary-table method-summary-table-tab1 method-summary-table-tab4"><code><a href="#sampleCoords(int)" class="member-name-link">sampleCoords</a><wbr>(int&nbsp;lightCoords)</code></div>
+<div class="col-last odd-row-color method-summary-table method-summary-table-tab1 method-summary-table-tab4">
 <div class="block">Moves Java light coordinates (16 per level) to where Java's sampler, uv / 256 + 1 / 32, reads the native
 coordinate level / 15.</div>
 </div>
-<div class="col-first odd-row-color method-summary-table method-summary-table-tab1 method-summary-table-tab4"><code>static int</code></div>
-<div class="col-second odd-row-color method-summary-table method-summary-table-tab1 method-summary-table-tab4"><code><a href="#vertexLight(int,int,int,int)" class="member-name-link">vertexLight</a><wbr>(int&nbsp;first,
+<div class="col-first even-row-color method-summary-table method-summary-table-tab1 method-summary-table-tab4"><code>static int</code></div>
+<div class="col-second even-row-color method-summary-table method-summary-table-tab1 method-summary-table-tab4"><code><a href="#vertexLight(int,int,int,int)" class="member-name-link">vertexLight</a><wbr>(int&nbsp;first,
  int&nbsp;second,
  int&nbsp;third,
  int&nbsp;fourth)</code></div>
-<div class="col-last odd-row-color method-summary-table method-summary-table-tab1 method-summary-table-tab4">
+<div class="col-last even-row-color method-summary-table method-summary-table-tab1 method-summary-table-tab4">
 <div class="block">Native vertex light: the brightest block and sky level of the cells around the vertex, taken separately.</div>
 </div>
-<div class="col-first even-row-color method-summary-table method-summary-table-tab1 method-summary-table-tab4"><code>static int</code></div>
-<div class="col-second even-row-color method-summary-table method-summary-table-tab1 method-summary-table-tab4"><code><a href="#vertexLight(int,int,int,int,boolean,boolean,boolean,boolean)" class="member-name-link">vertexLight</a><wbr>(int&nbsp;first,
+<div class="col-first odd-row-color method-summary-table method-summary-table-tab1 method-summary-table-tab4"><code>static int</code></div>
+<div class="col-second odd-row-color method-summary-table method-summary-table-tab1 method-summary-table-tab4"><code><a href="#vertexLight(int,int,int,int,boolean,boolean,boolean,boolean)" class="member-name-link">vertexLight</a><wbr>(int&nbsp;first,
  int&nbsp;second,
  int&nbsp;third,
  int&nbsp;fourth,
@@ -127,7 +134,7 @@ coordinate level / 15.</div>
  boolean&nbsp;secondEmissive,
  boolean&nbsp;thirdEmissive,
  boolean&nbsp;fourthEmissive)</code></div>
-<div class="col-last even-row-color method-summary-table method-summary-table-tab1 method-summary-table-tab4">
+<div class="col-last odd-row-color method-summary-table method-summary-table-tab1 method-summary-table-tab4">
 <div class="block">The same rule for light caches that flag emissive cells instead of storing full block light for them.</div>
 </div>
 </div>
@@ -189,6 +196,19 @@ coordinate level / 15.</div>
  boolean&nbsp;thirdEmissive,
  boolean&nbsp;fourthEmissive)</span></div>
 <div class="block">The same rule for light caches that flag emissive cells instead of storing full block light for them.</div>
+</div>
+</section>
+</li>
+<li>
+<section class="detail" id="quadVertex(net.minecraft.core.Direction,int)">
+<h3>quadVertex</h3>
+<div class="horizontal-scroll">
+<div class="member-signature"><span class="modifiers">public static</span>&nbsp;<span class="return-type">int</span>&nbsp;<span class="element-name">quadVertex</span><wbr><span class="parameters">(net.minecraft.core.Direction&nbsp;face,
+ int&nbsp;vertex)</span></div>
+<div class="block">The quad vertex to emit at <code>vertex</code>. Quads draw as two triangles split between their first and third
+vertices, so the split decides how corner shading spreads across a face. Native classic terrain splits north,
+east and west faces along the other diagonal than Java's face vertex order, so those faces start one vertex
+later. The same rule keeps the winding.</div>
 </div>
 </section>
 </li>

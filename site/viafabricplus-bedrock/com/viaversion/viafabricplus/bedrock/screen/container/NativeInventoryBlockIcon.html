@@ -57,6 +57,7 @@ loadScripts(document, 'script');</script>
 <li><a href="#method-detail" tabindex="0">Method Details</a>
 <ol class="toc-list">
 <li><a href="#quads(net.minecraft.world.item.Item,org.joml.Vector3fc,net.minecraft.client.resources.model.geometry.ItemQuads)" tabindex="0">quads(Item, Vector3fc, ItemQuads)</a></li>
+<li><a href="#keepBlockShading(net.minecraft.client.resources.model.geometry.ItemQuads,net.minecraft.client.resources.model.geometry.ItemQuads)" tabindex="0">keepBlockShading(ItemQuads, ItemQuads)</a></li>
 <li><a href="#blockShaded(net.minecraft.client.resources.model.geometry.ItemQuads)" tabindex="0">blockShaded(ItemQuads)</a></li>
 <li><a href="#unshaded(net.minecraft.world.item.Item)" tabindex="0">unshaded(Item)</a></li>
 </ol>
@@ -102,16 +103,22 @@ commit lists them.</div>
 <div class="col-last even-row-color method-summary-table method-summary-table-tab1 method-summary-table-tab4">
 <div class="block">Whether these item quads draw with the block face shades of a dedicated native block shape.</div>
 </div>
-<div class="col-first odd-row-color method-summary-table method-summary-table-tab1 method-summary-table-tab4"><code>static net.minecraft.client.resources.model.geometry.ItemQuads</code></div>
-<div class="col-second odd-row-color method-summary-table method-summary-table-tab1 method-summary-table-tab4"><code><a href="#quads(net.minecraft.world.item.Item,org.joml.Vector3fc,net.minecraft.client.resources.model.geometry.ItemQuads)" class="member-name-link">quads</a><wbr>(net.minecraft.world.item.Item&nbsp;item,
+<div class="col-first odd-row-color method-summary-table method-summary-table-tab1 method-summary-table-tab4"><code>static void</code></div>
+<div class="col-second odd-row-color method-summary-table method-summary-table-tab1 method-summary-table-tab4"><code><a href="#keepBlockShading(net.minecraft.client.resources.model.geometry.ItemQuads,net.minecraft.client.resources.model.geometry.ItemQuads)" class="member-name-link">keepBlockShading</a><wbr>(net.minecraft.client.resources.model.geometry.ItemQuads&nbsp;source,
+ net.minecraft.client.resources.model.geometry.ItemQuads&nbsp;derived)</code></div>
+<div class="col-last odd-row-color method-summary-table method-summary-table-tab1 method-summary-table-tab4">
+<div class="block">Gives quads derived from block-shaded quads, such as their mipmapped copy, the same block face shades.</div>
+</div>
+<div class="col-first even-row-color method-summary-table method-summary-table-tab1 method-summary-table-tab4"><code>static net.minecraft.client.resources.model.geometry.ItemQuads</code></div>
+<div class="col-second even-row-color method-summary-table method-summary-table-tab1 method-summary-table-tab4"><code><a href="#quads(net.minecraft.world.item.Item,org.joml.Vector3fc,net.minecraft.client.resources.model.geometry.ItemQuads)" class="member-name-link">quads</a><wbr>(net.minecraft.world.item.Item&nbsp;item,
  org.joml.Vector3fc&nbsp;guiRotation,
  net.minecraft.client.resources.model.geometry.ItemQuads&nbsp;quads)</code></div>
-<div class="col-last odd-row-color method-summary-table method-summary-table-tab1 method-summary-table-tab4">
+<div class="col-last even-row-color method-summary-table method-summary-table-tab1 method-summary-table-tab4">
 <div class="block">The quads a native UI slot draws for this item model: Java's, with a full cube's top turned 180 degrees.</div>
 </div>
-<div class="col-first even-row-color method-summary-table method-summary-table-tab1 method-summary-table-tab4"><code>static boolean</code></div>
-<div class="col-second even-row-color method-summary-table method-summary-table-tab1 method-summary-table-tab4"><code><a href="#unshaded(net.minecraft.world.item.Item)" class="member-name-link">unshaded</a><wbr>(net.minecraft.world.item.Item&nbsp;item)</code></div>
-<div class="col-last even-row-color method-summary-table method-summary-table-tab1 method-summary-table-tab4">
+<div class="col-first odd-row-color method-summary-table method-summary-table-tab1 method-summary-table-tab4"><code>static boolean</code></div>
+<div class="col-second odd-row-color method-summary-table method-summary-table-tab1 method-summary-table-tab4"><code><a href="#unshaded(net.minecraft.world.item.Item)" class="member-name-link">unshaded</a><wbr>(net.minecraft.world.item.Item&nbsp;item)</code></div>
+<div class="col-last odd-row-color method-summary-table method-summary-table-tab1 method-summary-table-tab4">
 <div class="block">Whether a native UI slot draws this block icon unshaded.</div>
 </div>
 </div>
@@ -139,6 +146,18 @@ commit lists them.</div>
  org.joml.Vector3fc&nbsp;guiRotation,
  net.minecraft.client.resources.model.geometry.ItemQuads&nbsp;quads)</span></div>
 <div class="block">The quads a native UI slot draws for this item model: Java's, with a full cube's top turned 180 degrees.</div>
+</div>
+</section>
+</li>
+<li>
+<section class="detail" id="keepBlockShading(net.minecraft.client.resources.model.geometry.ItemQuads,net.minecraft.client.resources.model.geometry.ItemQuads)">
+<h3>keepBlockShading</h3>
+<div class="horizontal-scroll">
+<div class="member-signature"><span class="modifiers">public static</span>&nbsp;<span class="return-type">void</span>&nbsp;<span class="element-name">keepBlockShading</span><wbr><span class="parameters">(net.minecraft.client.resources.model.geometry.ItemQuads&nbsp;source,
+ net.minecraft.client.resources.model.geometry.ItemQuads&nbsp;derived)</span></div>
+<div class="block">Gives quads derived from block-shaded quads, such as their mipmapped copy, the same block face shades. Without
+this, a block-shaded item with a minified face, like the calibrated sculk sensor's amethyst, falls back to the UI
+shades and ignores its shade direction overrides.</div>
 </div>
 </section>
 </li>

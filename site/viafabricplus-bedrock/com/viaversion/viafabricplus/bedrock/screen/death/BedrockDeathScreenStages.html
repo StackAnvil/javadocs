@@ -68,6 +68,7 @@ loadScripts(document, 'script');</script>
 <li><a href="#update(net.minecraft.client.gui.screens.DeathScreen,boolean)" tabindex="0">update(DeathScreen, boolean)</a></li>
 <li><a href="#messageShown(net.minecraft.client.gui.screens.DeathScreen,boolean)" tabindex="0">messageShown(DeathScreen, boolean)</a></li>
 <li><a href="#buttonsShown(net.minecraft.client.gui.screens.DeathScreen,boolean)" tabindex="0">buttonsShown(DeathScreen, boolean)</a></li>
+<li><a href="#screenAnimations()" tabindex="0">screenAnimations()</a></li>
 <li><a href="#progress(net.minecraft.client.gui.screens.DeathScreen)" tabindex="0">progress(DeathScreen)</a></li>
 </ol>
 </li>
@@ -88,7 +89,8 @@ loadScripts(document, 'script');</script>
 <span class="extends-implements">extends <a href="https://docs.oracle.com/en/java/javase/25/docs/api/java.base/java/lang/Object.html" title="class or interface in java.lang" class="external-link">Object</a></span></div>
 <div class="block">Projects the Bedrock death screen stages onto Java's death screen controls.
 
-<p>The keyboard and mouse layout shows the reason after 500 ms and the buttons after 1000 ms. Non-hardcore
+<p>The keyboard and mouse layout shows the reason after 500 ms and the buttons after 1000 ms. Without screen
+animations, native skips the OverlayStart wait, so the reason shows at once and the buttons after 500 ms. Non-hardcore
 worlds offer Respawn and Game menu; hardcore worlds offer Exit world first and Spectate world second. A
 respawn request hides both, then shows a progress line until the player is alive.</p></div>
 </div>
@@ -107,7 +109,7 @@ respawn request hides both, then shows a progress line until the player is alive
 <div class="col-first even-row-color"><code>static final int</code></div>
 <div class="col-second even-row-color"><code><a href="#BUTTON_TICKS" class="member-name-link">BUTTON_TICKS</a></code></div>
 <div class="col-last even-row-color">
-<div class="block">Java client ticks before the buttons appear and accept input (native ContentButton).</div>
+<div class="block">Java client ticks before the buttons appear and accept input (native ContentButton) with screen animations.</div>
 </div>
 <div class="col-first odd-row-color"><code>static final int</code></div>
 <div class="col-second odd-row-color"><code><a href="#GAME_MENU_MOUSE_BUTTON" class="member-name-link">GAME_MENU_MOUSE_BUTTON</a></code></div>
@@ -117,7 +119,7 @@ respawn request hides both, then shows a progress line until the player is alive
 <div class="col-first even-row-color"><code>static final int</code></div>
 <div class="col-second even-row-color"><code><a href="#MESSAGE_TICKS" class="member-name-link">MESSAGE_TICKS</a></code></div>
 <div class="col-last even-row-color">
-<div class="block">Java client ticks before the reason appears (native ContentPrompt).</div>
+<div class="block">Java client ticks before the reason appears (native ContentPrompt) with screen animations.</div>
 </div>
 </div>
 </section>
@@ -153,10 +155,15 @@ respawn request hides both, then shows a progress line until the player is alive
 <div class="col-last odd-row-color method-summary-table method-summary-table-tab1 method-summary-table-tab4">
 <div class="block">Native selects this progress text by world mode, including a hardcore spectate request.</div>
 </div>
-<div class="col-first even-row-color method-summary-table method-summary-table-tab1 method-summary-table-tab4"><code>static void</code></div>
-<div class="col-second even-row-color method-summary-table method-summary-table-tab1 method-summary-table-tab4"><code><a href="#update(net.minecraft.client.gui.screens.DeathScreen,boolean)" class="member-name-link">update</a><wbr>(net.minecraft.client.gui.screens.DeathScreen&nbsp;screen,
+<div class="col-first even-row-color method-summary-table method-summary-table-tab1 method-summary-table-tab4"><code>static boolean</code></div>
+<div class="col-second even-row-color method-summary-table method-summary-table-tab1 method-summary-table-tab4"><code><a href="#screenAnimations()" class="member-name-link">screenAnimations</a>()</code></div>
+<div class="col-last even-row-color method-summary-table method-summary-table-tab1 method-summary-table-tab4">
+<div class="block">The native gameplay router reads the option on every stage change, so a change applies to an open screen.</div>
+</div>
+<div class="col-first odd-row-color method-summary-table method-summary-table-tab1 method-summary-table-tab4"><code>static void</code></div>
+<div class="col-second odd-row-color method-summary-table method-summary-table-tab1 method-summary-table-tab4"><code><a href="#update(net.minecraft.client.gui.screens.DeathScreen,boolean)" class="member-name-link">update</a><wbr>(net.minecraft.client.gui.screens.DeathScreen&nbsp;screen,
  boolean&nbsp;pending)</code></div>
-<div class="col-last even-row-color method-summary-table method-summary-table-tab1 method-summary-table-tab4">&nbsp;</div>
+<div class="col-last odd-row-color method-summary-table method-summary-table-tab1 method-summary-table-tab4">&nbsp;</div>
 </div>
 </div>
 </div>
@@ -179,7 +186,7 @@ respawn request hides both, then shows a progress line until the player is alive
 <h3>MESSAGE_TICKS</h3>
 <div class="horizontal-scroll">
 <div class="member-signature"><span class="modifiers">public static final</span>&nbsp;<span class="return-type">int</span>&nbsp;<span class="element-name">MESSAGE_TICKS</span></div>
-<div class="block">Java client ticks before the reason appears (native ContentPrompt).</div>
+<div class="block">Java client ticks before the reason appears (native ContentPrompt) with screen animations.</div>
 <dl class="notes">
 <dt>See Also:</dt>
 <dd>
@@ -196,7 +203,7 @@ respawn request hides both, then shows a progress line until the player is alive
 <h3>BUTTON_TICKS</h3>
 <div class="horizontal-scroll">
 <div class="member-signature"><span class="modifiers">public static final</span>&nbsp;<span class="return-type">int</span>&nbsp;<span class="element-name">BUTTON_TICKS</span></div>
-<div class="block">Java client ticks before the buttons appear and accept input (native ContentButton).</div>
+<div class="block">Java client ticks before the buttons appear and accept input (native ContentButton) with screen animations.</div>
 <dl class="notes">
 <dt>See Also:</dt>
 <dd>
@@ -269,6 +276,15 @@ widgets, for example after a resize or when the game menu closes. The native sta
 <div class="horizontal-scroll">
 <div class="member-signature"><span class="modifiers">public static</span>&nbsp;<span class="return-type">boolean</span>&nbsp;<span class="element-name">buttonsShown</span><wbr><span class="parameters">(net.minecraft.client.gui.screens.DeathScreen&nbsp;screen,
  boolean&nbsp;pending)</span></div>
+</div>
+</section>
+</li>
+<li>
+<section class="detail" id="screenAnimations()">
+<h3>screenAnimations</h3>
+<div class="horizontal-scroll">
+<div class="member-signature"><span class="modifiers">public static</span>&nbsp;<span class="return-type">boolean</span>&nbsp;<span class="element-name">screenAnimations</span>()</div>
+<div class="block">The native gameplay router reads the option on every stage change, so a change applies to an open screen.</div>
 </div>
 </section>
 </li>

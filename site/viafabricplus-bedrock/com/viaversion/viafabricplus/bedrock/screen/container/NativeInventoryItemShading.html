@@ -59,6 +59,8 @@ loadScripts(document, 'script');</script>
 <li><a href="#active()" tabindex="0">active()</a></li>
 <li><a href="#atlasScale(int)" tabindex="0">atlasScale(int)</a></li>
 <li><a href="#setup(org.joml.Vector3fc,boolean)" tabindex="0">setup(Vector3fc, boolean)</a></li>
+<li><a href="#faceShadeOverrides()" tabindex="0">faceShadeOverrides()</a></li>
+<li><a href="#setFaceShadeOverrides(boolean)" tabindex="0">setFaceShadeOverrides(boolean)</a></li>
 <li><a href="#setupUnlit()" tabindex="0">setupUnlit()</a></li>
 </ol>
 </li>
@@ -88,7 +90,9 @@ Java's two item lights leave those faces at 0.65 and 0.40, and its item atlas re
 <p>Blocks that native draws with a dedicated block shape (see <a href="NativeInventoryBlockIcon.html#blockShaded(net.minecraft.client.resources.model.geometry.ItemQuads)"><code>NativeInventoryBlockIcon.blockShaded(ItemQuads)</code></a>) instead
 carry the block face shades: up 1.0, north and south 0.8, west and east 0.6. Paired 2608 x 1488 captures of 11 such
 icons give medians of 0.60 to 0.61 and 0.80 to 0.81, and the carpet, pressure plate, daylight detector, cactus, snow
-layer and stairs keep the UI table.</div>
+layer and stairs keep the UI table. Native draws some faces of these shapes without a face shade, such as the
+composter's inner walls. Their model elements set <code>shade_direction_override</code> to up, which Java honors only for
+placed blocks, so these icons draw such quads with an up normal (see <code>faceShadeOverrides</code>).</div>
 </div>
 </section>
 <section class="summary">
@@ -113,6 +117,16 @@ layer and stairs keep the UI table.</div>
 <div class="col-second odd-row-color method-summary-table method-summary-table-tab1 method-summary-table-tab4"><code><a href="#atlasScale(int)" class="member-name-link">atlasScale</a><wbr>(int&nbsp;javaScale)</code></div>
 <div class="col-last odd-row-color method-summary-table method-summary-table-tab1 method-summary-table-tab4">
 <div class="block">The scale of the GUI item atlas: native UI icons rasterize at the native UI scale when it exceeds Java's.</div>
+</div>
+<div class="col-first even-row-color method-summary-table method-summary-table-tab1 method-summary-table-tab4"><code>static boolean</code></div>
+<div class="col-second even-row-color method-summary-table method-summary-table-tab1 method-summary-table-tab4"><code><a href="#faceShadeOverrides()" class="member-name-link">faceShadeOverrides</a>()</code></div>
+<div class="col-last even-row-color method-summary-table method-summary-table-tab1 method-summary-table-tab4">
+<div class="block">Whether the GUI atlas item being drawn takes each quad's shade direction override as its normal.</div>
+</div>
+<div class="col-first odd-row-color method-summary-table method-summary-table-tab1 method-summary-table-tab4"><code>static void</code></div>
+<div class="col-second odd-row-color method-summary-table method-summary-table-tab1 method-summary-table-tab4"><code><a href="#setFaceShadeOverrides(boolean)" class="member-name-link">setFaceShadeOverrides</a><wbr>(boolean&nbsp;enabled)</code></div>
+<div class="col-last odd-row-color method-summary-table method-summary-table-tab1 method-summary-table-tab4">
+<div class="block">Set while the GUI atlas draws a block-shaded item, so its quads follow their shade direction overrides.</div>
 </div>
 <div class="col-first even-row-color method-summary-table method-summary-table-tab1 method-summary-table-tab4"><code>static boolean</code></div>
 <div class="col-second even-row-color method-summary-table method-summary-table-tab1 method-summary-table-tab4"><code><a href="#setup(org.joml.Vector3fc,boolean)" class="member-name-link">setup</a><wbr>(org.joml.Vector3fc&nbsp;rotationDegrees,
@@ -169,6 +183,24 @@ UI table, or returns false to keep Java's.</div>
  boolean&nbsp;blockShades)</span></div>
 <div class="block">Binds the native shading lights for one atlas item with its GUI rotation and either the block face shades or the
 UI table, or returns false to keep Java's.</div>
+</div>
+</section>
+</li>
+<li>
+<section class="detail" id="faceShadeOverrides()">
+<h3>faceShadeOverrides</h3>
+<div class="horizontal-scroll">
+<div class="member-signature"><span class="modifiers">public static</span>&nbsp;<span class="return-type">boolean</span>&nbsp;<span class="element-name">faceShadeOverrides</span>()</div>
+<div class="block">Whether the GUI atlas item being drawn takes each quad's shade direction override as its normal.</div>
+</div>
+</section>
+</li>
+<li>
+<section class="detail" id="setFaceShadeOverrides(boolean)">
+<h3>setFaceShadeOverrides</h3>
+<div class="horizontal-scroll">
+<div class="member-signature"><span class="modifiers">public static</span>&nbsp;<span class="return-type">void</span>&nbsp;<span class="element-name">setFaceShadeOverrides</span><wbr><span class="parameters">(boolean&nbsp;enabled)</span></div>
+<div class="block">Set while the GUI atlas draws a block-shaded item, so its quads follow their shade direction overrides.</div>
 </div>
 </section>
 </li>

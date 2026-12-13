@@ -81,9 +81,11 @@ loadScripts(document, 'script');</script>
 box on every side and reads every cell of that layer, but it keeps a face cell only for a state with
 hasLargeCollisionShape, an edge cell only for a moving piston, and no corner cell, unless a custom block's collision
 leaves its block, which joins any outer cell. The custom block hooks resolve the session for each of those states. This walks the same cells in the same order and returns the same
-shapes, but it reads an outer cell only where that cell holds such a state. A section whose palette may hold one is
-scanned into a bit set, which the section keeps until one of its blocks changes, it reads chunk data, or the custom
-block snapshot that decides the custom flags changes. Other sections need no scan.</div>
+shapes, but it reads an outer cell only where that cell holds such a state, and an inner cell only where it holds a
+block other than air, whose collision shape is always empty. Rising smoke sweeps mostly air, so most inner cells are
+never read. A section that holds blocks is scanned into bit sets, which the section keeps until one of its blocks
+changes, it reads chunk data, or the custom block snapshot that decides the custom flags changes. An empty section
+needs no scan.</div>
 </div>
 </section>
 <section class="summary">

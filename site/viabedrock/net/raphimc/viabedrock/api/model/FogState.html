@@ -70,6 +70,7 @@ loadScripts(document, 'script');</script>
 </li>
 <li><a href="#constructor-detail" tabindex="0">Constructor Details</a>
 <ol class="toc-list">
+<li><a href="#%3Cinit%3E(java.util.List,java.util.Map,java.util.Map,java.util.Map)" tabindex="0">FogState(List, Map, Map, Map)</a></li>
 <li><a href="#%3Cinit%3E(java.util.List,java.util.Map,java.util.Map)" tabindex="0">FogState(List, Map, Map)</a></li>
 </ol>
 </li>
@@ -81,6 +82,7 @@ loadScripts(document, 'script');</script>
 <li><a href="#layers()" tabindex="0">layers()</a></li>
 <li><a href="#biomes()" tabindex="0">biomes()</a></li>
 <li><a href="#defaults()" tabindex="0">defaults()</a></li>
+<li><a href="#waterOpacity()" tabindex="0">waterOpacity()</a></li>
 </ol>
 </li>
 </ol>
@@ -98,9 +100,10 @@ loadScripts(document, 'script');</script>
 <section class="class-description" id="class-description">
 <hr>
 <div class="horizontal-scroll">
-<div class="type-signature"><span class="modifiers">public record </span><span class="element-name type-name-label">FogState</span>(<a href="https://docs.oracle.com/en/java/javase/25/docs/api/java.base/java/util/List.html" title="class or interface in java.util" class="external-link">List</a>&lt;<a href="FogState.Layer.html" title="class in net.raphimc.viabedrock.api.model">FogState.Layer</a>&gt;&nbsp;layers, <a href="https://docs.oracle.com/en/java/javase/25/docs/api/java.base/java/util/Map.html" title="class or interface in java.util" class="external-link">Map</a>&lt;<a href="https://docs.oracle.com/en/java/javase/25/docs/api/java.base/java/lang/String.html" title="class or interface in java.lang" class="external-link">String</a>, <a href="FogState.Layer.html" title="class in net.raphimc.viabedrock.api.model">FogState.Layer</a>&gt;&nbsp;biomes, <a href="https://docs.oracle.com/en/java/javase/25/docs/api/java.base/java/util/Map.html" title="class or interface in java.util" class="external-link">Map</a>&lt;<a href="https://docs.oracle.com/en/java/javase/25/docs/api/java.base/java/lang/String.html" title="class or interface in java.lang" class="external-link">String</a>, <a href="FogState.Distance.html" title="class in net.raphimc.viabedrock.api.model">FogState.Distance</a>&gt;&nbsp;defaults)
+<div class="type-signature"><span class="modifiers">public record </span><span class="element-name type-name-label">FogState</span>(<a href="https://docs.oracle.com/en/java/javase/25/docs/api/java.base/java/util/List.html" title="class or interface in java.util" class="external-link">List</a>&lt;<a href="FogState.Layer.html" title="class in net.raphimc.viabedrock.api.model">FogState.Layer</a>&gt;&nbsp;layers, <a href="https://docs.oracle.com/en/java/javase/25/docs/api/java.base/java/util/Map.html" title="class or interface in java.util" class="external-link">Map</a>&lt;<a href="https://docs.oracle.com/en/java/javase/25/docs/api/java.base/java/lang/String.html" title="class or interface in java.lang" class="external-link">String</a>, <a href="FogState.Layer.html" title="class in net.raphimc.viabedrock.api.model">FogState.Layer</a>&gt;&nbsp;biomes, <a href="https://docs.oracle.com/en/java/javase/25/docs/api/java.base/java/util/Map.html" title="class or interface in java.util" class="external-link">Map</a>&lt;<a href="https://docs.oracle.com/en/java/javase/25/docs/api/java.base/java/lang/String.html" title="class or interface in java.lang" class="external-link">String</a>, <a href="FogState.Distance.html" title="class in net.raphimc.viabedrock.api.model">FogState.Distance</a>&gt;&nbsp;defaults, <a href="https://docs.oracle.com/en/java/javase/25/docs/api/java.base/java/util/Map.html" title="class or interface in java.util" class="external-link">Map</a>&lt;<a href="https://docs.oracle.com/en/java/javase/25/docs/api/java.base/java/lang/String.html" title="class or interface in java.lang" class="external-link">String</a>,<wbr><a href="https://docs.oracle.com/en/java/javase/25/docs/api/java.base/java/lang/Float.html" title="class or interface in java.lang" class="external-link">Float</a>&gt;&nbsp;waterOpacity)
 <span class="extends-implements">extends <a href="https://docs.oracle.com/en/java/javase/25/docs/api/java.base/java/lang/Record.html" title="class or interface in java.lang" class="external-link">Record</a></span></div>
-<div class="block">Atomic command and biome settings resolved against this connection's selected resource packs.</div>
+<div class="block">Atomic command and biome settings resolved against this connection's selected resource packs. It also carries each
+biome's client <code>surface_opacity</code>, which native blends across biome borders like the water surface color.</div>
 </div>
 </section>
 <section class="summary">
@@ -172,6 +175,13 @@ loadScripts(document, 'script');</script>
  <a href="https://docs.oracle.com/en/java/javase/25/docs/api/java.base/java/util/Map.html" title="class or interface in java.util" class="external-link">Map</a>&lt;<a href="https://docs.oracle.com/en/java/javase/25/docs/api/java.base/java/lang/String.html" title="class or interface in java.lang" class="external-link">String</a>, <a href="FogState.Layer.html" title="class in net.raphimc.viabedrock.api.model">FogState.Layer</a>&gt;&nbsp;biomes,
  <a href="https://docs.oracle.com/en/java/javase/25/docs/api/java.base/java/util/Map.html" title="class or interface in java.util" class="external-link">Map</a>&lt;<a href="https://docs.oracle.com/en/java/javase/25/docs/api/java.base/java/lang/String.html" title="class or interface in java.lang" class="external-link">String</a>, <a href="FogState.Distance.html" title="class in net.raphimc.viabedrock.api.model">FogState.Distance</a>&gt;&nbsp;defaults)</code></div>
 <div class="col-last even-row-color">
+<div class="block">A state without per-biome water opacity, so every biome takes the native default.</div>
+</div>
+<div class="col-constructor-name odd-row-color"><code><a href="#%3Cinit%3E(java.util.List,java.util.Map,java.util.Map,java.util.Map)" class="member-name-link">FogState</a><wbr>(<a href="https://docs.oracle.com/en/java/javase/25/docs/api/java.base/java/util/List.html" title="class or interface in java.util" class="external-link">List</a>&lt;<a href="FogState.Layer.html" title="class in net.raphimc.viabedrock.api.model">FogState.Layer</a>&gt;&nbsp;layers,
+ <a href="https://docs.oracle.com/en/java/javase/25/docs/api/java.base/java/util/Map.html" title="class or interface in java.util" class="external-link">Map</a>&lt;<a href="https://docs.oracle.com/en/java/javase/25/docs/api/java.base/java/lang/String.html" title="class or interface in java.lang" class="external-link">String</a>, <a href="FogState.Layer.html" title="class in net.raphimc.viabedrock.api.model">FogState.Layer</a>&gt;&nbsp;biomes,
+ <a href="https://docs.oracle.com/en/java/javase/25/docs/api/java.base/java/util/Map.html" title="class or interface in java.util" class="external-link">Map</a>&lt;<a href="https://docs.oracle.com/en/java/javase/25/docs/api/java.base/java/lang/String.html" title="class or interface in java.lang" class="external-link">String</a>, <a href="FogState.Distance.html" title="class in net.raphimc.viabedrock.api.model">FogState.Distance</a>&gt;&nbsp;defaults,
+ <a href="https://docs.oracle.com/en/java/javase/25/docs/api/java.base/java/util/Map.html" title="class or interface in java.util" class="external-link">Map</a>&lt;<a href="https://docs.oracle.com/en/java/javase/25/docs/api/java.base/java/lang/String.html" title="class or interface in java.lang" class="external-link">String</a>,<wbr><a href="https://docs.oracle.com/en/java/javase/25/docs/api/java.base/java/lang/Float.html" title="class or interface in java.lang" class="external-link">Float</a>&gt;&nbsp;waterOpacity)</code></div>
+<div class="col-last odd-row-color">
 <div class="block">Creates an instance of a <code>FogState</code> record class.</div>
 </div>
 </div>
@@ -217,6 +227,11 @@ loadScripts(document, 'script');</script>
 <div class="col-second odd-row-color method-summary-table method-summary-table-tab2 method-summary-table-tab4"><code><a href="#toString()" class="member-name-link">toString</a>()</code></div>
 <div class="col-last odd-row-color method-summary-table method-summary-table-tab2 method-summary-table-tab4">
 <div class="block">Returns a string representation of this record class.</div>
+</div>
+<div class="col-first even-row-color method-summary-table method-summary-table-tab2 method-summary-table-tab4"><code><a href="https://docs.oracle.com/en/java/javase/25/docs/api/java.base/java/util/Map.html" title="class or interface in java.util" class="external-link">Map</a><wbr>&lt;<a href="https://docs.oracle.com/en/java/javase/25/docs/api/java.base/java/lang/String.html" title="class or interface in java.lang" class="external-link">String</a>,<wbr><a href="https://docs.oracle.com/en/java/javase/25/docs/api/java.base/java/lang/Float.html" title="class or interface in java.lang" class="external-link">Float</a>&gt;</code></div>
+<div class="col-second even-row-color method-summary-table method-summary-table-tab2 method-summary-table-tab4"><code><a href="#waterOpacity()" class="member-name-link">waterOpacity</a>()</code></div>
+<div class="col-last even-row-color method-summary-table method-summary-table-tab2 method-summary-table-tab4">
+<div class="block">Returns the value of the <code>waterOpacity</code> record component.</div>
 </div>
 </div>
 </div>
@@ -324,19 +339,32 @@ loadScripts(document, 'script');</script>
 <h2>Constructor Details</h2>
 <ul class="member-list">
 <li>
-<section class="detail" id="&lt;init&gt;(java.util.List,java.util.Map,java.util.Map)">
+<section class="detail" id="&lt;init&gt;(java.util.List,java.util.Map,java.util.Map,java.util.Map)">
 <h3>FogState</h3>
 <div class="horizontal-scroll">
 <div class="member-signature"><span class="modifiers">public</span>&nbsp;<span class="element-name">FogState</span><wbr><span class="parameters">(<a href="https://docs.oracle.com/en/java/javase/25/docs/api/java.base/java/util/List.html" title="class or interface in java.util" class="external-link">List</a>&lt;<a href="FogState.Layer.html" title="class in net.raphimc.viabedrock.api.model">FogState.Layer</a>&gt;&nbsp;layers,
  <a href="https://docs.oracle.com/en/java/javase/25/docs/api/java.base/java/util/Map.html" title="class or interface in java.util" class="external-link">Map</a>&lt;<a href="https://docs.oracle.com/en/java/javase/25/docs/api/java.base/java/lang/String.html" title="class or interface in java.lang" class="external-link">String</a>, <a href="FogState.Layer.html" title="class in net.raphimc.viabedrock.api.model">FogState.Layer</a>&gt;&nbsp;biomes,
- <a href="https://docs.oracle.com/en/java/javase/25/docs/api/java.base/java/util/Map.html" title="class or interface in java.util" class="external-link">Map</a>&lt;<a href="https://docs.oracle.com/en/java/javase/25/docs/api/java.base/java/lang/String.html" title="class or interface in java.lang" class="external-link">String</a>, <a href="FogState.Distance.html" title="class in net.raphimc.viabedrock.api.model">FogState.Distance</a>&gt;&nbsp;defaults)</span></div>
+ <a href="https://docs.oracle.com/en/java/javase/25/docs/api/java.base/java/util/Map.html" title="class or interface in java.util" class="external-link">Map</a>&lt;<a href="https://docs.oracle.com/en/java/javase/25/docs/api/java.base/java/lang/String.html" title="class or interface in java.lang" class="external-link">String</a>, <a href="FogState.Distance.html" title="class in net.raphimc.viabedrock.api.model">FogState.Distance</a>&gt;&nbsp;defaults,
+ <a href="https://docs.oracle.com/en/java/javase/25/docs/api/java.base/java/util/Map.html" title="class or interface in java.util" class="external-link">Map</a>&lt;<a href="https://docs.oracle.com/en/java/javase/25/docs/api/java.base/java/lang/String.html" title="class or interface in java.lang" class="external-link">String</a>,<wbr><a href="https://docs.oracle.com/en/java/javase/25/docs/api/java.base/java/lang/Float.html" title="class or interface in java.lang" class="external-link">Float</a>&gt;&nbsp;waterOpacity)</span></div>
 <div class="block">Creates an instance of a <code>FogState</code> record class.</div>
 <dl class="notes">
 <dt>Parameters:</dt>
 <dd><code>layers</code> - the value for the <code>layers</code> record component</dd>
 <dd><code>biomes</code> - the value for the <code>biomes</code> record component</dd>
 <dd><code>defaults</code> - the value for the <code>defaults</code> record component</dd>
+<dd><code>waterOpacity</code> - the value for the <code>waterOpacity</code> record component</dd>
 </dl>
+</div>
+</section>
+</li>
+<li>
+<section class="detail" id="&lt;init&gt;(java.util.List,java.util.Map,java.util.Map)">
+<h3>FogState</h3>
+<div class="horizontal-scroll">
+<div class="member-signature"><span class="modifiers">public</span>&nbsp;<span class="element-name">FogState</span><wbr><span class="parameters">(<a href="https://docs.oracle.com/en/java/javase/25/docs/api/java.base/java/util/List.html" title="class or interface in java.util" class="external-link">List</a>&lt;<a href="FogState.Layer.html" title="class in net.raphimc.viabedrock.api.model">FogState.Layer</a>&gt;&nbsp;layers,
+ <a href="https://docs.oracle.com/en/java/javase/25/docs/api/java.base/java/util/Map.html" title="class or interface in java.util" class="external-link">Map</a>&lt;<a href="https://docs.oracle.com/en/java/javase/25/docs/api/java.base/java/lang/String.html" title="class or interface in java.lang" class="external-link">String</a>, <a href="FogState.Layer.html" title="class in net.raphimc.viabedrock.api.model">FogState.Layer</a>&gt;&nbsp;biomes,
+ <a href="https://docs.oracle.com/en/java/javase/25/docs/api/java.base/java/util/Map.html" title="class or interface in java.util" class="external-link">Map</a>&lt;<a href="https://docs.oracle.com/en/java/javase/25/docs/api/java.base/java/lang/String.html" title="class or interface in java.lang" class="external-link">String</a>, <a href="FogState.Distance.html" title="class in net.raphimc.viabedrock.api.model">FogState.Distance</a>&gt;&nbsp;defaults)</span></div>
+<div class="block">A state without per-biome water opacity, so every biome takes the native default.</div>
 </div>
 </section>
 </li>
@@ -430,6 +458,19 @@ loadScripts(document, 'script');</script>
 <dl class="notes">
 <dt>Returns:</dt>
 <dd>the value of the <code>defaults</code> record component</dd>
+</dl>
+</div>
+</section>
+</li>
+<li>
+<section class="detail" id="waterOpacity()">
+<h3>waterOpacity</h3>
+<div class="horizontal-scroll">
+<div class="member-signature"><span class="modifiers">public</span>&nbsp;<span class="return-type"><a href="https://docs.oracle.com/en/java/javase/25/docs/api/java.base/java/util/Map.html" title="class or interface in java.util" class="external-link">Map</a>&lt;<a href="https://docs.oracle.com/en/java/javase/25/docs/api/java.base/java/lang/String.html" title="class or interface in java.lang" class="external-link">String</a>,<wbr><a href="https://docs.oracle.com/en/java/javase/25/docs/api/java.base/java/lang/Float.html" title="class or interface in java.lang" class="external-link">Float</a>&gt;</span>&nbsp;<span class="element-name">waterOpacity</span>()</div>
+<div class="block">Returns the value of the <code>waterOpacity</code> record component.</div>
+<dl class="notes">
+<dt>Returns:</dt>
+<dd>the value of the <code>waterOpacity</code> record component</dd>
 </dl>
 </div>
 </section>

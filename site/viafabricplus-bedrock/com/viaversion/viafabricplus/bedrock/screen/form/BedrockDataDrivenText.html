@@ -89,10 +89,9 @@ loadScripts(document, 'script');</script>
 <div class="type-signature"><span class="modifiers">public final class </span><span class="element-name type-name-label">BedrockDataDrivenText</span>
 <span class="extends-implements">extends <a href="https://docs.oracle.com/en/java/javase/25/docs/api/java.base/java/lang/Object.html" title="class or interface in java.lang" class="external-link">Object</a>
 implements <a href="https://docs.oracle.com/en/java/javase/25/docs/api/java.base/java/lang/AutoCloseable.html" title="class or interface in java.lang" class="external-link">AutoCloseable</a></span></div>
-<div class="block">Form text in the OreUI faces. Minecraft Seven Pixel Perfect at 1.8rem matches the bitmap font that the add-on installs
-as Java's default font, so body text draws with the Java font at one GUI pixel per font pixel. Headers (Minecraft Ten
-v2) and control text (Minecraft Seven v2) are vector faces; they draw from the OreUI bundle through the OreUI glyph
-pipeline at physical resolution. Without the shaping library they fall back to the Java font, scaled to their size.
+<div class="block">Form text in the OreUI faces, in native UI units. Body text (Minecraft Seven Pixel Perfect), headers (Minecraft Ten
+v2) and control text (Minecraft Seven v2) draw from the OreUI bundle through the OreUI glyph pipeline at physical
+resolution. Without the shaping library they fall back to the Java font, scaled to their size.
 Other OreUI routes reuse this renderer for their typography types.</div>
 </div>
 </section>
@@ -124,7 +123,9 @@ Other OreUI routes reuse this renderer for their typography types.</div>
 <div class="table-header col-first">Constructor</div>
 <div class="table-header col-last">Description</div>
 <div class="col-constructor-name even-row-color"><code><a href="#%3Cinit%3E(net.minecraft.client.gui.Font)" class="member-name-link">BedrockDataDrivenText</a><wbr>(net.minecraft.client.gui.Font&nbsp;font)</code></div>
-<div class="col-last even-row-color">&nbsp;</div>
+<div class="col-last even-row-color">
+<div class="block">Text drawn in native UI units, rasterized at the native UI scale.</div>
+</div>
 </div>
 </section>
 </li>
@@ -184,6 +185,7 @@ Other OreUI routes reuse this renderer for their typography types.</div>
 <h3>BedrockDataDrivenText</h3>
 <div class="horizontal-scroll">
 <div class="member-signature"><span class="modifiers">public</span>&nbsp;<span class="element-name">BedrockDataDrivenText</span><wbr><span class="parameters">(net.minecraft.client.gui.Font&nbsp;font)</span></div>
+<div class="block">Text drawn in native UI units, rasterized at the native UI scale.</div>
 </div>
 </section>
 </li>

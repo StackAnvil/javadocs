@@ -58,7 +58,7 @@ loadScripts(document, 'script');</script>
 <li><a href="#method-detail" tabindex="0">Method Details</a>
 <ol class="toc-list">
 <li><a href="#register(net.raphimc.viabedrock.protocol.BedrockProtocol)" tabindex="0">register(BedrockProtocol)</a></li>
-<li><a href="#loadCustomBlocks(com.viaversion.viaversion.api.connection.UserConnection,net.raphimc.viabedrock.protocol.storage.WorldPacketBuffer,java.util.function.Consumer)" tabindex="0">loadCustomBlocks(UserConnection, WorldPacketBuffer, Consumer)</a></li>
+<li><a href="#loadJavaResourcePacks(com.viaversion.viaversion.api.connection.UserConnection,net.raphimc.viabedrock.protocol.storage.WorldPacketBuffer,java.util.function.Consumer)" tabindex="0">loadJavaResourcePacks(UserConnection, WorldPacketBuffer, Consumer)</a></li>
 <li><a href="#publishNativePayload(com.viaversion.viaversion.api.connection.UserConnection)" tabindex="0">publishNativePayload(UserConnection)</a></li>
 </ol>
 </li>
@@ -93,11 +93,11 @@ loadScripts(document, 'script');</script>
 <div class="table-header col-second">Method</div>
 <div class="table-header col-last">Description</div>
 <div class="col-first even-row-color method-summary-table method-summary-table-tab1 method-summary-table-tab4"><code>static void</code></div>
-<div class="col-second even-row-color method-summary-table method-summary-table-tab1 method-summary-table-tab4"><code><a href="#loadCustomBlocks(com.viaversion.viaversion.api.connection.UserConnection,net.raphimc.viabedrock.protocol.storage.WorldPacketBuffer,java.util.function.Consumer)" class="member-name-link">loadCustomBlocks</a><wbr>(com.viaversion.viaversion.api.connection.UserConnection&nbsp;user,
+<div class="col-second even-row-color method-summary-table method-summary-table-tab1 method-summary-table-tab4"><code><a href="#loadJavaResourcePacks(com.viaversion.viaversion.api.connection.UserConnection,net.raphimc.viabedrock.protocol.storage.WorldPacketBuffer,java.util.function.Consumer)" class="member-name-link">loadJavaResourcePacks</a><wbr>(com.viaversion.viaversion.api.connection.UserConnection&nbsp;user,
  <a href="../storage/WorldPacketBuffer.html" title="class in net.raphimc.viabedrock.protocol.storage">WorldPacketBuffer</a>&nbsp;held,
  <a href="https://docs.oracle.com/en/java/javase/25/docs/api/java.base/java/util/function/Consumer.html" title="class or interface in java.util.function" class="external-link">Consumer</a>&lt;<a href="https://docs.oracle.com/en/java/javase/25/docs/api/java.base/java/lang/Boolean.html" title="class or interface in java.lang" class="external-link">Boolean</a>&gt;&nbsp;joined)</code></div>
 <div class="col-last even-row-color method-summary-table method-summary-table-tab1 method-summary-table-tab4">
-<div class="block">A non-null held buffer keeps its packets ahead of world packets that arrive while Java loads the blocks.</div>
+<div class="block">Pushes the converted packs after START_GAME and keeps Java in configuration until it applied them.</div>
 </div>
 <div class="col-first odd-row-color method-summary-table method-summary-table-tab1 method-summary-table-tab4"><code>static void</code></div>
 <div class="col-second odd-row-color method-summary-table method-summary-table-tab1 method-summary-table-tab4"><code><a href="#publishNativePayload(com.viaversion.viaversion.api.connection.UserConnection)" class="member-name-link">publishNativePayload</a><wbr>(com.viaversion.viaversion.api.connection.UserConnection&nbsp;user)</code></div>
@@ -133,13 +133,15 @@ loadScripts(document, 'script');</script>
 </section>
 </li>
 <li>
-<section class="detail" id="loadCustomBlocks(com.viaversion.viaversion.api.connection.UserConnection,net.raphimc.viabedrock.protocol.storage.WorldPacketBuffer,java.util.function.Consumer)">
-<h3>loadCustomBlocks</h3>
+<section class="detail" id="loadJavaResourcePacks(com.viaversion.viaversion.api.connection.UserConnection,net.raphimc.viabedrock.protocol.storage.WorldPacketBuffer,java.util.function.Consumer)">
+<h3>loadJavaResourcePacks</h3>
 <div class="horizontal-scroll">
-<div class="member-signature"><span class="modifiers">public static</span>&nbsp;<span class="return-type">void</span>&nbsp;<span class="element-name">loadCustomBlocks</span><wbr><span class="parameters">(com.viaversion.viaversion.api.connection.UserConnection&nbsp;user,
+<div class="member-signature"><span class="modifiers">public static</span>&nbsp;<span class="return-type">void</span>&nbsp;<span class="element-name">loadJavaResourcePacks</span><wbr><span class="parameters">(com.viaversion.viaversion.api.connection.UserConnection&nbsp;user,
  <a href="../storage/WorldPacketBuffer.html" title="class in net.raphimc.viabedrock.protocol.storage">WorldPacketBuffer</a>&nbsp;held,
  <a href="https://docs.oracle.com/en/java/javase/25/docs/api/java.base/java/util/function/Consumer.html" title="class or interface in java.util.function" class="external-link">Consumer</a>&lt;<a href="https://docs.oracle.com/en/java/javase/25/docs/api/java.base/java/lang/Boolean.html" title="class or interface in java.lang" class="external-link">Boolean</a>&gt;&nbsp;joined)</span></div>
-<div class="block">A non-null held buffer keeps its packets ahead of world packets that arrive while Java loads the blocks.</div>
+<div class="block">Pushes the converted packs after START_GAME and keeps Java in configuration until it applied them. A non-null held
+buffer keeps its packets ahead of world packets that arrive while Java loads the packs. The callback receives
+whether the custom block models loaded.</div>
 </div>
 </section>
 </li>

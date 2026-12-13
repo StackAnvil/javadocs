@@ -65,7 +65,7 @@ loadScripts(document, 'script');</script>
 <li><a href="#method-detail" tabindex="0">Method Details</a>
 <ol class="toc-list">
 <li><a href="#getItemModel(java.lang.String)" tabindex="0">getItemModel(String)</a></li>
-<li><a href="#applyItemModel(net.raphimc.viabedrock.protocol.storage.ResourcePackStorage,java.lang.String,com.viaversion.viaversion.api.minecraft.item.Item)" tabindex="0">applyItemModel(ResourcePackStorage, String, Item)</a></li>
+<li><a href="#applyItemModel(net.raphimc.viabedrock.protocol.storage.ResourcePackStorage,java.lang.String,com.viaversion.viaversion.api.minecraft.item.Item,boolean)" tabindex="0">applyItemModel(ResourcePackStorage, String, Item, boolean)</a></li>
 <li><a href="#submitTasks(net.raphimc.viabedrock.protocol.storage.ResourcePackStorage,java.util.function.Consumer)" tabindex="0">submitTasks(ResourcePackStorage, Consumer)</a></li>
 </ol>
 </li>
@@ -128,9 +128,10 @@ loadScripts(document, 'script');</script>
 <div class="table-header col-second">Method</div>
 <div class="table-header col-last">Description</div>
 <div class="col-first even-row-color method-summary-table method-summary-table-tab1 method-summary-table-tab4"><code>static void</code></div>
-<div class="col-second even-row-color method-summary-table method-summary-table-tab1 method-summary-table-tab4"><code><a href="#applyItemModel(net.raphimc.viabedrock.protocol.storage.ResourcePackStorage,java.lang.String,com.viaversion.viaversion.api.minecraft.item.Item)" class="member-name-link">applyItemModel</a><wbr>(<a href="../../storage/ResourcePackStorage.html" title="class in net.raphimc.viabedrock.protocol.storage">ResourcePackStorage</a>&nbsp;packs,
+<div class="col-second even-row-color method-summary-table method-summary-table-tab1 method-summary-table-tab4"><code><a href="#applyItemModel(net.raphimc.viabedrock.protocol.storage.ResourcePackStorage,java.lang.String,com.viaversion.viaversion.api.minecraft.item.Item,boolean)" class="member-name-link">applyItemModel</a><wbr>(<a href="../../storage/ResourcePackStorage.html" title="class in net.raphimc.viabedrock.protocol.storage">ResourcePackStorage</a>&nbsp;packs,
  <a href="https://docs.oracle.com/en/java/javase/25/docs/api/java.base/java/lang/String.html" title="class or interface in java.lang" class="external-link">String</a>&nbsp;identifier,
- com.viaversion.viaversion.api.minecraft.item.Item&nbsp;item)</code></div>
+ com.viaversion.viaversion.api.minecraft.item.Item&nbsp;item,
+ boolean&nbsp;sameJavaItem)</code></div>
 <div class="col-last even-row-color method-summary-table method-summary-table-tab1 method-summary-table-tab4">
 <div class="block">Resolved pack models override both mapped vanilla items and custom items after their gameplay data is translated.</div>
 </div>
@@ -186,13 +187,16 @@ loadScripts(document, 'script');</script>
 </section>
 </li>
 <li>
-<section class="detail" id="applyItemModel(net.raphimc.viabedrock.protocol.storage.ResourcePackStorage,java.lang.String,com.viaversion.viaversion.api.minecraft.item.Item)">
+<section class="detail" id="applyItemModel(net.raphimc.viabedrock.protocol.storage.ResourcePackStorage,java.lang.String,com.viaversion.viaversion.api.minecraft.item.Item,boolean)">
 <h3>applyItemModel</h3>
 <div class="horizontal-scroll">
 <div class="member-signature"><span class="modifiers">public static</span>&nbsp;<span class="return-type">void</span>&nbsp;<span class="element-name">applyItemModel</span><wbr><span class="parameters">(<a href="../../storage/ResourcePackStorage.html" title="class in net.raphimc.viabedrock.protocol.storage">ResourcePackStorage</a>&nbsp;packs,
  <a href="https://docs.oracle.com/en/java/javase/25/docs/api/java.base/java/lang/String.html" title="class or interface in java.lang" class="external-link">String</a>&nbsp;identifier,
- com.viaversion.viaversion.api.minecraft.item.Item&nbsp;item)</span></div>
-<div class="block">Resolved pack models override both mapped vanilla items and custom items after their gameplay data is translated.</div>
+ com.viaversion.viaversion.api.minecraft.item.Item&nbsp;item,
+ boolean&nbsp;sameJavaItem)</span></div>
+<div class="block">Resolved pack models override both mapped vanilla items and custom items after their gameplay data is translated.
+A Java item with the same identifier keeps its own model when the pack has no inventory icon for it: Java draws
+the converted geometry as the icon, and its harness and armor attachables are worn meshes, not item shapes.</div>
 </div>
 </section>
 </li>

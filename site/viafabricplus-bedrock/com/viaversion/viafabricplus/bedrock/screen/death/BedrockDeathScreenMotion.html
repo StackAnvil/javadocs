@@ -64,7 +64,7 @@ loadScripts(document, 'script');</script>
 <li><a href="#method-detail" tabindex="0">Method Details</a>
 <ol class="toc-list">
 <li><a href="#stage()" tabindex="0">stage()</a></li>
-<li><a href="#enter(com.viaversion.viafabricplus.bedrock.screen.death.BedrockDeathScreenMotion.Stage,long)" tabindex="0">enter(BedrockDeathScreenMotion.Stage, long)</a></li>
+<li><a href="#enter(com.viaversion.viafabricplus.bedrock.screen.death.BedrockDeathScreenMotion.Stage,long,boolean)" tabindex="0">enter(BedrockDeathScreenMotion.Stage, long, boolean)</a></li>
 <li><a href="#wrapperOpacity(long)" tabindex="0">wrapperOpacity(long)</a></li>
 <li><a href="#backgroundScale(long)" tabindex="0">backgroundScale(long)</a></li>
 <li><a href="#messageOpacity(long)" tabindex="0">messageOpacity(long)</a></li>
@@ -142,8 +142,9 @@ button waits another 400 ms. The respawn progress fades in the same way. A stage
 <div class="block">The background size as a multiple of the screen.</div>
 </div>
 <div class="col-first odd-row-color method-summary-table method-summary-table-tab2 method-summary-table-tab4"><code>void</code></div>
-<div class="col-second odd-row-color method-summary-table method-summary-table-tab2 method-summary-table-tab4"><code><a href="#enter(com.viaversion.viafabricplus.bedrock.screen.death.BedrockDeathScreenMotion.Stage,long)" class="member-name-link">enter</a><wbr>(<a href="BedrockDeathScreenMotion.Stage.html" title="enum class in com.viaversion.viafabricplus.bedrock.screen.death">BedrockDeathScreenMotion.Stage</a>&nbsp;next,
- long&nbsp;now)</code></div>
+<div class="col-second odd-row-color method-summary-table method-summary-table-tab2 method-summary-table-tab4"><code><a href="#enter(com.viaversion.viafabricplus.bedrock.screen.death.BedrockDeathScreenMotion.Stage,long,boolean)" class="member-name-link">enter</a><wbr>(<a href="BedrockDeathScreenMotion.Stage.html" title="enum class in com.viaversion.viafabricplus.bedrock.screen.death">BedrockDeathScreenMotion.Stage</a>&nbsp;next,
+ long&nbsp;now,
+ boolean&nbsp;animated)</code></div>
 <div class="col-last odd-row-color method-summary-table method-summary-table-tab2 method-summary-table-tab4">
 <div class="block">Applies the CSS of a new stage at <code>now</code>.</div>
 </div>
@@ -207,12 +208,15 @@ button waits another 400 ms. The respawn progress fades in the same way. A stage
 </section>
 </li>
 <li>
-<section class="detail" id="enter(com.viaversion.viafabricplus.bedrock.screen.death.BedrockDeathScreenMotion.Stage,long)">
+<section class="detail" id="enter(com.viaversion.viafabricplus.bedrock.screen.death.BedrockDeathScreenMotion.Stage,long,boolean)">
 <h3>enter</h3>
 <div class="horizontal-scroll">
 <div class="member-signature"><span class="modifiers">public</span>&nbsp;<span class="return-type">void</span>&nbsp;<span class="element-name">enter</span><wbr><span class="parameters">(<a href="BedrockDeathScreenMotion.Stage.html" title="enum class in com.viaversion.viafabricplus.bedrock.screen.death">BedrockDeathScreenMotion.Stage</a>&nbsp;next,
- long&nbsp;now)</span></div>
-<div class="block">Applies the CSS of a new stage at <code>now</code>. Transitions start from the values shown at that time.</div>
+ long&nbsp;now,
+ boolean&nbsp;animated)</span></div>
+<div class="block">Applies the CSS of a new stage at <code>now</code>. Transitions start from the values shown at that time. Without
+screen animations the wrapper loses its animationEnabled class and with it every transition duration. The
+secondary button's transition-delay is not gated by that class, so its value still changes after the delay.</div>
 </div>
 </section>
 </li>

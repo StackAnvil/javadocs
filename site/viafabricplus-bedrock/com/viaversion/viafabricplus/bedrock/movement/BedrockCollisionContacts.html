@@ -53,10 +53,17 @@ loadScripts(document, 'script');</script>
 <div class="toc-header">Contents&nbsp;<input type="text" class="filter-input" disabled placeholder="Filter contents (type .)" aria-label="Filter table of contents" autocomplete="off" spellcheck="false"><input type="reset" class="reset-filter" disabled tabindex="-1" value="Reset"></div>
 <ol class="toc-list" tabindex="-1">
 <li><a href="#" tabindex="0">Description</a></li>
+<li><a href="#field-summary" tabindex="0">Field Summary</a></li>
 <li><a href="#method-summary" tabindex="0">Method Summary</a></li>
+<li><a href="#field-detail" tabindex="0">Field Details</a>
+<ol class="toc-list">
+<li><a href="#LOCAL_PLAYER_ALLOWANCE" tabindex="0">LOCAL_PLAYER_ALLOWANCE</a></li>
+<li><a href="#DEFAULT_ALLOWANCE" tabindex="0">DEFAULT_ALLOWANCE</a></li>
+</ol>
+</li>
 <li><a href="#method-detail" tabindex="0">Method Details</a>
 <ol class="toc-list">
-<li><a href="#recover(net.minecraft.world.phys.Vec3,net.minecraft.world.phys.AABB,java.util.List)" tabindex="0">recover(Vec3, AABB, List)</a></li>
+<li><a href="#recover(net.minecraft.world.phys.Vec3,net.minecraft.world.phys.AABB,java.util.List,net.raphimc.viabedrock.protocol.model.Position3f)" tabindex="0">recover(Vec3, AABB, List, Position3f)</a></li>
 <li><a href="#collide(net.minecraft.world.phys.shapes.VoxelShape,net.minecraft.core.Direction.Axis,net.minecraft.world.phys.AABB,double)" tabindex="0">collide(VoxelShape, Direction.Axis, AABB, double)</a></li>
 <li><a href="#canFallAtLeast(net.minecraft.world.entity.player.Player,double,double,double)" tabindex="0">canFallAtLeast(Player, double, double, double)</a></li>
 </ol>
@@ -80,6 +87,30 @@ loadScripts(document, 'script');</script>
 </section>
 <section class="summary">
 <ul class="summary-list">
+<!-- =========== FIELD SUMMARY =========== -->
+<li>
+<section class="field-summary" id="field-summary">
+<h2>Field Summary</h2>
+<div class="caption"><span>Fields</span></div>
+<div class="summary-table three-column-summary">
+<div class="table-header col-first">Modifier and Type</div>
+<div class="table-header col-second">Field</div>
+<div class="table-header col-last">Description</div>
+<div class="col-first even-row-color"><code>static final net.raphimc.viabedrock.protocol.model.Position3f</code></div>
+<div class="col-second even-row-color"><code><a href="#DEFAULT_ALLOWANCE" class="member-name-link">DEFAULT_ALLOWANCE</a></code></div>
+<div class="col-last even-row-color">
+<div class="block">Native ConfigureDepenetration 0x147b41950 starts from (1, 1, 1) (0x14effd428) for an actor whose depenetration
+flags have none of 0x1, 0x4 and 0x10 and that excludes no actors, or that has flag 0x8.</div>
+</div>
+<div class="col-first odd-row-color"><code>static final net.raphimc.viabedrock.protocol.model.Position3f</code></div>
+<div class="col-second odd-row-color"><code><a href="#LOCAL_PLAYER_ALLOWANCE" class="member-name-link">LOCAL_PLAYER_ALLOWANCE</a></code></div>
+<div class="col-last odd-row-color">
+<div class="block">The local player's depenetration flags (0x10 from actor flag 109) select the zero default, so only its own
+0.01 allowance remains.</div>
+</div>
+</div>
+</section>
+</li>
 <!-- ========== METHOD SUMMARY =========== -->
 <li>
 <section class="method-summary" id="method-summary">
@@ -104,11 +135,12 @@ loadScripts(document, 'script');</script>
  double&nbsp;distance)</code></div>
 <div class="col-last odd-row-color method-summary-table method-summary-table-tab1 method-summary-table-tab4">&nbsp;</div>
 <div class="col-first even-row-color method-summary-table method-summary-table-tab1 method-summary-table-tab4"><code>static net.minecraft.world.phys.Vec3</code></div>
-<div class="col-second even-row-color method-summary-table method-summary-table-tab1 method-summary-table-tab4"><code><a href="#recover(net.minecraft.world.phys.Vec3,net.minecraft.world.phys.AABB,java.util.List)" class="member-name-link">recover</a><wbr>(net.minecraft.world.phys.Vec3&nbsp;requested,
+<div class="col-second even-row-color method-summary-table method-summary-table-tab1 method-summary-table-tab4"><code><a href="#recover(net.minecraft.world.phys.Vec3,net.minecraft.world.phys.AABB,java.util.List,net.raphimc.viabedrock.protocol.model.Position3f)" class="member-name-link">recover</a><wbr>(net.minecraft.world.phys.Vec3&nbsp;requested,
  net.minecraft.world.phys.AABB&nbsp;body,
- <a href="https://docs.oracle.com/en/java/javase/25/docs/api/java.base/java/util/List.html" title="class or interface in java.util" class="external-link">List</a>&lt;net.minecraft.world.phys.shapes.VoxelShape&gt;&nbsp;shapes)</code></div>
+ <a href="https://docs.oracle.com/en/java/javase/25/docs/api/java.base/java/util/List.html" title="class or interface in java.util" class="external-link">List</a>&lt;net.minecraft.world.phys.shapes.VoxelShape&gt;&nbsp;shapes,
+ net.raphimc.viabedrock.protocol.model.Position3f&nbsp;allowance)</code></div>
 <div class="col-last even-row-color method-summary-table method-summary-table-tab1 method-summary-table-tab4">
-<div class="block">Returns native shallow-overlap resolution, or null to keep ordinary precise Java contacts.</div>
+<div class="block">Returns native overlap resolution within the allowance, or null to keep ordinary precise Java contacts.</div>
 </div>
 </div>
 </div>
@@ -122,19 +154,50 @@ loadScripts(document, 'script');</script>
 </section>
 <section class="details">
 <ul class="details-list">
+<!-- ============ FIELD DETAIL =========== -->
+<li>
+<section class="field-details" id="field-detail">
+<h2>Field Details</h2>
+<ul class="member-list">
+<li>
+<section class="detail" id="LOCAL_PLAYER_ALLOWANCE">
+<h3>LOCAL_PLAYER_ALLOWANCE</h3>
+<div class="horizontal-scroll">
+<div class="member-signature"><span class="modifiers">public static final</span>&nbsp;<span class="return-type">net.raphimc.viabedrock.protocol.model.Position3f</span>&nbsp;<span class="element-name">LOCAL_PLAYER_ALLOWANCE</span></div>
+<div class="block">The local player's depenetration flags (0x10 from actor flag 109) select the zero default, so only its own
+0.01 allowance remains. A local-player trace observed flags 0x10 and 0.01 on all axes.</div>
+</div>
+</section>
+</li>
+<li>
+<section class="detail" id="DEFAULT_ALLOWANCE">
+<h3>DEFAULT_ALLOWANCE</h3>
+<div class="horizontal-scroll">
+<div class="member-signature"><span class="modifiers">public static final</span>&nbsp;<span class="return-type">net.raphimc.viabedrock.protocol.model.Position3f</span>&nbsp;<span class="element-name">DEFAULT_ALLOWANCE</span></div>
+<div class="block">Native ConfigureDepenetration 0x147b41950 starts from (1, 1, 1) (0x14effd428) for an actor whose depenetration
+flags have none of 0x1, 0x4 and 0x10 and that excludes no actors, or that has flag 0x8. Other actors start from
+zero (0x14effdc20). Each axis then takes the larger of that default, the component's own allowance and an
+optional custom one.</div>
+</div>
+</section>
+</li>
+</ul>
+</section>
+</li>
 <!-- ============ METHOD DETAIL ========== -->
 <li>
 <section class="method-details" id="method-detail">
 <h2>Method Details</h2>
 <ul class="member-list">
 <li>
-<section class="detail" id="recover(net.minecraft.world.phys.Vec3,net.minecraft.world.phys.AABB,java.util.List)">
+<section class="detail" id="recover(net.minecraft.world.phys.Vec3,net.minecraft.world.phys.AABB,java.util.List,net.raphimc.viabedrock.protocol.model.Position3f)">
 <h3>recover</h3>
 <div class="horizontal-scroll">
 <div class="member-signature"><span class="modifiers">public static</span>&nbsp;<span class="return-type">net.minecraft.world.phys.Vec3</span>&nbsp;<span class="element-name">recover</span><wbr><span class="parameters">(net.minecraft.world.phys.Vec3&nbsp;requested,
  net.minecraft.world.phys.AABB&nbsp;body,
- <a href="https://docs.oracle.com/en/java/javase/25/docs/api/java.base/java/util/List.html" title="class or interface in java.util" class="external-link">List</a>&lt;net.minecraft.world.phys.shapes.VoxelShape&gt;&nbsp;shapes)</span></div>
-<div class="block">Returns native shallow-overlap resolution, or null to keep ordinary precise Java contacts.</div>
+ <a href="https://docs.oracle.com/en/java/javase/25/docs/api/java.base/java/util/List.html" title="class or interface in java.util" class="external-link">List</a>&lt;net.minecraft.world.phys.shapes.VoxelShape&gt;&nbsp;shapes,
+ net.raphimc.viabedrock.protocol.model.Position3f&nbsp;allowance)</span></div>
+<div class="block">Returns native overlap resolution within the allowance, or null to keep ordinary precise Java contacts.</div>
 </div>
 </section>
 </li>

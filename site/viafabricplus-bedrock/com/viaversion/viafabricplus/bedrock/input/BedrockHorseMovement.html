@@ -58,6 +58,7 @@ loadScripts(document, 'script');</script>
 <li><a href="#method-detail" tabindex="0">Method Details</a>
 <ol class="toc-list">
 <li><a href="#applies(net.minecraft.world.entity.animal.equine.AbstractHorse)" tabindex="0">applies(AbstractHorse)</a></li>
+<li><a href="#nativeShape(net.minecraft.world.entity.EntityType,net.minecraft.world.entity.EntityDimensions)" tabindex="0">nativeShape(EntityType, EntityDimensions)</a></li>
 <li><a href="#maxUpStep(net.minecraft.world.entity.animal.equine.AbstractHorse)" tabindex="0">maxUpStep(AbstractHorse)</a></li>
 <li><a href="#jumpPower(net.minecraft.world.entity.animal.equine.AbstractHorse,float)" tabindex="0">jumpPower(AbstractHorse, float)</a></li>
 <li><a href="#chargesFromCooldown(net.minecraft.world.entity.Entity)" tabindex="0">chargesFromCooldown(Entity)</a></li>
@@ -150,20 +151,26 @@ loadScripts(document, 'script');</script>
 <div class="col-last even-row-color method-summary-table method-summary-table-tab1 method-summary-table-tab4">
 <div class="block">The ridden step height, limited on blocks that also reduce the native jump factor.</div>
 </div>
-<div class="col-first odd-row-color method-summary-table method-summary-table-tab1 method-summary-table-tab4"><code>static float</code></div>
-<div class="col-second odd-row-color method-summary-table method-summary-table-tab1 method-summary-table-tab4"><code><a href="#riddenInput(net.minecraft.world.entity.animal.equine.AbstractHorse,net.minecraft.client.player.LocalPlayer,float,boolean)" class="member-name-link">riddenInput</a><wbr>(net.minecraft.world.entity.animal.equine.AbstractHorse&nbsp;horse,
+<div class="col-first odd-row-color method-summary-table method-summary-table-tab1 method-summary-table-tab4"><code>static net.minecraft.world.entity.EntityDimensions</code></div>
+<div class="col-second odd-row-color method-summary-table method-summary-table-tab1 method-summary-table-tab4"><code><a href="#nativeShape(net.minecraft.world.entity.EntityType,net.minecraft.world.entity.EntityDimensions)" class="member-name-link">nativeShape</a><wbr>(net.minecraft.world.entity.EntityType&lt;?&gt;&nbsp;type,
+ net.minecraft.world.entity.EntityDimensions&nbsp;dimensions)</code></div>
+<div class="col-last odd-row-color method-summary-table method-summary-table-tab1 method-summary-table-tab4">
+<div class="block">Native 1.26.60.5 horses, donkeys and mules collide in a box 1.4 blocks wide; Java's is 1.3964844 wide.</div>
+</div>
+<div class="col-first even-row-color method-summary-table method-summary-table-tab1 method-summary-table-tab4"><code>static float</code></div>
+<div class="col-second even-row-color method-summary-table method-summary-table-tab1 method-summary-table-tab4"><code><a href="#riddenInput(net.minecraft.world.entity.animal.equine.AbstractHorse,net.minecraft.client.player.LocalPlayer,float,boolean)" class="member-name-link">riddenInput</a><wbr>(net.minecraft.world.entity.animal.equine.AbstractHorse&nbsp;horse,
  net.minecraft.client.player.LocalPlayer&nbsp;player,
  float&nbsp;javaValue,
  boolean&nbsp;forward)</code></div>
-<div class="col-last odd-row-color method-summary-table method-summary-table-tab1 method-summary-table-tab4">
+<div class="col-last even-row-color method-summary-table method-summary-table-tab1 method-summary-table-tab4">
 <div class="block">The rider's move input for a client-predicted horse.</div>
 </div>
-<div class="col-first even-row-color method-summary-table method-summary-table-tab1 method-summary-table-tab4"><code>static <a href="BedrockHorseMovement.RidingJump.html" title="class in com.viaversion.viafabricplus.bedrock.input">BedrockHorseMovement.RidingJump</a></code></div>
-<div class="col-second even-row-color method-summary-table method-summary-table-tab1 method-summary-table-tab4"><code><a href="#stepRidingJump(int,float,boolean,boolean)" class="member-name-link">stepRidingJump</a><wbr>(int&nbsp;ticks,
+<div class="col-first odd-row-color method-summary-table method-summary-table-tab1 method-summary-table-tab4"><code>static <a href="BedrockHorseMovement.RidingJump.html" title="class in com.viaversion.viafabricplus.bedrock.input">BedrockHorseMovement.RidingJump</a></code></div>
+<div class="col-second odd-row-color method-summary-table method-summary-table-tab1 method-summary-table-tab4"><code><a href="#stepRidingJump(int,float,boolean,boolean)" class="member-name-link">stepRidingJump</a><wbr>(int&nbsp;ticks,
  float&nbsp;scale,
  boolean&nbsp;wasJumping,
  boolean&nbsp;jumping)</code></div>
-<div class="col-last even-row-color method-summary-table method-summary-table-tab1 method-summary-table-tab4">
+<div class="col-last odd-row-color method-summary-table method-summary-table-tab1 method-summary-table-tab4">
 <div class="block">One tick of the riding jump charge for a held, pressed or released jump.</div>
 </div>
 </div>
@@ -188,6 +195,18 @@ loadScripts(document, 'script');</script>
 <h3>applies</h3>
 <div class="horizontal-scroll">
 <div class="member-signature"><span class="modifiers">public static</span>&nbsp;<span class="return-type">boolean</span>&nbsp;<span class="element-name">applies</span><wbr><span class="parameters">(net.minecraft.world.entity.animal.equine.AbstractHorse&nbsp;horse)</span></div>
+</div>
+</section>
+</li>
+<li>
+<section class="detail" id="nativeShape(net.minecraft.world.entity.EntityType,net.minecraft.world.entity.EntityDimensions)">
+<h3>nativeShape</h3>
+<div class="horizontal-scroll">
+<div class="member-signature"><span class="modifiers">public static</span>&nbsp;<span class="return-type">net.minecraft.world.entity.EntityDimensions</span>&nbsp;<span class="element-name">nativeShape</span><wbr><span class="parameters">(net.minecraft.world.entity.EntityType&lt;?&gt;&nbsp;type,
+ net.minecraft.world.entity.EntityDimensions&nbsp;dimensions)</span></div>
+<div class="block">Native 1.26.60.5 horses, donkeys and mules collide in a box 1.4 blocks wide; Java's is 1.3964844 wide. Ridden into
+a wall face at x 8 on BDS, all three native mounts stopped with their center at x 7.3, while a Java-sized horse
+stopped 0.0018 block short. Skeleton and zombie horses keep Java's width, as no paired capture measured them.</div>
 </div>
 </section>
 </li>

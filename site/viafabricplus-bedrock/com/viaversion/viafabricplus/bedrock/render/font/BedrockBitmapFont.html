@@ -65,6 +65,7 @@ loadScripts(document, 'script');</script>
 <li><a href="#ownsBitmap(net.minecraft.resources.Identifier)" tabindex="0">ownsBitmap(Identifier)</a></li>
 <li><a href="#loadBitmap(com.mojang.blaze3d.font.GlyphProvider,net.minecraft.server.packs.resources.ResourceManager,net.minecraft.resources.Identifier,int%5B%5D%5B%5D)" tabindex="0">loadBitmap(GlyphProvider, ResourceManager, Identifier, int[][])</a></li>
 <li><a href="#getGlyph(int)" tabindex="0">getGlyph(int)</a></li>
+<li><a href="#joinPages(java.util.List)" tabindex="0">joinPages(List)</a></li>
 <li><a href="#getSupportedGlyphs()" tabindex="0">getSupportedGlyphs()</a></li>
 <li><a href="#close()" tabindex="0">close()</a></li>
 </ol>
@@ -132,39 +133,44 @@ implements com.mojang.blaze3d.font.GlyphProvider</span></div>
 <div class="col-first even-row-color method-summary-table method-summary-table-tab2 method-summary-table-tab4"><code>it.unimi.dsi.fastutil.ints.IntSet</code></div>
 <div class="col-second even-row-color method-summary-table method-summary-table-tab2 method-summary-table-tab4"><code><a href="#getSupportedGlyphs()" class="member-name-link">getSupportedGlyphs</a>()</code></div>
 <div class="col-last even-row-color method-summary-table method-summary-table-tab2 method-summary-table-tab4">&nbsp;</div>
-<div class="col-first odd-row-color method-summary-table method-summary-table-tab1 method-summary-table-tab4"><code>static com.mojang.blaze3d.font.GlyphProvider</code></div>
-<div class="col-second odd-row-color method-summary-table method-summary-table-tab1 method-summary-table-tab4"><code><a href="#loadBitmap(com.mojang.blaze3d.font.GlyphProvider,net.minecraft.server.packs.resources.ResourceManager,net.minecraft.resources.Identifier,int%5B%5D%5B%5D)" class="member-name-link">loadBitmap</a><wbr>(com.mojang.blaze3d.font.GlyphProvider&nbsp;source,
+<div class="col-first odd-row-color method-summary-table method-summary-table-tab1 method-summary-table-tab4"><code>static <a href="https://docs.oracle.com/en/java/javase/25/docs/api/java.base/java/util/List.html" title="class or interface in java.util" class="external-link">List</a><wbr>&lt;com.mojang.blaze3d.font.GlyphProvider.Conditional&gt;</code></div>
+<div class="col-second odd-row-color method-summary-table method-summary-table-tab1 method-summary-table-tab4"><code><a href="#joinPages(java.util.List)" class="member-name-link">joinPages</a><wbr>(<a href="https://docs.oracle.com/en/java/javase/25/docs/api/java.base/java/util/List.html" title="class or interface in java.util" class="external-link">List</a>&lt;com.mojang.blaze3d.font.GlyphProvider.Conditional&gt;&nbsp;providers)</code></div>
+<div class="col-last odd-row-color method-summary-table method-summary-table-tab1 method-summary-table-tab4">
+<div class="block">Joins each run of adjacent native pages that share a filter into one provider.</div>
+</div>
+<div class="col-first even-row-color method-summary-table method-summary-table-tab1 method-summary-table-tab4"><code>static com.mojang.blaze3d.font.GlyphProvider</code></div>
+<div class="col-second even-row-color method-summary-table method-summary-table-tab1 method-summary-table-tab4"><code><a href="#loadBitmap(com.mojang.blaze3d.font.GlyphProvider,net.minecraft.server.packs.resources.ResourceManager,net.minecraft.resources.Identifier,int%5B%5D%5B%5D)" class="member-name-link">loadBitmap</a><wbr>(com.mojang.blaze3d.font.GlyphProvider&nbsp;source,
  net.minecraft.server.packs.resources.ResourceManager&nbsp;resources,
  net.minecraft.resources.Identifier&nbsp;file,
  int[][]&nbsp;grid)</code></div>
-<div class="col-last odd-row-color method-summary-table method-summary-table-tab1 method-summary-table-tab4">
+<div class="col-last even-row-color method-summary-table method-summary-table-tab1 method-summary-table-tab4">
 <div class="block">Resolve the descriptor and retained page from the converted texture's own pack.</div>
 </div>
-<div class="col-first even-row-color method-summary-table method-summary-table-tab1 method-summary-table-tab4"><code>static com.mojang.blaze3d.font.GlyphProvider</code></div>
-<div class="col-second even-row-color method-summary-table method-summary-table-tab1 method-summary-table-tab4"><code><a href="#loadSmooth(net.minecraft.server.packs.resources.ResourceManager,net.minecraft.resources.Identifier,int%5B%5D%5B%5D)" class="member-name-link">loadSmooth</a><wbr>(net.minecraft.server.packs.resources.ResourceManager&nbsp;resources,
+<div class="col-first odd-row-color method-summary-table method-summary-table-tab1 method-summary-table-tab4"><code>static com.mojang.blaze3d.font.GlyphProvider</code></div>
+<div class="col-second odd-row-color method-summary-table method-summary-table-tab1 method-summary-table-tab4"><code><a href="#loadSmooth(net.minecraft.server.packs.resources.ResourceManager,net.minecraft.resources.Identifier,int%5B%5D%5B%5D)" class="member-name-link">loadSmooth</a><wbr>(net.minecraft.server.packs.resources.ResourceManager&nbsp;resources,
  net.minecraft.resources.Identifier&nbsp;file,
  int[][]&nbsp;grid)</code></div>
-<div class="col-last even-row-color method-summary-table method-summary-table-tab1 method-summary-table-tab4">
+<div class="col-last odd-row-color method-summary-table method-summary-table-tab1 method-summary-table-tab4">
 <div class="block">Draws a smooth-font page with the native advance table that sits beside it in the same pack.</div>
 </div>
-<div class="col-first odd-row-color method-summary-table method-summary-table-tab1 method-summary-table-tab4"><code>static com.mojang.blaze3d.font.GlyphProvider</code></div>
-<div class="col-second odd-row-color method-summary-table method-summary-table-tab1 method-summary-table-tab4"><code><a href="#loadUnicode(net.minecraft.server.packs.resources.ResourceManager,net.minecraft.resources.Identifier,int%5B%5D%5B%5D,int,int)" class="member-name-link">loadUnicode</a><wbr>(net.minecraft.server.packs.resources.ResourceManager&nbsp;resources,
+<div class="col-first even-row-color method-summary-table method-summary-table-tab1 method-summary-table-tab4"><code>static com.mojang.blaze3d.font.GlyphProvider</code></div>
+<div class="col-second even-row-color method-summary-table method-summary-table-tab1 method-summary-table-tab4"><code><a href="#loadUnicode(net.minecraft.server.packs.resources.ResourceManager,net.minecraft.resources.Identifier,int%5B%5D%5B%5D,int,int)" class="member-name-link">loadUnicode</a><wbr>(net.minecraft.server.packs.resources.ResourceManager&nbsp;resources,
  net.minecraft.resources.Identifier&nbsp;file,
  int[][]&nbsp;grid,
  int&nbsp;height,
  int&nbsp;ascent)</code></div>
-<div class="col-last odd-row-color method-summary-table method-summary-table-tab1 method-summary-table-tab4">&nbsp;</div>
-<div class="col-first even-row-color method-summary-table method-summary-table-tab1 method-summary-table-tab4"><code>static boolean</code></div>
-<div class="col-second even-row-color method-summary-table method-summary-table-tab1 method-summary-table-tab4"><code><a href="#ownsBitmap(net.minecraft.resources.Identifier)" class="member-name-link">ownsBitmap</a><wbr>(net.minecraft.resources.Identifier&nbsp;file)</code></div>
 <div class="col-last even-row-color method-summary-table method-summary-table-tab1 method-summary-table-tab4">&nbsp;</div>
 <div class="col-first odd-row-color method-summary-table method-summary-table-tab1 method-summary-table-tab4"><code>static boolean</code></div>
-<div class="col-second odd-row-color method-summary-table method-summary-table-tab1 method-summary-table-tab4"><code><a href="#ownsSmooth(net.minecraft.resources.Identifier)" class="member-name-link">ownsSmooth</a><wbr>(net.minecraft.resources.Identifier&nbsp;file)</code></div>
-<div class="col-last odd-row-color method-summary-table method-summary-table-tab1 method-summary-table-tab4">
+<div class="col-second odd-row-color method-summary-table method-summary-table-tab1 method-summary-table-tab4"><code><a href="#ownsBitmap(net.minecraft.resources.Identifier)" class="member-name-link">ownsBitmap</a><wbr>(net.minecraft.resources.Identifier&nbsp;file)</code></div>
+<div class="col-last odd-row-color method-summary-table method-summary-table-tab1 method-summary-table-tab4">&nbsp;</div>
+<div class="col-first even-row-color method-summary-table method-summary-table-tab1 method-summary-table-tab4"><code>static boolean</code></div>
+<div class="col-second even-row-color method-summary-table method-summary-table-tab1 method-summary-table-tab4"><code><a href="#ownsSmooth(net.minecraft.resources.Identifier)" class="member-name-link">ownsSmooth</a><wbr>(net.minecraft.resources.Identifier&nbsp;file)</code></div>
+<div class="col-last even-row-color method-summary-table method-summary-table-tab1 method-summary-table-tab4">
 <div class="block">Coverage pages that ViaBedrock rasterized from the native OldSmoothFont MSDF atlases.</div>
 </div>
-<div class="col-first even-row-color method-summary-table method-summary-table-tab1 method-summary-table-tab4"><code>static boolean</code></div>
-<div class="col-second even-row-color method-summary-table method-summary-table-tab1 method-summary-table-tab4"><code><a href="#ownsUnicode(net.minecraft.resources.Identifier)" class="member-name-link">ownsUnicode</a><wbr>(net.minecraft.resources.Identifier&nbsp;file)</code></div>
-<div class="col-last even-row-color method-summary-table method-summary-table-tab1 method-summary-table-tab4">&nbsp;</div>
+<div class="col-first odd-row-color method-summary-table method-summary-table-tab1 method-summary-table-tab4"><code>static boolean</code></div>
+<div class="col-second odd-row-color method-summary-table method-summary-table-tab1 method-summary-table-tab4"><code><a href="#ownsUnicode(net.minecraft.resources.Identifier)" class="member-name-link">ownsUnicode</a><wbr>(net.minecraft.resources.Identifier&nbsp;file)</code></div>
+<div class="col-last odd-row-color method-summary-table method-summary-table-tab1 method-summary-table-tab4">&nbsp;</div>
 </div>
 </div>
 </div>
@@ -271,6 +277,20 @@ the distance field, so the coverage page uses linear sampling.</div>
 <dt>Specified by:</dt>
 <dd><code>getGlyph</code>&nbsp;in interface&nbsp;<code>com.mojang.blaze3d.font.GlyphProvider</code></dd>
 </dl>
+</div>
+</section>
+</li>
+<li>
+<section class="detail" id="joinPages(java.util.List)">
+<h3>joinPages</h3>
+<div class="horizontal-scroll">
+<div class="member-signature"><span class="modifiers">public static</span>&nbsp;<span class="return-type"><a href="https://docs.oracle.com/en/java/javase/25/docs/api/java.base/java/util/List.html" title="class or interface in java.util" class="external-link">List</a>&lt;com.mojang.blaze3d.font.GlyphProvider.Conditional&gt;</span>&nbsp;<span class="element-name">joinPages</span><wbr><span class="parameters">(<a href="https://docs.oracle.com/en/java/javase/25/docs/api/java.base/java/util/List.html" title="class or interface in java.util" class="external-link">List</a>&lt;com.mojang.blaze3d.font.GlyphProvider.Conditional&gt;&nbsp;providers)</span></div>
+<div class="block">Joins each run of adjacent native pages that share a filter into one provider. Native fonts arrive as one bitmap
+provider per page, up to 256 Unicode pages per font, and Java's FontSet asks every provider in order for every
+codepoint until one has it. With the native pages ahead of Java's Unicode fallback that is millions of misses per
+font set, which held the render thread for over a second during each resource reload of a server join. The joined
+provider returns the first page's glyph for each codepoint, the same glyph the ordered search selects, and the
+pages keep their own textures and stay owned by the font manager.</div>
 </div>
 </section>
 </li>

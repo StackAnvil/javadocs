@@ -71,6 +71,7 @@ loadScripts(document, 'script');</script>
 <li><a href="#factoryInstances(java.lang.String,net.raphimc.viabedrock.api.resourcepack.ui.UiBindings.Scope)" tabindex="0">factoryInstances(String, UiBindings.Scope)</a></li>
 <li><a href="#createsFactoryControl(java.lang.String)" tabindex="0">createsFactoryControl(String)</a></li>
 <li><a href="#decorate(com.viaversion.viaversion.libs.gson.JsonObject,com.viaversion.viaversion.libs.gson.JsonObject,java.util.Map,net.raphimc.viabedrock.api.resourcepack.ui.UiBindings.Scope)" tabindex="0">decorate(JsonObject, JsonObject, Map, UiBindings.Scope)</a></li>
+<li><a href="#decorationKey(net.raphimc.viabedrock.api.resourcepack.ui.UiBindings.Scope)" tabindex="0">decorationKey(UiBindings.Scope)</a></li>
 </ol>
 </li>
 </ol>
@@ -148,39 +149,45 @@ loadScripts(document, 'script');</script>
  <a href="https://docs.oracle.com/en/java/javase/25/docs/api/java.base/java/util/Map.html" title="class or interface in java.util" class="external-link">Map</a>&lt;<a href="https://docs.oracle.com/en/java/javase/25/docs/api/java.base/java/lang/String.html" title="class or interface in java.lang" class="external-link">String</a>, com.viaversion.viaversion.libs.gson.JsonElement&gt;&nbsp;resolved,
  <a href="UiBindings.Scope.html" title="class in net.raphimc.viabedrock.api.resourcepack.ui">UiBindings.Scope</a>&nbsp;scope)</code></div>
 <div class="col-last even-row-color method-summary-table method-summary-table-tab2 method-summary-table-tab3">&nbsp;</div>
-<div class="col-first odd-row-color method-summary-table method-summary-table-tab2 method-summary-table-tab3"><code><a href="https://docs.oracle.com/en/java/javase/25/docs/api/java.base/java/lang/String.html" title="class or interface in java.lang" class="external-link">String</a></code></div>
-<div class="col-second odd-row-color method-summary-table method-summary-table-tab2 method-summary-table-tab3"><code><a href="#defaultCollection()" class="member-name-link">defaultCollection</a>()</code></div>
-<div class="col-last odd-row-color method-summary-table method-summary-table-tab2 method-summary-table-tab3">&nbsp;</div>
-<div class="col-first even-row-color method-summary-table method-summary-table-tab2 method-summary-table-tab5"><code>default <a href="https://docs.oracle.com/en/java/javase/25/docs/api/java.base/java/util/List.html" title="class or interface in java.util" class="external-link">List</a><wbr>&lt;<a href="UiFactoryInstances.Instance.html" title="class in net.raphimc.viabedrock.api.resourcepack.ui">UiFactoryInstances.Instance</a>&gt;</code></div>
-<div class="col-second even-row-color method-summary-table method-summary-table-tab2 method-summary-table-tab5"><code><a href="#factoryInstances(java.lang.String,net.raphimc.viabedrock.api.resourcepack.ui.UiBindings.Scope)" class="member-name-link">factoryInstances</a><wbr>(<a href="https://docs.oracle.com/en/java/javase/25/docs/api/java.base/java/lang/String.html" title="class or interface in java.lang" class="external-link">String</a>&nbsp;name,
+<div class="col-first odd-row-color method-summary-table method-summary-table-tab2 method-summary-table-tab5"><code>default <a href="https://docs.oracle.com/en/java/javase/25/docs/api/java.base/java/lang/Object.html" title="class or interface in java.lang" class="external-link">Object</a></code></div>
+<div class="col-second odd-row-color method-summary-table method-summary-table-tab2 method-summary-table-tab5"><code><a href="#decorationKey(net.raphimc.viabedrock.api.resourcepack.ui.UiBindings.Scope)" class="member-name-link">decorationKey</a><wbr>(<a href="UiBindings.Scope.html" title="class in net.raphimc.viabedrock.api.resourcepack.ui">UiBindings.Scope</a>&nbsp;scope)</code></div>
+<div class="col-last odd-row-color method-summary-table method-summary-table-tab2 method-summary-table-tab5">
+<div class="block">An immutable value that changes whenever <a href="#decorate(com.viaversion.viaversion.libs.gson.JsonObject,com.viaversion.viaversion.libs.gson.JsonObject,java.util.Map,net.raphimc.viabedrock.api.resourcepack.ui.UiBindings.Scope)"><code>decorate(JsonObject, JsonObject, Map, UiBindings.Scope)</code></a> would read different controller state for this scope,
+apart from its node, control and resolved arguments.</div>
+</div>
+<div class="col-first even-row-color method-summary-table method-summary-table-tab2 method-summary-table-tab3"><code><a href="https://docs.oracle.com/en/java/javase/25/docs/api/java.base/java/lang/String.html" title="class or interface in java.lang" class="external-link">String</a></code></div>
+<div class="col-second even-row-color method-summary-table method-summary-table-tab2 method-summary-table-tab3"><code><a href="#defaultCollection()" class="member-name-link">defaultCollection</a>()</code></div>
+<div class="col-last even-row-color method-summary-table method-summary-table-tab2 method-summary-table-tab3">&nbsp;</div>
+<div class="col-first odd-row-color method-summary-table method-summary-table-tab2 method-summary-table-tab5"><code>default <a href="https://docs.oracle.com/en/java/javase/25/docs/api/java.base/java/util/List.html" title="class or interface in java.util" class="external-link">List</a><wbr>&lt;<a href="UiFactoryInstances.Instance.html" title="class in net.raphimc.viabedrock.api.resourcepack.ui">UiFactoryInstances.Instance</a>&gt;</code></div>
+<div class="col-second odd-row-color method-summary-table method-summary-table-tab2 method-summary-table-tab5"><code><a href="#factoryInstances(java.lang.String,net.raphimc.viabedrock.api.resourcepack.ui.UiBindings.Scope)" class="member-name-link">factoryInstances</a><wbr>(<a href="https://docs.oracle.com/en/java/javase/25/docs/api/java.base/java/lang/String.html" title="class or interface in java.lang" class="external-link">String</a>&nbsp;name,
  <a href="UiBindings.Scope.html" title="class in net.raphimc.viabedrock.api.resourcepack.ui">UiBindings.Scope</a>&nbsp;scope)</code></div>
-<div class="col-last even-row-color method-summary-table method-summary-table-tab2 method-summary-table-tab5">
+<div class="col-last odd-row-color method-summary-table method-summary-table-tab2 method-summary-table-tab5">
 <div class="block">Null retains declarative expansion; an empty list leaves an event-driven factory dormant.</div>
 </div>
-<div class="col-first odd-row-color method-summary-table method-summary-table-tab2 method-summary-table-tab3"><code><a href="https://docs.oracle.com/en/java/javase/25/docs/api/java.base/java/lang/String.html" title="class or interface in java.lang" class="external-link">String</a></code></div>
-<div class="col-second odd-row-color method-summary-table method-summary-table-tab2 method-summary-table-tab3"><code><a href="#factoryKey()" class="member-name-link">factoryKey</a>()</code></div>
-<div class="col-last odd-row-color method-summary-table method-summary-table-tab2 method-summary-table-tab3">&nbsp;</div>
-<div class="col-first even-row-color method-summary-table method-summary-table-tab2 method-summary-table-tab3"><code><a href="https://docs.oracle.com/en/java/javase/25/docs/api/java.base/java/util/Map.html" title="class or interface in java.util" class="external-link">Map</a><wbr>&lt;<a href="https://docs.oracle.com/en/java/javase/25/docs/api/java.base/java/lang/String.html" title="class or interface in java.lang" class="external-link">String</a>, com.viaversion.viaversion.libs.gson.JsonElement&gt;</code></div>
-<div class="col-second even-row-color method-summary-table method-summary-table-tab2 method-summary-table-tab3"><code><a href="#globals()" class="member-name-link">globals</a>()</code></div>
+<div class="col-first even-row-color method-summary-table method-summary-table-tab2 method-summary-table-tab3"><code><a href="https://docs.oracle.com/en/java/javase/25/docs/api/java.base/java/lang/String.html" title="class or interface in java.lang" class="external-link">String</a></code></div>
+<div class="col-second even-row-color method-summary-table method-summary-table-tab2 method-summary-table-tab3"><code><a href="#factoryKey()" class="member-name-link">factoryKey</a>()</code></div>
 <div class="col-last even-row-color method-summary-table method-summary-table-tab2 method-summary-table-tab3">&nbsp;</div>
-<div class="col-first odd-row-color method-summary-table method-summary-table-tab2 method-summary-table-tab3"><code>boolean</code></div>
-<div class="col-second odd-row-color method-summary-table method-summary-table-tab2 method-summary-table-tab3"><code><a href="#ownsCollection(java.lang.String)" class="member-name-link">ownsCollection</a><wbr>(<a href="https://docs.oracle.com/en/java/javase/25/docs/api/java.base/java/lang/String.html" title="class or interface in java.lang" class="external-link">String</a>&nbsp;name)</code></div>
-<div class="col-last odd-row-color method-summary-table method-summary-table-tab2 method-summary-table-tab3">
+<div class="col-first odd-row-color method-summary-table method-summary-table-tab2 method-summary-table-tab3"><code><a href="https://docs.oracle.com/en/java/javase/25/docs/api/java.base/java/util/Map.html" title="class or interface in java.util" class="external-link">Map</a><wbr>&lt;<a href="https://docs.oracle.com/en/java/javase/25/docs/api/java.base/java/lang/String.html" title="class or interface in java.lang" class="external-link">String</a>, com.viaversion.viaversion.libs.gson.JsonElement&gt;</code></div>
+<div class="col-second odd-row-color method-summary-table method-summary-table-tab2 method-summary-table-tab3"><code><a href="#globals()" class="member-name-link">globals</a>()</code></div>
+<div class="col-last odd-row-color method-summary-table method-summary-table-tab2 method-summary-table-tab3">&nbsp;</div>
+<div class="col-first even-row-color method-summary-table method-summary-table-tab2 method-summary-table-tab3"><code>boolean</code></div>
+<div class="col-second even-row-color method-summary-table method-summary-table-tab2 method-summary-table-tab3"><code><a href="#ownsCollection(java.lang.String)" class="member-name-link">ownsCollection</a><wbr>(<a href="https://docs.oracle.com/en/java/javase/25/docs/api/java.base/java/lang/String.html" title="class or interface in java.lang" class="external-link">String</a>&nbsp;name)</code></div>
+<div class="col-last even-row-color method-summary-table method-summary-table-tab2 method-summary-table-tab3">
 <div class="block">Distinguishes controller rows from collections generated by a local UI factory.</div>
 </div>
-<div class="col-first even-row-color method-summary-table method-summary-table-tab2 method-summary-table-tab5"><code>default <a href="UiRetainedBindings.html" title="class in net.raphimc.viabedrock.api.resourcepack.ui">UiRetainedBindings</a></code></div>
-<div class="col-second even-row-color method-summary-table method-summary-table-tab2 method-summary-table-tab5"><code><a href="#retainedBindings()" class="member-name-link">retainedBindings</a>()</code></div>
-<div class="col-last even-row-color method-summary-table method-summary-table-tab2 method-summary-table-tab5">
+<div class="col-first odd-row-color method-summary-table method-summary-table-tab2 method-summary-table-tab5"><code>default <a href="UiRetainedBindings.html" title="class in net.raphimc.viabedrock.api.resourcepack.ui">UiRetainedBindings</a></code></div>
+<div class="col-second odd-row-color method-summary-table method-summary-table-tab2 method-summary-table-tab5"><code><a href="#retainedBindings()" class="member-name-link">retainedBindings</a>()</code></div>
+<div class="col-last odd-row-color method-summary-table method-summary-table-tab2 method-summary-table-tab5">
 <div class="block">Null evaluates visibility_changed bindings on every resolution.</div>
 </div>
-<div class="col-first odd-row-color method-summary-table method-summary-table-tab2 method-summary-table-tab3"><code><a href="https://docs.oracle.com/en/java/javase/25/docs/api/java.base/java/util/Map.html" title="class or interface in java.util" class="external-link">Map</a><wbr>&lt;<a href="https://docs.oracle.com/en/java/javase/25/docs/api/java.base/java/lang/String.html" title="class or interface in java.lang" class="external-link">String</a>, com.viaversion.viaversion.libs.gson.JsonElement&gt;</code></div>
-<div class="col-second odd-row-color method-summary-table method-summary-table-tab2 method-summary-table-tab3"><code><a href="#variables(net.raphimc.viabedrock.api.resourcepack.ui.UiBindings.Scope)" class="member-name-link">variables</a><wbr>(<a href="UiBindings.Scope.html" title="class in net.raphimc.viabedrock.api.resourcepack.ui">UiBindings.Scope</a>&nbsp;scope)</code></div>
-<div class="col-last odd-row-color method-summary-table method-summary-table-tab2 method-summary-table-tab3">&nbsp;</div>
-<div class="col-first even-row-color method-summary-table method-summary-table-tab2 method-summary-table-tab5"><code>default <a href="UiBindings.Window.html" title="class in net.raphimc.viabedrock.api.resourcepack.ui">UiBindings.Window</a></code></div>
-<div class="col-second even-row-color method-summary-table method-summary-table-tab2 method-summary-table-tab5"><code><a href="#window(java.lang.String,java.lang.String,net.raphimc.viabedrock.api.resourcepack.ui.UiBindings.Scope)" class="member-name-link">window</a><wbr>(<a href="https://docs.oracle.com/en/java/javase/25/docs/api/java.base/java/lang/String.html" title="class or interface in java.lang" class="external-link">String</a>&nbsp;key,
+<div class="col-first even-row-color method-summary-table method-summary-table-tab2 method-summary-table-tab3"><code><a href="https://docs.oracle.com/en/java/javase/25/docs/api/java.base/java/util/Map.html" title="class or interface in java.util" class="external-link">Map</a><wbr>&lt;<a href="https://docs.oracle.com/en/java/javase/25/docs/api/java.base/java/lang/String.html" title="class or interface in java.lang" class="external-link">String</a>, com.viaversion.viaversion.libs.gson.JsonElement&gt;</code></div>
+<div class="col-second even-row-color method-summary-table method-summary-table-tab2 method-summary-table-tab3"><code><a href="#variables(net.raphimc.viabedrock.api.resourcepack.ui.UiBindings.Scope)" class="member-name-link">variables</a><wbr>(<a href="UiBindings.Scope.html" title="class in net.raphimc.viabedrock.api.resourcepack.ui">UiBindings.Scope</a>&nbsp;scope)</code></div>
+<div class="col-last even-row-color method-summary-table method-summary-table-tab2 method-summary-table-tab3">&nbsp;</div>
+<div class="col-first odd-row-color method-summary-table method-summary-table-tab2 method-summary-table-tab5"><code>default <a href="UiBindings.Window.html" title="class in net.raphimc.viabedrock.api.resourcepack.ui">UiBindings.Window</a></code></div>
+<div class="col-second odd-row-color method-summary-table method-summary-table-tab2 method-summary-table-tab5"><code><a href="#window(java.lang.String,java.lang.String,net.raphimc.viabedrock.api.resourcepack.ui.UiBindings.Scope)" class="member-name-link">window</a><wbr>(<a href="https://docs.oracle.com/en/java/javase/25/docs/api/java.base/java/lang/String.html" title="class or interface in java.lang" class="external-link">String</a>&nbsp;key,
  <a href="https://docs.oracle.com/en/java/javase/25/docs/api/java.base/java/lang/String.html" title="class or interface in java.lang" class="external-link">String</a>&nbsp;collection,
  <a href="UiBindings.Scope.html" title="class in net.raphimc.viabedrock.api.resourcepack.ui">UiBindings.Scope</a>&nbsp;parent)</code></div>
-<div class="col-last even-row-color method-summary-table method-summary-table-tab2 method-summary-table-tab5">
+<div class="col-last odd-row-color method-summary-table method-summary-table-tab2 method-summary-table-tab5">
 <div class="block">Null retains full expansion; a window changes instantiated views, not collection identity or length.</div>
 </div>
 </div>
@@ -312,6 +319,17 @@ view supplies its retained state, so those bindings update only when their contr
  com.viaversion.viaversion.libs.gson.JsonObject&nbsp;control,
  <a href="https://docs.oracle.com/en/java/javase/25/docs/api/java.base/java/util/Map.html" title="class or interface in java.util" class="external-link">Map</a>&lt;<a href="https://docs.oracle.com/en/java/javase/25/docs/api/java.base/java/lang/String.html" title="class or interface in java.lang" class="external-link">String</a>, com.viaversion.viaversion.libs.gson.JsonElement&gt;&nbsp;resolved,
  <a href="UiBindings.Scope.html" title="class in net.raphimc.viabedrock.api.resourcepack.ui">UiBindings.Scope</a>&nbsp;scope)</span></div>
+</div>
+</section>
+</li>
+<li>
+<section class="detail" id="decorationKey(net.raphimc.viabedrock.api.resourcepack.ui.UiBindings.Scope)">
+<h3>decorationKey</h3>
+<div class="horizontal-scroll">
+<div class="member-signature"><span class="modifiers">default</span>&nbsp;<span class="return-type"><a href="https://docs.oracle.com/en/java/javase/25/docs/api/java.base/java/lang/Object.html" title="class or interface in java.lang" class="external-link">Object</a></span>&nbsp;<span class="element-name">decorationKey</span><wbr><span class="parameters">(<a href="UiBindings.Scope.html" title="class in net.raphimc.viabedrock.api.resourcepack.ui">UiBindings.Scope</a>&nbsp;scope)</span></div>
+<div class="block">An immutable value that changes whenever <a href="#decorate(com.viaversion.viaversion.libs.gson.JsonObject,com.viaversion.viaversion.libs.gson.JsonObject,java.util.Map,net.raphimc.viabedrock.api.resourcepack.ui.UiBindings.Scope)"><code>decorate(JsonObject, JsonObject, Map, UiBindings.Scope)</code></a> would read different controller state for this scope,
+apart from its node, control and resolved arguments. A resolve reuses a collection cell expanded earlier only
+when this value is equal. Null, the default, always expands cells again.</div>
 </div>
 </section>
 </li>
