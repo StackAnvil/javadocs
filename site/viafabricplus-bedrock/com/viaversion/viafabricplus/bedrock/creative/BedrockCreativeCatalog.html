@@ -60,6 +60,7 @@ loadScripts(document, 'script');</script>
 <li><a href="#entriesForDisplay(net.raphimc.viabedrock.protocol.model.CreativeCatalog,int)" tabindex="0">entriesForDisplay(CreativeCatalog, int)</a></li>
 <li><a href="#toNative(net.raphimc.viabedrock.protocol.model.CreativeCatalog.Entry)" tabindex="0">toNative(CreativeCatalog.Entry)</a></li>
 <li><a href="#toNative(com.viaversion.viaversion.api.minecraft.item.Item,net.minecraft.core.RegistryAccess)" tabindex="0">toNative(Item, RegistryAccess)</a></li>
+<li><a href="#decodeFrom(com.viaversion.viaversion.api.minecraft.item.Item,net.minecraft.network.RegistryFriendlyByteBuf)" tabindex="0">decodeFrom(Item, RegistryFriendlyByteBuf)</a></li>
 </ol>
 </li>
 </ol>
@@ -95,19 +96,23 @@ loadScripts(document, 'script');</script>
 <div class="col-first even-row-color method-summary-table method-summary-table-tab1 method-summary-table-tab4"><code>static @Nullable net.raphimc.viabedrock.protocol.model.CreativeCatalog</code></div>
 <div class="col-second even-row-color method-summary-table method-summary-table-tab1 method-summary-table-tab4"><code><a href="#current()" class="member-name-link">current</a>()</code></div>
 <div class="col-last even-row-color method-summary-table method-summary-table-tab1 method-summary-table-tab4">&nbsp;</div>
-<div class="col-first odd-row-color method-summary-table method-summary-table-tab1 method-summary-table-tab4"><code>static <a href="https://docs.oracle.com/en/java/javase/25/docs/api/java.base/java/util/List.html" title="class or interface in java.util" class="external-link">List</a><wbr>&lt;net.raphimc.viabedrock.protocol.model.CreativeCatalog.Entry&gt;</code></div>
-<div class="col-second odd-row-color method-summary-table method-summary-table-tab1 method-summary-table-tab4"><code><a href="#entriesForDisplay(net.raphimc.viabedrock.protocol.model.CreativeCatalog,int)" class="member-name-link">entriesForDisplay</a><wbr>(net.raphimc.viabedrock.protocol.model.CreativeCatalog&nbsp;catalog,
+<div class="col-first odd-row-color method-summary-table method-summary-table-tab1 method-summary-table-tab4"><code>static net.minecraft.world.item.ItemStack</code></div>
+<div class="col-second odd-row-color method-summary-table method-summary-table-tab1 method-summary-table-tab4"><code><a href="#decodeFrom(com.viaversion.viaversion.api.minecraft.item.Item,net.minecraft.network.RegistryFriendlyByteBuf)" class="member-name-link">decodeFrom</a><wbr>(com.viaversion.viaversion.api.minecraft.item.Item&nbsp;item,
+ net.minecraft.network.RegistryFriendlyByteBuf&nbsp;source)</code></div>
+<div class="col-last odd-row-color method-summary-table method-summary-table-tab1 method-summary-table-tab4">&nbsp;</div>
+<div class="col-first even-row-color method-summary-table method-summary-table-tab1 method-summary-table-tab4"><code>static <a href="https://docs.oracle.com/en/java/javase/25/docs/api/java.base/java/util/List.html" title="class or interface in java.util" class="external-link">List</a><wbr>&lt;net.raphimc.viabedrock.protocol.model.CreativeCatalog.Entry&gt;</code></div>
+<div class="col-second even-row-color method-summary-table method-summary-table-tab1 method-summary-table-tab4"><code><a href="#entriesForDisplay(net.raphimc.viabedrock.protocol.model.CreativeCatalog,int)" class="member-name-link">entriesForDisplay</a><wbr>(net.raphimc.viabedrock.protocol.model.CreativeCatalog&nbsp;catalog,
  int&nbsp;javaItemId)</code></div>
-<div class="col-last odd-row-color method-summary-table method-summary-table-tab1 method-summary-table-tab4">
+<div class="col-last even-row-color method-summary-table method-summary-table-tab1 method-summary-table-tab4">
 <div class="block">Use the native group icon as the anchor in Java's more detailed creative tabs.</div>
 </div>
-<div class="col-first even-row-color method-summary-table method-summary-table-tab1 method-summary-table-tab4"><code>static net.minecraft.world.item.ItemStack</code></div>
-<div class="col-second even-row-color method-summary-table method-summary-table-tab1 method-summary-table-tab4"><code><a href="#toNative(com.viaversion.viaversion.api.minecraft.item.Item,net.minecraft.core.RegistryAccess)" class="member-name-link">toNative</a><wbr>(com.viaversion.viaversion.api.minecraft.item.Item&nbsp;item,
- net.minecraft.core.RegistryAccess&nbsp;registries)</code></div>
-<div class="col-last even-row-color method-summary-table method-summary-table-tab1 method-summary-table-tab4">&nbsp;</div>
 <div class="col-first odd-row-color method-summary-table method-summary-table-tab1 method-summary-table-tab4"><code>static net.minecraft.world.item.ItemStack</code></div>
-<div class="col-second odd-row-color method-summary-table method-summary-table-tab1 method-summary-table-tab4"><code><a href="#toNative(net.raphimc.viabedrock.protocol.model.CreativeCatalog.Entry)" class="member-name-link">toNative</a><wbr>(net.raphimc.viabedrock.protocol.model.CreativeCatalog.Entry&nbsp;entry)</code></div>
+<div class="col-second odd-row-color method-summary-table method-summary-table-tab1 method-summary-table-tab4"><code><a href="#toNative(com.viaversion.viaversion.api.minecraft.item.Item,net.minecraft.core.RegistryAccess)" class="member-name-link">toNative</a><wbr>(com.viaversion.viaversion.api.minecraft.item.Item&nbsp;item,
+ net.minecraft.core.RegistryAccess&nbsp;registries)</code></div>
 <div class="col-last odd-row-color method-summary-table method-summary-table-tab1 method-summary-table-tab4">&nbsp;</div>
+<div class="col-first even-row-color method-summary-table method-summary-table-tab1 method-summary-table-tab4"><code>static net.minecraft.world.item.ItemStack</code></div>
+<div class="col-second even-row-color method-summary-table method-summary-table-tab1 method-summary-table-tab4"><code><a href="#toNative(net.raphimc.viabedrock.protocol.model.CreativeCatalog.Entry)" class="member-name-link">toNative</a><wbr>(net.raphimc.viabedrock.protocol.model.CreativeCatalog.Entry&nbsp;entry)</code></div>
+<div class="col-last even-row-color method-summary-table method-summary-table-tab1 method-summary-table-tab4">&nbsp;</div>
 </div>
 </div>
 </div>
@@ -158,6 +163,15 @@ loadScripts(document, 'script');</script>
 <div class="horizontal-scroll">
 <div class="member-signature"><span class="modifiers">public static</span>&nbsp;<span class="return-type">net.minecraft.world.item.ItemStack</span>&nbsp;<span class="element-name">toNative</span><wbr><span class="parameters">(com.viaversion.viaversion.api.minecraft.item.Item&nbsp;item,
  net.minecraft.core.RegistryAccess&nbsp;registries)</span></div>
+</div>
+</section>
+</li>
+<li>
+<section class="detail" id="decodeFrom(com.viaversion.viaversion.api.minecraft.item.Item,net.minecraft.network.RegistryFriendlyByteBuf)">
+<h3>decodeFrom</h3>
+<div class="horizontal-scroll">
+<div class="member-signature"><span class="modifiers">public static</span>&nbsp;<span class="return-type">net.minecraft.world.item.ItemStack</span>&nbsp;<span class="element-name">decodeFrom</span><wbr><span class="parameters">(com.viaversion.viaversion.api.minecraft.item.Item&nbsp;item,
+ net.minecraft.network.RegistryFriendlyByteBuf&nbsp;source)</span></div>
 </div>
 </section>
 </li>

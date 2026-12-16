@@ -114,7 +114,7 @@ samples at texel centers, so block-lit and partly sky-lit terrain drew darker an
 <div class="col-first odd-row-color method-summary-table method-summary-table-tab1 method-summary-table-tab4"><code>static int</code></div>
 <div class="col-second odd-row-color method-summary-table method-summary-table-tab1 method-summary-table-tab4"><code><a href="#sampleCoords(int)" class="member-name-link">sampleCoords</a><wbr>(int&nbsp;lightCoords)</code></div>
 <div class="col-last odd-row-color method-summary-table method-summary-table-tab1 method-summary-table-tab4">
-<div class="block">Moves Java light coordinates (16 per level) to where Java's sampler, uv / 256 + 1 / 32, reads the native
+<div class="block">Moves packed light coordinates (16 per level) to where Sodium's sampler, (uv + 8) / 256, reads the native
 coordinate level / 15.</div>
 </div>
 <div class="col-first even-row-color method-summary-table method-summary-table-tab1 method-summary-table-tab4"><code>static int</code></div>
@@ -217,7 +217,7 @@ later. The same rule keeps the winding.</div>
 <h3>sampleCoords</h3>
 <div class="horizontal-scroll">
 <div class="member-signature"><span class="modifiers">public static</span>&nbsp;<span class="return-type">int</span>&nbsp;<span class="element-name">sampleCoords</span><wbr><span class="parameters">(int&nbsp;lightCoords)</span></div>
-<div class="block">Moves Java light coordinates (16 per level) to where Java's sampler, uv / 256 + 1 / 32, reads the native
+<div class="block">Moves packed light coordinates (16 per level) to where Sodium's sampler, (uv + 8) / 256, reads the native
 coordinate level / 15. Levels 0 and 15 land on the edge texels, like native clamp-to-edge sampling.</div>
 </div>
 </section>

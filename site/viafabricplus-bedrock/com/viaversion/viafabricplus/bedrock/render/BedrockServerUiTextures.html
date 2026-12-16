@@ -63,6 +63,7 @@ loadScripts(document, 'script');</script>
 <li><a href="#method-detail" tabindex="0">Method Details</a>
 <ol class="toc-list">
 <li><a href="#lookup(net.minecraft.resources.Identifier,java.util.Optional,net.minecraft.server.packs.resources.ResourceManager)" tabindex="0">lookup(Identifier, Optional, ResourceManager)</a></li>
+<li><a href="#prepare(net.minecraft.server.packs.PackResources,net.raphimc.viabedrock.api.resourcepack.NativeActorLibrary.Archive)" tabindex="0">prepare(PackResources, NativeActorLibrary.Archive)</a></li>
 </ol>
 </li>
 </ol>
@@ -107,7 +108,7 @@ One instance belongs to one resource manager generation and is discarded with it
 <section class="method-summary" id="method-summary">
 <h2>Method Summary</h2>
 <div id="method-summary-table">
-<div class="table-tabs" role="tablist" aria-orientation="horizontal"><button id="method-summary-table-tab0" role="tab" aria-selected="true" aria-controls="method-summary-table.tabpanel" tabindex="0" onkeydown="switchTab(event)" onclick="show('method-summary-table', 'method-summary-table', 3)" class="active-table-tab">All Methods</button><button id="method-summary-table-tab2" role="tab" aria-selected="false" aria-controls="method-summary-table.tabpanel" tabindex="-1" onkeydown="switchTab(event)" onclick="show('method-summary-table', 'method-summary-table-tab2', 3)" class="table-tab">Instance Methods</button><button id="method-summary-table-tab4" role="tab" aria-selected="false" aria-controls="method-summary-table.tabpanel" tabindex="-1" onkeydown="switchTab(event)" onclick="show('method-summary-table', 'method-summary-table-tab4', 3)" class="table-tab">Concrete Methods</button></div>
+<div class="table-tabs" role="tablist" aria-orientation="horizontal"><button id="method-summary-table-tab0" role="tab" aria-selected="true" aria-controls="method-summary-table.tabpanel" tabindex="0" onkeydown="switchTab(event)" onclick="show('method-summary-table', 'method-summary-table', 3)" class="active-table-tab">All Methods</button><button id="method-summary-table-tab1" role="tab" aria-selected="false" aria-controls="method-summary-table.tabpanel" tabindex="-1" onkeydown="switchTab(event)" onclick="show('method-summary-table', 'method-summary-table-tab1', 3)" class="table-tab">Static Methods</button><button id="method-summary-table-tab2" role="tab" aria-selected="false" aria-controls="method-summary-table.tabpanel" tabindex="-1" onkeydown="switchTab(event)" onclick="show('method-summary-table', 'method-summary-table-tab2', 3)" class="table-tab">Instance Methods</button><button id="method-summary-table-tab4" role="tab" aria-selected="false" aria-controls="method-summary-table.tabpanel" tabindex="-1" onkeydown="switchTab(event)" onclick="show('method-summary-table', 'method-summary-table-tab4', 3)" class="table-tab">Concrete Methods</button></div>
 <div id="method-summary-table.tabpanel" role="tabpanel" aria-labelledby="method-summary-table-tab0">
 <div class="summary-table three-column-summary">
 <div class="table-header col-first">Modifier and Type</div>
@@ -119,6 +120,12 @@ One instance belongs to one resource manager generation and is discarded with it
  net.minecraft.server.packs.resources.ResourceManager&nbsp;resources)</code></div>
 <div class="col-last even-row-color method-summary-table method-summary-table-tab2 method-summary-table-tab4">
 <div class="block">Returns the found resource unchanged; only an absent server UI image can resolve from accepted sources.</div>
+</div>
+<div class="col-first odd-row-color method-summary-table method-summary-table-tab1 method-summary-table-tab4"><code>static void</code></div>
+<div class="col-second odd-row-color method-summary-table method-summary-table-tab1 method-summary-table-tab4"><code><a href="#prepare(net.minecraft.server.packs.PackResources,net.raphimc.viabedrock.api.resourcepack.NativeActorLibrary.Archive)" class="member-name-link">prepare</a><wbr>(net.minecraft.server.packs.PackResources&nbsp;pack,
+ net.raphimc.viabedrock.api.resourcepack.NativeActorLibrary.Archive&nbsp;archive)</code></div>
+<div class="col-last odd-row-color method-summary-table method-summary-table-tab1 method-summary-table-tab4">
+<div class="block">Indexes the accepted UI images of a reload's server pack on the reload worker.</div>
 </div>
 </div>
 </div>
@@ -161,6 +168,17 @@ One instance belongs to one resource manager generation and is discarded with it
  <a href="https://docs.oracle.com/en/java/javase/25/docs/api/java.base/java/util/Optional.html" title="class or interface in java.util" class="external-link">Optional</a>&lt;net.minecraft.server.packs.resources.Resource&gt;&nbsp;found,
  net.minecraft.server.packs.resources.ResourceManager&nbsp;resources)</span></div>
 <div class="block">Returns the found resource unchanged; only an absent server UI image can resolve from accepted sources.</div>
+</div>
+</section>
+</li>
+<li>
+<section class="detail" id="prepare(net.minecraft.server.packs.PackResources,net.raphimc.viabedrock.api.resourcepack.NativeActorLibrary.Archive)">
+<h3>prepare</h3>
+<div class="horizontal-scroll">
+<div class="member-signature"><span class="modifiers">public static</span>&nbsp;<span class="return-type">void</span>&nbsp;<span class="element-name">prepare</span><wbr><span class="parameters">(net.minecraft.server.packs.PackResources&nbsp;pack,
+ net.raphimc.viabedrock.api.resourcepack.NativeActorLibrary.Archive&nbsp;archive)</span></div>
+<div class="block">Indexes the accepted UI images of a reload's server pack on the reload worker. Hashing every image name took
+about 19 ms on the client thread in the frame that showed the first form after a join.</div>
 </div>
 </section>
 </li>

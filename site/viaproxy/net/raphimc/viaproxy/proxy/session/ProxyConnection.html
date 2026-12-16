@@ -88,6 +88,8 @@ loadScripts(document, 'script');</script>
 <li><a href="#getLoginHelloPacket()" tabindex="0">getLoginHelloPacket()</a></li>
 <li><a href="#setLoginHelloPacket(net.raphimc.netminecraft.packet.impl.login.C2SLoginHelloPacket)" tabindex="0">setLoginHelloPacket(C2SLoginHelloPacket)</a></li>
 <li><a href="#setKeyForPreNettyEncryption(java.security.Key)" tabindex="0">setKeyForPreNettyEncryption(Key)</a></li>
+<li><a href="#getPendingEncryption()" tabindex="0">getPendingEncryption()</a></li>
+<li><a href="#setPendingEncryption(net.raphimc.netminecraft.netty.crypto.AESEncryption)" tabindex="0">setPendingEncryption(AESEncryption)</a></li>
 <li><a href="#enablePreNettyEncryption()" tabindex="0">enablePreNettyEncryption()</a></li>
 <li><a href="#getUserConnection()" tabindex="0">getUserConnection()</a></li>
 <li><a href="#setUserConnection(com.viaversion.viaversion.api.connection.UserConnection)" tabindex="0">setUserConnection(UserConnection)</a></li>
@@ -214,48 +216,54 @@ loadScripts(document, 'script');</script>
 <div class="col-first odd-row-color method-summary-table method-summary-table-tab2 method-summary-table-tab4"><code><a href="https://docs.oracle.com/en/java/javase/25/docs/api/java.base/java/util/List.html" title="class or interface in java.util" class="external-link">List</a><wbr>&lt;<a href="../packethandler/PacketHandler.html" title="class in net.raphimc.viaproxy.proxy.packethandler">PacketHandler</a>&gt;</code></div>
 <div class="col-second odd-row-color method-summary-table method-summary-table-tab2 method-summary-table-tab4"><code><a href="#getPacketHandlers()" class="member-name-link">getPacketHandlers</a>()</code></div>
 <div class="col-last odd-row-color method-summary-table method-summary-table-tab2 method-summary-table-tab4">&nbsp;</div>
-<div class="col-first even-row-color method-summary-table method-summary-table-tab2 method-summary-table-tab4"><code><a href="https://docs.oracle.com/en/java/javase/25/docs/api/java.base/java/net/SocketAddress.html" title="class or interface in java.net" class="external-link">SocketAddress</a></code></div>
-<div class="col-second even-row-color method-summary-table method-summary-table-tab2 method-summary-table-tab4"><code><a href="#getServerAddress()" class="member-name-link">getServerAddress</a>()</code></div>
+<div class="col-first even-row-color method-summary-table method-summary-table-tab2 method-summary-table-tab4"><code>net.raphimc.netminecraft.netty.crypto.AESEncryption</code></div>
+<div class="col-second even-row-color method-summary-table method-summary-table-tab2 method-summary-table-tab4"><code><a href="#getPendingEncryption()" class="member-name-link">getPendingEncryption</a>()</code></div>
 <div class="col-last even-row-color method-summary-table method-summary-table-tab2 method-summary-table-tab4">&nbsp;</div>
-<div class="col-first odd-row-color method-summary-table method-summary-table-tab2 method-summary-table-tab4"><code>com.viaversion.viaversion.api.protocol.version.ProtocolVersion</code></div>
-<div class="col-second odd-row-color method-summary-table method-summary-table-tab2 method-summary-table-tab4"><code><a href="#getServerVersion()" class="member-name-link">getServerVersion</a>()</code></div>
+<div class="col-first odd-row-color method-summary-table method-summary-table-tab2 method-summary-table-tab4"><code><a href="https://docs.oracle.com/en/java/javase/25/docs/api/java.base/java/net/SocketAddress.html" title="class or interface in java.net" class="external-link">SocketAddress</a></code></div>
+<div class="col-second odd-row-color method-summary-table method-summary-table-tab2 method-summary-table-tab4"><code><a href="#getServerAddress()" class="member-name-link">getServerAddress</a>()</code></div>
 <div class="col-last odd-row-color method-summary-table method-summary-table-tab2 method-summary-table-tab4">&nbsp;</div>
-<div class="col-first even-row-color method-summary-table method-summary-table-tab2 method-summary-table-tab4"><code>com.viaversion.viaversion.api.connection.UserConnection</code></div>
-<div class="col-second even-row-color method-summary-table method-summary-table-tab2 method-summary-table-tab4"><code><a href="#getUserConnection()" class="member-name-link">getUserConnection</a>()</code></div>
+<div class="col-first even-row-color method-summary-table method-summary-table-tab2 method-summary-table-tab4"><code>com.viaversion.viaversion.api.protocol.version.ProtocolVersion</code></div>
+<div class="col-second even-row-color method-summary-table method-summary-table-tab2 method-summary-table-tab4"><code><a href="#getServerVersion()" class="member-name-link">getServerVersion</a>()</code></div>
 <div class="col-last even-row-color method-summary-table method-summary-table-tab2 method-summary-table-tab4">&nbsp;</div>
-<div class="col-first odd-row-color method-summary-table method-summary-table-tab2 method-summary-table-tab4"><code><a href="UserOptions.html" title="class in net.raphimc.viaproxy.proxy.session">UserOptions</a></code></div>
-<div class="col-second odd-row-color method-summary-table method-summary-table-tab2 method-summary-table-tab4"><code><a href="#getUserOptions()" class="member-name-link">getUserOptions</a>()</code></div>
+<div class="col-first odd-row-color method-summary-table method-summary-table-tab2 method-summary-table-tab4"><code>com.viaversion.viaversion.api.connection.UserConnection</code></div>
+<div class="col-second odd-row-color method-summary-table method-summary-table-tab2 method-summary-table-tab4"><code><a href="#getUserConnection()" class="member-name-link">getUserConnection</a>()</code></div>
 <div class="col-last odd-row-color method-summary-table method-summary-table-tab2 method-summary-table-tab4">&nbsp;</div>
-<div class="col-first even-row-color method-summary-table method-summary-table-tab2 method-summary-table-tab4"><code>void</code></div>
-<div class="col-second even-row-color method-summary-table method-summary-table-tab2 method-summary-table-tab4"><code><a href="#initialize(net.raphimc.netminecraft.util.TransportType,io.netty.bootstrap.Bootstrap)" class="member-name-link">initialize</a><wbr>(net.raphimc.netminecraft.util.TransportType&nbsp;transportType,
+<div class="col-first even-row-color method-summary-table method-summary-table-tab2 method-summary-table-tab4"><code><a href="UserOptions.html" title="class in net.raphimc.viaproxy.proxy.session">UserOptions</a></code></div>
+<div class="col-second even-row-color method-summary-table method-summary-table-tab2 method-summary-table-tab4"><code><a href="#getUserOptions()" class="member-name-link">getUserOptions</a>()</code></div>
+<div class="col-last even-row-color method-summary-table method-summary-table-tab2 method-summary-table-tab4">&nbsp;</div>
+<div class="col-first odd-row-color method-summary-table method-summary-table-tab2 method-summary-table-tab4"><code>void</code></div>
+<div class="col-second odd-row-color method-summary-table method-summary-table-tab2 method-summary-table-tab4"><code><a href="#initialize(net.raphimc.netminecraft.util.TransportType,io.netty.bootstrap.Bootstrap)" class="member-name-link">initialize</a><wbr>(net.raphimc.netminecraft.util.TransportType&nbsp;transportType,
  io.netty.bootstrap.Bootstrap&nbsp;bootstrap)</code></div>
-<div class="col-last even-row-color method-summary-table method-summary-table-tab2 method-summary-table-tab4">&nbsp;</div>
-<div class="col-first odd-row-color method-summary-table method-summary-table-tab2 method-summary-table-tab4"><code>boolean</code></div>
-<div class="col-second odd-row-color method-summary-table method-summary-table-tab2 method-summary-table-tab4"><code><a href="#isClosed()" class="member-name-link">isClosed</a>()</code></div>
 <div class="col-last odd-row-color method-summary-table method-summary-table-tab2 method-summary-table-tab4">&nbsp;</div>
-<div class="col-first even-row-color method-summary-table method-summary-table-tab2 method-summary-table-tab4"><code>void</code></div>
-<div class="col-second even-row-color method-summary-table method-summary-table-tab2 method-summary-table-tab4"><code><a href="#kickClient(java.lang.String)" class="member-name-link">kickClient</a><wbr>(<a href="https://docs.oracle.com/en/java/javase/25/docs/api/java.base/java/lang/String.html" title="class or interface in java.lang" class="external-link">String</a>&nbsp;message)</code></div>
+<div class="col-first even-row-color method-summary-table method-summary-table-tab2 method-summary-table-tab4"><code>boolean</code></div>
+<div class="col-second even-row-color method-summary-table method-summary-table-tab2 method-summary-table-tab4"><code><a href="#isClosed()" class="member-name-link">isClosed</a>()</code></div>
 <div class="col-last even-row-color method-summary-table method-summary-table-tab2 method-summary-table-tab4">&nbsp;</div>
 <div class="col-first odd-row-color method-summary-table method-summary-table-tab2 method-summary-table-tab4"><code>void</code></div>
-<div class="col-second odd-row-color method-summary-table method-summary-table-tab2 method-summary-table-tab4"><code><a href="#setC2pConnectionState(net.raphimc.netminecraft.constants.ConnectionState)" class="member-name-link">setC2pConnectionState</a><wbr>(net.raphimc.netminecraft.constants.ConnectionState&nbsp;connectionState)</code></div>
+<div class="col-second odd-row-color method-summary-table method-summary-table-tab2 method-summary-table-tab4"><code><a href="#kickClient(java.lang.String)" class="member-name-link">kickClient</a><wbr>(<a href="https://docs.oracle.com/en/java/javase/25/docs/api/java.base/java/lang/String.html" title="class or interface in java.lang" class="external-link">String</a>&nbsp;message)</code></div>
 <div class="col-last odd-row-color method-summary-table method-summary-table-tab2 method-summary-table-tab4">&nbsp;</div>
 <div class="col-first even-row-color method-summary-table method-summary-table-tab2 method-summary-table-tab4"><code>void</code></div>
-<div class="col-second even-row-color method-summary-table method-summary-table-tab2 method-summary-table-tab4"><code><a href="#setClientHandshakeAddress(com.google.common.net.HostAndPort)" class="member-name-link">setClientHandshakeAddress</a><wbr>(com.google.common.net.HostAndPort&nbsp;clientHandshakeAddress)</code></div>
+<div class="col-second even-row-color method-summary-table method-summary-table-tab2 method-summary-table-tab4"><code><a href="#setC2pConnectionState(net.raphimc.netminecraft.constants.ConnectionState)" class="member-name-link">setC2pConnectionState</a><wbr>(net.raphimc.netminecraft.constants.ConnectionState&nbsp;connectionState)</code></div>
 <div class="col-last even-row-color method-summary-table method-summary-table-tab2 method-summary-table-tab4">&nbsp;</div>
 <div class="col-first odd-row-color method-summary-table method-summary-table-tab2 method-summary-table-tab4"><code>void</code></div>
-<div class="col-second odd-row-color method-summary-table method-summary-table-tab2 method-summary-table-tab4"><code><a href="#setClientVersion(com.viaversion.viaversion.api.protocol.version.ProtocolVersion)" class="member-name-link">setClientVersion</a><wbr>(com.viaversion.viaversion.api.protocol.version.ProtocolVersion&nbsp;clientVersion)</code></div>
+<div class="col-second odd-row-color method-summary-table method-summary-table-tab2 method-summary-table-tab4"><code><a href="#setClientHandshakeAddress(com.google.common.net.HostAndPort)" class="member-name-link">setClientHandshakeAddress</a><wbr>(com.google.common.net.HostAndPort&nbsp;clientHandshakeAddress)</code></div>
 <div class="col-last odd-row-color method-summary-table method-summary-table-tab2 method-summary-table-tab4">&nbsp;</div>
 <div class="col-first even-row-color method-summary-table method-summary-table-tab2 method-summary-table-tab4"><code>void</code></div>
-<div class="col-second even-row-color method-summary-table method-summary-table-tab2 method-summary-table-tab4"><code><a href="#setGameProfile(com.mojang.authlib.GameProfile)" class="member-name-link">setGameProfile</a><wbr>(com.mojang.authlib.GameProfile&nbsp;gameProfile)</code></div>
+<div class="col-second even-row-color method-summary-table method-summary-table-tab2 method-summary-table-tab4"><code><a href="#setClientVersion(com.viaversion.viaversion.api.protocol.version.ProtocolVersion)" class="member-name-link">setClientVersion</a><wbr>(com.viaversion.viaversion.api.protocol.version.ProtocolVersion&nbsp;clientVersion)</code></div>
 <div class="col-last even-row-color method-summary-table method-summary-table-tab2 method-summary-table-tab4">&nbsp;</div>
 <div class="col-first odd-row-color method-summary-table method-summary-table-tab2 method-summary-table-tab4"><code>void</code></div>
-<div class="col-second odd-row-color method-summary-table method-summary-table-tab2 method-summary-table-tab4"><code><a href="#setKeyForPreNettyEncryption(java.security.Key)" class="member-name-link">setKeyForPreNettyEncryption</a><wbr>(<a href="https://docs.oracle.com/en/java/javase/25/docs/api/java.base/java/security/Key.html" title="class or interface in java.security" class="external-link">Key</a>&nbsp;key)</code></div>
+<div class="col-second odd-row-color method-summary-table method-summary-table-tab2 method-summary-table-tab4"><code><a href="#setGameProfile(com.mojang.authlib.GameProfile)" class="member-name-link">setGameProfile</a><wbr>(com.mojang.authlib.GameProfile&nbsp;gameProfile)</code></div>
 <div class="col-last odd-row-color method-summary-table method-summary-table-tab2 method-summary-table-tab4">&nbsp;</div>
 <div class="col-first even-row-color method-summary-table method-summary-table-tab2 method-summary-table-tab4"><code>void</code></div>
-<div class="col-second even-row-color method-summary-table method-summary-table-tab2 method-summary-table-tab4"><code><a href="#setLoginHelloPacket(net.raphimc.netminecraft.packet.impl.login.C2SLoginHelloPacket)" class="member-name-link">setLoginHelloPacket</a><wbr>(net.raphimc.netminecraft.packet.impl.login.C2SLoginHelloPacket&nbsp;loginHelloPacket)</code></div>
+<div class="col-second even-row-color method-summary-table method-summary-table-tab2 method-summary-table-tab4"><code><a href="#setKeyForPreNettyEncryption(java.security.Key)" class="member-name-link">setKeyForPreNettyEncryption</a><wbr>(<a href="https://docs.oracle.com/en/java/javase/25/docs/api/java.base/java/security/Key.html" title="class or interface in java.security" class="external-link">Key</a>&nbsp;key)</code></div>
 <div class="col-last even-row-color method-summary-table method-summary-table-tab2 method-summary-table-tab4">&nbsp;</div>
 <div class="col-first odd-row-color method-summary-table method-summary-table-tab2 method-summary-table-tab4"><code>void</code></div>
-<div class="col-second odd-row-color method-summary-table method-summary-table-tab2 method-summary-table-tab4"><code><a href="#setP2sConnectionState(net.raphimc.netminecraft.constants.ConnectionState)" class="member-name-link">setP2sConnectionState</a><wbr>(net.raphimc.netminecraft.constants.ConnectionState&nbsp;connectionState)</code></div>
+<div class="col-second odd-row-color method-summary-table method-summary-table-tab2 method-summary-table-tab4"><code><a href="#setLoginHelloPacket(net.raphimc.netminecraft.packet.impl.login.C2SLoginHelloPacket)" class="member-name-link">setLoginHelloPacket</a><wbr>(net.raphimc.netminecraft.packet.impl.login.C2SLoginHelloPacket&nbsp;loginHelloPacket)</code></div>
+<div class="col-last odd-row-color method-summary-table method-summary-table-tab2 method-summary-table-tab4">&nbsp;</div>
+<div class="col-first even-row-color method-summary-table method-summary-table-tab2 method-summary-table-tab4"><code>void</code></div>
+<div class="col-second even-row-color method-summary-table method-summary-table-tab2 method-summary-table-tab4"><code><a href="#setP2sConnectionState(net.raphimc.netminecraft.constants.ConnectionState)" class="member-name-link">setP2sConnectionState</a><wbr>(net.raphimc.netminecraft.constants.ConnectionState&nbsp;connectionState)</code></div>
+<div class="col-last even-row-color method-summary-table method-summary-table-tab2 method-summary-table-tab4">&nbsp;</div>
+<div class="col-first odd-row-color method-summary-table method-summary-table-tab2 method-summary-table-tab4"><code>void</code></div>
+<div class="col-second odd-row-color method-summary-table method-summary-table-tab2 method-summary-table-tab4"><code><a href="#setPendingEncryption(net.raphimc.netminecraft.netty.crypto.AESEncryption)" class="member-name-link">setPendingEncryption</a><wbr>(net.raphimc.netminecraft.netty.crypto.AESEncryption&nbsp;encryption)</code></div>
 <div class="col-last odd-row-color method-summary-table method-summary-table-tab2 method-summary-table-tab4">&nbsp;</div>
 <div class="col-first even-row-color method-summary-table method-summary-table-tab2 method-summary-table-tab4"><code>void</code></div>
 <div class="col-second even-row-color method-summary-table method-summary-table-tab2 method-summary-table-tab4"><code><a href="#setUserConnection(com.viaversion.viaversion.api.connection.UserConnection)" class="member-name-link">setUserConnection</a><wbr>(com.viaversion.viaversion.api.connection.UserConnection&nbsp;userConnection)</code></div>
@@ -477,6 +485,22 @@ loadScripts(document, 'script');</script>
 <h3>setKeyForPreNettyEncryption</h3>
 <div class="horizontal-scroll">
 <div class="member-signature"><span class="modifiers">public</span>&nbsp;<span class="return-type">void</span>&nbsp;<span class="element-name">setKeyForPreNettyEncryption</span><wbr><span class="parameters">(<a href="https://docs.oracle.com/en/java/javase/25/docs/api/java.base/java/security/Key.html" title="class or interface in java.security" class="external-link">Key</a>&nbsp;key)</span></div>
+</div>
+</section>
+</li>
+<li>
+<section class="detail" id="getPendingEncryption()">
+<h3>getPendingEncryption</h3>
+<div class="horizontal-scroll">
+<div class="member-signature"><span class="modifiers">public</span>&nbsp;<span class="return-type">net.raphimc.netminecraft.netty.crypto.AESEncryption</span>&nbsp;<span class="element-name">getPendingEncryption</span>()</div>
+</div>
+</section>
+</li>
+<li>
+<section class="detail" id="setPendingEncryption(net.raphimc.netminecraft.netty.crypto.AESEncryption)">
+<h3>setPendingEncryption</h3>
+<div class="horizontal-scroll">
+<div class="member-signature"><span class="modifiers">public</span>&nbsp;<span class="return-type">void</span>&nbsp;<span class="element-name">setPendingEncryption</span><wbr><span class="parameters">(net.raphimc.netminecraft.netty.crypto.AESEncryption&nbsp;encryption)</span></div>
 </div>
 </section>
 </li>

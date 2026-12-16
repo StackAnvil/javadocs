@@ -58,7 +58,7 @@ loadScripts(document, 'script');</script>
 <li><a href="#method-summary" tabindex="0">Method Summary</a></li>
 <li><a href="#constructor-detail" tabindex="0">Constructor Details</a>
 <ol class="toc-list">
-<li><a href="#%3Cinit%3E(java.util.List,java.util.Map)" tabindex="0">FluidPhysicsState(List, Map)</a></li>
+<li><a href="#%3Cinit%3E(java.util.List)" tabindex="0">FluidPhysicsState(List)</a></li>
 </ol>
 </li>
 <li><a href="#method-detail" tabindex="0">Method Details</a>
@@ -67,7 +67,6 @@ loadScripts(document, 'script');</script>
 <li><a href="#hashCode()" tabindex="0">hashCode()</a></li>
 <li><a href="#equals(java.lang.Object)" tabindex="0">equals(Object)</a></li>
 <li><a href="#trackers()" tabindex="0">trackers()</a></li>
-<li><a href="#currents()" tabindex="0">currents()</a></li>
 </ol>
 </li>
 </ol>
@@ -85,9 +84,9 @@ loadScripts(document, 'script');</script>
 <section class="class-description" id="class-description">
 <hr>
 <div class="horizontal-scroll">
-<div class="type-signature"><span class="modifiers">public record </span><span class="element-name type-name-label">FluidPhysicsState</span>(<a href="https://docs.oracle.com/en/java/javase/25/docs/api/java.base/java/util/List.html" title="class or interface in java.util" class="external-link">List</a>&lt;<a href="FluidPhysicsState.Tracker.html" title="class in com.viaversion.viafabricplus.bedrock.movement.replay">FluidPhysicsState.Tracker</a>&gt;&nbsp;trackers, <a href="https://docs.oracle.com/en/java/javase/25/docs/api/java.base/java/util/Map.html" title="class or interface in java.util" class="external-link">Map</a>&lt;net.minecraft.tags.TagKey&lt;net.minecraft.world.level.material.Fluid&gt;, <a href="FluidPhysicsState.Current.html" title="class in com.viaversion.viafabricplus.bedrock.movement.replay">FluidPhysicsState.Current</a>&gt;&nbsp;currents)
+<div class="type-signature"><span class="modifiers">public record </span><span class="element-name type-name-label">FluidPhysicsState</span>(<a href="https://docs.oracle.com/en/java/javase/25/docs/api/java.base/java/util/List.html" title="class or interface in java.util" class="external-link">List</a>&lt;<a href="FluidPhysicsState.Tracker.html" title="class in com.viaversion.viafabricplus.bedrock.movement.replay">FluidPhysicsState.Tracker</a>&gt;&nbsp;trackers)
 <span class="extends-implements">extends <a href="https://docs.oracle.com/en/java/javase/25/docs/api/java.base/java/lang/Record.html" title="class or interface in java.lang" class="external-link">Record</a></span></div>
-<div class="block">Value records own the tracker list and accumulator map instead of retaining live mutable containers.</div>
+<div class="block">Capture each current with the tracker that owns it.</div>
 </div>
 </section>
 <section class="summary">
@@ -118,8 +117,7 @@ loadScripts(document, 'script');</script>
 <div class="summary-table two-column-summary">
 <div class="table-header col-first">Constructor</div>
 <div class="table-header col-last">Description</div>
-<div class="col-constructor-name even-row-color"><code><a href="#%3Cinit%3E(java.util.List,java.util.Map)" class="member-name-link">FluidPhysicsState</a><wbr>(<a href="https://docs.oracle.com/en/java/javase/25/docs/api/java.base/java/util/List.html" title="class or interface in java.util" class="external-link">List</a>&lt;<a href="FluidPhysicsState.Tracker.html" title="class in com.viaversion.viafabricplus.bedrock.movement.replay">FluidPhysicsState.Tracker</a>&gt;&nbsp;trackers,
- <a href="https://docs.oracle.com/en/java/javase/25/docs/api/java.base/java/util/Map.html" title="class or interface in java.util" class="external-link">Map</a>&lt;net.minecraft.tags.TagKey&lt;net.minecraft.world.level.material.Fluid&gt;, <a href="FluidPhysicsState.Current.html" title="class in com.viaversion.viafabricplus.bedrock.movement.replay">FluidPhysicsState.Current</a>&gt;&nbsp;currents)</code></div>
+<div class="col-constructor-name even-row-color"><code><a href="#%3Cinit%3E(java.util.List)" class="member-name-link">FluidPhysicsState</a><wbr>(<a href="https://docs.oracle.com/en/java/javase/25/docs/api/java.base/java/util/List.html" title="class or interface in java.util" class="external-link">List</a>&lt;<a href="FluidPhysicsState.Tracker.html" title="class in com.viaversion.viafabricplus.bedrock.movement.replay">FluidPhysicsState.Tracker</a>&gt;&nbsp;trackers)</code></div>
 <div class="col-last even-row-color">
 <div class="block">Creates an instance of a <code>FluidPhysicsState</code> record class.</div>
 </div>
@@ -137,29 +135,24 @@ loadScripts(document, 'script');</script>
 <div class="table-header col-first">Modifier and Type</div>
 <div class="table-header col-second">Method</div>
 <div class="table-header col-last">Description</div>
-<div class="col-first even-row-color method-summary-table method-summary-table-tab2 method-summary-table-tab4"><code><a href="https://docs.oracle.com/en/java/javase/25/docs/api/java.base/java/util/Map.html" title="class or interface in java.util" class="external-link">Map</a><wbr>&lt;net.minecraft.tags.TagKey&lt;net.minecraft.world.level.material.Fluid&gt;, <a href="FluidPhysicsState.Current.html" title="class in com.viaversion.viafabricplus.bedrock.movement.replay">FluidPhysicsState.Current</a>&gt;</code></div>
-<div class="col-second even-row-color method-summary-table method-summary-table-tab2 method-summary-table-tab4"><code><a href="#currents()" class="member-name-link">currents</a>()</code></div>
+<div class="col-first even-row-color method-summary-table method-summary-table-tab2 method-summary-table-tab4"><code>final boolean</code></div>
+<div class="col-second even-row-color method-summary-table method-summary-table-tab2 method-summary-table-tab4"><code><a href="#equals(java.lang.Object)" class="member-name-link">equals</a><wbr>(<a href="https://docs.oracle.com/en/java/javase/25/docs/api/java.base/java/lang/Object.html" title="class or interface in java.lang" class="external-link">Object</a>&nbsp;o)</code></div>
 <div class="col-last even-row-color method-summary-table method-summary-table-tab2 method-summary-table-tab4">
-<div class="block">Returns the value of the <code>currents</code> record component.</div>
-</div>
-<div class="col-first odd-row-color method-summary-table method-summary-table-tab2 method-summary-table-tab4"><code>final boolean</code></div>
-<div class="col-second odd-row-color method-summary-table method-summary-table-tab2 method-summary-table-tab4"><code><a href="#equals(java.lang.Object)" class="member-name-link">equals</a><wbr>(<a href="https://docs.oracle.com/en/java/javase/25/docs/api/java.base/java/lang/Object.html" title="class or interface in java.lang" class="external-link">Object</a>&nbsp;o)</code></div>
-<div class="col-last odd-row-color method-summary-table method-summary-table-tab2 method-summary-table-tab4">
 <div class="block">Indicates whether some other object is "equal to" this one.</div>
 </div>
-<div class="col-first even-row-color method-summary-table method-summary-table-tab2 method-summary-table-tab4"><code>final int</code></div>
-<div class="col-second even-row-color method-summary-table method-summary-table-tab2 method-summary-table-tab4"><code><a href="#hashCode()" class="member-name-link">hashCode</a>()</code></div>
-<div class="col-last even-row-color method-summary-table method-summary-table-tab2 method-summary-table-tab4">
+<div class="col-first odd-row-color method-summary-table method-summary-table-tab2 method-summary-table-tab4"><code>final int</code></div>
+<div class="col-second odd-row-color method-summary-table method-summary-table-tab2 method-summary-table-tab4"><code><a href="#hashCode()" class="member-name-link">hashCode</a>()</code></div>
+<div class="col-last odd-row-color method-summary-table method-summary-table-tab2 method-summary-table-tab4">
 <div class="block">Returns a hash code value for this object.</div>
 </div>
-<div class="col-first odd-row-color method-summary-table method-summary-table-tab2 method-summary-table-tab4"><code>final <a href="https://docs.oracle.com/en/java/javase/25/docs/api/java.base/java/lang/String.html" title="class or interface in java.lang" class="external-link">String</a></code></div>
-<div class="col-second odd-row-color method-summary-table method-summary-table-tab2 method-summary-table-tab4"><code><a href="#toString()" class="member-name-link">toString</a>()</code></div>
-<div class="col-last odd-row-color method-summary-table method-summary-table-tab2 method-summary-table-tab4">
+<div class="col-first even-row-color method-summary-table method-summary-table-tab2 method-summary-table-tab4"><code>final <a href="https://docs.oracle.com/en/java/javase/25/docs/api/java.base/java/lang/String.html" title="class or interface in java.lang" class="external-link">String</a></code></div>
+<div class="col-second even-row-color method-summary-table method-summary-table-tab2 method-summary-table-tab4"><code><a href="#toString()" class="member-name-link">toString</a>()</code></div>
+<div class="col-last even-row-color method-summary-table method-summary-table-tab2 method-summary-table-tab4">
 <div class="block">Returns a string representation of this record class.</div>
 </div>
-<div class="col-first even-row-color method-summary-table method-summary-table-tab2 method-summary-table-tab4"><code><a href="https://docs.oracle.com/en/java/javase/25/docs/api/java.base/java/util/List.html" title="class or interface in java.util" class="external-link">List</a><wbr>&lt;<a href="FluidPhysicsState.Tracker.html" title="class in com.viaversion.viafabricplus.bedrock.movement.replay">FluidPhysicsState.Tracker</a>&gt;</code></div>
-<div class="col-second even-row-color method-summary-table method-summary-table-tab2 method-summary-table-tab4"><code><a href="#trackers()" class="member-name-link">trackers</a>()</code></div>
-<div class="col-last even-row-color method-summary-table method-summary-table-tab2 method-summary-table-tab4">
+<div class="col-first odd-row-color method-summary-table method-summary-table-tab2 method-summary-table-tab4"><code><a href="https://docs.oracle.com/en/java/javase/25/docs/api/java.base/java/util/List.html" title="class or interface in java.util" class="external-link">List</a><wbr>&lt;<a href="FluidPhysicsState.Tracker.html" title="class in com.viaversion.viafabricplus.bedrock.movement.replay">FluidPhysicsState.Tracker</a>&gt;</code></div>
+<div class="col-second odd-row-color method-summary-table method-summary-table-tab2 method-summary-table-tab4"><code><a href="#trackers()" class="member-name-link">trackers</a>()</code></div>
+<div class="col-last odd-row-color method-summary-table method-summary-table-tab2 method-summary-table-tab4">
 <div class="block">Returns the value of the <code>trackers</code> record component.</div>
 </div>
 </div>
@@ -180,16 +173,14 @@ loadScripts(document, 'script');</script>
 <h2>Constructor Details</h2>
 <ul class="member-list">
 <li>
-<section class="detail" id="&lt;init&gt;(java.util.List,java.util.Map)">
+<section class="detail" id="&lt;init&gt;(java.util.List)">
 <h3>FluidPhysicsState</h3>
 <div class="horizontal-scroll">
-<div class="member-signature"><span class="modifiers">public</span>&nbsp;<span class="element-name">FluidPhysicsState</span><wbr><span class="parameters">(<a href="https://docs.oracle.com/en/java/javase/25/docs/api/java.base/java/util/List.html" title="class or interface in java.util" class="external-link">List</a>&lt;<a href="FluidPhysicsState.Tracker.html" title="class in com.viaversion.viafabricplus.bedrock.movement.replay">FluidPhysicsState.Tracker</a>&gt;&nbsp;trackers,
- <a href="https://docs.oracle.com/en/java/javase/25/docs/api/java.base/java/util/Map.html" title="class or interface in java.util" class="external-link">Map</a>&lt;net.minecraft.tags.TagKey&lt;net.minecraft.world.level.material.Fluid&gt;, <a href="FluidPhysicsState.Current.html" title="class in com.viaversion.viafabricplus.bedrock.movement.replay">FluidPhysicsState.Current</a>&gt;&nbsp;currents)</span></div>
+<div class="member-signature"><span class="modifiers">public</span>&nbsp;<span class="element-name">FluidPhysicsState</span><wbr><span class="parameters">(<a href="https://docs.oracle.com/en/java/javase/25/docs/api/java.base/java/util/List.html" title="class or interface in java.util" class="external-link">List</a>&lt;<a href="FluidPhysicsState.Tracker.html" title="class in com.viaversion.viafabricplus.bedrock.movement.replay">FluidPhysicsState.Tracker</a>&gt;&nbsp;trackers)</span></div>
 <div class="block">Creates an instance of a <code>FluidPhysicsState</code> record class.</div>
 <dl class="notes">
 <dt>Parameters:</dt>
 <dd><code>trackers</code> - the value for the <code>trackers</code> record component</dd>
-<dd><code>currents</code> - the value for the <code>currents</code> record component</dd>
 </dl>
 </div>
 </section>
@@ -258,19 +249,6 @@ loadScripts(document, 'script');</script>
 <dl class="notes">
 <dt>Returns:</dt>
 <dd>the value of the <code>trackers</code> record component</dd>
-</dl>
-</div>
-</section>
-</li>
-<li>
-<section class="detail" id="currents()">
-<h3>currents</h3>
-<div class="horizontal-scroll">
-<div class="member-signature"><span class="modifiers">public</span>&nbsp;<span class="return-type"><a href="https://docs.oracle.com/en/java/javase/25/docs/api/java.base/java/util/Map.html" title="class or interface in java.util" class="external-link">Map</a>&lt;net.minecraft.tags.TagKey&lt;net.minecraft.world.level.material.Fluid&gt;, <a href="FluidPhysicsState.Current.html" title="class in com.viaversion.viafabricplus.bedrock.movement.replay">FluidPhysicsState.Current</a>&gt;</span>&nbsp;<span class="element-name">currents</span>()</div>
-<div class="block">Returns the value of the <code>currents</code> record component.</div>
-<dl class="notes">
-<dt>Returns:</dt>
-<dd>the value of the <code>currents</code> record component</dd>
 </dl>
 </div>
 </section>

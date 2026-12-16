@@ -66,11 +66,14 @@ loadScripts(document, 'script');</script>
 <ol class="toc-list">
 <li><a href="#biomeTransparency(java.util.Map)" tabindex="0">biomeTransparency(Map)</a></li>
 <li><a href="#hasBiomeTransparency()" tabindex="0">hasBiomeTransparency()</a></li>
-<li><a href="#vertexTransparency(net.minecraft.world.level.biome.BiomeResolver,int,int,int)" tabindex="0">vertexTransparency(BiomeResolver, int, int, int)</a></li>
+<li><a href="#vertexTransparency(net.minecraft.world.level.biome.NoiseBiomeResolver,int,int,int)" tabindex="0">vertexTransparency(NoiseBiomeResolver, int, int, int)</a></li>
 <li><a href="#drawsTopUnderside(net.minecraft.world.level.block.state.BlockState)" tabindex="0">drawsTopUnderside(BlockState)</a></li>
 <li><a href="#topVertexLight(net.minecraft.client.renderer.block.BlockAndTintGetter,int,int,int)" tabindex="0">topVertexLight(BlockAndTintGetter, int, int, int)</a></li>
 <li><a href="#topVertexLight(net.minecraft.world.level.block.state.BlockState%5B%5D,int%5B%5D)" tabindex="0">topVertexLight(BlockState[], int[])</a></li>
 <li><a href="#color(int,boolean,float)" tabindex="0">color(int, boolean, float)</a></li>
+<li><a href="#cornerLight(int,int)" tabindex="0">cornerLight(int, int)</a></li>
+<li><a href="#litOutput(net.minecraft.client.renderer.block.FluidRenderer.Output,long)" tabindex="0">litOutput(FluidRenderer.Output, long)</a></li>
+<li><a href="#sectionLight(net.minecraft.client.resources.model.geometry.BakedQuad,long)" tabindex="0">sectionLight(BakedQuad, long)</a></li>
 </ol>
 </li>
 </ol>
@@ -153,38 +156,54 @@ when the block above the water does not hide it.</div>
 <div class="col-last odd-row-color method-summary-table method-summary-table-tab1 method-summary-table-tab4">
 <div class="block">The vertex color that draws Java's water texture like the native texture.</div>
 </div>
-<div class="col-first even-row-color method-summary-table method-summary-table-tab1 method-summary-table-tab4"><code>static boolean</code></div>
-<div class="col-second even-row-color method-summary-table method-summary-table-tab1 method-summary-table-tab4"><code><a href="#drawsTopUnderside(net.minecraft.world.level.block.state.BlockState)" class="member-name-link">drawsTopUnderside</a><wbr>(net.minecraft.world.level.block.state.BlockState&nbsp;above)</code></div>
+<div class="col-first even-row-color method-summary-table method-summary-table-tab1 method-summary-table-tab4"><code>static long</code></div>
+<div class="col-second even-row-color method-summary-table method-summary-table-tab1 method-summary-table-tab4"><code><a href="#cornerLight(int,int)" class="member-name-link">cornerLight</a><wbr>(int&nbsp;corner,
+ int&nbsp;light)</code></div>
 <div class="col-last even-row-color method-summary-table method-summary-table-tab1 method-summary-table-tab4">
-<div class="block">Whether native draws the underside of a water top face below <code>above</code>.</div>
+<div class="block">The section buffer stores one block byte and one sky byte per vertex.</div>
 </div>
 <div class="col-first odd-row-color method-summary-table method-summary-table-tab1 method-summary-table-tab4"><code>static boolean</code></div>
-<div class="col-second odd-row-color method-summary-table method-summary-table-tab1 method-summary-table-tab4"><code><a href="#hasBiomeTransparency()" class="member-name-link">hasBiomeTransparency</a>()</code></div>
+<div class="col-second odd-row-color method-summary-table method-summary-table-tab1 method-summary-table-tab4"><code><a href="#drawsTopUnderside(net.minecraft.world.level.block.state.BlockState)" class="member-name-link">drawsTopUnderside</a><wbr>(net.minecraft.world.level.block.state.BlockState&nbsp;above)</code></div>
 <div class="col-last odd-row-color method-summary-table method-summary-table-tab1 method-summary-table-tab4">
+<div class="block">Whether native draws the underside of a water top face below <code>above</code>.</div>
+</div>
+<div class="col-first even-row-color method-summary-table method-summary-table-tab1 method-summary-table-tab4"><code>static boolean</code></div>
+<div class="col-second even-row-color method-summary-table method-summary-table-tab1 method-summary-table-tab4"><code><a href="#hasBiomeTransparency()" class="member-name-link">hasBiomeTransparency</a>()</code></div>
+<div class="col-last even-row-color method-summary-table method-summary-table-tab1 method-summary-table-tab4">
 <div class="block">Whether any biome sets a transparency other than the default, so a world needs to remesh its water.</div>
 </div>
-<div class="col-first even-row-color method-summary-table method-summary-table-tab1 method-summary-table-tab4"><code>static int</code></div>
-<div class="col-second even-row-color method-summary-table method-summary-table-tab1 method-summary-table-tab4"><code><a href="#topVertexLight(net.minecraft.client.renderer.block.BlockAndTintGetter,int,int,int)" class="member-name-link">topVertexLight</a><wbr>(net.minecraft.client.renderer.block.BlockAndTintGetter&nbsp;level,
+<div class="col-first odd-row-color method-summary-table method-summary-table-tab1 method-summary-table-tab4"><code>static net.minecraft.client.renderer.block.FluidRenderer.Output</code></div>
+<div class="col-second odd-row-color method-summary-table method-summary-table-tab1 method-summary-table-tab4"><code><a href="#litOutput(net.minecraft.client.renderer.block.FluidRenderer.Output,long)" class="member-name-link">litOutput</a><wbr>(net.minecraft.client.renderer.block.FluidRenderer.Output&nbsp;output,
+ long&nbsp;corners)</code></div>
+<div class="col-last odd-row-color method-summary-table method-summary-table-tab1 method-summary-table-tab4">
+<div class="block">The fluid API exposes only a scalar light.</div>
+</div>
+<div class="col-first even-row-color method-summary-table method-summary-table-tab1 method-summary-table-tab4"><code>static long</code></div>
+<div class="col-second even-row-color method-summary-table method-summary-table-tab1 method-summary-table-tab4"><code><a href="#sectionLight(net.minecraft.client.resources.model.geometry.BakedQuad,long)" class="member-name-link">sectionLight</a><wbr>(net.minecraft.client.resources.model.geometry.BakedQuad&nbsp;quad,
+ long&nbsp;fallback)</code></div>
+<div class="col-last even-row-color method-summary-table method-summary-table-tab1 method-summary-table-tab4">&nbsp;</div>
+<div class="col-first odd-row-color method-summary-table method-summary-table-tab1 method-summary-table-tab4"><code>static int</code></div>
+<div class="col-second odd-row-color method-summary-table method-summary-table-tab1 method-summary-table-tab4"><code><a href="#topVertexLight(net.minecraft.client.renderer.block.BlockAndTintGetter,int,int,int)" class="member-name-link">topVertexLight</a><wbr>(net.minecraft.client.renderer.block.BlockAndTintGetter&nbsp;level,
  int&nbsp;x,
  int&nbsp;y,
  int&nbsp;z)</code></div>
-<div class="col-last even-row-color method-summary-table method-summary-table-tab1 method-summary-table-tab4">
+<div class="col-last odd-row-color method-summary-table method-summary-table-tab1 method-summary-table-tab4">
 <div class="block">Native light at the top-face vertex at block corner <code>x, z</code>, from the four cells at height <code>y</code> that meet
 there.</div>
 </div>
-<div class="col-first odd-row-color method-summary-table method-summary-table-tab1 method-summary-table-tab4"><code>static int</code></div>
-<div class="col-second odd-row-color method-summary-table method-summary-table-tab1 method-summary-table-tab4"><code><a href="#topVertexLight(net.minecraft.world.level.block.state.BlockState%5B%5D,int%5B%5D)" class="member-name-link">topVertexLight</a><wbr>(net.minecraft.world.level.block.state.BlockState[]&nbsp;blocks,
+<div class="col-first even-row-color method-summary-table method-summary-table-tab1 method-summary-table-tab4"><code>static int</code></div>
+<div class="col-second even-row-color method-summary-table method-summary-table-tab1 method-summary-table-tab4"><code><a href="#topVertexLight(net.minecraft.world.level.block.state.BlockState%5B%5D,int%5B%5D)" class="member-name-link">topVertexLight</a><wbr>(net.minecraft.world.level.block.state.BlockState[]&nbsp;blocks,
  int[]&nbsp;light)</code></div>
-<div class="col-last odd-row-color method-summary-table method-summary-table-tab1 method-summary-table-tab4">
+<div class="col-last even-row-color method-summary-table method-summary-table-tab1 method-summary-table-tab4">
 <div class="block">Native light at a top-face vertex: the block and sky levels of the four cells above the water that meet at the
 vertex, each averaged and rounded half up.</div>
 </div>
-<div class="col-first even-row-color method-summary-table method-summary-table-tab1 method-summary-table-tab4"><code>static float</code></div>
-<div class="col-second even-row-color method-summary-table method-summary-table-tab1 method-summary-table-tab4"><code><a href="#vertexTransparency(net.minecraft.world.level.biome.BiomeResolver,int,int,int)" class="member-name-link">vertexTransparency</a><wbr>(@Nullable net.minecraft.world.level.biome.BiomeResolver&nbsp;biomes,
+<div class="col-first odd-row-color method-summary-table method-summary-table-tab1 method-summary-table-tab4"><code>static float</code></div>
+<div class="col-second odd-row-color method-summary-table method-summary-table-tab1 method-summary-table-tab4"><code><a href="#vertexTransparency(net.minecraft.world.level.biome.NoiseBiomeResolver,int,int,int)" class="member-name-link">vertexTransparency</a><wbr>(@Nullable net.minecraft.world.level.biome.NoiseBiomeResolver&nbsp;biomes,
  int&nbsp;x,
  int&nbsp;y,
  int&nbsp;z)</code></div>
-<div class="col-last even-row-color method-summary-table method-summary-table-tab1 method-summary-table-tab4">
+<div class="col-last odd-row-color method-summary-table method-summary-table-tab1 method-summary-table-tab4">
 <div class="block">The native transparency at a water vertex: the mean <code>surface_opacity</code> of the 16 by 16 columns from
 <code>x - 7</code> to <code>x + 8</code> and <code>z - 7</code> to <code>z + 8</code>, read from the biome cells at the vertex height.</div>
 </div>
@@ -283,11 +302,11 @@ vertex, each averaged and rounded half up.</div>
 </section>
 </li>
 <li>
-<section class="detail" id="vertexTransparency(net.minecraft.world.level.biome.BiomeResolver,int,int,int)">
+<section class="detail" id="vertexTransparency(net.minecraft.world.level.biome.NoiseBiomeResolver,int,int,int)">
 <h3>vertexTransparency</h3>
 <div class="horizontal-scroll">
 <div class="member-signature"><span class="modifiers">public static</span>&nbsp;<span class="return-type">float</span>&nbsp;<span class="element-name">vertexTransparency</span><wbr><span class="parameters">(@Nullable
- @Nullable net.minecraft.world.level.biome.BiomeResolver&nbsp;biomes,
+ @Nullable net.minecraft.world.level.biome.NoiseBiomeResolver&nbsp;biomes,
  int&nbsp;x,
  int&nbsp;y,
  int&nbsp;z)</span></div>
@@ -343,6 +362,35 @@ the open water. Light is given as Java light coordinates.</div>
 <div class="block">The vertex color that draws Java's water texture like the native texture. Its alpha byte stays below 254, which
 marks it as water for the terrain shaders: the upper bits carry the transparency in 126ths and the low bit is set
 for flowing water, whose native texture is opaque.</div>
+</div>
+</section>
+</li>
+<li>
+<section class="detail" id="cornerLight(int,int)">
+<h3>cornerLight</h3>
+<div class="horizontal-scroll">
+<div class="member-signature"><span class="modifiers">public static</span>&nbsp;<span class="return-type">long</span>&nbsp;<span class="element-name">cornerLight</span><wbr><span class="parameters">(int&nbsp;corner,
+ int&nbsp;light)</span></div>
+<div class="block">The section buffer stores one block byte and one sky byte per vertex.</div>
+</div>
+</section>
+</li>
+<li>
+<section class="detail" id="litOutput(net.minecraft.client.renderer.block.FluidRenderer.Output,long)">
+<h3>litOutput</h3>
+<div class="horizontal-scroll">
+<div class="member-signature"><span class="modifiers">public static</span>&nbsp;<span class="return-type">net.minecraft.client.renderer.block.FluidRenderer.Output</span>&nbsp;<span class="element-name">litOutput</span><wbr><span class="parameters">(net.minecraft.client.renderer.block.FluidRenderer.Output&nbsp;output,
+ long&nbsp;corners)</span></div>
+<div class="block">The fluid API exposes only a scalar light. Scope the four samples to the synchronous section write.</div>
+</div>
+</section>
+</li>
+<li>
+<section class="detail" id="sectionLight(net.minecraft.client.resources.model.geometry.BakedQuad,long)">
+<h3>sectionLight</h3>
+<div class="horizontal-scroll">
+<div class="member-signature"><span class="modifiers">public static</span>&nbsp;<span class="return-type">long</span>&nbsp;<span class="element-name">sectionLight</span><wbr><span class="parameters">(net.minecraft.client.resources.model.geometry.BakedQuad&nbsp;quad,
+ long&nbsp;fallback)</span></div>
 </div>
 </section>
 </li>

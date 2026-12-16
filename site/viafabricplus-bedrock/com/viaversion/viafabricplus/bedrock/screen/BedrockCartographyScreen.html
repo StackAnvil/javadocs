@@ -69,10 +69,10 @@ loadScripts(document, 'script');</script>
 <li><a href="#editMapName(java.lang.String)" tabindex="0">editMapName(String)</a></li>
 <li><a href="#containerTick()" tabindex="0">containerTick()</a></li>
 <li><a href="#accept(net.raphimc.viabedrock.api.model.CartographyState)" tabindex="0">accept(CartographyState)</a></li>
-<li><a href="#extractBackground(net.minecraft.client.gui.GuiGraphicsExtractor,int,int,float)" tabindex="0">extractBackground(GuiGraphicsExtractor, int, int, float)</a></li>
-<li><a href="#extractLabels(net.minecraft.client.gui.GuiGraphicsExtractor,int,int)" tabindex="0">extractLabels(GuiGraphicsExtractor, int, int)</a></li>
+<li><a href="#extractBackground(net.minecraft.client.gui.GuiGraphicsExtractor)" tabindex="0">extractBackground(GuiGraphicsExtractor)</a></li>
+<li><a href="#extractLabels(net.minecraft.client.gui.GuiGraphicsExtractor)" tabindex="0">extractLabels(GuiGraphicsExtractor)</a></li>
 <li><a href="#keyPressed(net.minecraft.client.input.KeyEvent)" tabindex="0">keyPressed(KeyEvent)</a></li>
-<li><a href="#slotClicked(net.minecraft.world.inventory.Slot,int,int,net.minecraft.world.inventory.ContainerInput)" tabindex="0">slotClicked(Slot, int, int, ContainerInput)</a></li>
+<li><a href="#slotClicked(net.minecraft.client.gui.components.inventory.SlotWidget,int,int,net.minecraft.world.inventory.ContainerInput)" tabindex="0">slotClicked(SlotWidget, int, int, ContainerInput)</a></li>
 <li><a href="#removed()" tabindex="0">removed()</a></li>
 </ol>
 </li>
@@ -95,7 +95,7 @@ loadScripts(document, 'script');</script>
 <section class="class-description" id="class-description">
 <dl class="notes">
 <dt>All Implemented Interfaces:</dt>
-<dd><code>net.minecraft.client.gui.components.events.ContainerEventHandler, net.minecraft.client.gui.components.events.GuiEventListener, net.minecraft.client.gui.components.Renderable, net.minecraft.client.gui.components.TabOrderedElement, net.minecraft.client.gui.screens.inventory.MenuAccess&lt;net.minecraft.world.inventory.CartographyTableMenu&gt;</code></dd>
+<dd><code>net.minecraft.client.gui.components.events.ContainerEventHandler, net.minecraft.client.gui.components.events.GuiEventListener, net.minecraft.client.gui.components.Renderable, net.minecraft.client.gui.components.TabOrderedElement, net.minecraft.client.gui.components.Updatable, net.minecraft.client.gui.screens.inventory.MenuAccess&lt;net.minecraft.world.inventory.CartographyTableMenu&gt;</code></dd>
 </dl>
 <hr>
 <div class="horizontal-scroll">
@@ -121,10 +121,10 @@ loadScripts(document, 'script');</script>
 <h2>Field Summary</h2>
 <div class="inherited-list">
 <h3 id="fields-inherited-from-class-net.minecraft.client.gui.screens.inventory.AbstractContainerScreen">Fields inherited from class&nbsp;net.minecraft.client.gui.screens.inventory.AbstractContainerScreen</h3>
-<code>BACKGROUND_TEXTURE_HEIGHT, BACKGROUND_TEXTURE_WIDTH, DEFAULT_IMAGE_HEIGHT, DEFAULT_IMAGE_WIDTH, hoveredSlot, imageHeight, imageWidth, INVENTORY_LOCATION, inventoryLabelX, inventoryLabelY, isQuickCrafting, leftPos, menu, playerInventoryTitle, quickCraftSlots, titleLabelX, titleLabelY, topPos</code></div>
+<code>AFTER_RESULT_TAB_GROUP, BACKGROUND_TEXTURE_HEIGHT, BACKGROUND_TEXTURE_WIDTH, BEFORE_INPUT_TAB_GROUP, BETWEEN_INPUT_OUTPUT_TAB_GROUP, CONTAINER_TAB_GROUP, DEFAULT_IMAGE_HEIGHT, DEFAULT_IMAGE_WIDTH, EQUIPMENT_TAB_GROUP, FUEL_TAB_GROUP, HOTBAR_TAB_GROUP, imageHeight, imageWidth, INPUT_TAB_GROUP, INVENTORY_LOCATION, INVENTORY_TAB_GROUP, inventoryLabelX, inventoryLabelY, isQuickCrafting, leftPos, menu, playerInventoryTitle, quickCraftSlots, RECIPE_BOOK_TAB_GROUP, RESULT_TAB_GROUP, SECOND_INPUT_TAB_GROUP, titleLabelX, titleLabelY, topPos</code></div>
 <div class="inherited-list">
 <h3 id="fields-inherited-from-class-net.minecraft.client.gui.screens.Screen">Fields inherited from class&nbsp;net.minecraft.client.gui.screens.Screen</h3>
-<code>FADE_IN_TIME, font, FOOTER_SEPARATOR, HEADER_SEPARATOR, height, INWORLD_FOOTER_SEPARATOR, INWORLD_HEADER_SEPARATOR, MENU_BACKGROUND, minecraft, narratorButton, screenExecutor, title, width</code></div>
+<code>FADE_IN_TIME, font, FOOTER_SEPARATOR, HEADER_SEPARATOR, height, INWORLD_MENU_LIST_BACKGROUND, MENU_BACKGROUND, MENU_LIST_BACKGROUND, minecraft, narratorButton, screenExecutor, title, width</code></div>
 </section>
 </li>
 <!-- ======== CONSTRUCTOR SUMMARY ======== -->
@@ -164,15 +164,10 @@ loadScripts(document, 'script');</script>
 <div class="col-second even-row-color method-summary-table method-summary-table-tab2 method-summary-table-tab4"><code><a href="#editMapName(java.lang.String)" class="member-name-link">editMapName</a><wbr>(<a href="https://docs.oracle.com/en/java/javase/25/docs/api/java.base/java/lang/String.html" title="class or interface in java.lang" class="external-link">String</a>&nbsp;name)</code></div>
 <div class="col-last even-row-color method-summary-table method-summary-table-tab2 method-summary-table-tab4">&nbsp;</div>
 <div class="col-first odd-row-color method-summary-table method-summary-table-tab2 method-summary-table-tab4"><code>void</code></div>
-<div class="col-second odd-row-color method-summary-table method-summary-table-tab2 method-summary-table-tab4"><code><a href="#extractBackground(net.minecraft.client.gui.GuiGraphicsExtractor,int,int,float)" class="member-name-link">extractBackground</a><wbr>(net.minecraft.client.gui.GuiGraphicsExtractor&nbsp;graphics,
- int&nbsp;mouseX,
- int&nbsp;mouseY,
- float&nbsp;delta)</code></div>
+<div class="col-second odd-row-color method-summary-table method-summary-table-tab2 method-summary-table-tab4"><code><a href="#extractBackground(net.minecraft.client.gui.GuiGraphicsExtractor)" class="member-name-link">extractBackground</a><wbr>(net.minecraft.client.gui.GuiGraphicsExtractor&nbsp;graphics)</code></div>
 <div class="col-last odd-row-color method-summary-table method-summary-table-tab2 method-summary-table-tab4">&nbsp;</div>
 <div class="col-first even-row-color method-summary-table method-summary-table-tab2 method-summary-table-tab4"><code>protected void</code></div>
-<div class="col-second even-row-color method-summary-table method-summary-table-tab2 method-summary-table-tab4"><code><a href="#extractLabels(net.minecraft.client.gui.GuiGraphicsExtractor,int,int)" class="member-name-link">extractLabels</a><wbr>(net.minecraft.client.gui.GuiGraphicsExtractor&nbsp;graphics,
- int&nbsp;mouseX,
- int&nbsp;mouseY)</code></div>
+<div class="col-second even-row-color method-summary-table method-summary-table-tab2 method-summary-table-tab4"><code><a href="#extractLabels(net.minecraft.client.gui.GuiGraphicsExtractor)" class="member-name-link">extractLabels</a><wbr>(net.minecraft.client.gui.GuiGraphicsExtractor&nbsp;graphics)</code></div>
 <div class="col-last even-row-color method-summary-table method-summary-table-tab2 method-summary-table-tab4">&nbsp;</div>
 <div class="col-first odd-row-color method-summary-table method-summary-table-tab2 method-summary-table-tab4"><code>protected void</code></div>
 <div class="col-second odd-row-color method-summary-table method-summary-table-tab2 method-summary-table-tab4"><code><a href="#init()" class="member-name-link">init</a>()</code></div>
@@ -189,7 +184,7 @@ loadScripts(document, 'script');</script>
 <div class="col-second even-row-color method-summary-table method-summary-table-tab2 method-summary-table-tab4"><code><a href="#removed()" class="member-name-link">removed</a>()</code></div>
 <div class="col-last even-row-color method-summary-table method-summary-table-tab2 method-summary-table-tab4">&nbsp;</div>
 <div class="col-first odd-row-color method-summary-table method-summary-table-tab2 method-summary-table-tab4"><code>protected void</code></div>
-<div class="col-second odd-row-color method-summary-table method-summary-table-tab2 method-summary-table-tab4"><code><a href="#slotClicked(net.minecraft.world.inventory.Slot,int,int,net.minecraft.world.inventory.ContainerInput)" class="member-name-link">slotClicked</a><wbr>(net.minecraft.world.inventory.Slot&nbsp;slot,
+<div class="col-second odd-row-color method-summary-table method-summary-table-tab2 method-summary-table-tab4"><code><a href="#slotClicked(net.minecraft.client.gui.components.inventory.SlotWidget,int,int,net.minecraft.world.inventory.ContainerInput)" class="member-name-link">slotClicked</a><wbr>(net.minecraft.client.gui.components.inventory.SlotWidget&nbsp;slot,
  int&nbsp;id,
  int&nbsp;button,
  net.minecraft.world.inventory.ContainerInput&nbsp;action)</code></div>
@@ -199,10 +194,10 @@ loadScripts(document, 'script');</script>
 </div>
 <div class="inherited-list">
 <h3 id="methods-inherited-from-class-net.minecraft.client.gui.screens.inventory.AbstractContainerScreen">Methods inherited from class&nbsp;net.minecraft.client.gui.screens.inventory.AbstractContainerScreen</h3>
-<code>addItemSlotMouseAction, checkHotbarKeyPressed, extractCarriedItem, extractContents, extractRenderState, extractSlot, extractSlots, extractTooltip, getMenu, getTooltipFromContainerItem, handleSlotStateChanged, hasClickedOutside, isHovering, isInGameUi, isPauseScreen, mouseClicked, mouseDragged, mouseReleased, mouseScrolled, onClose, onMouseClickAction, tick</code></div>
+<code>checkHotbarKeyPressed, extractCarriedItem, extractContents, extractRenderState, extractSlots, getFocusedSlotWidget, getHoveredSlot, getMenu, getTabOrderGroup, handleSlotStateChanged, hasClickedOutside, isHovering, isInGameUi, isPauseScreen, keyReleased, mouseClicked, mouseDragged, mouseReleased, onClose, setSlotWidgets, tick, updateLastQuickMoved, updateScreenPositions, updateSlotWidgets</code></div>
 <div class="inherited-list">
 <h3 id="methods-inherited-from-class-net.minecraft.client.gui.screens.Screen">Methods inherited from class&nbsp;net.minecraft.client.gui.screens.Screen</h3>
-<code>added, addRenderableOnly, addRenderableWidget, addWidget, afterKeyboardAction, afterMouseAction, afterMouseMove, canInterruptWithAnotherScreen, changeFocus, children, clearFocus, clearWidgets, clickCommandAction, clickUrlAction, defaultHandleClickEvent, defaultHandleGameClickEvent, extractBlurredBackground, extractMenuBackground, extractMenuBackground, extractMenuBackgroundTexture, extractPanorama, extractRenderStateWithTooltipAndSubtitles, extractTransparentBackground, fadeWidgets, findNarratableWidget, getBackgroundMusic, getFont, getNarrationMessage, getRectangle, getTitle, getTooltipFromItem, getUsageNarration, handleDelayedNarration, init, insertText, isAllowedInPortal, isInputCaptured, isMouseOver, isValidCharacterForName, onFilesDrop, rebuildWidgets, removeWidget, repositionElements, resize, scheduleNarration, setInitialFocus, setInitialFocus, shouldCloseOnEsc, shouldNarrateNavigation, showsActiveEffects, triggerImmediateNarration, updateNarratedWidget, updateNarrationState, updateNarratorStatus</code></div>
+<code>added, addRenderableWidget, addWidget, afterKeyboardAction, afterMouseAction, afterMouseMove, canInterruptWithAnotherScreen, changeFocus, children, clearFocus, clearWidgets, clickCommandAction, clickUrlAction, defaultHandleClickEvent, defaultHandleGameClickEvent, extractBackgroundScreen, extractBlurredBackground, extractListSeparators, extractListSeparators, extractMenuBackground, extractMenuBackground, extractMenuBackgroundTexture, extractPanorama, extractRenderStateWithTooltipAndSubtitles, extractTransparentBackground, fadeWidgets, findNarratableWidget, getBackgroundMusic, getFont, getNarrationMessage, getRectangle, getTitle, getTooltipFromItem, getUsageNarration, handleDelayedNarration, init, insertText, isAllowedInPortal, isInitialized, isInputCaptured, isMouseOver, isValidCharacterForName, onFilesDrop, rebuildWidgets, removeWidget, repositionElements, resize, scheduleNarration, setInitialFocus, setInitialFocus, shouldCloseOnEsc, shouldNarrateNavigation, showsActiveEffects, triggerImmediateNarration, update, updateNarratedWidget, updateNarrationState, updateNarratorStatus</code></div>
 <div class="inherited-list">
 <h3 id="methods-inherited-from-class-net.minecraft.client.gui.components.events.AbstractContainerEventHandler">Methods inherited from class&nbsp;net.minecraft.client.gui.components.events.AbstractContainerEventHandler</h3>
 <code>getFocused, isDragging, setDragging, setFocused</code></div>
@@ -211,7 +206,7 @@ loadScripts(document, 'script');</script>
 <code><a href="https://docs.oracle.com/en/java/javase/25/docs/api/java.base/java/lang/Object.html#clone()" title="class or interface in java.lang" class="external-link">clone</a>, <a href="https://docs.oracle.com/en/java/javase/25/docs/api/java.base/java/lang/Object.html#equals(java.lang.Object)" title="class or interface in java.lang" class="external-link">equals</a>, <a href="https://docs.oracle.com/en/java/javase/25/docs/api/java.base/java/lang/Object.html#finalize()" title="class or interface in java.lang" class="external-link">finalize</a>, <a href="https://docs.oracle.com/en/java/javase/25/docs/api/java.base/java/lang/Object.html#getClass()" title="class or interface in java.lang" class="external-link">getClass</a>, <a href="https://docs.oracle.com/en/java/javase/25/docs/api/java.base/java/lang/Object.html#hashCode()" title="class or interface in java.lang" class="external-link">hashCode</a>, <a href="https://docs.oracle.com/en/java/javase/25/docs/api/java.base/java/lang/Object.html#notify()" title="class or interface in java.lang" class="external-link">notify</a>, <a href="https://docs.oracle.com/en/java/javase/25/docs/api/java.base/java/lang/Object.html#notifyAll()" title="class or interface in java.lang" class="external-link">notifyAll</a>, <a href="https://docs.oracle.com/en/java/javase/25/docs/api/java.base/java/lang/Object.html#toString()" title="class or interface in java.lang" class="external-link">toString</a>, <a href="https://docs.oracle.com/en/java/javase/25/docs/api/java.base/java/lang/Object.html#wait()" title="class or interface in java.lang" class="external-link">wait</a>, <a href="https://docs.oracle.com/en/java/javase/25/docs/api/java.base/java/lang/Object.html#wait(long)" title="class or interface in java.lang" class="external-link">wait</a>, <a href="https://docs.oracle.com/en/java/javase/25/docs/api/java.base/java/lang/Object.html#wait(long,int)" title="class or interface in java.lang" class="external-link">wait</a></code></div>
 <div class="inherited-list">
 <h3 id="methods-inherited-from-class-net.minecraft.client.gui.components.events.ContainerEventHandler">Methods inherited from interface&nbsp;net.minecraft.client.gui.components.events.ContainerEventHandler</h3>
-<code>charTyped, getBorderForArrowNavigation, getChildAt, getCurrentFocusPath, isFocused, keyReleased, nextFocusPath, preeditUpdated, setFocused</code></div>
+<code>charTyped, getBorderForArrowNavigation, getChildAt, getCurrentFocusPath, isFocused, mouseScrolled, nextFocusPath, preeditUpdated, setFocused</code></div>
 <div class="inherited-list">
 <h3 id="methods-inherited-from-class-net.minecraft.client.gui.components.events.GuiEventListener">Methods inherited from interface&nbsp;net.minecraft.client.gui.components.events.GuiEventListener</h3>
 <code>capturesInput, mouseMoved, shouldTakeFocusAfterInteraction</code></div>
@@ -298,13 +293,10 @@ loadScripts(document, 'script');</script>
 </section>
 </li>
 <li>
-<section class="detail" id="extractBackground(net.minecraft.client.gui.GuiGraphicsExtractor,int,int,float)">
+<section class="detail" id="extractBackground(net.minecraft.client.gui.GuiGraphicsExtractor)">
 <h3>extractBackground</h3>
 <div class="horizontal-scroll">
-<div class="member-signature"><span class="modifiers">public</span>&nbsp;<span class="return-type">void</span>&nbsp;<span class="element-name">extractBackground</span><wbr><span class="parameters">(net.minecraft.client.gui.GuiGraphicsExtractor&nbsp;graphics,
- int&nbsp;mouseX,
- int&nbsp;mouseY,
- float&nbsp;delta)</span></div>
+<div class="member-signature"><span class="modifiers">public</span>&nbsp;<span class="return-type">void</span>&nbsp;<span class="element-name">extractBackground</span><wbr><span class="parameters">(net.minecraft.client.gui.GuiGraphicsExtractor&nbsp;graphics)</span></div>
 <dl class="notes">
 <dt>Overrides:</dt>
 <dd><code>extractBackground</code>&nbsp;in class&nbsp;<code>net.minecraft.client.gui.screens.Screen</code></dd>
@@ -313,12 +305,10 @@ loadScripts(document, 'script');</script>
 </section>
 </li>
 <li>
-<section class="detail" id="extractLabels(net.minecraft.client.gui.GuiGraphicsExtractor,int,int)">
+<section class="detail" id="extractLabels(net.minecraft.client.gui.GuiGraphicsExtractor)">
 <h3>extractLabels</h3>
 <div class="horizontal-scroll">
-<div class="member-signature"><span class="modifiers">protected</span>&nbsp;<span class="return-type">void</span>&nbsp;<span class="element-name">extractLabels</span><wbr><span class="parameters">(net.minecraft.client.gui.GuiGraphicsExtractor&nbsp;graphics,
- int&nbsp;mouseX,
- int&nbsp;mouseY)</span></div>
+<div class="member-signature"><span class="modifiers">protected</span>&nbsp;<span class="return-type">void</span>&nbsp;<span class="element-name">extractLabels</span><wbr><span class="parameters">(net.minecraft.client.gui.GuiGraphicsExtractor&nbsp;graphics)</span></div>
 <dl class="notes">
 <dt>Overrides:</dt>
 <dd><code>extractLabels</code>&nbsp;in class&nbsp;<code>net.minecraft.client.gui.screens.inventory.AbstractContainerScreen&lt;net.minecraft.world.inventory.CartographyTableMenu&gt;</code></dd>
@@ -343,10 +333,10 @@ loadScripts(document, 'script');</script>
 </section>
 </li>
 <li>
-<section class="detail" id="slotClicked(net.minecraft.world.inventory.Slot,int,int,net.minecraft.world.inventory.ContainerInput)">
+<section class="detail" id="slotClicked(net.minecraft.client.gui.components.inventory.SlotWidget,int,int,net.minecraft.world.inventory.ContainerInput)">
 <h3>slotClicked</h3>
 <div class="horizontal-scroll">
-<div class="member-signature"><span class="modifiers">protected</span>&nbsp;<span class="return-type">void</span>&nbsp;<span class="element-name">slotClicked</span><wbr><span class="parameters">(net.minecraft.world.inventory.Slot&nbsp;slot,
+<div class="member-signature"><span class="modifiers">protected</span>&nbsp;<span class="return-type">void</span>&nbsp;<span class="element-name">slotClicked</span><wbr><span class="parameters">(net.minecraft.client.gui.components.inventory.SlotWidget&nbsp;slot,
  int&nbsp;id,
  int&nbsp;button,
  net.minecraft.world.inventory.ContainerInput&nbsp;action)</span></div>

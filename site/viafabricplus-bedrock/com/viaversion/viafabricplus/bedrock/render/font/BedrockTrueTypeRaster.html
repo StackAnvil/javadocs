@@ -71,6 +71,7 @@ loadScripts(document, 'script');</script>
 <ol class="toc-list">
 <li><a href="#supported()" tabindex="0">supported()</a></li>
 <li><a href="#advance(int)" tabindex="0">advance(int)</a></li>
+<li><a href="#preparePage()" tabindex="0">preparePage()</a></li>
 <li><a href="#raster(int)" tabindex="0">raster(int)</a></li>
 <li><a href="#close()" tabindex="0">close()</a></li>
 </ol>
@@ -164,12 +165,17 @@ implements <a href="https://docs.oracle.com/en/java/javase/25/docs/api/java.base
 <div class="col-first odd-row-color method-summary-table method-summary-table-tab2 method-summary-table-tab4"><code>void</code></div>
 <div class="col-second odd-row-color method-summary-table method-summary-table-tab2 method-summary-table-tab4"><code><a href="#close()" class="member-name-link">close</a>()</code></div>
 <div class="col-last odd-row-color method-summary-table method-summary-table-tab2 method-summary-table-tab4">&nbsp;</div>
-<div class="col-first even-row-color method-summary-table method-summary-table-tab2 method-summary-table-tab4"><code><a href="BedrockTrueTypeRaster.Glyph.html" title="class in com.viaversion.viafabricplus.bedrock.render.font">BedrockTrueTypeRaster.Glyph</a></code></div>
-<div class="col-second even-row-color method-summary-table method-summary-table-tab2 method-summary-table-tab4"><code><a href="#raster(int)" class="member-name-link">raster</a><wbr>(int&nbsp;codepoint)</code></div>
-<div class="col-last even-row-color method-summary-table method-summary-table-tab2 method-summary-table-tab4">&nbsp;</div>
-<div class="col-first odd-row-color method-summary-table method-summary-table-tab2 method-summary-table-tab4"><code>it.unimi.dsi.fastutil.ints.IntSet</code></div>
-<div class="col-second odd-row-color method-summary-table method-summary-table-tab2 method-summary-table-tab4"><code><a href="#supported()" class="member-name-link">supported</a>()</code></div>
+<div class="col-first even-row-color method-summary-table method-summary-table-tab2 method-summary-table-tab4"><code>void</code></div>
+<div class="col-second even-row-color method-summary-table method-summary-table-tab2 method-summary-table-tab4"><code><a href="#preparePage()" class="member-name-link">preparePage</a>()</code></div>
+<div class="col-last even-row-color method-summary-table method-summary-table-tab2 method-summary-table-tab4">
+<div class="block">Rasterizes the font's first 256-codepoint page ahead of use.</div>
+</div>
+<div class="col-first odd-row-color method-summary-table method-summary-table-tab2 method-summary-table-tab4"><code><a href="BedrockTrueTypeRaster.Glyph.html" title="class in com.viaversion.viafabricplus.bedrock.render.font">BedrockTrueTypeRaster.Glyph</a></code></div>
+<div class="col-second odd-row-color method-summary-table method-summary-table-tab2 method-summary-table-tab4"><code><a href="#raster(int)" class="member-name-link">raster</a><wbr>(int&nbsp;codepoint)</code></div>
 <div class="col-last odd-row-color method-summary-table method-summary-table-tab2 method-summary-table-tab4">&nbsp;</div>
+<div class="col-first even-row-color method-summary-table method-summary-table-tab2 method-summary-table-tab4"><code>it.unimi.dsi.fastutil.ints.IntSet</code></div>
+<div class="col-second even-row-color method-summary-table method-summary-table-tab2 method-summary-table-tab4"><code><a href="#supported()" class="member-name-link">supported</a>()</code></div>
+<div class="col-last even-row-color method-summary-table method-summary-table-tab2 method-summary-table-tab4">&nbsp;</div>
 </div>
 </div>
 </div>
@@ -246,6 +252,17 @@ implements <a href="https://docs.oracle.com/en/java/javase/25/docs/api/java.base
 <h3>advance</h3>
 <div class="horizontal-scroll">
 <div class="member-signature"><span class="modifiers">public</span>&nbsp;<span class="return-type">float</span>&nbsp;<span class="element-name">advance</span><wbr><span class="parameters">(int&nbsp;codepoint)</span></div>
+</div>
+</section>
+</li>
+<li>
+<section class="detail" id="preparePage()">
+<h3>preparePage</h3>
+<div class="horizontal-scroll">
+<div class="member-signature"><span class="modifiers">public</span>&nbsp;<span class="return-type">void</span>&nbsp;<span class="element-name">preparePage</span>()</div>
+<div class="block">Rasterizes the font's first 256-codepoint page ahead of use. Native packs a whole page into its glyph cache at
+once; doing the same while resources load keeps the first FreeType and STB calls, and the Latin glyphs a server
+form or label draws first, off the client thread. A glyph that fails here fails again when it is baked.</div>
 </div>
 </section>
 </li>

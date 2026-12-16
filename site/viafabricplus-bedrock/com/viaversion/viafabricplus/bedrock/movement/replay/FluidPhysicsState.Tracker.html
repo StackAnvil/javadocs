@@ -58,7 +58,7 @@ loadScripts(document, 'script');</script>
 <li><a href="#method-summary" tabindex="0">Method Summary</a></li>
 <li><a href="#constructor-detail" tabindex="0">Constructor Details</a>
 <ol class="toc-list">
-<li><a href="#%3Cinit%3E(net.minecraft.core.Holder,double,boolean)" tabindex="0">Tracker(Holder, double, boolean)</a></li>
+<li><a href="#%3Cinit%3E(net.minecraft.core.Holder,double,boolean,boolean,net.minecraft.core.BlockPos,boolean,com.viaversion.viafabricplus.bedrock.movement.replay.FluidPhysicsState.Current)" tabindex="0">Tracker(Holder, double, boolean, boolean, BlockPos, boolean, FluidPhysicsState.Current)</a></li>
 </ol>
 </li>
 <li><a href="#method-detail" tabindex="0">Method Details</a>
@@ -69,6 +69,10 @@ loadScripts(document, 'script');</script>
 <li><a href="#type()" tabindex="0">type()</a></li>
 <li><a href="#height()" tabindex="0">height()</a></li>
 <li><a href="#eyesInside()" tabindex="0">eyesInside()</a></li>
+<li><a href="#wasInFluid()" tabindex="0">wasInFluid()</a></li>
+<li><a href="#pos()" tabindex="0">pos()</a></li>
+<li><a href="#touchedWhileMoving()" tabindex="0">touchedWhileMoving()</a></li>
+<li><a href="#accumulator()" tabindex="0">accumulator()</a></li>
 </ol>
 </li>
 </ol>
@@ -90,7 +94,7 @@ loadScripts(document, 'script');</script>
 </dl>
 <hr>
 <div class="horizontal-scroll">
-<div class="type-signature"><span class="modifiers">public static record </span><span class="element-name type-name-label">FluidPhysicsState.Tracker</span>(net.minecraft.core.Holder&lt;net.minecraft.world.level.material.Fluid&gt;&nbsp;type, double&nbsp;height, boolean&nbsp;eyesInside)
+<div class="type-signature"><span class="modifiers">public static record </span><span class="element-name type-name-label">FluidPhysicsState.Tracker</span>(net.minecraft.core.Holder&lt;net.minecraft.world.level.material.Fluid&gt;&nbsp;type, double&nbsp;height, boolean&nbsp;eyesInside, boolean&nbsp;wasInFluid, net.minecraft.core.BlockPos&nbsp;pos, boolean&nbsp;touchedWhileMoving, <a href="FluidPhysicsState.Current.html" title="class in com.viaversion.viafabricplus.bedrock.movement.replay">FluidPhysicsState.Current</a>&nbsp;accumulator)
 <span class="extends-implements">extends <a href="https://docs.oracle.com/en/java/javase/25/docs/api/java.base/java/lang/Record.html" title="class or interface in java.lang" class="external-link">Record</a></span></div>
 </div>
 </section>
@@ -104,9 +108,13 @@ loadScripts(document, 'script');</script>
 <div class="summary-table two-column-summary">
 <div class="table-header col-first">Constructor</div>
 <div class="table-header col-last">Description</div>
-<div class="col-constructor-name even-row-color"><code><a href="#%3Cinit%3E(net.minecraft.core.Holder,double,boolean)" class="member-name-link">Tracker</a><wbr>(net.minecraft.core.Holder&lt;net.minecraft.world.level.material.Fluid&gt;&nbsp;type,
+<div class="col-constructor-name even-row-color"><code><a href="#%3Cinit%3E(net.minecraft.core.Holder,double,boolean,boolean,net.minecraft.core.BlockPos,boolean,com.viaversion.viafabricplus.bedrock.movement.replay.FluidPhysicsState.Current)" class="member-name-link">Tracker</a><wbr>(net.minecraft.core.Holder&lt;net.minecraft.world.level.material.Fluid&gt;&nbsp;type,
  double&nbsp;height,
- boolean&nbsp;eyesInside)</code></div>
+ boolean&nbsp;eyesInside,
+ boolean&nbsp;wasInFluid,
+ net.minecraft.core.BlockPos&nbsp;pos,
+ boolean&nbsp;touchedWhileMoving,
+ <a href="FluidPhysicsState.Current.html" title="class in com.viaversion.viafabricplus.bedrock.movement.replay">FluidPhysicsState.Current</a>&nbsp;accumulator)</code></div>
 <div class="col-last even-row-color">
 <div class="block">Creates an instance of a <code>Tracker</code> record class.</div>
 </div>
@@ -124,35 +132,55 @@ loadScripts(document, 'script');</script>
 <div class="table-header col-first">Modifier and Type</div>
 <div class="table-header col-second">Method</div>
 <div class="table-header col-last">Description</div>
-<div class="col-first even-row-color method-summary-table method-summary-table-tab2 method-summary-table-tab4"><code>final boolean</code></div>
-<div class="col-second even-row-color method-summary-table method-summary-table-tab2 method-summary-table-tab4"><code><a href="#equals(java.lang.Object)" class="member-name-link">equals</a><wbr>(<a href="https://docs.oracle.com/en/java/javase/25/docs/api/java.base/java/lang/Object.html" title="class or interface in java.lang" class="external-link">Object</a>&nbsp;o)</code></div>
+<div class="col-first even-row-color method-summary-table method-summary-table-tab2 method-summary-table-tab4"><code><a href="FluidPhysicsState.Current.html" title="class in com.viaversion.viafabricplus.bedrock.movement.replay">FluidPhysicsState.Current</a></code></div>
+<div class="col-second even-row-color method-summary-table method-summary-table-tab2 method-summary-table-tab4"><code><a href="#accumulator()" class="member-name-link">accumulator</a>()</code></div>
 <div class="col-last even-row-color method-summary-table method-summary-table-tab2 method-summary-table-tab4">
+<div class="block">Returns the value of the <code>accumulator</code> record component.</div>
+</div>
+<div class="col-first odd-row-color method-summary-table method-summary-table-tab2 method-summary-table-tab4"><code>final boolean</code></div>
+<div class="col-second odd-row-color method-summary-table method-summary-table-tab2 method-summary-table-tab4"><code><a href="#equals(java.lang.Object)" class="member-name-link">equals</a><wbr>(<a href="https://docs.oracle.com/en/java/javase/25/docs/api/java.base/java/lang/Object.html" title="class or interface in java.lang" class="external-link">Object</a>&nbsp;o)</code></div>
+<div class="col-last odd-row-color method-summary-table method-summary-table-tab2 method-summary-table-tab4">
 <div class="block">Indicates whether some other object is "equal to" this one.</div>
 </div>
-<div class="col-first odd-row-color method-summary-table method-summary-table-tab2 method-summary-table-tab4"><code>boolean</code></div>
-<div class="col-second odd-row-color method-summary-table method-summary-table-tab2 method-summary-table-tab4"><code><a href="#eyesInside()" class="member-name-link">eyesInside</a>()</code></div>
-<div class="col-last odd-row-color method-summary-table method-summary-table-tab2 method-summary-table-tab4">
+<div class="col-first even-row-color method-summary-table method-summary-table-tab2 method-summary-table-tab4"><code>boolean</code></div>
+<div class="col-second even-row-color method-summary-table method-summary-table-tab2 method-summary-table-tab4"><code><a href="#eyesInside()" class="member-name-link">eyesInside</a>()</code></div>
+<div class="col-last even-row-color method-summary-table method-summary-table-tab2 method-summary-table-tab4">
 <div class="block">Returns the value of the <code>eyesInside</code> record component.</div>
 </div>
-<div class="col-first even-row-color method-summary-table method-summary-table-tab2 method-summary-table-tab4"><code>final int</code></div>
-<div class="col-second even-row-color method-summary-table method-summary-table-tab2 method-summary-table-tab4"><code><a href="#hashCode()" class="member-name-link">hashCode</a>()</code></div>
-<div class="col-last even-row-color method-summary-table method-summary-table-tab2 method-summary-table-tab4">
+<div class="col-first odd-row-color method-summary-table method-summary-table-tab2 method-summary-table-tab4"><code>final int</code></div>
+<div class="col-second odd-row-color method-summary-table method-summary-table-tab2 method-summary-table-tab4"><code><a href="#hashCode()" class="member-name-link">hashCode</a>()</code></div>
+<div class="col-last odd-row-color method-summary-table method-summary-table-tab2 method-summary-table-tab4">
 <div class="block">Returns a hash code value for this object.</div>
 </div>
-<div class="col-first odd-row-color method-summary-table method-summary-table-tab2 method-summary-table-tab4"><code>double</code></div>
-<div class="col-second odd-row-color method-summary-table method-summary-table-tab2 method-summary-table-tab4"><code><a href="#height()" class="member-name-link">height</a>()</code></div>
-<div class="col-last odd-row-color method-summary-table method-summary-table-tab2 method-summary-table-tab4">
+<div class="col-first even-row-color method-summary-table method-summary-table-tab2 method-summary-table-tab4"><code>double</code></div>
+<div class="col-second even-row-color method-summary-table method-summary-table-tab2 method-summary-table-tab4"><code><a href="#height()" class="member-name-link">height</a>()</code></div>
+<div class="col-last even-row-color method-summary-table method-summary-table-tab2 method-summary-table-tab4">
 <div class="block">Returns the value of the <code>height</code> record component.</div>
+</div>
+<div class="col-first odd-row-color method-summary-table method-summary-table-tab2 method-summary-table-tab4"><code>net.minecraft.core.BlockPos</code></div>
+<div class="col-second odd-row-color method-summary-table method-summary-table-tab2 method-summary-table-tab4"><code><a href="#pos()" class="member-name-link">pos</a>()</code></div>
+<div class="col-last odd-row-color method-summary-table method-summary-table-tab2 method-summary-table-tab4">
+<div class="block">Returns the value of the <code>pos</code> record component.</div>
 </div>
 <div class="col-first even-row-color method-summary-table method-summary-table-tab2 method-summary-table-tab4"><code>final <a href="https://docs.oracle.com/en/java/javase/25/docs/api/java.base/java/lang/String.html" title="class or interface in java.lang" class="external-link">String</a></code></div>
 <div class="col-second even-row-color method-summary-table method-summary-table-tab2 method-summary-table-tab4"><code><a href="#toString()" class="member-name-link">toString</a>()</code></div>
 <div class="col-last even-row-color method-summary-table method-summary-table-tab2 method-summary-table-tab4">
 <div class="block">Returns a string representation of this record class.</div>
 </div>
-<div class="col-first odd-row-color method-summary-table method-summary-table-tab2 method-summary-table-tab4"><code>net.minecraft.core.Holder<wbr>&lt;net.minecraft.world.level.material.Fluid&gt;</code></div>
-<div class="col-second odd-row-color method-summary-table method-summary-table-tab2 method-summary-table-tab4"><code><a href="#type()" class="member-name-link">type</a>()</code></div>
+<div class="col-first odd-row-color method-summary-table method-summary-table-tab2 method-summary-table-tab4"><code>boolean</code></div>
+<div class="col-second odd-row-color method-summary-table method-summary-table-tab2 method-summary-table-tab4"><code><a href="#touchedWhileMoving()" class="member-name-link">touchedWhileMoving</a>()</code></div>
 <div class="col-last odd-row-color method-summary-table method-summary-table-tab2 method-summary-table-tab4">
+<div class="block">Returns the value of the <code>touchedWhileMoving</code> record component.</div>
+</div>
+<div class="col-first even-row-color method-summary-table method-summary-table-tab2 method-summary-table-tab4"><code>net.minecraft.core.Holder<wbr>&lt;net.minecraft.world.level.material.Fluid&gt;</code></div>
+<div class="col-second even-row-color method-summary-table method-summary-table-tab2 method-summary-table-tab4"><code><a href="#type()" class="member-name-link">type</a>()</code></div>
+<div class="col-last even-row-color method-summary-table method-summary-table-tab2 method-summary-table-tab4">
 <div class="block">Returns the value of the <code>type</code> record component.</div>
+</div>
+<div class="col-first odd-row-color method-summary-table method-summary-table-tab2 method-summary-table-tab4"><code>boolean</code></div>
+<div class="col-second odd-row-color method-summary-table method-summary-table-tab2 method-summary-table-tab4"><code><a href="#wasInFluid()" class="member-name-link">wasInFluid</a>()</code></div>
+<div class="col-last odd-row-color method-summary-table method-summary-table-tab2 method-summary-table-tab4">
+<div class="block">Returns the value of the <code>wasInFluid</code> record component.</div>
 </div>
 </div>
 </div>
@@ -172,18 +200,26 @@ loadScripts(document, 'script');</script>
 <h2>Constructor Details</h2>
 <ul class="member-list">
 <li>
-<section class="detail" id="&lt;init&gt;(net.minecraft.core.Holder,double,boolean)">
+<section class="detail" id="&lt;init&gt;(net.minecraft.core.Holder,double,boolean,boolean,net.minecraft.core.BlockPos,boolean,com.viaversion.viafabricplus.bedrock.movement.replay.FluidPhysicsState.Current)">
 <h3>Tracker</h3>
 <div class="horizontal-scroll">
 <div class="member-signature"><span class="modifiers">public</span>&nbsp;<span class="element-name">Tracker</span><wbr><span class="parameters">(net.minecraft.core.Holder&lt;net.minecraft.world.level.material.Fluid&gt;&nbsp;type,
  double&nbsp;height,
- boolean&nbsp;eyesInside)</span></div>
+ boolean&nbsp;eyesInside,
+ boolean&nbsp;wasInFluid,
+ net.minecraft.core.BlockPos&nbsp;pos,
+ boolean&nbsp;touchedWhileMoving,
+ <a href="FluidPhysicsState.Current.html" title="class in com.viaversion.viafabricplus.bedrock.movement.replay">FluidPhysicsState.Current</a>&nbsp;accumulator)</span></div>
 <div class="block">Creates an instance of a <code>Tracker</code> record class.</div>
 <dl class="notes">
 <dt>Parameters:</dt>
 <dd><code>type</code> - the value for the <code>type</code> record component</dd>
 <dd><code>height</code> - the value for the <code>height</code> record component</dd>
 <dd><code>eyesInside</code> - the value for the <code>eyesInside</code> record component</dd>
+<dd><code>wasInFluid</code> - the value for the <code>wasInFluid</code> record component</dd>
+<dd><code>pos</code> - the value for the <code>pos</code> record component</dd>
+<dd><code>touchedWhileMoving</code> - the value for the <code>touchedWhileMoving</code> record component</dd>
+<dd><code>accumulator</code> - the value for the <code>accumulator</code> record component</dd>
 </dl>
 </div>
 </section>
@@ -278,6 +314,58 @@ loadScripts(document, 'script');</script>
 <dl class="notes">
 <dt>Returns:</dt>
 <dd>the value of the <code>eyesInside</code> record component</dd>
+</dl>
+</div>
+</section>
+</li>
+<li>
+<section class="detail" id="wasInFluid()">
+<h3>wasInFluid</h3>
+<div class="horizontal-scroll">
+<div class="member-signature"><span class="modifiers">public</span>&nbsp;<span class="return-type">boolean</span>&nbsp;<span class="element-name">wasInFluid</span>()</div>
+<div class="block">Returns the value of the <code>wasInFluid</code> record component.</div>
+<dl class="notes">
+<dt>Returns:</dt>
+<dd>the value of the <code>wasInFluid</code> record component</dd>
+</dl>
+</div>
+</section>
+</li>
+<li>
+<section class="detail" id="pos()">
+<h3>pos</h3>
+<div class="horizontal-scroll">
+<div class="member-signature"><span class="modifiers">public</span>&nbsp;<span class="return-type">net.minecraft.core.BlockPos</span>&nbsp;<span class="element-name">pos</span>()</div>
+<div class="block">Returns the value of the <code>pos</code> record component.</div>
+<dl class="notes">
+<dt>Returns:</dt>
+<dd>the value of the <code>pos</code> record component</dd>
+</dl>
+</div>
+</section>
+</li>
+<li>
+<section class="detail" id="touchedWhileMoving()">
+<h3>touchedWhileMoving</h3>
+<div class="horizontal-scroll">
+<div class="member-signature"><span class="modifiers">public</span>&nbsp;<span class="return-type">boolean</span>&nbsp;<span class="element-name">touchedWhileMoving</span>()</div>
+<div class="block">Returns the value of the <code>touchedWhileMoving</code> record component.</div>
+<dl class="notes">
+<dt>Returns:</dt>
+<dd>the value of the <code>touchedWhileMoving</code> record component</dd>
+</dl>
+</div>
+</section>
+</li>
+<li>
+<section class="detail" id="accumulator()">
+<h3>accumulator</h3>
+<div class="horizontal-scroll">
+<div class="member-signature"><span class="modifiers">public</span>&nbsp;<span class="return-type"><a href="FluidPhysicsState.Current.html" title="class in com.viaversion.viafabricplus.bedrock.movement.replay">FluidPhysicsState.Current</a></span>&nbsp;<span class="element-name">accumulator</span>()</div>
+<div class="block">Returns the value of the <code>accumulator</code> record component.</div>
+<dl class="notes">
+<dt>Returns:</dt>
+<dd>the value of the <code>accumulator</code> record component</dd>
 </dl>
 </div>
 </section>
