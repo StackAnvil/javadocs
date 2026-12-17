@@ -60,6 +60,7 @@ loadScripts(document, 'script');</script>
 <li><a href="#constructor-detail" tabindex="0">Constructor Details</a>
 <ol class="toc-list">
 <li><a href="#%3Cinit%3E(com.viaversion.viaversion.api.minecraft.BlockPosition,net.raphimc.viabedrock.protocol.data.enums.Direction)" tabindex="0">BlockBreakingInfo(BlockPosition, Direction)</a></li>
+<li><a href="#%3Cinit%3E(com.viaversion.viaversion.api.minecraft.BlockPosition,net.raphimc.viabedrock.protocol.data.enums.Direction,boolean)" tabindex="0">BlockBreakingInfo(BlockPosition, Direction, boolean)</a></li>
 </ol>
 </li>
 <li><a href="#method-detail" tabindex="0">Method Details</a>
@@ -69,6 +70,7 @@ loadScripts(document, 'script');</script>
 <li><a href="#equals(java.lang.Object)" tabindex="0">equals(Object)</a></li>
 <li><a href="#position()" tabindex="0">position()</a></li>
 <li><a href="#direction()" tabindex="0">direction()</a></li>
+<li><a href="#instantBreak()" tabindex="0">instantBreak()</a></li>
 </ol>
 </li>
 </ol>
@@ -90,7 +92,7 @@ loadScripts(document, 'script');</script>
 </dl>
 <hr>
 <div class="horizontal-scroll">
-<div class="type-signature"><span class="modifiers">public static record </span><span class="element-name type-name-label">ClientPlayerEntity.BlockBreakingInfo</span>(com.viaversion.viaversion.api.minecraft.BlockPosition&nbsp;position, <a href="../../../protocol/data/enums/Direction.html" title="enum class in net.raphimc.viabedrock.protocol.data.enums">Direction</a>&nbsp;direction)
+<div class="type-signature"><span class="modifiers">public static record </span><span class="element-name type-name-label">ClientPlayerEntity.BlockBreakingInfo</span>(com.viaversion.viaversion.api.minecraft.BlockPosition&nbsp;position, <a href="../../../protocol/data/enums/Direction.html" title="enum class in net.raphimc.viabedrock.protocol.data.enums">Direction</a>&nbsp;direction, boolean&nbsp;instantBreak)
 <span class="extends-implements">extends <a href="https://docs.oracle.com/en/java/javase/25/docs/api/java.base/java/lang/Record.html" title="class or interface in java.lang" class="external-link">Record</a></span></div>
 </div>
 </section>
@@ -106,7 +108,11 @@ loadScripts(document, 'script');</script>
 <div class="table-header col-last">Description</div>
 <div class="col-constructor-name even-row-color"><code><a href="#%3Cinit%3E(com.viaversion.viaversion.api.minecraft.BlockPosition,net.raphimc.viabedrock.protocol.data.enums.Direction)" class="member-name-link">BlockBreakingInfo</a><wbr>(com.viaversion.viaversion.api.minecraft.BlockPosition&nbsp;position,
  <a href="../../../protocol/data/enums/Direction.html" title="enum class in net.raphimc.viabedrock.protocol.data.enums">Direction</a>&nbsp;direction)</code></div>
-<div class="col-last even-row-color">
+<div class="col-last even-row-color">&nbsp;</div>
+<div class="col-constructor-name odd-row-color"><code><a href="#%3Cinit%3E(com.viaversion.viaversion.api.minecraft.BlockPosition,net.raphimc.viabedrock.protocol.data.enums.Direction,boolean)" class="member-name-link">BlockBreakingInfo</a><wbr>(com.viaversion.viaversion.api.minecraft.BlockPosition&nbsp;position,
+ <a href="../../../protocol/data/enums/Direction.html" title="enum class in net.raphimc.viabedrock.protocol.data.enums">Direction</a>&nbsp;direction,
+ boolean&nbsp;instantBreak)</code></div>
+<div class="col-last odd-row-color">
 <div class="block">Creates an instance of a <code>BlockBreakingInfo</code> record class.</div>
 </div>
 </div>
@@ -138,14 +144,19 @@ loadScripts(document, 'script');</script>
 <div class="col-last even-row-color method-summary-table method-summary-table-tab2 method-summary-table-tab4">
 <div class="block">Returns a hash code value for this object.</div>
 </div>
-<div class="col-first odd-row-color method-summary-table method-summary-table-tab2 method-summary-table-tab4"><code>com.viaversion.viaversion.api.minecraft.BlockPosition</code></div>
-<div class="col-second odd-row-color method-summary-table method-summary-table-tab2 method-summary-table-tab4"><code><a href="#position()" class="member-name-link">position</a>()</code></div>
+<div class="col-first odd-row-color method-summary-table method-summary-table-tab2 method-summary-table-tab4"><code>boolean</code></div>
+<div class="col-second odd-row-color method-summary-table method-summary-table-tab2 method-summary-table-tab4"><code><a href="#instantBreak()" class="member-name-link">instantBreak</a>()</code></div>
 <div class="col-last odd-row-color method-summary-table method-summary-table-tab2 method-summary-table-tab4">
+<div class="block">Returns the value of the <code>instantBreak</code> record component.</div>
+</div>
+<div class="col-first even-row-color method-summary-table method-summary-table-tab2 method-summary-table-tab4"><code>com.viaversion.viaversion.api.minecraft.BlockPosition</code></div>
+<div class="col-second even-row-color method-summary-table method-summary-table-tab2 method-summary-table-tab4"><code><a href="#position()" class="member-name-link">position</a>()</code></div>
+<div class="col-last even-row-color method-summary-table method-summary-table-tab2 method-summary-table-tab4">
 <div class="block">Returns the value of the <code>position</code> record component.</div>
 </div>
-<div class="col-first even-row-color method-summary-table method-summary-table-tab2 method-summary-table-tab4"><code>final <a href="https://docs.oracle.com/en/java/javase/25/docs/api/java.base/java/lang/String.html" title="class or interface in java.lang" class="external-link">String</a></code></div>
-<div class="col-second even-row-color method-summary-table method-summary-table-tab2 method-summary-table-tab4"><code><a href="#toString()" class="member-name-link">toString</a>()</code></div>
-<div class="col-last even-row-color method-summary-table method-summary-table-tab2 method-summary-table-tab4">
+<div class="col-first odd-row-color method-summary-table method-summary-table-tab2 method-summary-table-tab4"><code>final <a href="https://docs.oracle.com/en/java/javase/25/docs/api/java.base/java/lang/String.html" title="class or interface in java.lang" class="external-link">String</a></code></div>
+<div class="col-second odd-row-color method-summary-table method-summary-table-tab2 method-summary-table-tab4"><code><a href="#toString()" class="member-name-link">toString</a>()</code></div>
+<div class="col-last odd-row-color method-summary-table method-summary-table-tab2 method-summary-table-tab4">
 <div class="block">Returns a string representation of this record class.</div>
 </div>
 </div>
@@ -171,11 +182,22 @@ loadScripts(document, 'script');</script>
 <div class="horizontal-scroll">
 <div class="member-signature"><span class="modifiers">public</span>&nbsp;<span class="element-name">BlockBreakingInfo</span><wbr><span class="parameters">(com.viaversion.viaversion.api.minecraft.BlockPosition&nbsp;position,
  <a href="../../../protocol/data/enums/Direction.html" title="enum class in net.raphimc.viabedrock.protocol.data.enums">Direction</a>&nbsp;direction)</span></div>
+</div>
+</section>
+</li>
+<li>
+<section class="detail" id="&lt;init&gt;(com.viaversion.viaversion.api.minecraft.BlockPosition,net.raphimc.viabedrock.protocol.data.enums.Direction,boolean)">
+<h3>BlockBreakingInfo</h3>
+<div class="horizontal-scroll">
+<div class="member-signature"><span class="modifiers">public</span>&nbsp;<span class="element-name">BlockBreakingInfo</span><wbr><span class="parameters">(com.viaversion.viaversion.api.minecraft.BlockPosition&nbsp;position,
+ <a href="../../../protocol/data/enums/Direction.html" title="enum class in net.raphimc.viabedrock.protocol.data.enums">Direction</a>&nbsp;direction,
+ boolean&nbsp;instantBreak)</span></div>
 <div class="block">Creates an instance of a <code>BlockBreakingInfo</code> record class.</div>
 <dl class="notes">
 <dt>Parameters:</dt>
 <dd><code>position</code> - the value for the <code>position</code> record component</dd>
 <dd><code>direction</code> - the value for the <code>direction</code> record component</dd>
+<dd><code>instantBreak</code> - the value for the <code>instantBreak</code> record component</dd>
 </dl>
 </div>
 </section>
@@ -223,7 +245,7 @@ loadScripts(document, 'script');</script>
 <h3>equals</h3>
 <div class="horizontal-scroll">
 <div class="member-signature"><span class="modifiers">public final</span>&nbsp;<span class="return-type">boolean</span>&nbsp;<span class="element-name">equals</span><wbr><span class="parameters">(<a href="https://docs.oracle.com/en/java/javase/25/docs/api/java.base/java/lang/Object.html" title="class or interface in java.lang" class="external-link">Object</a>&nbsp;o)</span></div>
-<div class="block">Indicates whether some other object is "equal to" this one. The objects are equal if the other object is of the same class and if all the record components are equal. All components in this record class are compared with <a href="https://docs.oracle.com/en/java/javase/25/docs/api/java.base/java/util/Objects.html#equals(java.lang.Object,java.lang.Object)" title="class or interface in java.util" class="external-link"><code>Objects::equals(Object,Object)</code></a>.</div>
+<div class="block">Indicates whether some other object is "equal to" this one. The objects are equal if the other object is of the same class and if all the record components are equal. Reference components are compared with <a href="https://docs.oracle.com/en/java/javase/25/docs/api/java.base/java/util/Objects.html#equals(java.lang.Object,java.lang.Object)" title="class or interface in java.util" class="external-link"><code>Objects::equals(Object,Object)</code></a>; primitive components are compared with the <code>compare</code> method from their corresponding wrapper classes.</div>
 <dl class="notes">
 <dt>Specified by:</dt>
 <dd><code><a href="https://docs.oracle.com/en/java/javase/25/docs/api/java.base/java/lang/Record.html#equals(java.lang.Object)" title="class or interface in java.lang" class="external-link">equals</a></code>&nbsp;in class&nbsp;<code><a href="https://docs.oracle.com/en/java/javase/25/docs/api/java.base/java/lang/Record.html" title="class or interface in java.lang" class="external-link">Record</a></code></dd>
@@ -257,6 +279,19 @@ loadScripts(document, 'script');</script>
 <dl class="notes">
 <dt>Returns:</dt>
 <dd>the value of the <code>direction</code> record component</dd>
+</dl>
+</div>
+</section>
+</li>
+<li>
+<section class="detail" id="instantBreak()">
+<h3>instantBreak</h3>
+<div class="horizontal-scroll">
+<div class="member-signature"><span class="modifiers">public</span>&nbsp;<span class="return-type">boolean</span>&nbsp;<span class="element-name">instantBreak</span>()</div>
+<div class="block">Returns the value of the <code>instantBreak</code> record component.</div>
+<dl class="notes">
+<dt>Returns:</dt>
+<dd>the value of the <code>instantBreak</code> record component</dd>
 </dl>
 </div>
 </section>
