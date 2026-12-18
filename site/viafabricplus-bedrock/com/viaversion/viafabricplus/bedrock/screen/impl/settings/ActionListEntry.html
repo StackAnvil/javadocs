@@ -59,10 +59,12 @@ loadScripts(document, 'script');</script>
 <li><a href="#constructor-detail" tabindex="0">Constructor Details</a>
 <ol class="toc-list">
 <li><a href="#%3Cinit%3E(com.viaversion.viafabricplus.bedrock.settings.base.ActionSetting)" tabindex="0">ActionListEntry(ActionSetting)</a></li>
+<li><a href="#%3Cinit%3E(com.viaversion.viafabricplus.api.settings.base.BooleanSetting,com.viaversion.viafabricplus.bedrock.settings.base.FeelFeature)" tabindex="0">ActionListEntry(BooleanSetting, FeelFeature)</a></li>
 </ol>
 </li>
 <li><a href="#method-detail" tabindex="0">Method Details</a>
 <ol class="toc-list">
+<li><a href="#extractContent(net.minecraft.client.gui.GuiGraphicsExtractor,boolean)" tabindex="0">extractContent(GuiGraphicsExtractor, boolean)</a></li>
 <li><a href="#getNarration()" tabindex="0">getNarration()</a></li>
 <li><a href="#mappedMouseClicked()" tabindex="0">mappedMouseClicked()</a></li>
 <li><a href="#mappedRender(net.minecraft.client.gui.GuiGraphicsExtractor,int,int)" tabindex="0">mappedRender(GuiGraphicsExtractor, int, int)</a></li>
@@ -112,8 +114,11 @@ loadScripts(document, 'script');</script>
 <div class="summary-table two-column-summary">
 <div class="table-header col-first">Constructor</div>
 <div class="table-header col-last">Description</div>
-<div class="col-constructor-name even-row-color"><code><a href="#%3Cinit%3E(com.viaversion.viafabricplus.bedrock.settings.base.ActionSetting)" class="member-name-link">ActionListEntry</a><wbr>(<a href="../../../settings/base/ActionSetting.html" title="class in com.viaversion.viafabricplus.bedrock.settings.base">ActionSetting</a>&nbsp;setting)</code></div>
+<div class="col-constructor-name even-row-color"><code><a href="#%3Cinit%3E(com.viaversion.viafabricplus.api.settings.base.BooleanSetting,com.viaversion.viafabricplus.bedrock.settings.base.FeelFeature)" class="member-name-link">ActionListEntry</a><wbr>(com.viaversion.viafabricplus.api.settings.base.BooleanSetting&nbsp;toggle,
+ <a href="../../../settings/base/FeelFeature.html" title="enum class in com.viaversion.viafabricplus.bedrock.settings.base">FeelFeature</a>&nbsp;feature)</code></div>
 <div class="col-last even-row-color">&nbsp;</div>
+<div class="col-constructor-name odd-row-color"><code><a href="#%3Cinit%3E(com.viaversion.viafabricplus.bedrock.settings.base.ActionSetting)" class="member-name-link">ActionListEntry</a><wbr>(<a href="../../../settings/base/ActionSetting.html" title="class in com.viaversion.viafabricplus.bedrock.settings.base">ActionSetting</a>&nbsp;setting)</code></div>
+<div class="col-last odd-row-color">&nbsp;</div>
 </div>
 </section>
 </li>
@@ -128,23 +133,27 @@ loadScripts(document, 'script');</script>
 <div class="table-header col-first">Modifier and Type</div>
 <div class="table-header col-second">Method</div>
 <div class="table-header col-last">Description</div>
-<div class="col-first even-row-color method-summary-table method-summary-table-tab2 method-summary-table-tab4"><code>@NonNull net.minecraft.network.chat.Component</code></div>
-<div class="col-second even-row-color method-summary-table method-summary-table-tab2 method-summary-table-tab4"><code><a href="#getNarration()" class="member-name-link">getNarration</a>()</code></div>
+<div class="col-first even-row-color method-summary-table method-summary-table-tab2 method-summary-table-tab4"><code>void</code></div>
+<div class="col-second even-row-color method-summary-table method-summary-table-tab2 method-summary-table-tab4"><code><a href="#extractContent(net.minecraft.client.gui.GuiGraphicsExtractor,boolean)" class="member-name-link">extractContent</a><wbr>(net.minecraft.client.gui.GuiGraphicsExtractor&nbsp;graphics,
+ boolean&nbsp;hovered)</code></div>
 <div class="col-last even-row-color method-summary-table method-summary-table-tab2 method-summary-table-tab4">&nbsp;</div>
-<div class="col-first odd-row-color method-summary-table method-summary-table-tab2 method-summary-table-tab4"><code>void</code></div>
-<div class="col-second odd-row-color method-summary-table method-summary-table-tab2 method-summary-table-tab4"><code><a href="#mappedMouseClicked()" class="member-name-link">mappedMouseClicked</a>()</code></div>
+<div class="col-first odd-row-color method-summary-table method-summary-table-tab2 method-summary-table-tab4"><code>@NonNull net.minecraft.network.chat.Component</code></div>
+<div class="col-second odd-row-color method-summary-table method-summary-table-tab2 method-summary-table-tab4"><code><a href="#getNarration()" class="member-name-link">getNarration</a>()</code></div>
 <div class="col-last odd-row-color method-summary-table method-summary-table-tab2 method-summary-table-tab4">&nbsp;</div>
 <div class="col-first even-row-color method-summary-table method-summary-table-tab2 method-summary-table-tab4"><code>void</code></div>
-<div class="col-second even-row-color method-summary-table method-summary-table-tab2 method-summary-table-tab4"><code><a href="#mappedRender(net.minecraft.client.gui.GuiGraphicsExtractor,int,int)" class="member-name-link">mappedRender</a><wbr>(net.minecraft.client.gui.GuiGraphicsExtractor&nbsp;context,
+<div class="col-second even-row-color method-summary-table method-summary-table-tab2 method-summary-table-tab4"><code><a href="#mappedMouseClicked()" class="member-name-link">mappedMouseClicked</a>()</code></div>
+<div class="col-last even-row-color method-summary-table method-summary-table-tab2 method-summary-table-tab4">&nbsp;</div>
+<div class="col-first odd-row-color method-summary-table method-summary-table-tab2 method-summary-table-tab4"><code>void</code></div>
+<div class="col-second odd-row-color method-summary-table method-summary-table-tab2 method-summary-table-tab4"><code><a href="#mappedRender(net.minecraft.client.gui.GuiGraphicsExtractor,int,int)" class="member-name-link">mappedRender</a><wbr>(net.minecraft.client.gui.GuiGraphicsExtractor&nbsp;context,
  int&nbsp;entryWidth,
  int&nbsp;entryHeight)</code></div>
-<div class="col-last even-row-color method-summary-table method-summary-table-tab2 method-summary-table-tab4">&nbsp;</div>
+<div class="col-last odd-row-color method-summary-table method-summary-table-tab2 method-summary-table-tab4">&nbsp;</div>
 </div>
 </div>
 </div>
 <div class="inherited-list">
 <h3 id="methods-inherited-from-class-com.viaversion.viafabricplus.screen.base.list.VFPListEntry">Methods inherited from class&nbsp;com.viaversion.viafabricplus.screen.base.list.VFPListEntry</h3>
-<code>extractContent, mouseClicked, renderScrollableText</code></div>
+<code>mouseClicked, renderScrollableText</code></div>
 <div class="inherited-list">
 <h3 id="methods-inherited-from-class-net.minecraft.client.gui.components.ObjectSelectionList.Entry">Methods inherited from class&nbsp;net.minecraft.client.gui.components.ObjectSelectionList.Entry</h3>
 <code>updateNarration</code></div>
@@ -179,6 +188,15 @@ loadScripts(document, 'script');</script>
 </div>
 </section>
 </li>
+<li>
+<section class="detail" id="&lt;init&gt;(com.viaversion.viafabricplus.api.settings.base.BooleanSetting,com.viaversion.viafabricplus.bedrock.settings.base.FeelFeature)">
+<h3>ActionListEntry</h3>
+<div class="horizontal-scroll">
+<div class="member-signature"><span class="modifiers">public</span>&nbsp;<span class="element-name">ActionListEntry</span><wbr><span class="parameters">(com.viaversion.viafabricplus.api.settings.base.BooleanSetting&nbsp;toggle,
+ <a href="../../../settings/base/FeelFeature.html" title="enum class in com.viaversion.viafabricplus.bedrock.settings.base">FeelFeature</a>&nbsp;feature)</span></div>
+</div>
+</section>
+</li>
 </ul>
 </section>
 </li>
@@ -187,6 +205,19 @@ loadScripts(document, 'script');</script>
 <section class="method-details" id="method-detail">
 <h2>Method Details</h2>
 <ul class="member-list">
+<li>
+<section class="detail" id="extractContent(net.minecraft.client.gui.GuiGraphicsExtractor,boolean)">
+<h3>extractContent</h3>
+<div class="horizontal-scroll">
+<div class="member-signature"><span class="modifiers">public</span>&nbsp;<span class="return-type">void</span>&nbsp;<span class="element-name">extractContent</span><wbr><span class="parameters">(net.minecraft.client.gui.GuiGraphicsExtractor&nbsp;graphics,
+ boolean&nbsp;hovered)</span></div>
+<dl class="notes">
+<dt>Overrides:</dt>
+<dd><code>extractContent</code>&nbsp;in class&nbsp;<code>com.viaversion.viafabricplus.screen.base.list.VFPListEntry</code></dd>
+</dl>
+</div>
+</section>
+</li>
 <li>
 <section class="detail" id="getNarration()">
 <h3>getNarration</h3>

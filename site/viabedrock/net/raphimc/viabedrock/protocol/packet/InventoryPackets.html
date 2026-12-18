@@ -59,9 +59,6 @@ loadScripts(document, 'script');</script>
 <ol class="toc-list">
 <li><a href="#handleContainerClose(com.viaversion.viaversion.api.connection.UserConnection,net.raphimc.viabedrock.api.model.container.Container)" tabindex="0">handleContainerClose(UserConnection, Container)</a></li>
 <li><a href="#register(net.raphimc.viabedrock.protocol.BedrockProtocol)" tabindex="0">register(BedrockProtocol)</a></li>
-<li><a href="#handleCreativeSlot(com.viaversion.viaversion.api.connection.UserConnection,int,com.viaversion.viaversion.api.minecraft.item.Item)" tabindex="0">handleCreativeSlot(UserConnection, int, Item)</a></li>
-<li><a href="#handleLegacyOffhandClick(com.viaversion.viaversion.api.connection.UserConnection,net.raphimc.viabedrock.api.model.container.Container,short,byte,net.raphimc.viabedrock.protocol.data.enums.java.generated.ContainerInput)" tabindex="0">handleLegacyOffhandClick(UserConnection, Container, short, byte, ContainerInput)</a></li>
-<li><a href="#swapOffhand(com.viaversion.viaversion.api.connection.UserConnection)" tabindex="0">swapOffhand(UserConnection)</a></li>
 </ol>
 </li>
 </ol>
@@ -98,24 +95,9 @@ loadScripts(document, 'script');</script>
 <div class="col-second even-row-color method-summary-table method-summary-table-tab1 method-summary-table-tab4"><code><a href="#handleContainerClose(com.viaversion.viaversion.api.connection.UserConnection,net.raphimc.viabedrock.api.model.container.Container)" class="member-name-link">handleContainerClose</a><wbr>(com.viaversion.viaversion.api.connection.UserConnection&nbsp;user,
  <a href="../../api/model/container/Container.html" title="class in net.raphimc.viabedrock.api.model.container">Container</a>&nbsp;container)</code></div>
 <div class="col-last even-row-color method-summary-table method-summary-table-tab1 method-summary-table-tab4">&nbsp;</div>
-<div class="col-first odd-row-color method-summary-table method-summary-table-tab1 method-summary-table-tab4"><code>static boolean</code></div>
-<div class="col-second odd-row-color method-summary-table method-summary-table-tab1 method-summary-table-tab4"><code><a href="#handleCreativeSlot(com.viaversion.viaversion.api.connection.UserConnection,int,com.viaversion.viaversion.api.minecraft.item.Item)" class="member-name-link">handleCreativeSlot</a><wbr>(com.viaversion.viaversion.api.connection.UserConnection&nbsp;user,
- int&nbsp;javaSlot,
- com.viaversion.viaversion.api.minecraft.item.Item&nbsp;javaItem)</code></div>
-<div class="col-last odd-row-color method-summary-table method-summary-table-tab1 method-summary-table-tab4">&nbsp;</div>
-<div class="col-first even-row-color method-summary-table method-summary-table-tab1 method-summary-table-tab4"><code>static boolean</code></div>
-<div class="col-second even-row-color method-summary-table method-summary-table-tab1 method-summary-table-tab4"><code><a href="#handleLegacyOffhandClick(com.viaversion.viaversion.api.connection.UserConnection,net.raphimc.viabedrock.api.model.container.Container,short,byte,net.raphimc.viabedrock.protocol.data.enums.java.generated.ContainerInput)" class="member-name-link">handleLegacyOffhandClick</a><wbr>(com.viaversion.viaversion.api.connection.UserConnection&nbsp;user,
- <a href="../../api/model/container/Container.html" title="class in net.raphimc.viabedrock.api.model.container">Container</a>&nbsp;container,
- short&nbsp;slot,
- byte&nbsp;button,
- <a href="../data/enums/java/generated/ContainerInput.html" title="enum class in net.raphimc.viabedrock.protocol.data.enums.java.generated">ContainerInput</a>&nbsp;action)</code></div>
-<div class="col-last even-row-color method-summary-table method-summary-table-tab1 method-summary-table-tab4">&nbsp;</div>
 <div class="col-first odd-row-color method-summary-table method-summary-table-tab1 method-summary-table-tab4"><code>static void</code></div>
 <div class="col-second odd-row-color method-summary-table method-summary-table-tab1 method-summary-table-tab4"><code><a href="#register(net.raphimc.viabedrock.protocol.BedrockProtocol)" class="member-name-link">register</a><wbr>(<a href="../BedrockProtocol.html" title="class in net.raphimc.viabedrock.protocol">BedrockProtocol</a>&nbsp;protocol)</code></div>
 <div class="col-last odd-row-color method-summary-table method-summary-table-tab1 method-summary-table-tab4">&nbsp;</div>
-<div class="col-first even-row-color method-summary-table method-summary-table-tab1 method-summary-table-tab4"><code>static void</code></div>
-<div class="col-second even-row-color method-summary-table method-summary-table-tab1 method-summary-table-tab4"><code><a href="#swapOffhand(com.viaversion.viaversion.api.connection.UserConnection)" class="member-name-link">swapOffhand</a><wbr>(com.viaversion.viaversion.api.connection.UserConnection&nbsp;user)</code></div>
-<div class="col-last even-row-color method-summary-table method-summary-table-tab1 method-summary-table-tab4">&nbsp;</div>
 </div>
 </div>
 </div>
@@ -147,36 +129,6 @@ loadScripts(document, 'script');</script>
 <h3>register</h3>
 <div class="horizontal-scroll">
 <div class="member-signature"><span class="modifiers">public static</span>&nbsp;<span class="return-type">void</span>&nbsp;<span class="element-name">register</span><wbr><span class="parameters">(<a href="../BedrockProtocol.html" title="class in net.raphimc.viabedrock.protocol">BedrockProtocol</a>&nbsp;protocol)</span></div>
-</div>
-</section>
-</li>
-<li>
-<section class="detail" id="handleCreativeSlot(com.viaversion.viaversion.api.connection.UserConnection,int,com.viaversion.viaversion.api.minecraft.item.Item)">
-<h3>handleCreativeSlot</h3>
-<div class="horizontal-scroll">
-<div class="member-signature"><span class="modifiers">public static</span>&nbsp;<span class="return-type">boolean</span>&nbsp;<span class="element-name">handleCreativeSlot</span><wbr><span class="parameters">(com.viaversion.viaversion.api.connection.UserConnection&nbsp;user,
- int&nbsp;javaSlot,
- com.viaversion.viaversion.api.minecraft.item.Item&nbsp;javaItem)</span></div>
-</div>
-</section>
-</li>
-<li>
-<section class="detail" id="handleLegacyOffhandClick(com.viaversion.viaversion.api.connection.UserConnection,net.raphimc.viabedrock.api.model.container.Container,short,byte,net.raphimc.viabedrock.protocol.data.enums.java.generated.ContainerInput)">
-<h3>handleLegacyOffhandClick</h3>
-<div class="horizontal-scroll">
-<div class="member-signature"><span class="modifiers">public static</span>&nbsp;<span class="return-type">boolean</span>&nbsp;<span class="element-name">handleLegacyOffhandClick</span><wbr><span class="parameters">(com.viaversion.viaversion.api.connection.UserConnection&nbsp;user,
- <a href="../../api/model/container/Container.html" title="class in net.raphimc.viabedrock.api.model.container">Container</a>&nbsp;container,
- short&nbsp;slot,
- byte&nbsp;button,
- <a href="../data/enums/java/generated/ContainerInput.html" title="enum class in net.raphimc.viabedrock.protocol.data.enums.java.generated">ContainerInput</a>&nbsp;action)</span></div>
-</div>
-</section>
-</li>
-<li>
-<section class="detail" id="swapOffhand(com.viaversion.viaversion.api.connection.UserConnection)">
-<h3>swapOffhand</h3>
-<div class="horizontal-scroll">
-<div class="member-signature"><span class="modifiers">public static</span>&nbsp;<span class="return-type">void</span>&nbsp;<span class="element-name">swapOffhand</span><wbr><span class="parameters">(com.viaversion.viaversion.api.connection.UserConnection&nbsp;user)</span></div>
 </div>
 </section>
 </li>

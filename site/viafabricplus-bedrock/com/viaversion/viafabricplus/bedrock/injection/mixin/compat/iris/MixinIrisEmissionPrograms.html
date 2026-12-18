@@ -64,7 +64,7 @@ loadScripts(document, 'script');</script>
 <li><a href="#method-detail" tabindex="0">Method Details</a>
 <ol class="toc-list">
 <li><a href="#createShader(java.lang.String,net.irisshaders.iris.pipeline.programs.ShaderKey,net.irisshaders.iris.shaderpack.programs.ProgramSource,net.irisshaders.iris.shaderpack.loading.ProgramId,net.irisshaders.iris.gl.blending.AlphaTest,com.mojang.blaze3d.vertex.VertexFormat,net.irisshaders.iris.gl.state.FogMode,boolean,boolean,boolean,boolean,boolean,net.irisshaders.iris.pipeline.transform.Patch)" tabindex="0">createShader(String, ShaderKey, ProgramSource, ProgramId, AlphaTest, VertexFormat, FogMode, boolean, boolean, boolean, boolean, boolean, Patch)</a></li>
-<li><a href="#bedrock$emissionProgram(net.irisshaders.iris.pipeline.programs.ShaderKey,net.irisshaders.iris.pipeline.programs.ShaderKey)" tabindex="0">bedrock$emissionProgram(ShaderKey, ShaderKey)</a></li>
+<li><a href="#viaFabricPlusBedrock$emissionProgram(net.irisshaders.iris.pipeline.programs.ShaderKey,net.irisshaders.iris.pipeline.programs.ShaderKey)" tabindex="0">viaFabricPlusBedrock$emissionProgram(ShaderKey, ShaderKey)</a></li>
 </ol>
 </li>
 </ol>
@@ -124,12 +124,8 @@ implements <a href="../../../../render/compat/iris/BedrockIrisEmission.html" tit
 <div class="table-header col-first">Modifier and Type</div>
 <div class="table-header col-second">Method</div>
 <div class="table-header col-last">Description</div>
-<div class="col-first even-row-color method-summary-table method-summary-table-tab2 method-summary-table-tab4"><code>net.irisshaders.iris.pipeline.programs.ExtendedShader</code></div>
-<div class="col-second even-row-color method-summary-table method-summary-table-tab2 method-summary-table-tab4"><code><a href="#bedrock$emissionProgram(net.irisshaders.iris.pipeline.programs.ShaderKey,net.irisshaders.iris.pipeline.programs.ShaderKey)" class="member-name-link">bedrock$emissionProgram</a><wbr>(net.irisshaders.iris.pipeline.programs.ShaderKey&nbsp;body,
- net.irisshaders.iris.pipeline.programs.ShaderKey&nbsp;eyeKey)</code></div>
-<div class="col-last even-row-color method-summary-table method-summary-table-tab2 method-summary-table-tab4">&nbsp;</div>
-<div class="col-first odd-row-color method-summary-table method-summary-table-tab2 method-summary-table-tab3"><code>protected abstract net.irisshaders.iris.pipeline.programs.ShaderSupplier</code></div>
-<div class="col-second odd-row-color method-summary-table method-summary-table-tab2 method-summary-table-tab3"><code><a href="#createShader(java.lang.String,net.irisshaders.iris.pipeline.programs.ShaderKey,net.irisshaders.iris.shaderpack.programs.ProgramSource,net.irisshaders.iris.shaderpack.loading.ProgramId,net.irisshaders.iris.gl.blending.AlphaTest,com.mojang.blaze3d.vertex.VertexFormat,net.irisshaders.iris.gl.state.FogMode,boolean,boolean,boolean,boolean,boolean,net.irisshaders.iris.pipeline.transform.Patch)" class="member-name-link">createShader</a><wbr>(<a href="https://docs.oracle.com/en/java/javase/25/docs/api/java.base/java/lang/String.html" title="class or interface in java.lang" class="external-link">String</a>&nbsp;name,
+<div class="col-first even-row-color method-summary-table method-summary-table-tab2 method-summary-table-tab3"><code>protected abstract net.irisshaders.iris.pipeline.programs.ShaderSupplier</code></div>
+<div class="col-second even-row-color method-summary-table method-summary-table-tab2 method-summary-table-tab3"><code><a href="#createShader(java.lang.String,net.irisshaders.iris.pipeline.programs.ShaderKey,net.irisshaders.iris.shaderpack.programs.ProgramSource,net.irisshaders.iris.shaderpack.loading.ProgramId,net.irisshaders.iris.gl.blending.AlphaTest,com.mojang.blaze3d.vertex.VertexFormat,net.irisshaders.iris.gl.state.FogMode,boolean,boolean,boolean,boolean,boolean,net.irisshaders.iris.pipeline.transform.Patch)" class="member-name-link">createShader</a><wbr>(<a href="https://docs.oracle.com/en/java/javase/25/docs/api/java.base/java/lang/String.html" title="class or interface in java.lang" class="external-link">String</a>&nbsp;name,
  net.irisshaders.iris.pipeline.programs.ShaderKey&nbsp;key,
  net.irisshaders.iris.shaderpack.programs.ProgramSource&nbsp;source,
  net.irisshaders.iris.shaderpack.loading.ProgramId&nbsp;program,
@@ -142,7 +138,11 @@ implements <a href="../../../../render/compat/iris/BedrockIrisEmission.html" tit
  boolean&nbsp;text,
  boolean&nbsp;fullbright,
  net.irisshaders.iris.pipeline.transform.Patch&nbsp;patch)</code></div>
-<div class="col-last odd-row-color method-summary-table method-summary-table-tab2 method-summary-table-tab3">&nbsp;</div>
+<div class="col-last even-row-color method-summary-table method-summary-table-tab2 method-summary-table-tab3">&nbsp;</div>
+<div class="col-first odd-row-color method-summary-table method-summary-table-tab2 method-summary-table-tab4"><code>net.irisshaders.iris.pipeline.programs.ExtendedShader</code></div>
+<div class="col-second odd-row-color method-summary-table method-summary-table-tab2 method-summary-table-tab4"><code><a href="#viaFabricPlusBedrock$emissionProgram(net.irisshaders.iris.pipeline.programs.ShaderKey,net.irisshaders.iris.pipeline.programs.ShaderKey)" class="member-name-link">viaFabricPlusBedrock$emissionProgram</a><wbr>(net.irisshaders.iris.pipeline.programs.ShaderKey&nbsp;body,
+ net.irisshaders.iris.pipeline.programs.ShaderKey&nbsp;eyeKey)</code></div>
+<div class="col-last odd-row-color method-summary-table method-summary-table-tab2 method-summary-table-tab4">&nbsp;</div>
 </div>
 </div>
 </div>
@@ -202,14 +202,14 @@ implements <a href="../../../../render/compat/iris/BedrockIrisEmission.html" tit
 </section>
 </li>
 <li>
-<section class="detail" id="bedrock$emissionProgram(net.irisshaders.iris.pipeline.programs.ShaderKey,net.irisshaders.iris.pipeline.programs.ShaderKey)">
-<h3>bedrock$emissionProgram</h3>
+<section class="detail" id="viaFabricPlusBedrock$emissionProgram(net.irisshaders.iris.pipeline.programs.ShaderKey,net.irisshaders.iris.pipeline.programs.ShaderKey)">
+<h3>viaFabricPlusBedrock$emissionProgram</h3>
 <div class="horizontal-scroll">
-<div class="member-signature"><span class="modifiers">public</span>&nbsp;<span class="return-type">net.irisshaders.iris.pipeline.programs.ExtendedShader</span>&nbsp;<span class="element-name">bedrock$emissionProgram</span><wbr><span class="parameters">(net.irisshaders.iris.pipeline.programs.ShaderKey&nbsp;body,
+<div class="member-signature"><span class="modifiers">public</span>&nbsp;<span class="return-type">net.irisshaders.iris.pipeline.programs.ExtendedShader</span>&nbsp;<span class="element-name">viaFabricPlusBedrock$emissionProgram</span><wbr><span class="parameters">(net.irisshaders.iris.pipeline.programs.ShaderKey&nbsp;body,
  net.irisshaders.iris.pipeline.programs.ShaderKey&nbsp;eyeKey)</span></div>
 <dl class="notes">
 <dt>Specified by:</dt>
-<dd><code><a href="../../../../render/compat/iris/BedrockIrisEmission.html#bedrock$emissionProgram(net.irisshaders.iris.pipeline.programs.ShaderKey,net.irisshaders.iris.pipeline.programs.ShaderKey)">bedrock$emissionProgram</a></code>&nbsp;in interface&nbsp;<code><a href="../../../../render/compat/iris/BedrockIrisEmission.html" title="interface in com.viaversion.viafabricplus.bedrock.render.compat.iris">BedrockIrisEmission</a></code></dd>
+<dd><code><a href="../../../../render/compat/iris/BedrockIrisEmission.html#viaFabricPlusBedrock$emissionProgram(net.irisshaders.iris.pipeline.programs.ShaderKey,net.irisshaders.iris.pipeline.programs.ShaderKey)">viaFabricPlusBedrock$emissionProgram</a></code>&nbsp;in interface&nbsp;<code><a href="../../../../render/compat/iris/BedrockIrisEmission.html" title="interface in com.viaversion.viafabricplus.bedrock.render.compat.iris">BedrockIrisEmission</a></code></dd>
 </dl>
 </div>
 </section>

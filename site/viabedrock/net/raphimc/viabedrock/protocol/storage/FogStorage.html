@@ -65,6 +65,7 @@ loadScripts(document, 'script');</script>
 <ol class="toc-list">
 <li><a href="#update(java.lang.String%5B%5D)" tabindex="0">update(String[])</a></li>
 <li><a href="#snapshot(net.raphimc.viabedrock.protocol.storage.ResourcePackStorage)" tabindex="0">snapshot(ResourcePackStorage)</a></li>
+<li><a href="#defaults(net.raphimc.viabedrock.api.resourcepack.definition.BiomeDefinitions,net.raphimc.viabedrock.api.resourcepack.definition.FogDefinitions.FogDefinition)" tabindex="0">defaults(BiomeDefinitions, FogDefinitions.FogDefinition)</a></li>
 <li><a href="#markJoined()" tabindex="0">markJoined()</a></li>
 <li><a href="#sendSnapshot()" tabindex="0">sendSnapshot()</a></li>
 </ol>
@@ -112,24 +113,31 @@ loadScripts(document, 'script');</script>
 <section class="method-summary" id="method-summary">
 <h2>Method Summary</h2>
 <div id="method-summary-table">
-<div class="table-tabs" role="tablist" aria-orientation="horizontal"><button id="method-summary-table-tab0" role="tab" aria-selected="true" aria-controls="method-summary-table.tabpanel" tabindex="0" onkeydown="switchTab(event)" onclick="show('method-summary-table', 'method-summary-table', 3)" class="active-table-tab">All Methods</button><button id="method-summary-table-tab2" role="tab" aria-selected="false" aria-controls="method-summary-table.tabpanel" tabindex="-1" onkeydown="switchTab(event)" onclick="show('method-summary-table', 'method-summary-table-tab2', 3)" class="table-tab">Instance Methods</button><button id="method-summary-table-tab4" role="tab" aria-selected="false" aria-controls="method-summary-table.tabpanel" tabindex="-1" onkeydown="switchTab(event)" onclick="show('method-summary-table', 'method-summary-table-tab4', 3)" class="table-tab">Concrete Methods</button></div>
+<div class="table-tabs" role="tablist" aria-orientation="horizontal"><button id="method-summary-table-tab0" role="tab" aria-selected="true" aria-controls="method-summary-table.tabpanel" tabindex="0" onkeydown="switchTab(event)" onclick="show('method-summary-table', 'method-summary-table', 3)" class="active-table-tab">All Methods</button><button id="method-summary-table-tab1" role="tab" aria-selected="false" aria-controls="method-summary-table.tabpanel" tabindex="-1" onkeydown="switchTab(event)" onclick="show('method-summary-table', 'method-summary-table-tab1', 3)" class="table-tab">Static Methods</button><button id="method-summary-table-tab2" role="tab" aria-selected="false" aria-controls="method-summary-table.tabpanel" tabindex="-1" onkeydown="switchTab(event)" onclick="show('method-summary-table', 'method-summary-table-tab2', 3)" class="table-tab">Instance Methods</button><button id="method-summary-table-tab4" role="tab" aria-selected="false" aria-controls="method-summary-table.tabpanel" tabindex="-1" onkeydown="switchTab(event)" onclick="show('method-summary-table', 'method-summary-table-tab4', 3)" class="table-tab">Concrete Methods</button></div>
 <div id="method-summary-table.tabpanel" role="tabpanel" aria-labelledby="method-summary-table-tab0">
 <div class="summary-table three-column-summary">
 <div class="table-header col-first">Modifier and Type</div>
 <div class="table-header col-second">Method</div>
 <div class="table-header col-last">Description</div>
+<div class="col-first even-row-color method-summary-table method-summary-table-tab1 method-summary-table-tab4"><code>static <a href="https://docs.oracle.com/en/java/javase/25/docs/api/java.base/java/util/Map.html" title="class or interface in java.util" class="external-link">Map</a><wbr>&lt;<a href="https://docs.oracle.com/en/java/javase/25/docs/api/java.base/java/lang/String.html" title="class or interface in java.lang" class="external-link">String</a>, <a href="../../api/model/FogState.Distance.html" title="class in net.raphimc.viabedrock.api.model">FogState.Distance</a>&gt;</code></div>
+<div class="col-second even-row-color method-summary-table method-summary-table-tab1 method-summary-table-tab4"><code><a href="#defaults(net.raphimc.viabedrock.api.resourcepack.definition.BiomeDefinitions,net.raphimc.viabedrock.api.resourcepack.definition.FogDefinitions.FogDefinition)" class="member-name-link">defaults</a><wbr>(<a href="../../api/resourcepack/definition/BiomeDefinitions.html" title="class in net.raphimc.viabedrock.api.resourcepack.definition">BiomeDefinitions</a>&nbsp;biomes,
+ @Nullable <a href="../../api/resourcepack/definition/FogDefinitions.FogDefinition.html" title="class in net.raphimc.viabedrock.api.resourcepack.definition">FogDefinitions.FogDefinition</a>&nbsp;resolved)</code></div>
+<div class="col-last even-row-color method-summary-table method-summary-table-tab1 method-summary-table-tab4">
+<div class="block">Native 1.26.60.5 seeds the last fog layer from compiled distances (0x14f123620..0x14f1236b0) and lets the
+default biome entry override its colors.</div>
+</div>
+<div class="col-first odd-row-color method-summary-table method-summary-table-tab2 method-summary-table-tab4"><code>void</code></div>
+<div class="col-second odd-row-color method-summary-table method-summary-table-tab2 method-summary-table-tab4"><code><a href="#markJoined()" class="member-name-link">markJoined</a>()</code></div>
+<div class="col-last odd-row-color method-summary-table method-summary-table-tab2 method-summary-table-tab4">&nbsp;</div>
 <div class="col-first even-row-color method-summary-table method-summary-table-tab2 method-summary-table-tab4"><code>void</code></div>
-<div class="col-second even-row-color method-summary-table method-summary-table-tab2 method-summary-table-tab4"><code><a href="#markJoined()" class="member-name-link">markJoined</a>()</code></div>
+<div class="col-second even-row-color method-summary-table method-summary-table-tab2 method-summary-table-tab4"><code><a href="#sendSnapshot()" class="member-name-link">sendSnapshot</a>()</code></div>
 <div class="col-last even-row-color method-summary-table method-summary-table-tab2 method-summary-table-tab4">&nbsp;</div>
-<div class="col-first odd-row-color method-summary-table method-summary-table-tab2 method-summary-table-tab4"><code>void</code></div>
-<div class="col-second odd-row-color method-summary-table method-summary-table-tab2 method-summary-table-tab4"><code><a href="#sendSnapshot()" class="member-name-link">sendSnapshot</a>()</code></div>
+<div class="col-first odd-row-color method-summary-table method-summary-table-tab2 method-summary-table-tab4"><code><a href="../../api/model/FogState.html" title="class in net.raphimc.viabedrock.api.model">FogState</a></code></div>
+<div class="col-second odd-row-color method-summary-table method-summary-table-tab2 method-summary-table-tab4"><code><a href="#snapshot(net.raphimc.viabedrock.protocol.storage.ResourcePackStorage)" class="member-name-link">snapshot</a><wbr>(<a href="ResourcePackStorage.html" title="class in net.raphimc.viabedrock.protocol.storage">ResourcePackStorage</a>&nbsp;resources)</code></div>
 <div class="col-last odd-row-color method-summary-table method-summary-table-tab2 method-summary-table-tab4">&nbsp;</div>
-<div class="col-first even-row-color method-summary-table method-summary-table-tab2 method-summary-table-tab4"><code><a href="../../api/model/FogState.html" title="class in net.raphimc.viabedrock.api.model">FogState</a></code></div>
-<div class="col-second even-row-color method-summary-table method-summary-table-tab2 method-summary-table-tab4"><code><a href="#snapshot(net.raphimc.viabedrock.protocol.storage.ResourcePackStorage)" class="member-name-link">snapshot</a><wbr>(<a href="ResourcePackStorage.html" title="class in net.raphimc.viabedrock.protocol.storage">ResourcePackStorage</a>&nbsp;resources)</code></div>
+<div class="col-first even-row-color method-summary-table method-summary-table-tab2 method-summary-table-tab4"><code>void</code></div>
+<div class="col-second even-row-color method-summary-table method-summary-table-tab2 method-summary-table-tab4"><code><a href="#update(java.lang.String%5B%5D)" class="member-name-link">update</a><wbr>(<a href="https://docs.oracle.com/en/java/javase/25/docs/api/java.base/java/lang/String.html" title="class or interface in java.lang" class="external-link">String</a>[]&nbsp;identifiers)</code></div>
 <div class="col-last even-row-color method-summary-table method-summary-table-tab2 method-summary-table-tab4">&nbsp;</div>
-<div class="col-first odd-row-color method-summary-table method-summary-table-tab2 method-summary-table-tab4"><code>void</code></div>
-<div class="col-second odd-row-color method-summary-table method-summary-table-tab2 method-summary-table-tab4"><code><a href="#update(java.lang.String%5B%5D)" class="member-name-link">update</a><wbr>(<a href="https://docs.oracle.com/en/java/javase/25/docs/api/java.base/java/lang/String.html" title="class or interface in java.lang" class="external-link">String</a>[]&nbsp;identifiers)</code></div>
-<div class="col-last odd-row-color method-summary-table method-summary-table-tab2 method-summary-table-tab4">&nbsp;</div>
 </div>
 </div>
 </div>
@@ -182,6 +190,18 @@ loadScripts(document, 'script');</script>
 <h3>snapshot</h3>
 <div class="horizontal-scroll">
 <div class="member-signature"><span class="modifiers">public</span>&nbsp;<span class="return-type"><a href="../../api/model/FogState.html" title="class in net.raphimc.viabedrock.api.model">FogState</a></span>&nbsp;<span class="element-name">snapshot</span><wbr><span class="parameters">(<a href="ResourcePackStorage.html" title="class in net.raphimc.viabedrock.protocol.storage">ResourcePackStorage</a>&nbsp;resources)</span></div>
+</div>
+</section>
+</li>
+<li>
+<section class="detail" id="defaults(net.raphimc.viabedrock.api.resourcepack.definition.BiomeDefinitions,net.raphimc.viabedrock.api.resourcepack.definition.FogDefinitions.FogDefinition)">
+<h3>defaults</h3>
+<div class="horizontal-scroll">
+<div class="member-signature"><span class="modifiers">public static</span>&nbsp;<span class="return-type"><a href="https://docs.oracle.com/en/java/javase/25/docs/api/java.base/java/util/Map.html" title="class or interface in java.util" class="external-link">Map</a>&lt;<a href="https://docs.oracle.com/en/java/javase/25/docs/api/java.base/java/lang/String.html" title="class or interface in java.lang" class="external-link">String</a>, <a href="../../api/model/FogState.Distance.html" title="class in net.raphimc.viabedrock.api.model">FogState.Distance</a>&gt;</span>&nbsp;<span class="element-name">defaults</span><wbr><span class="parameters">(<a href="../../api/resourcepack/definition/BiomeDefinitions.html" title="class in net.raphimc.viabedrock.api.resourcepack.definition">BiomeDefinitions</a>&nbsp;biomes,
+ @Nullable <a href="../../api/resourcepack/definition/FogDefinitions.FogDefinition.html" title="class in net.raphimc.viabedrock.api.resourcepack.definition">FogDefinitions.FogDefinition</a>&nbsp;resolved)</span></div>
+<div class="block">Native 1.26.60.5 seeds the last fog layer from compiled distances (0x14f123620..0x14f1236b0) and lets the
+default biome entry override its colors. A world that ships only biome overrides therefore still has a defined
+air, weather and water default, so biome samples without that medium blend toward it instead of black.</div>
 </div>
 </section>
 </li>

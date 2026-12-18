@@ -66,6 +66,7 @@ loadScripts(document, 'script');</script>
 <li><a href="#constructor-detail" tabindex="0">Constructor Details</a>
 <ol class="toc-list">
 <li><a href="#%3Cinit%3E()" tabindex="0">SignBlockEntityRewriter()</a></li>
+<li><a href="#%3Cinit%3E(boolean)" tabindex="0">SignBlockEntityRewriter(boolean)</a></li>
 </ol>
 </li>
 <li><a href="#method-detail" tabindex="0">Method Details</a>
@@ -73,6 +74,7 @@ loadScripts(document, 'script');</script>
 <li><a href="#upgradeData(com.viaversion.nbt.tag.CompoundTag)" tabindex="0">upgradeData(CompoundTag)</a></li>
 <li><a href="#sanitizeData(com.viaversion.nbt.tag.CompoundTag)" tabindex="0">sanitizeData(CompoundTag)</a></li>
 <li><a href="#toJava(com.viaversion.viaversion.api.connection.UserConnection,net.raphimc.viabedrock.api.chunk.BedrockBlockEntity)" tabindex="0">toJava(UserConnection, BedrockBlockEntity)</a></li>
+<li><a href="#prepareEditor(com.viaversion.viaversion.api.connection.UserConnection,com.viaversion.viaversion.api.minecraft.BlockPosition)" tabindex="0">prepareEditor(UserConnection, BlockPosition)</a></li>
 </ol>
 </li>
 </ol>
@@ -131,6 +133,8 @@ implements <a href="../BlockEntityRewriter.Rewriter.html" title="interface in ne
 <div class="table-header col-last">Description</div>
 <div class="col-constructor-name even-row-color"><code><a href="#%3Cinit%3E()" class="member-name-link">SignBlockEntityRewriter</a>()</code></div>
 <div class="col-last even-row-color">&nbsp;</div>
+<div class="col-constructor-name odd-row-color"><code><a href="#%3Cinit%3E(boolean)" class="member-name-link">SignBlockEntityRewriter</a><wbr>(boolean&nbsp;hanging)</code></div>
+<div class="col-last odd-row-color">&nbsp;</div>
 </div>
 </section>
 </li>
@@ -146,15 +150,21 @@ implements <a href="../BlockEntityRewriter.Rewriter.html" title="interface in ne
 <div class="table-header col-second">Method</div>
 <div class="table-header col-last">Description</div>
 <div class="col-first even-row-color method-summary-table method-summary-table-tab1 method-summary-table-tab4"><code>static void</code></div>
-<div class="col-second even-row-color method-summary-table method-summary-table-tab1 method-summary-table-tab4"><code><a href="#sanitizeData(com.viaversion.nbt.tag.CompoundTag)" class="member-name-link">sanitizeData</a><wbr>(com.viaversion.nbt.tag.CompoundTag&nbsp;data)</code></div>
-<div class="col-last even-row-color method-summary-table method-summary-table-tab1 method-summary-table-tab4">&nbsp;</div>
-<div class="col-first odd-row-color method-summary-table method-summary-table-tab2 method-summary-table-tab4"><code>com.viaversion.viaversion.api.minecraft.blockentity.BlockEntity</code></div>
-<div class="col-second odd-row-color method-summary-table method-summary-table-tab2 method-summary-table-tab4"><code><a href="#toJava(com.viaversion.viaversion.api.connection.UserConnection,net.raphimc.viabedrock.api.chunk.BedrockBlockEntity)" class="member-name-link">toJava</a><wbr>(com.viaversion.viaversion.api.connection.UserConnection&nbsp;user,
+<div class="col-second even-row-color method-summary-table method-summary-table-tab1 method-summary-table-tab4"><code><a href="#prepareEditor(com.viaversion.viaversion.api.connection.UserConnection,com.viaversion.viaversion.api.minecraft.BlockPosition)" class="member-name-link">prepareEditor</a><wbr>(com.viaversion.viaversion.api.connection.UserConnection&nbsp;user,
+ com.viaversion.viaversion.api.minecraft.BlockPosition&nbsp;position)</code></div>
+<div class="col-last even-row-color method-summary-table method-summary-table-tab1 method-summary-table-tab4">
+<div class="block">Never seed the editor with line breaks or hyphens inserted for display.</div>
+</div>
+<div class="col-first odd-row-color method-summary-table method-summary-table-tab1 method-summary-table-tab4"><code>static void</code></div>
+<div class="col-second odd-row-color method-summary-table method-summary-table-tab1 method-summary-table-tab4"><code><a href="#sanitizeData(com.viaversion.nbt.tag.CompoundTag)" class="member-name-link">sanitizeData</a><wbr>(com.viaversion.nbt.tag.CompoundTag&nbsp;data)</code></div>
+<div class="col-last odd-row-color method-summary-table method-summary-table-tab1 method-summary-table-tab4">&nbsp;</div>
+<div class="col-first even-row-color method-summary-table method-summary-table-tab2 method-summary-table-tab4"><code>com.viaversion.viaversion.api.minecraft.blockentity.BlockEntity</code></div>
+<div class="col-second even-row-color method-summary-table method-summary-table-tab2 method-summary-table-tab4"><code><a href="#toJava(com.viaversion.viaversion.api.connection.UserConnection,net.raphimc.viabedrock.api.chunk.BedrockBlockEntity)" class="member-name-link">toJava</a><wbr>(com.viaversion.viaversion.api.connection.UserConnection&nbsp;user,
  <a href="../../../api/chunk/BedrockBlockEntity.html" title="class in net.raphimc.viabedrock.api.chunk">BedrockBlockEntity</a>&nbsp;bedrockBlockEntity)</code></div>
-<div class="col-last odd-row-color method-summary-table method-summary-table-tab2 method-summary-table-tab4">&nbsp;</div>
-<div class="col-first even-row-color method-summary-table method-summary-table-tab1 method-summary-table-tab4"><code>static void</code></div>
-<div class="col-second even-row-color method-summary-table method-summary-table-tab1 method-summary-table-tab4"><code><a href="#upgradeData(com.viaversion.nbt.tag.CompoundTag)" class="member-name-link">upgradeData</a><wbr>(com.viaversion.nbt.tag.CompoundTag&nbsp;data)</code></div>
-<div class="col-last even-row-color method-summary-table method-summary-table-tab1 method-summary-table-tab4">&nbsp;</div>
+<div class="col-last even-row-color method-summary-table method-summary-table-tab2 method-summary-table-tab4">&nbsp;</div>
+<div class="col-first odd-row-color method-summary-table method-summary-table-tab1 method-summary-table-tab4"><code>static void</code></div>
+<div class="col-second odd-row-color method-summary-table method-summary-table-tab1 method-summary-table-tab4"><code><a href="#upgradeData(com.viaversion.nbt.tag.CompoundTag)" class="member-name-link">upgradeData</a><wbr>(com.viaversion.nbt.tag.CompoundTag&nbsp;data)</code></div>
+<div class="col-last odd-row-color method-summary-table method-summary-table-tab1 method-summary-table-tab4">&nbsp;</div>
 </div>
 </div>
 </div>
@@ -225,6 +235,14 @@ implements <a href="../BlockEntityRewriter.Rewriter.html" title="interface in ne
 </div>
 </section>
 </li>
+<li>
+<section class="detail" id="&lt;init&gt;(boolean)">
+<h3>SignBlockEntityRewriter</h3>
+<div class="horizontal-scroll">
+<div class="member-signature"><span class="modifiers">public</span>&nbsp;<span class="element-name">SignBlockEntityRewriter</span><wbr><span class="parameters">(boolean&nbsp;hanging)</span></div>
+</div>
+</section>
+</li>
 </ul>
 </section>
 </li>
@@ -259,6 +277,16 @@ implements <a href="../BlockEntityRewriter.Rewriter.html" title="interface in ne
 <dt>Specified by:</dt>
 <dd><code><a href="../BlockEntityRewriter.Rewriter.html#toJava(com.viaversion.viaversion.api.connection.UserConnection,net.raphimc.viabedrock.api.chunk.BedrockBlockEntity)">toJava</a></code>&nbsp;in interface&nbsp;<code><a href="../BlockEntityRewriter.Rewriter.html" title="interface in net.raphimc.viabedrock.protocol.rewriter">BlockEntityRewriter.Rewriter</a></code></dd>
 </dl>
+</div>
+</section>
+</li>
+<li>
+<section class="detail" id="prepareEditor(com.viaversion.viaversion.api.connection.UserConnection,com.viaversion.viaversion.api.minecraft.BlockPosition)">
+<h3>prepareEditor</h3>
+<div class="horizontal-scroll">
+<div class="member-signature"><span class="modifiers">public static</span>&nbsp;<span class="return-type">void</span>&nbsp;<span class="element-name">prepareEditor</span><wbr><span class="parameters">(com.viaversion.viaversion.api.connection.UserConnection&nbsp;user,
+ com.viaversion.viaversion.api.minecraft.BlockPosition&nbsp;position)</span></div>
+<div class="block">Never seed the editor with line breaks or hyphens inserted for display.</div>
 </div>
 </section>
 </li>
