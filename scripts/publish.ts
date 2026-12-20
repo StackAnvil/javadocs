@@ -33,7 +33,7 @@ async function capture(program: string, args: string[]): Promise<string> {
 async function prepareOreUiShaper(tag: string): Promise<void> {
   const downloads = join(source, ".stackanvil", "release-assets");
   await run("gh", ["release", "download", tag, "--repo", sourceRepository,
-    "--pattern", "viafabricplus-bedrock-*-StackAnvil.jar", "--dir", downloads]);
+    "--pattern", "viafabricplus-bedrock-*-StackAnvil*.jar", "--dir", downloads]);
   const jar = (await readdir(downloads)).find((name) => name.endsWith(".jar"));
   if (!jar) throw new Error(`No ViaFabricPlus Bedrock add-on JAR in ${tag}`);
   const resources = join(source, ".stackanvil", "tools", "oreui-shaper-resources");
