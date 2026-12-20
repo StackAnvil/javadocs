@@ -9,7 +9,7 @@ const site = join(root, "site");
 const publishedFile = join(root, "published.json");
 const sourceRepository = "StackAnvil/patches";
 const projects = [
-  { id: "viabedrock", name: "ViaBedrock", java: "17" },
+  { id: "viabedrock", name: "ViaBedrock", java: "25" },
   { id: "viafabricplus-bedrock", name: "ViaFabricPlus Bedrock add-on", java: "25" },
   { id: "cubeconverter", name: "CubeConverter", java: "17" },
   { id: "viaproxy", name: "ViaProxy", java: "25" },
@@ -110,6 +110,14 @@ function stringField(json: string, field: string, label: string): string {
   throw new Error(`${label} has no string "${field}" field`);
 }
 
+async function builtVersion(project: string): Promise<string> {
+  const path = join(source, "dist", project, "manifest.json");
+  const coordinates = stringField(await readFile(path, "utf8"), "coordinates", path);
+  const parts = coordinates.split(":");
+  if (parts.length !== 3 || !parts[2]) throw new Error(`Invalid Maven coordinates in ${path}`);
+  return parts[2];
+}
+
 async function publish(): Promise<void> {
   const tag = stringField(
     await capture("gh", ["release", "view", "--repo", sourceRepository, "--json", "tagName"]),
@@ -134,6 +142,13 @@ async function publish(): Promise<void> {
     await run("bun", ["install", "--frozen-lockfile"], source);
     await prepareOreUiShaper(tag);
     await run("bun", ["run", "build", "all"], source);
+    const cubeConverterVersion = await builtVersion("cubeconverter");
+    const viaBedrockVersion = await builtVersion("viabedrock");
+    const libDataChannelVersion = stringField(
+      await readFile(join(source, "libdatachannel.json"), "utf8"),
+      "version",
+      "libdatachannel.json",
+    );
     const viaFabricPlusVersion = stringField(
       await readFile(join(source, "viafabricplus.json"), "utf8"),
       "version",
@@ -144,6 +159,10 @@ async function publish(): Promise<void> {
       const home = javaHome(project.java);
       const dir = join(source, ".worktrees", project.id);
       const args = ["./gradlew", "--no-daemon", `-PstackanvilMavenRepo=${join(source, ".stackanvil", "maven")}`];
+      if (project.id === "viabedrock") args.push(`-PstackanvilCubeConverterVersion=${cubeConverterVersion}`);
+      if (project.id === "viafabricplus-bedrock" || project.id === "viaproxy") {
+        args.push(`-PstackanvilViaBedrockVersion=${viaBedrockVersion}`, `-PstackanvilLibDataChannelVersion=${libDataChannelVersion}`);
+      }
       if (project.id === "viafabricplus-bedrock") args.push(`-PstackanvilViaFabricPlusVersion=${viaFabricPlusVersion}`);
       if (project.id === "viaproxy") args.push("-I", join(root, "scripts", "viaproxy-javadoc.init.gradle"));
       args.push("javadoc");
