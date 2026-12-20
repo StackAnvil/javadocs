@@ -110,12 +110,23 @@ function stringField(json: string, field: string, label: string): string {
   throw new Error(`${label} has no string "${field}" field`);
 }
 
-async function builtVersion(project: string): Promise<string> {
-  const path = join(source, "dist", project, "manifest.json");
-  const coordinates = stringField(await readFile(path, "utf8"), "coordinates", path);
-  const parts = coordinates.split(":");
-  if (parts.length !== 3 || !parts[2]) throw new Error(`Invalid Maven coordinates in ${path}`);
-  return parts[2];
+async function builtVersion(sourceDir: string, target: string): Promise<string> {
+  const manifest = join(sourceDir, "dist", target, "manifest.json");
+  const coordinates = stringField(await readFile(manifest, "utf8"), "coordinates", manifest);
+  const [group, artifact, version, extra] = coordinates.split(":");
+  if (!group || !artifact || !version || extra !== undefined) throw new Error(`Invalid Maven coordinates in ${manifest}`);
+  return version;
+}
+
+export async function dependencyArgs(sourceDir: string): Promise<string[]> {
+  const pin = join(sourceDir, "libdatachannel.json");
+  return [
+    `-PstackanvilMavenRepo=${join(sourceDir, ".stackanvil", "maven")}`,
+    `-PstackanvilCubeConverterVersion=${await builtVersion(sourceDir, "cubeconverter")}`,
+    `-PstackanvilViaBedrockVersion=${await builtVersion(sourceDir, "viabedrock")}`,
+    `-PstackanvilViaFabricPlusVersion=${await builtVersion(sourceDir, "viafabricplus")}`,
+    `-PstackanvilLibDataChannelVersion=${stringField(await readFile(pin, "utf8"), "version", pin)}`,
+  ];
 }
 
 async function publish(): Promise<void> {
@@ -142,28 +153,12 @@ async function publish(): Promise<void> {
     await run("bun", ["install", "--frozen-lockfile"], source);
     await prepareOreUiShaper(tag);
     await run("bun", ["run", "build", "all"], source);
-    const cubeConverterVersion = await builtVersion("cubeconverter");
-    const viaBedrockVersion = await builtVersion("viabedrock");
-    const libDataChannelVersion = stringField(
-      await readFile(join(source, "libdatachannel.json"), "utf8"),
-      "version",
-      "libdatachannel.json",
-    );
-    const viaFabricPlusVersion = stringField(
-      await readFile(join(source, "viafabricplus.json"), "utf8"),
-      "version",
-      "viafabricplus.json",
-    );
+    const dependencies = await dependencyArgs(source);
     await mkdir(stage, { recursive: true });
     for (const project of projects) {
       const home = javaHome(project.java);
       const dir = join(source, ".worktrees", project.id);
-      const args = ["./gradlew", "--no-daemon", `-PstackanvilMavenRepo=${join(source, ".stackanvil", "maven")}`];
-      if (project.id === "viabedrock") args.push(`-PstackanvilCubeConverterVersion=${cubeConverterVersion}`);
-      if (project.id === "viafabricplus-bedrock" || project.id === "viaproxy") {
-        args.push(`-PstackanvilViaBedrockVersion=${viaBedrockVersion}`, `-PstackanvilLibDataChannelVersion=${libDataChannelVersion}`);
-      }
-      if (project.id === "viafabricplus-bedrock") args.push(`-PstackanvilViaFabricPlusVersion=${viaFabricPlusVersion}`);
+      const args = ["./gradlew", "--no-daemon", ...dependencies];
       if (project.id === "viaproxy") args.push("-I", join(root, "scripts", "viaproxy-javadoc.init.gradle"));
       args.push("javadoc");
       await run("bash", args, dir, { ...process.env, JAVA_HOME: home, PATH: `${join(home, "bin")}:${process.env["PATH"] ?? ""}` });
@@ -184,4 +179,4 @@ async function publish(): Promise<void> {
   }
 }
 
-await publish();
+if (import.meta.main) await publish();
