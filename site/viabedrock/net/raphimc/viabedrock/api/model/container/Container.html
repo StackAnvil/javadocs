@@ -73,6 +73,7 @@ loadScripts(document, 'script');</script>
 <li><a href="#constructor-detail" tabindex="0">Constructor Details</a>
 <ol class="toc-list">
 <li><a href="#%3Cinit%3E(com.viaversion.viaversion.api.connection.UserConnection,byte,net.raphimc.viabedrock.protocol.data.enums.bedrock.generated.ContainerType,com.viaversion.viaversion.libs.mcstructs.text.TextComponent,com.viaversion.viaversion.api.minecraft.BlockPosition,int,java.lang.String...)" tabindex="0">Container(UserConnection, byte, ContainerType, TextComponent, BlockPosition, int, String...)</a></li>
+<li><a href="#%3Cinit%3E(com.viaversion.viaversion.api.connection.UserConnection,byte,com.viaversion.viaversion.api.minecraft.BlockPosition,net.raphimc.viabedrock.api.model.container.Container)" tabindex="0">Container(UserConnection, byte, BlockPosition, Container)</a></li>
 <li><a href="#%3Cinit%3E(com.viaversion.viaversion.api.connection.UserConnection,byte,net.raphimc.viabedrock.protocol.data.enums.bedrock.generated.ContainerType,com.viaversion.viaversion.libs.mcstructs.text.TextComponent,com.viaversion.viaversion.api.minecraft.BlockPosition,net.raphimc.viabedrock.protocol.model.BedrockItem%5B%5D,java.util.Set)" tabindex="0">Container(UserConnection, byte, ContainerType, TextComponent, BlockPosition, BedrockItem[], Set)</a></li>
 </ol>
 </li>
@@ -120,7 +121,10 @@ loadScripts(document, 'script');</script>
 <li><a href="#bedrockSlot(int)" tabindex="0">bedrockSlot(int)</a></li>
 <li><a href="#copy()" tabindex="0">copy()</a></li>
 <li><a href="#markServerUpdate()" tabindex="0">markServerUpdate()</a></li>
+<li><a href="#setServerItem(int,net.raphimc.viabedrock.protocol.model.BedrockItem)" tabindex="0">setServerItem(int, BedrockItem)</a></li>
 <li><a href="#serverRevision()" tabindex="0">serverRevision()</a></li>
+<li><a href="#updatedSince(int,long)" tabindex="0">updatedSince(int, long)</a></li>
+<li><a href="#restoreItems(net.raphimc.viabedrock.api.model.container.Container)" tabindex="0">restoreItems(Container)</a></li>
 <li><a href="#setData(int,int)" tabindex="0">setData(int, int)</a></li>
 <li><a href="#getData(int)" tabindex="0">getData(int)</a></li>
 <li><a href="#getData()" tabindex="0">getData()</a></li>
@@ -233,24 +237,32 @@ loadScripts(document, 'script');</script>
 <div class="table-header col-first">Modifier</div>
 <div class="table-header col-second">Constructor</div>
 <div class="table-header col-last">Description</div>
-<div class="col-first even-row-color"><code>&nbsp;</code></div>
-<div class="col-constructor-name even-row-color"><code><a href="#%3Cinit%3E(com.viaversion.viaversion.api.connection.UserConnection,byte,net.raphimc.viabedrock.protocol.data.enums.bedrock.generated.ContainerType,com.viaversion.viaversion.libs.mcstructs.text.TextComponent,com.viaversion.viaversion.api.minecraft.BlockPosition,int,java.lang.String...)" class="member-name-link">Container</a><wbr>(com.viaversion.viaversion.api.connection.UserConnection&nbsp;user,
+<div class="col-first even-row-color"><code>protected </code></div>
+<div class="col-constructor-name even-row-color"><code><a href="#%3Cinit%3E(com.viaversion.viaversion.api.connection.UserConnection,byte,com.viaversion.viaversion.api.minecraft.BlockPosition,net.raphimc.viabedrock.api.model.container.Container)" class="member-name-link">Container</a><wbr>(com.viaversion.viaversion.api.connection.UserConnection&nbsp;user,
+ byte&nbsp;containerId,
+ com.viaversion.viaversion.api.minecraft.BlockPosition&nbsp;position,
+ <a href="Container.html" title="class in net.raphimc.viabedrock.api.model.container">Container</a>&nbsp;storage)</code></div>
+<div class="col-last even-row-color">
+<div class="block">Player windows share both the permanent inventory's items and its authoritative updates.</div>
+</div>
+<div class="col-first odd-row-color"><code>&nbsp;</code></div>
+<div class="col-constructor-name odd-row-color"><code><a href="#%3Cinit%3E(com.viaversion.viaversion.api.connection.UserConnection,byte,net.raphimc.viabedrock.protocol.data.enums.bedrock.generated.ContainerType,com.viaversion.viaversion.libs.mcstructs.text.TextComponent,com.viaversion.viaversion.api.minecraft.BlockPosition,int,java.lang.String...)" class="member-name-link">Container</a><wbr>(com.viaversion.viaversion.api.connection.UserConnection&nbsp;user,
  byte&nbsp;containerId,
  <a href="../../../protocol/data/enums/bedrock/generated/ContainerType.html" title="enum class in net.raphimc.viabedrock.protocol.data.enums.bedrock.generated">ContainerType</a>&nbsp;type,
  com.viaversion.viaversion.libs.mcstructs.text.TextComponent&nbsp;title,
  com.viaversion.viaversion.api.minecraft.BlockPosition&nbsp;position,
  int&nbsp;size,
  <a href="https://docs.oracle.com/en/java/javase/25/docs/api/java.base/java/lang/String.html" title="class or interface in java.lang" class="external-link">String</a>...&nbsp;validBlockTags)</code></div>
-<div class="col-last even-row-color">&nbsp;</div>
-<div class="col-first odd-row-color"><code>protected </code></div>
-<div class="col-constructor-name odd-row-color"><code><a href="#%3Cinit%3E(com.viaversion.viaversion.api.connection.UserConnection,byte,net.raphimc.viabedrock.protocol.data.enums.bedrock.generated.ContainerType,com.viaversion.viaversion.libs.mcstructs.text.TextComponent,com.viaversion.viaversion.api.minecraft.BlockPosition,net.raphimc.viabedrock.protocol.model.BedrockItem%5B%5D,java.util.Set)" class="member-name-link">Container</a><wbr>(com.viaversion.viaversion.api.connection.UserConnection&nbsp;user,
+<div class="col-last odd-row-color">&nbsp;</div>
+<div class="col-first even-row-color"><code>protected </code></div>
+<div class="col-constructor-name even-row-color"><code><a href="#%3Cinit%3E(com.viaversion.viaversion.api.connection.UserConnection,byte,net.raphimc.viabedrock.protocol.data.enums.bedrock.generated.ContainerType,com.viaversion.viaversion.libs.mcstructs.text.TextComponent,com.viaversion.viaversion.api.minecraft.BlockPosition,net.raphimc.viabedrock.protocol.model.BedrockItem%5B%5D,java.util.Set)" class="member-name-link">Container</a><wbr>(com.viaversion.viaversion.api.connection.UserConnection&nbsp;user,
  byte&nbsp;containerId,
  <a href="../../../protocol/data/enums/bedrock/generated/ContainerType.html" title="enum class in net.raphimc.viabedrock.protocol.data.enums.bedrock.generated">ContainerType</a>&nbsp;type,
  com.viaversion.viaversion.libs.mcstructs.text.TextComponent&nbsp;title,
  com.viaversion.viaversion.api.minecraft.BlockPosition&nbsp;position,
  <a href="../../../protocol/model/BedrockItem.html" title="class in net.raphimc.viabedrock.protocol.model">BedrockItem</a>[]&nbsp;items,
  <a href="https://docs.oracle.com/en/java/javase/25/docs/api/java.base/java/util/Set.html" title="class or interface in java.util" class="external-link">Set</a>&lt;<a href="https://docs.oracle.com/en/java/javase/25/docs/api/java.base/java/lang/String.html" title="class or interface in java.lang" class="external-link">String</a>&gt;&nbsp;validBlockTags)</code></div>
-<div class="col-last odd-row-color">&nbsp;</div>
+<div class="col-last even-row-color">&nbsp;</div>
 </div>
 </section>
 </li>
@@ -443,44 +455,55 @@ loadScripts(document, 'script');</script>
 <div class="col-first even-row-color method-summary-table method-summary-table-tab2 method-summary-table-tab4"><code>void</code></div>
 <div class="col-second even-row-color method-summary-table method-summary-table-tab2 method-summary-table-tab4"><code><a href="#resolveBlockBinding()" class="member-name-link">resolveBlockBinding</a>()</code></div>
 <div class="col-last even-row-color method-summary-table method-summary-table-tab2 method-summary-table-tab4">&nbsp;</div>
-<div class="col-first odd-row-color method-summary-table method-summary-table-tab2 method-summary-table-tab4"><code>void</code></div>
-<div class="col-second odd-row-color method-summary-table method-summary-table-tab2 method-summary-table-tab4"><code><a href="#retainStackIdentities(net.raphimc.viabedrock.protocol.model.BedrockItem%5B%5D)" class="member-name-link">retainStackIdentities</a><wbr>(<a href="../../../protocol/model/BedrockItem.html" title="class in net.raphimc.viabedrock.protocol.model">BedrockItem</a>[]&nbsp;incoming)</code></div>
-<div class="col-last odd-row-color method-summary-table method-summary-table-tab2 method-summary-table-tab4">&nbsp;</div>
+<div class="col-first odd-row-color method-summary-table method-summary-table-tab2 method-summary-table-tab4"><code>boolean</code></div>
+<div class="col-second odd-row-color method-summary-table method-summary-table-tab2 method-summary-table-tab4"><code><a href="#restoreItems(net.raphimc.viabedrock.api.model.container.Container)" class="member-name-link">restoreItems</a><wbr>(<a href="Container.html" title="class in net.raphimc.viabedrock.api.model.container">Container</a>&nbsp;snapshot)</code></div>
+<div class="col-last odd-row-color method-summary-table method-summary-table-tab2 method-summary-table-tab4">
+<div class="block">Roll back predictions without overwriting slots the server has since supplied, even with identical values.</div>
+</div>
 <div class="col-first even-row-color method-summary-table method-summary-table-tab2 method-summary-table-tab4"><code>void</code></div>
-<div class="col-second even-row-color method-summary-table method-summary-table-tab2 method-summary-table-tab4"><code><a href="#retainStackIdentity(int,net.raphimc.viabedrock.protocol.model.BedrockItem)" class="member-name-link">retainStackIdentity</a><wbr>(int&nbsp;slot,
+<div class="col-second even-row-color method-summary-table method-summary-table-tab2 method-summary-table-tab4"><code><a href="#retainStackIdentities(net.raphimc.viabedrock.protocol.model.BedrockItem%5B%5D)" class="member-name-link">retainStackIdentities</a><wbr>(<a href="../../../protocol/model/BedrockItem.html" title="class in net.raphimc.viabedrock.protocol.model">BedrockItem</a>[]&nbsp;incoming)</code></div>
+<div class="col-last even-row-color method-summary-table method-summary-table-tab2 method-summary-table-tab4">&nbsp;</div>
+<div class="col-first odd-row-color method-summary-table method-summary-table-tab2 method-summary-table-tab4"><code>void</code></div>
+<div class="col-second odd-row-color method-summary-table method-summary-table-tab2 method-summary-table-tab4"><code><a href="#retainStackIdentity(int,net.raphimc.viabedrock.protocol.model.BedrockItem)" class="member-name-link">retainStackIdentity</a><wbr>(int&nbsp;slot,
  <a href="../../../protocol/model/BedrockItem.html" title="class in net.raphimc.viabedrock.protocol.model">BedrockItem</a>&nbsp;incoming)</code></div>
-<div class="col-last even-row-color method-summary-table method-summary-table-tab2 method-summary-table-tab4">
+<div class="col-last odd-row-color method-summary-table method-summary-table-tab2 method-summary-table-tab4">
 <div class="block">Keeps a server-assigned stack identity when an authoritative update repeats the same stack
 without one.</div>
 </div>
-<div class="col-first odd-row-color method-summary-table method-summary-table-tab2 method-summary-table-tab4"><code>protected <a href="../../../protocol/model/inventory/ItemStackRequestInfo.html" title="class in net.raphimc.viabedrock.protocol.model.inventory">ItemStackRequestInfo</a></code></div>
-<div class="col-second odd-row-color method-summary-table method-summary-table-tab2 method-summary-table-tab4"><code><a href="#returnToInventory(net.raphimc.viabedrock.api.model.container.Container,int)" class="member-name-link">returnToInventory</a><wbr>(<a href="Container.html" title="class in net.raphimc.viabedrock.api.model.container">Container</a>&nbsp;source,
+<div class="col-first even-row-color method-summary-table method-summary-table-tab2 method-summary-table-tab4"><code>protected <a href="../../../protocol/model/inventory/ItemStackRequestInfo.html" title="class in net.raphimc.viabedrock.protocol.model.inventory">ItemStackRequestInfo</a></code></div>
+<div class="col-second even-row-color method-summary-table method-summary-table-tab2 method-summary-table-tab4"><code><a href="#returnToInventory(net.raphimc.viabedrock.api.model.container.Container,int)" class="member-name-link">returnToInventory</a><wbr>(<a href="Container.html" title="class in net.raphimc.viabedrock.api.model.container">Container</a>&nbsp;source,
  int&nbsp;slot)</code></div>
-<div class="col-last odd-row-color method-summary-table method-summary-table-tab2 method-summary-table-tab4">
+<div class="col-last even-row-color method-summary-table method-summary-table-tab2 method-summary-table-tab4">
 <div class="block">Sends a request that moves a stack the screen still holds into the player inventory and drops what does not
 fit, as the native client does when a screen closes.</div>
 </div>
-<div class="col-first even-row-color method-summary-table method-summary-table-tab2 method-summary-table-tab4"><code>void</code></div>
-<div class="col-second even-row-color method-summary-table method-summary-table-tab2 method-summary-table-tab4"><code><a href="#selectBundleItem(short,int)" class="member-name-link">selectBundleItem</a><wbr>(short&nbsp;javaSlot,
+<div class="col-first odd-row-color method-summary-table method-summary-table-tab2 method-summary-table-tab4"><code>void</code></div>
+<div class="col-second odd-row-color method-summary-table method-summary-table-tab2 method-summary-table-tab4"><code><a href="#selectBundleItem(short,int)" class="member-name-link">selectBundleItem</a><wbr>(short&nbsp;javaSlot,
  int&nbsp;selectedItem)</code></div>
-<div class="col-last even-row-color method-summary-table method-summary-table-tab2 method-summary-table-tab4">&nbsp;</div>
-<div class="col-first odd-row-color method-summary-table method-summary-table-tab2 method-summary-table-tab4"><code>long</code></div>
-<div class="col-second odd-row-color method-summary-table method-summary-table-tab2 method-summary-table-tab4"><code><a href="#serverDataRevision()" class="member-name-link">serverDataRevision</a>()</code></div>
 <div class="col-last odd-row-color method-summary-table method-summary-table-tab2 method-summary-table-tab4">&nbsp;</div>
 <div class="col-first even-row-color method-summary-table method-summary-table-tab2 method-summary-table-tab4"><code>long</code></div>
-<div class="col-second even-row-color method-summary-table method-summary-table-tab2 method-summary-table-tab4"><code><a href="#serverRevision()" class="member-name-link">serverRevision</a>()</code></div>
+<div class="col-second even-row-color method-summary-table method-summary-table-tab2 method-summary-table-tab4"><code><a href="#serverDataRevision()" class="member-name-link">serverDataRevision</a>()</code></div>
 <div class="col-last even-row-color method-summary-table method-summary-table-tab2 method-summary-table-tab4">&nbsp;</div>
-<div class="col-first odd-row-color method-summary-table method-summary-table-tab2 method-summary-table-tab4"><code>boolean</code></div>
-<div class="col-second odd-row-color method-summary-table method-summary-table-tab2 method-summary-table-tab4"><code><a href="#setData(int,int)" class="member-name-link">setData</a><wbr>(int&nbsp;id,
- int&nbsp;value)</code></div>
+<div class="col-first odd-row-color method-summary-table method-summary-table-tab2 method-summary-table-tab4"><code>long</code></div>
+<div class="col-second odd-row-color method-summary-table method-summary-table-tab2 method-summary-table-tab4"><code><a href="#serverRevision()" class="member-name-link">serverRevision</a>()</code></div>
 <div class="col-last odd-row-color method-summary-table method-summary-table-tab2 method-summary-table-tab4">&nbsp;</div>
 <div class="col-first even-row-color method-summary-table method-summary-table-tab2 method-summary-table-tab4"><code>boolean</code></div>
-<div class="col-second even-row-color method-summary-table method-summary-table-tab2 method-summary-table-tab4"><code><a href="#setItem(int,net.raphimc.viabedrock.protocol.model.BedrockItem)" class="member-name-link">setItem</a><wbr>(int&nbsp;slot,
- <a href="../../../protocol/model/BedrockItem.html" title="class in net.raphimc.viabedrock.protocol.model">BedrockItem</a>&nbsp;item)</code></div>
+<div class="col-second even-row-color method-summary-table method-summary-table-tab2 method-summary-table-tab4"><code><a href="#setData(int,int)" class="member-name-link">setData</a><wbr>(int&nbsp;id,
+ int&nbsp;value)</code></div>
 <div class="col-last even-row-color method-summary-table method-summary-table-tab2 method-summary-table-tab4">&nbsp;</div>
 <div class="col-first odd-row-color method-summary-table method-summary-table-tab2 method-summary-table-tab4"><code>boolean</code></div>
-<div class="col-second odd-row-color method-summary-table method-summary-table-tab2 method-summary-table-tab4"><code><a href="#setItems(net.raphimc.viabedrock.protocol.model.BedrockItem%5B%5D)" class="member-name-link">setItems</a><wbr>(<a href="../../../protocol/model/BedrockItem.html" title="class in net.raphimc.viabedrock.protocol.model">BedrockItem</a>[]&nbsp;items)</code></div>
+<div class="col-second odd-row-color method-summary-table method-summary-table-tab2 method-summary-table-tab4"><code><a href="#setItem(int,net.raphimc.viabedrock.protocol.model.BedrockItem)" class="member-name-link">setItem</a><wbr>(int&nbsp;slot,
+ <a href="../../../protocol/model/BedrockItem.html" title="class in net.raphimc.viabedrock.protocol.model">BedrockItem</a>&nbsp;item)</code></div>
 <div class="col-last odd-row-color method-summary-table method-summary-table-tab2 method-summary-table-tab4">&nbsp;</div>
+<div class="col-first even-row-color method-summary-table method-summary-table-tab2 method-summary-table-tab4"><code>boolean</code></div>
+<div class="col-second even-row-color method-summary-table method-summary-table-tab2 method-summary-table-tab4"><code><a href="#setItems(net.raphimc.viabedrock.protocol.model.BedrockItem%5B%5D)" class="member-name-link">setItems</a><wbr>(<a href="../../../protocol/model/BedrockItem.html" title="class in net.raphimc.viabedrock.protocol.model">BedrockItem</a>[]&nbsp;items)</code></div>
+<div class="col-last even-row-color method-summary-table method-summary-table-tab2 method-summary-table-tab4">&nbsp;</div>
+<div class="col-first odd-row-color method-summary-table method-summary-table-tab2 method-summary-table-tab4"><code>boolean</code></div>
+<div class="col-second odd-row-color method-summary-table method-summary-table-tab2 method-summary-table-tab4"><code><a href="#setServerItem(int,net.raphimc.viabedrock.protocol.model.BedrockItem)" class="member-name-link">setServerItem</a><wbr>(int&nbsp;slot,
+ <a href="../../../protocol/model/BedrockItem.html" title="class in net.raphimc.viabedrock.protocol.model">BedrockItem</a>&nbsp;item)</code></div>
+<div class="col-last odd-row-color method-summary-table method-summary-table-tab2 method-summary-table-tab4">
+<div class="block">Some HUD cells accept data without forwarding a Java slot update.</div>
+</div>
 <div class="col-first even-row-color method-summary-table method-summary-table-tab2 method-summary-table-tab4"><code>int</code></div>
 <div class="col-second even-row-color method-summary-table method-summary-table-tab2 method-summary-table-tab4"><code><a href="#size()" class="member-name-link">size</a>()</code></div>
 <div class="col-last even-row-color method-summary-table method-summary-table-tab2 method-summary-table-tab4">&nbsp;</div>
@@ -510,6 +533,10 @@ fit, as the native client does when a screen closes.</div>
 <div class="col-first odd-row-color method-summary-table method-summary-table-tab2 method-summary-table-tab4"><code><a href="../../../protocol/data/enums/bedrock/generated/ContainerType.html" title="enum class in net.raphimc.viabedrock.protocol.data.enums.bedrock.generated">ContainerType</a></code></div>
 <div class="col-second odd-row-color method-summary-table method-summary-table-tab2 method-summary-table-tab4"><code><a href="#type()" class="member-name-link">type</a>()</code></div>
 <div class="col-last odd-row-color method-summary-table method-summary-table-tab2 method-summary-table-tab4">&nbsp;</div>
+<div class="col-first even-row-color method-summary-table method-summary-table-tab2 method-summary-table-tab4"><code>boolean</code></div>
+<div class="col-second even-row-color method-summary-table method-summary-table-tab2 method-summary-table-tab4"><code><a href="#updatedSince(int,long)" class="member-name-link">updatedSince</a><wbr>(int&nbsp;slot,
+ long&nbsp;revision)</code></div>
+<div class="col-last even-row-color method-summary-table method-summary-table-tab2 method-summary-table-tab4">&nbsp;</div>
 </div>
 </div>
 </div>
@@ -619,6 +646,18 @@ fit, as the native client does when a screen closes.</div>
  com.viaversion.viaversion.api.minecraft.BlockPosition&nbsp;position,
  int&nbsp;size,
  <a href="https://docs.oracle.com/en/java/javase/25/docs/api/java.base/java/lang/String.html" title="class or interface in java.lang" class="external-link">String</a>...&nbsp;validBlockTags)</span></div>
+</div>
+</section>
+</li>
+<li>
+<section class="detail" id="&lt;init&gt;(com.viaversion.viaversion.api.connection.UserConnection,byte,com.viaversion.viaversion.api.minecraft.BlockPosition,net.raphimc.viabedrock.api.model.container.Container)">
+<h3>Container</h3>
+<div class="horizontal-scroll">
+<div class="member-signature"><span class="modifiers">protected</span>&nbsp;<span class="element-name">Container</span><wbr><span class="parameters">(com.viaversion.viaversion.api.connection.UserConnection&nbsp;user,
+ byte&nbsp;containerId,
+ com.viaversion.viaversion.api.minecraft.BlockPosition&nbsp;position,
+ <a href="Container.html" title="class in net.raphimc.viabedrock.api.model.container">Container</a>&nbsp;storage)</span></div>
+<div class="block">Player windows share both the permanent inventory's items and its authoritative updates.</div>
 </div>
 </section>
 </li>
@@ -1027,10 +1066,38 @@ network ID the response just assigned. Any other change takes the update as sent
 </section>
 </li>
 <li>
+<section class="detail" id="setServerItem(int,net.raphimc.viabedrock.protocol.model.BedrockItem)">
+<h3>setServerItem</h3>
+<div class="horizontal-scroll">
+<div class="member-signature"><span class="modifiers">public</span>&nbsp;<span class="return-type">boolean</span>&nbsp;<span class="element-name">setServerItem</span><wbr><span class="parameters">(int&nbsp;slot,
+ <a href="../../../protocol/model/BedrockItem.html" title="class in net.raphimc.viabedrock.protocol.model">BedrockItem</a>&nbsp;item)</span></div>
+<div class="block">Some HUD cells accept data without forwarding a Java slot update. Track those writes too.</div>
+</div>
+</section>
+</li>
+<li>
 <section class="detail" id="serverRevision()">
 <h3>serverRevision</h3>
 <div class="horizontal-scroll">
 <div class="member-signature"><span class="modifiers">public</span>&nbsp;<span class="return-type">long</span>&nbsp;<span class="element-name">serverRevision</span>()</div>
+</div>
+</section>
+</li>
+<li>
+<section class="detail" id="updatedSince(int,long)">
+<h3>updatedSince</h3>
+<div class="horizontal-scroll">
+<div class="member-signature"><span class="modifiers">public</span>&nbsp;<span class="return-type">boolean</span>&nbsp;<span class="element-name">updatedSince</span><wbr><span class="parameters">(int&nbsp;slot,
+ long&nbsp;revision)</span></div>
+</div>
+</section>
+</li>
+<li>
+<section class="detail" id="restoreItems(net.raphimc.viabedrock.api.model.container.Container)">
+<h3>restoreItems</h3>
+<div class="horizontal-scroll">
+<div class="member-signature"><span class="modifiers">public</span>&nbsp;<span class="return-type">boolean</span>&nbsp;<span class="element-name">restoreItems</span><wbr><span class="parameters">(<a href="Container.html" title="class in net.raphimc.viabedrock.api.model.container">Container</a>&nbsp;snapshot)</span></div>
+<div class="block">Roll back predictions without overwriting slots the server has since supplied, even with identical values.</div>
 </div>
 </section>
 </li>

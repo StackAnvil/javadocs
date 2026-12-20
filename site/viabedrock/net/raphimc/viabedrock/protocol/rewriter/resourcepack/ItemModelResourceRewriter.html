@@ -69,6 +69,7 @@ loadScripts(document, 'script');</script>
 <li><a href="#unresolvedModelAssets(net.raphimc.viabedrock.protocol.storage.ResourcePackStorage,java.lang.String,java.lang.String,java.lang.String)" tabindex="0">unresolvedModelAssets(ResourcePackStorage, String, String, String)</a></li>
 <li><a href="#requireModelAssets(net.raphimc.viabedrock.protocol.storage.ResourcePackStorage,java.lang.String,java.lang.String,java.lang.String)" tabindex="0">requireModelAssets(ResourcePackStorage, String, String, String)</a></li>
 <li><a href="#recordMissingAssets(net.raphimc.viabedrock.protocol.storage.ResourcePackStorage,java.lang.String,java.lang.String,java.lang.String,java.lang.String,boolean,boolean)" tabindex="0">recordMissingAssets(ResourcePackStorage, String, String, String, String, boolean, boolean)</a></li>
+<li><a href="#texturePath(net.raphimc.viabedrock.api.resourcepack.ResourcePack,java.lang.String)" tabindex="0">texturePath(ResourcePack, String)</a></li>
 <li><a href="#copyTextures(net.raphimc.viabedrock.protocol.storage.ResourcePackStorage,java.util.Collection,net.raphimc.viabedrock.protocol.rewriter.resourcepack.ItemModelResourceRewriter.ItemModelContent)" tabindex="0">copyTextures(ResourcePackStorage, Collection, ItemModelResourceRewriter.ItemModelContent)</a></li>
 </ol>
 </li>
@@ -170,12 +171,16 @@ implements <a href="../ResourcePackRewriter.Rewriter.html" title="interface in n
  <a href="https://docs.oracle.com/en/java/javase/25/docs/api/java.base/java/lang/String.html" title="class or interface in java.lang" class="external-link">String</a>&nbsp;identifier,
  <a href="https://docs.oracle.com/en/java/javase/25/docs/api/java.base/java/lang/String.html" title="class or interface in java.lang" class="external-link">String</a>&nbsp;model)</code></div>
 <div class="col-last even-row-color method-summary-table method-summary-table-tab1 method-summary-table-tab4">&nbsp;</div>
-<div class="col-first odd-row-color method-summary-table method-summary-table-tab1 method-summary-table-tab4"><code>static <a href="https://docs.oracle.com/en/java/javase/25/docs/api/java.base/java/lang/String.html" title="class or interface in java.lang" class="external-link">String</a></code></div>
-<div class="col-second odd-row-color method-summary-table method-summary-table-tab1 method-summary-table-tab4"><code><a href="#unresolvedModelAssets(net.raphimc.viabedrock.protocol.storage.ResourcePackStorage,java.lang.String,java.lang.String,java.lang.String)" class="member-name-link">unresolvedModelAssets</a><wbr>(<a href="../../storage/ResourcePackStorage.html" title="class in net.raphimc.viabedrock.protocol.storage">ResourcePackStorage</a>&nbsp;storage,
+<div class="col-first odd-row-color method-summary-table method-summary-table-tab1 method-summary-table-tab4"><code>protected static <a href="https://docs.oracle.com/en/java/javase/25/docs/api/java.base/java/lang/String.html" title="class or interface in java.lang" class="external-link">String</a></code></div>
+<div class="col-second odd-row-color method-summary-table method-summary-table-tab1 method-summary-table-tab4"><code><a href="#texturePath(net.raphimc.viabedrock.api.resourcepack.ResourcePack,java.lang.String)" class="member-name-link">texturePath</a><wbr>(<a href="../../../api/resourcepack/ResourcePack.html" title="class in net.raphimc.viabedrock.api.resourcepack">ResourcePack</a>&nbsp;pack,
+ <a href="https://docs.oracle.com/en/java/javase/25/docs/api/java.base/java/lang/String.html" title="class or interface in java.lang" class="external-link">String</a>&nbsp;path)</code></div>
+<div class="col-last odd-row-color method-summary-table method-summary-table-tab1 method-summary-table-tab4">&nbsp;</div>
+<div class="col-first even-row-color method-summary-table method-summary-table-tab1 method-summary-table-tab4"><code>static <a href="https://docs.oracle.com/en/java/javase/25/docs/api/java.base/java/lang/String.html" title="class or interface in java.lang" class="external-link">String</a></code></div>
+<div class="col-second even-row-color method-summary-table method-summary-table-tab1 method-summary-table-tab4"><code><a href="#unresolvedModelAssets(net.raphimc.viabedrock.protocol.storage.ResourcePackStorage,java.lang.String,java.lang.String,java.lang.String)" class="member-name-link">unresolvedModelAssets</a><wbr>(<a href="../../storage/ResourcePackStorage.html" title="class in net.raphimc.viabedrock.protocol.storage">ResourcePackStorage</a>&nbsp;storage,
  <a href="https://docs.oracle.com/en/java/javase/25/docs/api/java.base/java/lang/String.html" title="class or interface in java.lang" class="external-link">String</a>&nbsp;folder,
  <a href="https://docs.oracle.com/en/java/javase/25/docs/api/java.base/java/lang/String.html" title="class or interface in java.lang" class="external-link">String</a>&nbsp;identifier,
  <a href="https://docs.oracle.com/en/java/javase/25/docs/api/java.base/java/lang/String.html" title="class or interface in java.lang" class="external-link">String</a>&nbsp;model)</code></div>
-<div class="col-last odd-row-color method-summary-table method-summary-table-tab1 method-summary-table-tab4">&nbsp;</div>
+<div class="col-last even-row-color method-summary-table method-summary-table-tab1 method-summary-table-tab4">&nbsp;</div>
 </div>
 </div>
 </div>
@@ -261,6 +266,15 @@ implements <a href="../ResourcePackRewriter.Rewriter.html" title="interface in n
  <a href="https://docs.oracle.com/en/java/javase/25/docs/api/java.base/java/lang/String.html" title="class or interface in java.lang" class="external-link">String</a>&nbsp;texture,
  boolean&nbsp;hasGeometry,
  boolean&nbsp;hasTexture)</span></div>
+</div>
+</section>
+</li>
+<li>
+<section class="detail" id="texturePath(net.raphimc.viabedrock.api.resourcepack.ResourcePack,java.lang.String)">
+<h3>texturePath</h3>
+<div class="horizontal-scroll">
+<div class="member-signature"><span class="modifiers">protected static</span>&nbsp;<span class="return-type"><a href="https://docs.oracle.com/en/java/javase/25/docs/api/java.base/java/lang/String.html" title="class or interface in java.lang" class="external-link">String</a></span>&nbsp;<span class="element-name">texturePath</span><wbr><span class="parameters">(<a href="../../../api/resourcepack/ResourcePack.html" title="class in net.raphimc.viabedrock.api.resourcepack">ResourcePack</a>&nbsp;pack,
+ <a href="https://docs.oracle.com/en/java/javase/25/docs/api/java.base/java/lang/String.html" title="class or interface in java.lang" class="external-link">String</a>&nbsp;path)</span></div>
 </div>
 </section>
 </li>

@@ -67,7 +67,9 @@ loadScripts(document, 'script');</script>
 <li><a href="#addEntity(long,long,java.lang.String,com.viaversion.viaversion.api.minecraft.entities.EntityTypes26_4)" tabindex="0">addEntity(long, long, String, EntityTypes26_4)</a></li>
 <li><a href="#addEntity(T)" tabindex="0">addEntity(T)</a></li>
 <li><a href="#addEntity(T,boolean)" tabindex="0">addEntity(T, boolean)</a></li>
+<li><a href="#conflictsWithClientPlayer(long,long)" tabindex="0">conflictsWithClientPlayer(long, long)</a></li>
 <li><a href="#removeEntity(net.raphimc.viabedrock.api.model.entity.Entity)" tabindex="0">removeEntity(Entity)</a></li>
+<li><a href="#discardPendingLinks(long)" tabindex="0">discardPendingLinks(long)</a></li>
 <li><a href="#applyEntityLink(net.raphimc.viabedrock.protocol.model.EntityLink)" tabindex="0">applyEntityLink(EntityLink)</a></li>
 <li><a href="#drainPassengerUpdates()" tabindex="0">drainPassengerUpdates()</a></li>
 <li><a href="#getTrackedPassengers(net.raphimc.viabedrock.api.model.entity.Entity)" tabindex="0">getTrackedPassengers(Entity)</a></li>
@@ -181,6 +183,13 @@ loadScripts(document, 'script');</script>
 <div class="col-last even-row-color method-summary-table method-summary-table-tab2 method-summary-table-tab4">&nbsp;</div>
 <div class="col-first odd-row-color method-summary-table method-summary-table-tab2 method-summary-table-tab4"><code>void</code></div>
 <div class="col-second odd-row-color method-summary-table method-summary-table-tab2 method-summary-table-tab4"><code><a href="#applyEntityLink(net.raphimc.viabedrock.protocol.model.EntityLink)" class="member-name-link">applyEntityLink</a><wbr>(<a href="../model/EntityLink.html" title="class in net.raphimc.viabedrock.protocol.model">EntityLink</a>&nbsp;link)</code></div>
+<div class="col-last odd-row-color method-summary-table method-summary-table-tab2 method-summary-table-tab4">&nbsp;</div>
+<div class="col-first even-row-color method-summary-table method-summary-table-tab2 method-summary-table-tab4"><code>boolean</code></div>
+<div class="col-second even-row-color method-summary-table method-summary-table-tab2 method-summary-table-tab4"><code><a href="#conflictsWithClientPlayer(long,long)" class="member-name-link">conflictsWithClientPlayer</a><wbr>(long&nbsp;uniqueId,
+ long&nbsp;runtimeId)</code></div>
+<div class="col-last even-row-color method-summary-table method-summary-table-tab2 method-summary-table-tab4">&nbsp;</div>
+<div class="col-first odd-row-color method-summary-table method-summary-table-tab2 method-summary-table-tab4"><code>void</code></div>
+<div class="col-second odd-row-color method-summary-table method-summary-table-tab2 method-summary-table-tab4"><code><a href="#discardPendingLinks(long)" class="member-name-link">discardPendingLinks</a><wbr>(long&nbsp;uniqueId)</code></div>
 <div class="col-last odd-row-color method-summary-table method-summary-table-tab2 method-summary-table-tab4">&nbsp;</div>
 <div class="col-first even-row-color method-summary-table method-summary-table-tab2 method-summary-table-tab4"><code><a href="https://docs.oracle.com/en/java/javase/25/docs/api/java.base/java/util/List.html" title="class or interface in java.util" class="external-link">List</a><wbr>&lt;<a href="../../api/model/entity/Entity.html" title="class in net.raphimc.viabedrock.api.model.entity">Entity</a>&gt;</code></div>
 <div class="col-second even-row-color method-summary-table method-summary-table-tab2 method-summary-table-tab4"><code><a href="#drainPassengerUpdates()" class="member-name-link">drainPassengerUpdates</a>()</code></div>
@@ -356,10 +365,27 @@ loadScripts(document, 'script');</script>
 </section>
 </li>
 <li>
+<section class="detail" id="conflictsWithClientPlayer(long,long)">
+<h3>conflictsWithClientPlayer</h3>
+<div class="horizontal-scroll">
+<div class="member-signature"><span class="modifiers">public</span>&nbsp;<span class="return-type">boolean</span>&nbsp;<span class="element-name">conflictsWithClientPlayer</span><wbr><span class="parameters">(long&nbsp;uniqueId,
+ long&nbsp;runtimeId)</span></div>
+</div>
+</section>
+</li>
+<li>
 <section class="detail" id="removeEntity(net.raphimc.viabedrock.api.model.entity.Entity)">
 <h3>removeEntity</h3>
 <div class="horizontal-scroll">
 <div class="member-signature"><span class="modifiers">public</span>&nbsp;<span class="return-type">void</span>&nbsp;<span class="element-name">removeEntity</span><wbr><span class="parameters">(<a href="../../api/model/entity/Entity.html" title="class in net.raphimc.viabedrock.api.model.entity">Entity</a>&nbsp;entity)</span></div>
+</div>
+</section>
+</li>
+<li>
+<section class="detail" id="discardPendingLinks(long)">
+<h3>discardPendingLinks</h3>
+<div class="horizontal-scroll">
+<div class="member-signature"><span class="modifiers">public</span>&nbsp;<span class="return-type">void</span>&nbsp;<span class="element-name">discardPendingLinks</span><wbr><span class="parameters">(long&nbsp;uniqueId)</span></div>
 </div>
 </section>
 </li>

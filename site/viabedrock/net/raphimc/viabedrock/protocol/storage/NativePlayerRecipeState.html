@@ -64,6 +64,7 @@ loadScripts(document, 'script');</script>
 <li><a href="#method-detail" tabindex="0">Method Details</a>
 <ol class="toc-list">
 <li><a href="#openPlayer(long)" tabindex="0">openPlayer(long)</a></li>
+<li><a href="#requestPreview()" tabindex="0">requestPreview()</a></li>
 <li><a href="#containerOpened(net.raphimc.viabedrock.api.model.container.Container)" tabindex="0">containerOpened(Container)</a></li>
 <li><a href="#awaitsPublication(long)" tabindex="0">awaitsPublication(long)</a></li>
 <li><a href="#closePlayer(long)" tabindex="0">closePlayer(long)</a></li>
@@ -164,9 +165,14 @@ loadScripts(document, 'script');</script>
 <div class="col-first odd-row-color method-summary-table method-summary-table-tab2 method-summary-table-tab4"><code><a href="../../api/model/NativePlayerInventoryMessage.html" title="class in net.raphimc.viabedrock.api.model">NativePlayerInventoryMessage</a></code></div>
 <div class="col-second odd-row-color method-summary-table method-summary-table-tab2 method-summary-table-tab4"><code><a href="#publication()" class="member-name-link">publication</a>()</code></div>
 <div class="col-last odd-row-color method-summary-table method-summary-table-tab2 method-summary-table-tab4">&nbsp;</div>
-<div class="col-first even-row-color method-summary-table method-summary-table-tab2 method-summary-table-tab4"><code>void</code></div>
-<div class="col-second even-row-color method-summary-table method-summary-table-tab2 method-summary-table-tab4"><code><a href="#tick()" class="member-name-link">tick</a>()</code></div>
-<div class="col-last even-row-color method-summary-table method-summary-table-tab2 method-summary-table-tab4">&nbsp;</div>
+<div class="col-first even-row-color method-summary-table method-summary-table-tab2 method-summary-table-tab4"><code><a href="../../api/model/NativePlayerInventoryMessage.html" title="class in net.raphimc.viabedrock.api.model">NativePlayerInventoryMessage</a></code></div>
+<div class="col-second even-row-color method-summary-table method-summary-table-tab2 method-summary-table-tab4"><code><a href="#requestPreview()" class="member-name-link">requestPreview</a>()</code></div>
+<div class="col-last even-row-color method-summary-table method-summary-table-tab2 method-summary-table-tab4">
+<div class="block">The local client requests a preview once it has installed the world and player inventory.</div>
+</div>
+<div class="col-first odd-row-color method-summary-table method-summary-table-tab2 method-summary-table-tab4"><code>void</code></div>
+<div class="col-second odd-row-color method-summary-table method-summary-table-tab2 method-summary-table-tab4"><code><a href="#tick()" class="member-name-link">tick</a>()</code></div>
+<div class="col-last odd-row-color method-summary-table method-summary-table-tab2 method-summary-table-tab4">&nbsp;</div>
 </div>
 </div>
 </div>
@@ -211,6 +217,16 @@ loadScripts(document, 'script');</script>
 <h3>openPlayer</h3>
 <div class="horizontal-scroll">
 <div class="member-signature"><span class="modifiers">public</span>&nbsp;<span class="return-type">void</span>&nbsp;<span class="element-name">openPlayer</span><wbr><span class="parameters">(long&nbsp;opening)</span></div>
+</div>
+</section>
+</li>
+<li>
+<section class="detail" id="requestPreview()">
+<h3>requestPreview</h3>
+<div class="horizontal-scroll">
+<div class="member-signature"><span class="modifiers">public</span>&nbsp;<span class="return-type"><a href="../../api/model/NativePlayerInventoryMessage.html" title="class in net.raphimc.viabedrock.api.model">NativePlayerInventoryMessage</a></span>&nbsp;<span class="element-name">requestPreview</span>()</div>
+<div class="block">The local client requests a preview once it has installed the world and player inventory.
+Recipe reads stay on the connection thread. Until it has a snapshot the client can poll without blocking.</div>
 </div>
 </section>
 </li>

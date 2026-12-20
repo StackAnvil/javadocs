@@ -68,6 +68,7 @@ loadScripts(document, 'script');</script>
 <li><a href="#discardPending()" tabindex="0">discardPending()</a></li>
 <li><a href="#take()" tabindex="0">take()</a></li>
 <li><a href="#configureHistory(int)" tabindex="0">configureHistory(int)</a></li>
+<li><a href="#clearHistory()" tabindex="0">clearHistory()</a></li>
 <li><a href="#remember(long,net.raphimc.viabedrock.api.model.PlayerPrediction)" tabindex="0">remember(long, PlayerPrediction)</a></li>
 <li><a href="#acceptsCorrectionTick(long)" tabindex="0">acceptsCorrectionTick(long)</a></li>
 <li><a href="#timing(long)" tabindex="0">timing(long)</a></li>
@@ -133,62 +134,67 @@ implements com.viaversion.viaversion.api.connection.StorableObject</span></div>
 <div class="col-last even-row-color method-summary-table method-summary-table-tab2 method-summary-table-tab4">
 <div class="block">Native lookup requires a retained input and rejects zero and older unsigned clocks.</div>
 </div>
-<div class="col-first odd-row-color method-summary-table method-summary-table-tab2 method-summary-table-tab4"><code>long</code></div>
-<div class="col-second odd-row-color method-summary-table method-summary-table-tab2 method-summary-table-tab4"><code><a href="#clientFrame(long)" class="member-name-link">clientFrame</a><wbr>(long&nbsp;inputTick)</code></div>
-<div class="col-last odd-row-color method-summary-table method-summary-table-tab2 method-summary-table-tab4">&nbsp;</div>
-<div class="col-first even-row-color method-summary-table method-summary-table-tab2 method-summary-table-tab4"><code>void</code></div>
-<div class="col-second even-row-color method-summary-table method-summary-table-tab2 method-summary-table-tab4"><code><a href="#configureHistory(int)" class="member-name-link">configureHistory</a><wbr>(int&nbsp;capacity)</code></div>
-<div class="col-last even-row-color method-summary-table method-summary-table-tab2 method-summary-table-tab4">
+<div class="col-first odd-row-color method-summary-table method-summary-table-tab2 method-summary-table-tab4"><code>void</code></div>
+<div class="col-second odd-row-color method-summary-table method-summary-table-tab2 method-summary-table-tab4"><code><a href="#clearHistory()" class="member-name-link">clearHistory</a>()</code></div>
+<div class="col-last odd-row-color method-summary-table method-summary-table-tab2 method-summary-table-tab4">
+<div class="block">Direct Java teleports discard the add-on's replay snapshots, but frame IDs keep advancing.</div>
+</div>
+<div class="col-first even-row-color method-summary-table method-summary-table-tab2 method-summary-table-tab4"><code>long</code></div>
+<div class="col-second even-row-color method-summary-table method-summary-table-tab2 method-summary-table-tab4"><code><a href="#clientFrame(long)" class="member-name-link">clientFrame</a><wbr>(long&nbsp;inputTick)</code></div>
+<div class="col-last even-row-color method-summary-table method-summary-table-tab2 method-summary-table-tab4">&nbsp;</div>
+<div class="col-first odd-row-color method-summary-table method-summary-table-tab2 method-summary-table-tab4"><code>void</code></div>
+<div class="col-second odd-row-color method-summary-table method-summary-table-tab2 method-summary-table-tab4"><code><a href="#configureHistory(int)" class="member-name-link">configureHistory</a><wbr>(int&nbsp;capacity)</code></div>
+<div class="col-last odd-row-color method-summary-table method-summary-table-tab2 method-summary-table-tab4">
 <div class="block">START_GAME supplies the native history limit; the client bounds it to 1..1000 frames.</div>
 </div>
-<div class="col-first odd-row-color method-summary-table method-summary-table-tab2 method-summary-table-tab4"><code>void</code></div>
-<div class="col-second odd-row-color method-summary-table method-summary-table-tab2 method-summary-table-tab4"><code><a href="#deferPostureTransitions(net.raphimc.viabedrock.api.model.PlayerPrediction)" class="member-name-link">deferPostureTransitions</a><wbr>(<a href="../../api/model/PlayerPrediction.html" title="class in net.raphimc.viabedrock.api.model">PlayerPrediction</a>&nbsp;prediction)</code></div>
-<div class="col-last odd-row-color method-summary-table method-summary-table-tab2 method-summary-table-tab4">
+<div class="col-first even-row-color method-summary-table method-summary-table-tab2 method-summary-table-tab4"><code>void</code></div>
+<div class="col-second even-row-color method-summary-table method-summary-table-tab2 method-summary-table-tab4"><code><a href="#deferPostureTransitions(net.raphimc.viabedrock.api.model.PlayerPrediction)" class="member-name-link">deferPostureTransitions</a><wbr>(<a href="../../api/model/PlayerPrediction.html" title="class in net.raphimc.viabedrock.api.model">PlayerPrediction</a>&nbsp;prediction)</code></div>
+<div class="col-last even-row-color method-summary-table method-summary-table-tab2 method-summary-table-tab4">
 <div class="block">Native posture evaluation ORs its edges into a pending set and keeps running for the dead player, which sends no
 PlayerAuthInput.</div>
 </div>
-<div class="col-first even-row-color method-summary-table method-summary-table-tab2 method-summary-table-tab4"><code>void</code></div>
-<div class="col-second even-row-color method-summary-table method-summary-table-tab2 method-summary-table-tab4"><code><a href="#discardPending()" class="member-name-link">discardPending</a>()</code></div>
-<div class="col-last even-row-color method-summary-table method-summary-table-tab2 method-summary-table-tab4">
+<div class="col-first odd-row-color method-summary-table method-summary-table-tab2 method-summary-table-tab4"><code>void</code></div>
+<div class="col-second odd-row-color method-summary-table method-summary-table-tab2 method-summary-table-tab4"><code><a href="#discardPending()" class="member-name-link">discardPending</a>()</code></div>
+<div class="col-last odd-row-color method-summary-table method-summary-table-tab2 method-summary-table-tab4">
 <div class="block">Discard unconsumed physics after an authoritative position change without reusing its frame identity.</div>
 </div>
+<div class="col-first even-row-color method-summary-table method-summary-table-tab2 method-summary-table-tab4"><code>long</code></div>
+<div class="col-second even-row-color method-summary-table method-summary-table-tab2 method-summary-table-tab4"><code><a href="#inputFrame()" class="member-name-link">inputFrame</a>()</code></div>
+<div class="col-last even-row-color method-summary-table method-summary-table-tab2 method-summary-table-tab4">&nbsp;</div>
 <div class="col-first odd-row-color method-summary-table method-summary-table-tab2 method-summary-table-tab4"><code>long</code></div>
-<div class="col-second odd-row-color method-summary-table method-summary-table-tab2 method-summary-table-tab4"><code><a href="#inputFrame()" class="member-name-link">inputFrame</a>()</code></div>
+<div class="col-second odd-row-color method-summary-table method-summary-table-tab2 method-summary-table-tab4"><code><a href="#inputTick()" class="member-name-link">inputTick</a>()</code></div>
 <div class="col-last odd-row-color method-summary-table method-summary-table-tab2 method-summary-table-tab4">&nbsp;</div>
 <div class="col-first even-row-color method-summary-table method-summary-table-tab2 method-summary-table-tab4"><code>long</code></div>
-<div class="col-second even-row-color method-summary-table method-summary-table-tab2 method-summary-table-tab4"><code><a href="#inputTick()" class="member-name-link">inputTick</a>()</code></div>
+<div class="col-second even-row-color method-summary-table method-summary-table-tab2 method-summary-table-tab4"><code><a href="#oldestInputTick()" class="member-name-link">oldestInputTick</a>()</code></div>
 <div class="col-last even-row-color method-summary-table method-summary-table-tab2 method-summary-table-tab4">&nbsp;</div>
-<div class="col-first odd-row-color method-summary-table method-summary-table-tab2 method-summary-table-tab4"><code>long</code></div>
-<div class="col-second odd-row-color method-summary-table method-summary-table-tab2 method-summary-table-tab4"><code><a href="#oldestInputTick()" class="member-name-link">oldestInputTick</a>()</code></div>
+<div class="col-first odd-row-color method-summary-table method-summary-table-tab2 method-summary-table-tab4"><code><a href="../../api/model/PlayerPosture.html" title="class in net.raphimc.viabedrock.api.model">PlayerPosture</a></code></div>
+<div class="col-second odd-row-color method-summary-table method-summary-table-tab2 method-summary-table-tab4"><code><a href="#posture()" class="member-name-link">posture</a>()</code></div>
 <div class="col-last odd-row-color method-summary-table method-summary-table-tab2 method-summary-table-tab4">&nbsp;</div>
-<div class="col-first even-row-color method-summary-table method-summary-table-tab2 method-summary-table-tab4"><code><a href="../../api/model/PlayerPosture.html" title="class in net.raphimc.viabedrock.api.model">PlayerPosture</a></code></div>
-<div class="col-second even-row-color method-summary-table method-summary-table-tab2 method-summary-table-tab4"><code><a href="#posture()" class="member-name-link">posture</a>()</code></div>
-<div class="col-last even-row-color method-summary-table method-summary-table-tab2 method-summary-table-tab4">&nbsp;</div>
-<div class="col-first odd-row-color method-summary-table method-summary-table-tab2 method-summary-table-tab4"><code><a href="https://docs.oracle.com/en/java/javase/25/docs/api/java.base/java/util/Set.html" title="class or interface in java.util" class="external-link">Set</a><wbr>&lt;<a href="../data/enums/bedrock/generated/PlayerAuthInputData.html" title="enum class in net.raphimc.viabedrock.protocol.data.enums.bedrock.generated">PlayerAuthInputData</a>&gt;</code></div>
-<div class="col-second odd-row-color method-summary-table method-summary-table-tab2 method-summary-table-tab4"><code><a href="#postureTransitions(net.raphimc.viabedrock.api.model.PlayerPrediction)" class="member-name-link">postureTransitions</a><wbr>(<a href="../../api/model/PlayerPrediction.html" title="class in net.raphimc.viabedrock.api.model">PlayerPrediction</a>&nbsp;prediction)</code></div>
-<div class="col-last odd-row-color method-summary-table method-summary-table-tab2 method-summary-table-tab4">
+<div class="col-first even-row-color method-summary-table method-summary-table-tab2 method-summary-table-tab4"><code><a href="https://docs.oracle.com/en/java/javase/25/docs/api/java.base/java/util/Set.html" title="class or interface in java.util" class="external-link">Set</a><wbr>&lt;<a href="../data/enums/bedrock/generated/PlayerAuthInputData.html" title="enum class in net.raphimc.viabedrock.protocol.data.enums.bedrock.generated">PlayerAuthInputData</a>&gt;</code></div>
+<div class="col-second even-row-color method-summary-table method-summary-table-tab2 method-summary-table-tab4"><code><a href="#postureTransitions(net.raphimc.viabedrock.api.model.PlayerPrediction)" class="member-name-link">postureTransitions</a><wbr>(<a href="../../api/model/PlayerPrediction.html" title="class in net.raphimc.viabedrock.api.model">PlayerPrediction</a>&nbsp;prediction)</code></div>
+<div class="col-last even-row-color method-summary-table method-summary-table-tab2 method-summary-table-tab4">
 <div class="block">Returns this sent tick's posture edges together with the edges of earlier ticks that sent no input.</div>
 </div>
-<div class="col-first even-row-color method-summary-table method-summary-table-tab2 method-summary-table-tab4"><code>void</code></div>
-<div class="col-second even-row-color method-summary-table method-summary-table-tab2 method-summary-table-tab4"><code><a href="#record(net.raphimc.viabedrock.api.model.PlayerPrediction)" class="member-name-link">record</a><wbr>(<a href="../../api/model/PlayerPrediction.html" title="class in net.raphimc.viabedrock.api.model">PlayerPrediction</a>&nbsp;prediction)</code></div>
-<div class="col-last even-row-color method-summary-table method-summary-table-tab2 method-summary-table-tab4">&nbsp;</div>
 <div class="col-first odd-row-color method-summary-table method-summary-table-tab2 method-summary-table-tab4"><code>void</code></div>
-<div class="col-second odd-row-color method-summary-table method-summary-table-tab2 method-summary-table-tab4"><code><a href="#remember(long,net.raphimc.viabedrock.api.model.PlayerPrediction)" class="member-name-link">remember</a><wbr>(long&nbsp;inputTick,
+<div class="col-second odd-row-color method-summary-table method-summary-table-tab2 method-summary-table-tab4"><code><a href="#record(net.raphimc.viabedrock.api.model.PlayerPrediction)" class="member-name-link">record</a><wbr>(<a href="../../api/model/PlayerPrediction.html" title="class in net.raphimc.viabedrock.api.model">PlayerPrediction</a>&nbsp;prediction)</code></div>
+<div class="col-last odd-row-color method-summary-table method-summary-table-tab2 method-summary-table-tab4">&nbsp;</div>
+<div class="col-first even-row-color method-summary-table method-summary-table-tab2 method-summary-table-tab4"><code>void</code></div>
+<div class="col-second even-row-color method-summary-table method-summary-table-tab2 method-summary-table-tab4"><code><a href="#remember(long,net.raphimc.viabedrock.api.model.PlayerPrediction)" class="member-name-link">remember</a><wbr>(long&nbsp;inputTick,
  <a href="../../api/model/PlayerPrediction.html" title="class in net.raphimc.viabedrock.api.model">PlayerPrediction</a>&nbsp;prediction)</code></div>
-<div class="col-last odd-row-color method-summary-table method-summary-table-tab2 method-summary-table-tab4">
+<div class="col-last even-row-color method-summary-table method-summary-table-tab2 method-summary-table-tab4">
 <div class="block">Record an emitted input tick and invalidate its clock binding when no matching frame exists.</div>
 </div>
-<div class="col-first even-row-color method-summary-table method-summary-table-tab2 method-summary-table-tab4"><code><a href="../../api/model/SneakingInputState.html" title="class in net.raphimc.viabedrock.api.model">SneakingInputState</a></code></div>
-<div class="col-second even-row-color method-summary-table method-summary-table-tab2 method-summary-table-tab4"><code><a href="#sneakingInput()" class="member-name-link">sneakingInput</a>()</code></div>
-<div class="col-last even-row-color method-summary-table method-summary-table-tab2 method-summary-table-tab4">&nbsp;</div>
-<div class="col-first odd-row-color method-summary-table method-summary-table-tab2 method-summary-table-tab4"><code><a href="../../api/model/PlayerPrediction.html" title="class in net.raphimc.viabedrock.api.model">PlayerPrediction</a></code></div>
-<div class="col-second odd-row-color method-summary-table method-summary-table-tab2 method-summary-table-tab4"><code><a href="#take()" class="member-name-link">take</a>()</code></div>
-<div class="col-last odd-row-color method-summary-table method-summary-table-tab2 method-summary-table-tab4">
+<div class="col-first odd-row-color method-summary-table method-summary-table-tab2 method-summary-table-tab4"><code><a href="../../api/model/SneakingInputState.html" title="class in net.raphimc.viabedrock.api.model">SneakingInputState</a></code></div>
+<div class="col-second odd-row-color method-summary-table method-summary-table-tab2 method-summary-table-tab4"><code><a href="#sneakingInput()" class="member-name-link">sneakingInput</a>()</code></div>
+<div class="col-last odd-row-color method-summary-table method-summary-table-tab2 method-summary-table-tab4">&nbsp;</div>
+<div class="col-first even-row-color method-summary-table method-summary-table-tab2 method-summary-table-tab4"><code><a href="../../api/model/PlayerPrediction.html" title="class in net.raphimc.viabedrock.api.model">PlayerPrediction</a></code></div>
+<div class="col-second even-row-color method-summary-table method-summary-table-tab2 method-summary-table-tab4"><code><a href="#take()" class="member-name-link">take</a>()</code></div>
+<div class="col-last even-row-color method-summary-table method-summary-table-tab2 method-summary-table-tab4">
 <div class="block">Consume the shared physical frame before validating the player or controlled vehicle position.</div>
 </div>
-<div class="col-first even-row-color method-summary-table method-summary-table-tab2 method-summary-table-tab4"><code><a href="../../api/model/PlayerModeTiming.html" title="class in net.raphimc.viabedrock.api.model">PlayerModeTiming</a></code></div>
-<div class="col-second even-row-color method-summary-table method-summary-table-tab2 method-summary-table-tab4"><code><a href="#timing(long)" class="member-name-link">timing</a><wbr>(long&nbsp;tick)</code></div>
-<div class="col-last even-row-color method-summary-table method-summary-table-tab2 method-summary-table-tab4">
+<div class="col-first odd-row-color method-summary-table method-summary-table-tab2 method-summary-table-tab4"><code><a href="../../api/model/PlayerModeTiming.html" title="class in net.raphimc.viabedrock.api.model">PlayerModeTiming</a></code></div>
+<div class="col-second odd-row-color method-summary-table method-summary-table-tab2 method-summary-table-tab4"><code><a href="#timing(long)" class="member-name-link">timing</a><wbr>(long&nbsp;tick)</code></div>
+<div class="col-last odd-row-color method-summary-table method-summary-table-tab2 method-summary-table-tab4">
 <div class="block">Bind a server tick to retained input frames, or return null when native history no longer holds it.</div>
 </div>
 </div>
@@ -267,6 +273,15 @@ PlayerAuthInput.</div>
 <div class="horizontal-scroll">
 <div class="member-signature"><span class="modifiers">public</span>&nbsp;<span class="return-type">void</span>&nbsp;<span class="element-name">configureHistory</span><wbr><span class="parameters">(int&nbsp;capacity)</span></div>
 <div class="block">START_GAME supplies the native history limit; the client bounds it to 1..1000 frames.</div>
+</div>
+</section>
+</li>
+<li>
+<section class="detail" id="clearHistory()">
+<h3>clearHistory</h3>
+<div class="horizontal-scroll">
+<div class="member-signature"><span class="modifiers">public</span>&nbsp;<span class="return-type">void</span>&nbsp;<span class="element-name">clearHistory</span>()</div>
+<div class="block">Direct Java teleports discard the add-on's replay snapshots, but frame IDs keep advancing.</div>
 </div>
 </section>
 </li>
