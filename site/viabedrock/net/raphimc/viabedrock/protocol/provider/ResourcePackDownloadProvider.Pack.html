@@ -60,6 +60,7 @@ loadScripts(document, 'script');</script>
 <li><a href="#constructor-detail" tabindex="0">Constructor Details</a>
 <ol class="toc-list">
 <li><a href="#%3Cinit%3E(net.raphimc.viabedrock.api.resourcepack.ResourcePack.Key,long,boolean)" tabindex="0">Pack(ResourcePack.Key, long, boolean)</a></li>
+<li><a href="#%3Cinit%3E(net.raphimc.viabedrock.api.resourcepack.ResourcePack.Key,long,boolean,boolean)" tabindex="0">Pack(ResourcePack.Key, long, boolean, boolean)</a></li>
 </ol>
 </li>
 <li><a href="#method-detail" tabindex="0">Method Details</a>
@@ -70,6 +71,7 @@ loadScripts(document, 'script');</script>
 <li><a href="#key()" tabindex="0">key()</a></li>
 <li><a href="#size()" tabindex="0">size()</a></li>
 <li><a href="#required()" tabindex="0">required()</a></li>
+<li><a href="#rayTracing()" tabindex="0">rayTracing()</a></li>
 </ol>
 </li>
 </ol>
@@ -95,7 +97,7 @@ loadScripts(document, 'script');</script>
 </dl>
 <hr>
 <div class="horizontal-scroll">
-<div class="type-signature"><span class="modifiers">public static record </span><span class="element-name type-name-label">ResourcePackDownloadProvider.Pack</span>(<a href="../../api/resourcepack/ResourcePack.Key.html" title="class in net.raphimc.viabedrock.api.resourcepack">ResourcePack.Key</a>&nbsp;key, long&nbsp;size, boolean&nbsp;required)
+<div class="type-signature"><span class="modifiers">public static record </span><span class="element-name type-name-label">ResourcePackDownloadProvider.Pack</span>(<a href="../../api/resourcepack/ResourcePack.Key.html" title="class in net.raphimc.viabedrock.api.resourcepack">ResourcePack.Key</a>&nbsp;key, long&nbsp;size, boolean&nbsp;required, boolean&nbsp;rayTracing)
 <span class="extends-implements">extends <a href="https://docs.oracle.com/en/java/javase/25/docs/api/java.base/java/lang/Record.html" title="class or interface in java.lang" class="external-link">Record</a></span></div>
 <div class="block">One offered pack.</div>
 </div>
@@ -113,7 +115,12 @@ loadScripts(document, 'script');</script>
 <div class="col-constructor-name even-row-color"><code><a href="#%3Cinit%3E(net.raphimc.viabedrock.api.resourcepack.ResourcePack.Key,long,boolean)" class="member-name-link">Pack</a><wbr>(<a href="../../api/resourcepack/ResourcePack.Key.html" title="class in net.raphimc.viabedrock.api.resourcepack">ResourcePack.Key</a>&nbsp;key,
  long&nbsp;size,
  boolean&nbsp;required)</code></div>
-<div class="col-last even-row-color">
+<div class="col-last even-row-color">&nbsp;</div>
+<div class="col-constructor-name odd-row-color"><code><a href="#%3Cinit%3E(net.raphimc.viabedrock.api.resourcepack.ResourcePack.Key,long,boolean,boolean)" class="member-name-link">Pack</a><wbr>(<a href="../../api/resourcepack/ResourcePack.Key.html" title="class in net.raphimc.viabedrock.api.resourcepack">ResourcePack.Key</a>&nbsp;key,
+ long&nbsp;size,
+ boolean&nbsp;required,
+ boolean&nbsp;rayTracing)</code></div>
+<div class="col-last odd-row-color">
 <div class="block">Creates an instance of a <code>Pack</code> record class.</div>
 </div>
 </div>
@@ -146,18 +153,23 @@ loadScripts(document, 'script');</script>
 <div class="block">Returns the value of the <code>key</code> record component.</div>
 </div>
 <div class="col-first odd-row-color method-summary-table method-summary-table-tab2 method-summary-table-tab4"><code>boolean</code></div>
-<div class="col-second odd-row-color method-summary-table method-summary-table-tab2 method-summary-table-tab4"><code><a href="#required()" class="member-name-link">required</a>()</code></div>
+<div class="col-second odd-row-color method-summary-table method-summary-table-tab2 method-summary-table-tab4"><code><a href="#rayTracing()" class="member-name-link">rayTracing</a>()</code></div>
 <div class="col-last odd-row-color method-summary-table method-summary-table-tab2 method-summary-table-tab4">
+<div class="block">Returns the value of the <code>rayTracing</code> record component.</div>
+</div>
+<div class="col-first even-row-color method-summary-table method-summary-table-tab2 method-summary-table-tab4"><code>boolean</code></div>
+<div class="col-second even-row-color method-summary-table method-summary-table-tab2 method-summary-table-tab4"><code><a href="#required()" class="member-name-link">required</a>()</code></div>
+<div class="col-last even-row-color method-summary-table method-summary-table-tab2 method-summary-table-tab4">
 <div class="block">Returns the value of the <a href="#param-required"><code>required</code></a> record component.</div>
 </div>
-<div class="col-first even-row-color method-summary-table method-summary-table-tab2 method-summary-table-tab4"><code>long</code></div>
-<div class="col-second even-row-color method-summary-table method-summary-table-tab2 method-summary-table-tab4"><code><a href="#size()" class="member-name-link">size</a>()</code></div>
-<div class="col-last even-row-color method-summary-table method-summary-table-tab2 method-summary-table-tab4">
+<div class="col-first odd-row-color method-summary-table method-summary-table-tab2 method-summary-table-tab4"><code>long</code></div>
+<div class="col-second odd-row-color method-summary-table method-summary-table-tab2 method-summary-table-tab4"><code><a href="#size()" class="member-name-link">size</a>()</code></div>
+<div class="col-last odd-row-color method-summary-table method-summary-table-tab2 method-summary-table-tab4">
 <div class="block">Returns the value of the <code>size</code> record component.</div>
 </div>
-<div class="col-first odd-row-color method-summary-table method-summary-table-tab2 method-summary-table-tab4"><code>final <a href="https://docs.oracle.com/en/java/javase/25/docs/api/java.base/java/lang/String.html" title="class or interface in java.lang" class="external-link">String</a></code></div>
-<div class="col-second odd-row-color method-summary-table method-summary-table-tab2 method-summary-table-tab4"><code><a href="#toString()" class="member-name-link">toString</a>()</code></div>
-<div class="col-last odd-row-color method-summary-table method-summary-table-tab2 method-summary-table-tab4">
+<div class="col-first even-row-color method-summary-table method-summary-table-tab2 method-summary-table-tab4"><code>final <a href="https://docs.oracle.com/en/java/javase/25/docs/api/java.base/java/lang/String.html" title="class or interface in java.lang" class="external-link">String</a></code></div>
+<div class="col-second even-row-color method-summary-table method-summary-table-tab2 method-summary-table-tab4"><code><a href="#toString()" class="member-name-link">toString</a>()</code></div>
+<div class="col-last even-row-color method-summary-table method-summary-table-tab2 method-summary-table-tab4">
 <div class="block">Returns a string representation of this record class.</div>
 </div>
 </div>
@@ -184,12 +196,24 @@ loadScripts(document, 'script');</script>
 <div class="member-signature"><span class="modifiers">public</span>&nbsp;<span class="element-name">Pack</span><wbr><span class="parameters">(<a href="../../api/resourcepack/ResourcePack.Key.html" title="class in net.raphimc.viabedrock.api.resourcepack">ResourcePack.Key</a>&nbsp;key,
  long&nbsp;size,
  boolean&nbsp;required)</span></div>
+</div>
+</section>
+</li>
+<li>
+<section class="detail" id="&lt;init&gt;(net.raphimc.viabedrock.api.resourcepack.ResourcePack.Key,long,boolean,boolean)">
+<h3>Pack</h3>
+<div class="horizontal-scroll">
+<div class="member-signature"><span class="modifiers">public</span>&nbsp;<span class="element-name">Pack</span><wbr><span class="parameters">(<a href="../../api/resourcepack/ResourcePack.Key.html" title="class in net.raphimc.viabedrock.api.resourcepack">ResourcePack.Key</a>&nbsp;key,
+ long&nbsp;size,
+ boolean&nbsp;required,
+ boolean&nbsp;rayTracing)</span></div>
 <div class="block">Creates an instance of a <code>Pack</code> record class.</div>
 <dl class="notes">
 <dt>Parameters:</dt>
 <dd><code>key</code> - the value for the <code>key</code> record component</dd>
 <dd><code>size</code> - the value for the <code>size</code> record component</dd>
 <dd><code>required</code> - the value for the <a href="#param-required"><code>required</code></a> record component</dd>
+<dd><code>rayTracing</code> - the value for the <code>rayTracing</code> record component</dd>
 </dl>
 </div>
 </section>
@@ -284,6 +308,19 @@ loadScripts(document, 'script');</script>
 <dl class="notes">
 <dt>Returns:</dt>
 <dd>the value of the <a href="#param-required"><code>required</code></a> record component</dd>
+</dl>
+</div>
+</section>
+</li>
+<li>
+<section class="detail" id="rayTracing()">
+<h3>rayTracing</h3>
+<div class="horizontal-scroll">
+<div class="member-signature"><span class="modifiers">public</span>&nbsp;<span class="return-type">boolean</span>&nbsp;<span class="element-name">rayTracing</span>()</div>
+<div class="block">Returns the value of the <code>rayTracing</code> record component.</div>
+<dl class="notes">
+<dt>Returns:</dt>
+<dd>the value of the <code>rayTracing</code> record component</dd>
 </dl>
 </div>
 </section>

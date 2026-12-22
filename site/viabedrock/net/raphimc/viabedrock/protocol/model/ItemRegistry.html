@@ -89,6 +89,7 @@ loadScripts(document, 'script');</script>
 <li><a href="#allowsOffhand(net.raphimc.viabedrock.protocol.model.BedrockItem)" tabindex="0">allowsOffhand(BedrockItem)</a></li>
 <li><a href="#stackingProperties(net.raphimc.viabedrock.protocol.model.BedrockItem)" tabindex="0">stackingProperties(BedrockItem)</a></li>
 <li><a href="#airUseProperties(net.raphimc.viabedrock.protocol.model.NativeItemDefinitions.Definition)" tabindex="0">airUseProperties(NativeItemDefinitions.Definition)</a></li>
+<li><a href="#hasBlockPlacer(net.raphimc.viabedrock.protocol.model.BedrockItem)" tabindex="0">hasBlockPlacer(BedrockItem)</a></li>
 <li><a href="#airUseProperties(net.raphimc.viabedrock.protocol.model.BedrockItem)" tabindex="0">airUseProperties(BedrockItem)</a></li>
 <li><a href="#storageProperties(net.raphimc.viabedrock.protocol.model.BedrockItem)" tabindex="0">storageProperties(BedrockItem)</a></li>
 <li><a href="#storagePolicy(net.raphimc.viabedrock.protocol.model.BedrockItem,net.raphimc.viabedrock.api.model.container.NativeRecipeDescriptor.Registry,java.lang.Integer)" tabindex="0">storagePolicy(BedrockItem, NativeRecipeDescriptor.Registry, Integer)</a></li>
@@ -108,6 +109,7 @@ loadScripts(document, 'script');</script>
 <li><a href="#componentDescription(java.lang.String)" tabindex="0">componentDescription(String)</a></li>
 <li><a href="#ordinaryNameKey(java.lang.String,java.lang.Short,com.viaversion.nbt.tag.CompoundTag,net.raphimc.viabedrock.protocol.model.ItemNameContext)" tabindex="0">ordinaryNameKey(String, Short, CompoundTag, ItemNameContext)</a></li>
 <li><a href="#primaryName(net.raphimc.viabedrock.protocol.model.BedrockItem,net.raphimc.viabedrock.protocol.model.ItemNameContext,java.util.function.BiFunction)" tabindex="0">primaryName(BedrockItem, ItemNameContext, BiFunction)</a></li>
+<li><a href="#ordinaryHoverName(net.raphimc.viabedrock.protocol.model.BedrockItem,net.raphimc.viabedrock.protocol.model.ItemNameContext)" tabindex="0">ordinaryHoverName(BedrockItem, ItemNameContext)</a></li>
 <li><a href="#isEmpty(net.raphimc.viabedrock.protocol.model.BedrockItem)" tabindex="0">isEmpty(BedrockItem)</a></li>
 <li><a href="#secondaryDescription(net.raphimc.viabedrock.protocol.model.BedrockItem,boolean,net.raphimc.viabedrock.protocol.model.ItemDescriptionContext)" tabindex="0">secondaryDescription(BedrockItem, boolean, ItemDescriptionContext)</a></li>
 <li><a href="#foodProperties()" tabindex="0">foodProperties()</a></li>
@@ -265,36 +267,45 @@ loadScripts(document, 'script');</script>
 <div class="block">Food component updates retain omitted components and resolve through the current registry identity.</div>
 </div>
 <div class="col-first even-row-color method-summary-table method-summary-table-tab2 method-summary-table-tab4"><code>boolean</code></div>
-<div class="col-second even-row-color method-summary-table method-summary-table-tab2 method-summary-table-tab4"><code><a href="#hasComplexAlias(java.lang.String)" class="member-name-link">hasComplexAlias</a><wbr>(<a href="https://docs.oracle.com/en/java/javase/25/docs/api/java.base/java/lang/String.html" title="class or interface in java.lang" class="external-link">String</a>&nbsp;name)</code></div>
+<div class="col-second even-row-color method-summary-table method-summary-table-tab2 method-summary-table-tab4"><code><a href="#hasBlockPlacer(net.raphimc.viabedrock.protocol.model.BedrockItem)" class="member-name-link">hasBlockPlacer</a><wbr>(<a href="BedrockItem.html" title="class in net.raphimc.viabedrock.protocol.model">BedrockItem</a>&nbsp;item)</code></div>
 <div class="col-last even-row-color method-summary-table method-summary-table-tab2 method-summary-table-tab4">&nbsp;</div>
-<div class="col-first odd-row-color method-summary-table method-summary-table-tab2 method-summary-table-tab4"><code><a href="https://docs.oracle.com/en/java/javase/25/docs/api/java.base/java/lang/String.html" title="class or interface in java.lang" class="external-link">String</a></code></div>
-<div class="col-second odd-row-color method-summary-table method-summary-table-tab2 method-summary-table-tab4"><code><a href="#identifier(int)" class="member-name-link">identifier</a><wbr>(int&nbsp;id)</code></div>
+<div class="col-first odd-row-color method-summary-table method-summary-table-tab2 method-summary-table-tab4"><code>boolean</code></div>
+<div class="col-second odd-row-color method-summary-table method-summary-table-tab2 method-summary-table-tab4"><code><a href="#hasComplexAlias(java.lang.String)" class="member-name-link">hasComplexAlias</a><wbr>(<a href="https://docs.oracle.com/en/java/javase/25/docs/api/java.base/java/lang/String.html" title="class or interface in java.lang" class="external-link">String</a>&nbsp;name)</code></div>
 <div class="col-last odd-row-color method-summary-table method-summary-table-tab2 method-summary-table-tab4">&nbsp;</div>
 <div class="col-first even-row-color method-summary-table method-summary-table-tab2 method-summary-table-tab4"><code><a href="https://docs.oracle.com/en/java/javase/25/docs/api/java.base/java/lang/String.html" title="class or interface in java.lang" class="external-link">String</a></code></div>
-<div class="col-second even-row-color method-summary-table method-summary-table-tab2 method-summary-table-tab4"><code><a href="#identifier(net.raphimc.viabedrock.protocol.model.BedrockItem)" class="member-name-link">identifier</a><wbr>(<a href="BedrockItem.html" title="class in net.raphimc.viabedrock.protocol.model">BedrockItem</a>&nbsp;item)</code></div>
+<div class="col-second even-row-color method-summary-table method-summary-table-tab2 method-summary-table-tab4"><code><a href="#identifier(int)" class="member-name-link">identifier</a><wbr>(int&nbsp;id)</code></div>
 <div class="col-last even-row-color method-summary-table method-summary-table-tab2 method-summary-table-tab4">&nbsp;</div>
-<div class="col-first odd-row-color method-summary-table method-summary-table-tab2 method-summary-table-tab4"><code><a href="https://docs.oracle.com/en/java/javase/25/docs/api/java.base/java/util/Map.html" title="class or interface in java.util" class="external-link">Map</a><wbr>&lt;<a href="https://docs.oracle.com/en/java/javase/25/docs/api/java.base/java/lang/String.html" title="class or interface in java.lang" class="external-link">String</a>,<wbr><a href="https://docs.oracle.com/en/java/javase/25/docs/api/java.base/java/lang/Integer.html" title="class or interface in java.lang" class="external-link">Integer</a>&gt;</code></div>
-<div class="col-second odd-row-color method-summary-table method-summary-table-tab2 method-summary-table-tab4"><code><a href="#ids()" class="member-name-link">ids</a>()</code></div>
-<div class="col-last odd-row-color method-summary-table method-summary-table-tab2 method-summary-table-tab4">
+<div class="col-first odd-row-color method-summary-table method-summary-table-tab2 method-summary-table-tab4"><code><a href="https://docs.oracle.com/en/java/javase/25/docs/api/java.base/java/lang/String.html" title="class or interface in java.lang" class="external-link">String</a></code></div>
+<div class="col-second odd-row-color method-summary-table method-summary-table-tab2 method-summary-table-tab4"><code><a href="#identifier(net.raphimc.viabedrock.protocol.model.BedrockItem)" class="member-name-link">identifier</a><wbr>(<a href="BedrockItem.html" title="class in net.raphimc.viabedrock.protocol.model">BedrockItem</a>&nbsp;item)</code></div>
+<div class="col-last odd-row-color method-summary-table method-summary-table-tab2 method-summary-table-tab4">&nbsp;</div>
+<div class="col-first even-row-color method-summary-table method-summary-table-tab2 method-summary-table-tab4"><code><a href="https://docs.oracle.com/en/java/javase/25/docs/api/java.base/java/util/Map.html" title="class or interface in java.util" class="external-link">Map</a><wbr>&lt;<a href="https://docs.oracle.com/en/java/javase/25/docs/api/java.base/java/lang/String.html" title="class or interface in java.lang" class="external-link">String</a>,<wbr><a href="https://docs.oracle.com/en/java/javase/25/docs/api/java.base/java/lang/Integer.html" title="class or interface in java.lang" class="external-link">Integer</a>&gt;</code></div>
+<div class="col-second even-row-color method-summary-table method-summary-table-tab2 method-summary-table-tab4"><code><a href="#ids()" class="member-name-link">ids</a>()</code></div>
+<div class="col-last even-row-color method-summary-table method-summary-table-tab2 method-summary-table-tab4">
 <div class="block">Named definitions can share an ID.</div>
 </div>
-<div class="col-first even-row-color method-summary-table method-summary-table-tab2 method-summary-table-tab4"><code>boolean</code></div>
-<div class="col-second even-row-color method-summary-table method-summary-table-tab2 method-summary-table-tab4"><code><a href="#isEmpty(net.raphimc.viabedrock.protocol.model.BedrockItem)" class="member-name-link">isEmpty</a><wbr>(<a href="BedrockItem.html" title="class in net.raphimc.viabedrock.protocol.model">BedrockItem</a>&nbsp;item)</code></div>
-<div class="col-last even-row-color method-summary-table method-summary-table-tab2 method-summary-table-tab4">
+<div class="col-first odd-row-color method-summary-table method-summary-table-tab2 method-summary-table-tab4"><code>boolean</code></div>
+<div class="col-second odd-row-color method-summary-table method-summary-table-tab2 method-summary-table-tab4"><code><a href="#isEmpty(net.raphimc.viabedrock.protocol.model.BedrockItem)" class="member-name-link">isEmpty</a><wbr>(<a href="BedrockItem.html" title="class in net.raphimc.viabedrock.protocol.model">BedrockItem</a>&nbsp;item)</code></div>
+<div class="col-last odd-row-color method-summary-table method-summary-table-tab2 method-summary-table-tab4">
 <div class="block">Native null-stack tests include the selected air definition, independently of its numeric ID.</div>
 </div>
-<div class="col-first odd-row-color method-summary-table method-summary-table-tab2 method-summary-table-tab4"><code><a href="NativeItemDefinitions.Lookup.html" title="class in net.raphimc.viabedrock.protocol.model">NativeItemDefinitions.Lookup</a><wbr>&lt;?&gt;</code></div>
-<div class="col-second odd-row-color method-summary-table method-summary-table-tab2 method-summary-table-tab4"><code><a href="#lookup(java.lang.String,int)" class="member-name-link">lookup</a><wbr>(<a href="https://docs.oracle.com/en/java/javase/25/docs/api/java.base/java/lang/String.html" title="class or interface in java.lang" class="external-link">String</a>&nbsp;name,
+<div class="col-first even-row-color method-summary-table method-summary-table-tab2 method-summary-table-tab4"><code><a href="NativeItemDefinitions.Lookup.html" title="class in net.raphimc.viabedrock.protocol.model">NativeItemDefinitions.Lookup</a><wbr>&lt;?&gt;</code></div>
+<div class="col-second even-row-color method-summary-table method-summary-table-tab2 method-summary-table-tab4"><code><a href="#lookup(java.lang.String,int)" class="member-name-link">lookup</a><wbr>(<a href="https://docs.oracle.com/en/java/javase/25/docs/api/java.base/java/lang/String.html" title="class or interface in java.lang" class="external-link">String</a>&nbsp;name,
  int&nbsp;auxiliary)</code></div>
-<div class="col-last odd-row-color method-summary-table method-summary-table-tab2 method-summary-table-tab4">
+<div class="col-last even-row-color method-summary-table method-summary-table-tab2 method-summary-table-tab4">
 <div class="block">Actual named lookup, before class-specific ItemStack construction and metadata normalization.</div>
 </div>
-<div class="col-first even-row-color method-summary-table method-summary-table-tab2 method-summary-table-tab4"><code><a href="NativeItemDefinitions.Lookup.html" title="class in net.raphimc.viabedrock.protocol.model">NativeItemDefinitions.Lookup</a><wbr>&lt;?&gt;</code></div>
-<div class="col-second even-row-color method-summary-table method-summary-table-tab2 method-summary-table-tab4"><code><a href="#lookup(net.raphimc.viabedrock.protocol.model.NativeItemName)" class="member-name-link">lookup</a><wbr>(<a href="NativeItemName.html" title="class in net.raphimc.viabedrock.protocol.model">NativeItemName</a>&nbsp;name)</code></div>
-<div class="col-last even-row-color method-summary-table method-summary-table-tab2 method-summary-table-tab4">&nbsp;</div>
-<div class="col-first odd-row-color method-summary-table method-summary-table-tab2 method-summary-table-tab4"><code><a href="BaseGameVersion.html" title="class in net.raphimc.viabedrock.protocol.model">BaseGameVersion</a></code></div>
-<div class="col-second odd-row-color method-summary-table method-summary-table-tab2 method-summary-table-tab4"><code><a href="#minimumBaseGameVersion(net.raphimc.viabedrock.protocol.model.NativeItemDefinitions.Definition)" class="member-name-link">minimumBaseGameVersion</a><wbr>(<a href="NativeItemDefinitions.Definition.html" title="class in net.raphimc.viabedrock.protocol.model">NativeItemDefinitions.Definition</a>&lt;?&gt;&nbsp;definition)</code></div>
+<div class="col-first odd-row-color method-summary-table method-summary-table-tab2 method-summary-table-tab4"><code><a href="NativeItemDefinitions.Lookup.html" title="class in net.raphimc.viabedrock.protocol.model">NativeItemDefinitions.Lookup</a><wbr>&lt;?&gt;</code></div>
+<div class="col-second odd-row-color method-summary-table method-summary-table-tab2 method-summary-table-tab4"><code><a href="#lookup(net.raphimc.viabedrock.protocol.model.NativeItemName)" class="member-name-link">lookup</a><wbr>(<a href="NativeItemName.html" title="class in net.raphimc.viabedrock.protocol.model">NativeItemName</a>&nbsp;name)</code></div>
 <div class="col-last odd-row-color method-summary-table method-summary-table-tab2 method-summary-table-tab4">&nbsp;</div>
+<div class="col-first even-row-color method-summary-table method-summary-table-tab2 method-summary-table-tab4"><code><a href="BaseGameVersion.html" title="class in net.raphimc.viabedrock.protocol.model">BaseGameVersion</a></code></div>
+<div class="col-second even-row-color method-summary-table method-summary-table-tab2 method-summary-table-tab4"><code><a href="#minimumBaseGameVersion(net.raphimc.viabedrock.protocol.model.NativeItemDefinitions.Definition)" class="member-name-link">minimumBaseGameVersion</a><wbr>(<a href="NativeItemDefinitions.Definition.html" title="class in net.raphimc.viabedrock.protocol.model">NativeItemDefinitions.Definition</a>&lt;?&gt;&nbsp;definition)</code></div>
+<div class="col-last even-row-color method-summary-table method-summary-table-tab2 method-summary-table-tab4">&nbsp;</div>
+<div class="col-first odd-row-color method-summary-table method-summary-table-tab2 method-summary-table-tab4"><code><a href="https://docs.oracle.com/en/java/javase/25/docs/api/java.base/java/lang/String.html" title="class or interface in java.lang" class="external-link">String</a></code></div>
+<div class="col-second odd-row-color method-summary-table method-summary-table-tab2 method-summary-table-tab4"><code><a href="#ordinaryHoverName(net.raphimc.viabedrock.protocol.model.BedrockItem,net.raphimc.viabedrock.protocol.model.ItemNameContext)" class="member-name-link">ordinaryHoverName</a><wbr>(<a href="BedrockItem.html" title="class in net.raphimc.viabedrock.protocol.model">BedrockItem</a>&nbsp;item,
+ <a href="ItemNameContext.html" title="class in net.raphimc.viabedrock.protocol.model">ItemNameContext</a>&nbsp;context)</code></div>
+<div class="col-last odd-row-color method-summary-table method-summary-table-tab2 method-summary-table-tab4">
+<div class="block">Only use the ordinary hover path when the item needs no specialized secondary text.</div>
+</div>
 <div class="col-first even-row-color method-summary-table method-summary-table-tab2 method-summary-table-tab4"><code><a href="https://docs.oracle.com/en/java/javase/25/docs/api/java.base/java/lang/String.html" title="class or interface in java.lang" class="external-link">String</a></code></div>
 <div class="col-second even-row-color method-summary-table method-summary-table-tab2 method-summary-table-tab4"><code><a href="#ordinaryNameKey(java.lang.String,java.lang.Short,com.viaversion.nbt.tag.CompoundTag,net.raphimc.viabedrock.protocol.model.ItemNameContext)" class="member-name-link">ordinaryNameKey</a><wbr>(<a href="https://docs.oracle.com/en/java/javase/25/docs/api/java.base/java/lang/String.html" title="class or interface in java.lang" class="external-link">String</a>&nbsp;identifier,
  <a href="https://docs.oracle.com/en/java/javase/25/docs/api/java.base/java/lang/Short.html" title="class or interface in java.lang" class="external-link">Short</a>&nbsp;auxiliaryData,
@@ -637,6 +648,14 @@ loadScripts(document, 'script');</script>
 </section>
 </li>
 <li>
+<section class="detail" id="hasBlockPlacer(net.raphimc.viabedrock.protocol.model.BedrockItem)">
+<h3>hasBlockPlacer</h3>
+<div class="horizontal-scroll">
+<div class="member-signature"><span class="modifiers">public</span>&nbsp;<span class="return-type">boolean</span>&nbsp;<span class="element-name">hasBlockPlacer</span><wbr><span class="parameters">(<a href="BedrockItem.html" title="class in net.raphimc.viabedrock.protocol.model">BedrockItem</a>&nbsp;item)</span></div>
+</div>
+</section>
+</li>
+<li>
 <section class="detail" id="airUseProperties(net.raphimc.viabedrock.protocol.model.BedrockItem)">
 <h3>airUseProperties</h3>
 <div class="horizontal-scroll">
@@ -814,6 +833,16 @@ loadScripts(document, 'script');</script>
  <a href="ItemNameContext.html" title="class in net.raphimc.viabedrock.protocol.model">ItemNameContext</a>&nbsp;context,
  <a href="https://docs.oracle.com/en/java/javase/25/docs/api/java.base/java/util/function/BiFunction.html" title="class or interface in java.util.function" class="external-link">BiFunction</a>&lt;<a href="https://docs.oracle.com/en/java/javase/25/docs/api/java.base/java/lang/String.html" title="class or interface in java.lang" class="external-link">String</a>, <a href="https://docs.oracle.com/en/java/javase/25/docs/api/java.base/java/util/List.html" title="class or interface in java.util" class="external-link">List</a>&lt;<a href="https://docs.oracle.com/en/java/javase/25/docs/api/java.base/java/lang/String.html" title="class or interface in java.lang" class="external-link">String</a>&gt;, <a href="https://docs.oracle.com/en/java/javase/25/docs/api/java.base/java/lang/String.html" title="class or interface in java.lang" class="external-link">String</a>&gt;&nbsp;formatter)</span></div>
 <div class="block">Primary text belongs to the stack's selected definition, including retained and zero-count stacks.</div>
+</div>
+</section>
+</li>
+<li>
+<section class="detail" id="ordinaryHoverName(net.raphimc.viabedrock.protocol.model.BedrockItem,net.raphimc.viabedrock.protocol.model.ItemNameContext)">
+<h3>ordinaryHoverName</h3>
+<div class="horizontal-scroll">
+<div class="member-signature"><span class="modifiers">public</span>&nbsp;<span class="return-type"><a href="https://docs.oracle.com/en/java/javase/25/docs/api/java.base/java/lang/String.html" title="class or interface in java.lang" class="external-link">String</a></span>&nbsp;<span class="element-name">ordinaryHoverName</span><wbr><span class="parameters">(<a href="BedrockItem.html" title="class in net.raphimc.viabedrock.protocol.model">BedrockItem</a>&nbsp;item,
+ <a href="ItemNameContext.html" title="class in net.raphimc.viabedrock.protocol.model">ItemNameContext</a>&nbsp;context)</span></div>
+<div class="block">Only use the ordinary hover path when the item needs no specialized secondary text.</div>
 </div>
 </section>
 </li>

@@ -72,6 +72,8 @@ loadScripts(document, 'script');</script>
 <li><a href="#discardPendingLinks(long)" tabindex="0">discardPendingLinks(long)</a></li>
 <li><a href="#applyEntityLink(net.raphimc.viabedrock.protocol.model.EntityLink)" tabindex="0">applyEntityLink(EntityLink)</a></li>
 <li><a href="#drainPassengerUpdates()" tabindex="0">drainPassengerUpdates()</a></li>
+<li><a href="#nativeSeatSelection()" tabindex="0">nativeSeatSelection()</a></li>
+<li><a href="#javaPassengers(net.raphimc.viabedrock.api.model.entity.Entity)" tabindex="0">javaPassengers(Entity)</a></li>
 <li><a href="#getTrackedPassengers(net.raphimc.viabedrock.api.model.entity.Entity)" tabindex="0">getTrackedPassengers(Entity)</a></li>
 <li><a href="#spawnItemFrame(com.viaversion.viaversion.api.minecraft.BlockPosition,net.raphimc.viabedrock.api.model.BlockState)" tabindex="0">spawnItemFrame(BlockPosition, BlockState)</a></li>
 <li><a href="#updateItemFrame(com.viaversion.viaversion.api.minecraft.BlockPosition,net.raphimc.viabedrock.api.chunk.BedrockBlockEntity)" tabindex="0">updateItemFrame(BlockPosition, BedrockBlockEntity)</a></li>
@@ -233,19 +235,27 @@ loadScripts(document, 'script');</script>
 <div class="col-first even-row-color method-summary-table method-summary-table-tab2 method-summary-table-tab4"><code>boolean</code></div>
 <div class="col-second even-row-color method-summary-table method-summary-table-tab2 method-summary-table-tab4"><code><a href="#isLocallyControlledVehicle(net.raphimc.viabedrock.api.model.entity.Entity)" class="member-name-link">isLocallyControlledVehicle</a><wbr>(<a href="../../api/model/entity/Entity.html" title="class in net.raphimc.viabedrock.api.model.entity">Entity</a>&nbsp;vehicle)</code></div>
 <div class="col-last even-row-color method-summary-table method-summary-table-tab2 method-summary-table-tab4">
-<div class="block">Native vehicle control follows the first passenger, with saddle and tame gates for horses.</div>
+<div class="block">Native vehicle control follows the selected seat, with saddle and tame gates for horses.</div>
 </div>
-<div class="col-first odd-row-color method-summary-table method-summary-table-tab2 method-summary-table-tab4"><code>void</code></div>
-<div class="col-second odd-row-color method-summary-table method-summary-table-tab2 method-summary-table-tab4"><code><a href="#markNativeActorsJoined()" class="member-name-link">markNativeActorsJoined</a>()</code></div>
-<div class="col-last odd-row-color method-summary-table method-summary-table-tab2 method-summary-table-tab4">&nbsp;</div>
-<div class="col-first even-row-color method-summary-table method-summary-table-tab2 method-summary-table-tab4"><code>boolean</code></div>
-<div class="col-second even-row-color method-summary-table method-summary-table-tab2 method-summary-table-tab4"><code><a href="#nativeActorsJoined()" class="member-name-link">nativeActorsJoined</a>()</code></div>
-<div class="col-last even-row-color method-summary-table method-summary-table-tab2 method-summary-table-tab4">&nbsp;</div>
-<div class="col-first odd-row-color method-summary-table method-summary-table-tab2 method-summary-table-tab4"><code><a href="../../api/model/entity/Entity.html" title="class in net.raphimc.viabedrock.api.model.entity">Entity</a></code></div>
-<div class="col-second odd-row-color method-summary-table method-summary-table-tab2 method-summary-table-tab4"><code><a href="#nativeAttackTarget(net.raphimc.viabedrock.api.model.NativeActorAttack)" class="member-name-link">nativeAttackTarget</a><wbr>(<a href="../../api/model/NativeActorAttack.html" title="class in net.raphimc.viabedrock.api.model">NativeActorAttack</a>&nbsp;attack)</code></div>
+<div class="col-first odd-row-color method-summary-table method-summary-table-tab2 method-summary-table-tab4"><code><a href="https://docs.oracle.com/en/java/javase/25/docs/api/java.base/java/util/List.html" title="class or interface in java.util" class="external-link">List</a><wbr>&lt;<a href="../../api/model/entity/Entity.html" title="class in net.raphimc.viabedrock.api.model.entity">Entity</a>&gt;</code></div>
+<div class="col-second odd-row-color method-summary-table method-summary-table-tab2 method-summary-table-tab4"><code><a href="#javaPassengers(net.raphimc.viabedrock.api.model.entity.Entity)" class="member-name-link">javaPassengers</a><wbr>(<a href="../../api/model/entity/Entity.html" title="class in net.raphimc.viabedrock.api.model.entity">Entity</a>&nbsp;vehicle)</code></div>
 <div class="col-last odd-row-color method-summary-table method-summary-table-tab2 method-summary-table-tab4">
+<div class="block">Plain Java steers from the first seat.</div>
+</div>
+<div class="col-first even-row-color method-summary-table method-summary-table-tab2 method-summary-table-tab4"><code>void</code></div>
+<div class="col-second even-row-color method-summary-table method-summary-table-tab2 method-summary-table-tab4"><code><a href="#markNativeActorsJoined()" class="member-name-link">markNativeActorsJoined</a>()</code></div>
+<div class="col-last even-row-color method-summary-table method-summary-table-tab2 method-summary-table-tab4">&nbsp;</div>
+<div class="col-first odd-row-color method-summary-table method-summary-table-tab2 method-summary-table-tab4"><code>boolean</code></div>
+<div class="col-second odd-row-color method-summary-table method-summary-table-tab2 method-summary-table-tab4"><code><a href="#nativeActorsJoined()" class="member-name-link">nativeActorsJoined</a>()</code></div>
+<div class="col-last odd-row-color method-summary-table method-summary-table-tab2 method-summary-table-tab4">&nbsp;</div>
+<div class="col-first even-row-color method-summary-table method-summary-table-tab2 method-summary-table-tab4"><code><a href="../../api/model/entity/Entity.html" title="class in net.raphimc.viabedrock.api.model.entity">Entity</a></code></div>
+<div class="col-second even-row-color method-summary-table method-summary-table-tab2 method-summary-table-tab4"><code><a href="#nativeAttackTarget(net.raphimc.viabedrock.api.model.NativeActorAttack)" class="member-name-link">nativeAttackTarget</a><wbr>(<a href="../../api/model/NativeActorAttack.html" title="class in net.raphimc.viabedrock.api.model">NativeActorAttack</a>&nbsp;attack)</code></div>
+<div class="col-last even-row-color method-summary-table method-summary-table-tab2 method-summary-table-tab4">
 <div class="block">Resolve the clicked proxy or owner only while its published actor lifetime is current.</div>
 </div>
+<div class="col-first odd-row-color method-summary-table method-summary-table-tab2 method-summary-table-tab4"><code>boolean</code></div>
+<div class="col-second odd-row-color method-summary-table method-summary-table-tab2 method-summary-table-tab4"><code><a href="#nativeSeatSelection()" class="member-name-link">nativeSeatSelection</a>()</code></div>
+<div class="col-last odd-row-color method-summary-table method-summary-table-tab2 method-summary-table-tab4">&nbsp;</div>
 <div class="col-first even-row-color method-summary-table method-summary-table-tab2 method-summary-table-tab4"><code>void</code></div>
 <div class="col-second even-row-color method-summary-table method-summary-table-tab2 method-summary-table-tab4"><code><a href="#prepareForRespawn()" class="member-name-link">prepareForRespawn</a>()</code></div>
 <div class="col-last even-row-color method-summary-table method-summary-table-tab2 method-summary-table-tab4">&nbsp;</div>
@@ -402,6 +412,23 @@ loadScripts(document, 'script');</script>
 <h3>drainPassengerUpdates</h3>
 <div class="horizontal-scroll">
 <div class="member-signature"><span class="modifiers">public</span>&nbsp;<span class="return-type"><a href="https://docs.oracle.com/en/java/javase/25/docs/api/java.base/java/util/List.html" title="class or interface in java.util" class="external-link">List</a>&lt;<a href="../../api/model/entity/Entity.html" title="class in net.raphimc.viabedrock.api.model.entity">Entity</a>&gt;</span>&nbsp;<span class="element-name">drainPassengerUpdates</span>()</div>
+</div>
+</section>
+</li>
+<li>
+<section class="detail" id="nativeSeatSelection()">
+<h3>nativeSeatSelection</h3>
+<div class="horizontal-scroll">
+<div class="member-signature"><span class="modifiers">public</span>&nbsp;<span class="return-type">boolean</span>&nbsp;<span class="element-name">nativeSeatSelection</span>()</div>
+</div>
+</section>
+</li>
+<li>
+<section class="detail" id="javaPassengers(net.raphimc.viabedrock.api.model.entity.Entity)">
+<h3>javaPassengers</h3>
+<div class="horizontal-scroll">
+<div class="member-signature"><span class="modifiers">public</span>&nbsp;<span class="return-type"><a href="https://docs.oracle.com/en/java/javase/25/docs/api/java.base/java/util/List.html" title="class or interface in java.util" class="external-link">List</a>&lt;<a href="../../api/model/entity/Entity.html" title="class in net.raphimc.viabedrock.api.model.entity">Entity</a>&gt;</span>&nbsp;<span class="element-name">javaPassengers</span><wbr><span class="parameters">(<a href="../../api/model/entity/Entity.html" title="class in net.raphimc.viabedrock.api.model.entity">Entity</a>&nbsp;vehicle)</span></div>
+<div class="block">Plain Java steers from the first seat. Keep the Bedrock list intact for rider positions and exits.</div>
 </div>
 </section>
 </li>
@@ -624,7 +651,7 @@ loadScripts(document, 'script');</script>
 <h3>isLocallyControlledVehicle</h3>
 <div class="horizontal-scroll">
 <div class="member-signature"><span class="modifiers">public</span>&nbsp;<span class="return-type">boolean</span>&nbsp;<span class="element-name">isLocallyControlledVehicle</span><wbr><span class="parameters">(<a href="../../api/model/entity/Entity.html" title="class in net.raphimc.viabedrock.api.model.entity">Entity</a>&nbsp;vehicle)</span></div>
-<div class="block">Native vehicle control follows the first passenger, with saddle and tame gates for horses.</div>
+<div class="block">Native vehicle control follows the selected seat, with saddle and tame gates for horses.</div>
 </div>
 </section>
 </li>

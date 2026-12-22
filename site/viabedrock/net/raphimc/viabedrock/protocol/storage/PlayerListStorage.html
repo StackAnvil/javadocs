@@ -68,6 +68,7 @@ loadScripts(document, 'script');</script>
 <li><a href="#setGameType(java.util.UUID,long,net.raphimc.viabedrock.protocol.data.enums.bedrock.generated.GameType)" tabindex="0">setGameType(UUID, long, GameType)</a></li>
 <li><a href="#getJavaGameMode(java.util.UUID,net.raphimc.viabedrock.protocol.data.enums.bedrock.generated.GameType)" tabindex="0">getJavaGameMode(UUID, GameType)</a></li>
 <li><a href="#getGameModeUpdates(net.raphimc.viabedrock.protocol.data.enums.bedrock.generated.GameType,net.raphimc.viabedrock.protocol.data.enums.bedrock.generated.GameType)" tabindex="0">getGameModeUpdates(GameType, GameType)</a></li>
+<li><a href="#retainDepartedNames(java.util.Set)" tabindex="0">retainDepartedNames(Set)</a></li>
 <li><a href="#containsPlayer(java.util.UUID)" tabindex="0">containsPlayer(UUID)</a></li>
 <li><a href="#getPlayer(java.util.UUID)" tabindex="0">getPlayer(UUID)</a></li>
 <li><a href="#getPlayer(long)" tabindex="0">getPlayer(long)</a></li>
@@ -147,10 +148,13 @@ implements com.viaversion.viaversion.api.connection.StorableObject</span></div>
 <div class="col-second even-row-color method-summary-table method-summary-table-tab2 method-summary-table-tab4"><code><a href="#removePlayer(java.util.UUID)" class="member-name-link">removePlayer</a><wbr>(<a href="https://docs.oracle.com/en/java/javase/25/docs/api/java.base/java/util/UUID.html" title="class or interface in java.util" class="external-link">UUID</a>&nbsp;uuid)</code></div>
 <div class="col-last even-row-color method-summary-table method-summary-table-tab2 method-summary-table-tab4">&nbsp;</div>
 <div class="col-first odd-row-color method-summary-table method-summary-table-tab2 method-summary-table-tab4"><code>void</code></div>
-<div class="col-second odd-row-color method-summary-table method-summary-table-tab2 method-summary-table-tab4"><code><a href="#setGameType(java.util.UUID,long,net.raphimc.viabedrock.protocol.data.enums.bedrock.generated.GameType)" class="member-name-link">setGameType</a><wbr>(<a href="https://docs.oracle.com/en/java/javase/25/docs/api/java.base/java/util/UUID.html" title="class or interface in java.util" class="external-link">UUID</a>&nbsp;uuid,
+<div class="col-second odd-row-color method-summary-table method-summary-table-tab2 method-summary-table-tab4"><code><a href="#retainDepartedNames(java.util.Set)" class="member-name-link">retainDepartedNames</a><wbr>(<a href="https://docs.oracle.com/en/java/javase/25/docs/api/java.base/java/util/Set.html" title="class or interface in java.util" class="external-link">Set</a>&lt;<a href="https://docs.oracle.com/en/java/javase/25/docs/api/java.base/java/lang/String.html" title="class or interface in java.lang" class="external-link">String</a>&gt;&nbsp;names)</code></div>
+<div class="col-last odd-row-color method-summary-table method-summary-table-tab2 method-summary-table-tab4">&nbsp;</div>
+<div class="col-first even-row-color method-summary-table method-summary-table-tab2 method-summary-table-tab4"><code>void</code></div>
+<div class="col-second even-row-color method-summary-table method-summary-table-tab2 method-summary-table-tab4"><code><a href="#setGameType(java.util.UUID,long,net.raphimc.viabedrock.protocol.data.enums.bedrock.generated.GameType)" class="member-name-link">setGameType</a><wbr>(<a href="https://docs.oracle.com/en/java/javase/25/docs/api/java.base/java/util/UUID.html" title="class or interface in java.util" class="external-link">UUID</a>&nbsp;uuid,
  long&nbsp;entityUniqueId,
  <a href="../data/enums/bedrock/generated/GameType.html" title="enum class in net.raphimc.viabedrock.protocol.data.enums.bedrock.generated">GameType</a>&nbsp;gameType)</code></div>
-<div class="col-last odd-row-color method-summary-table method-summary-table-tab2 method-summary-table-tab4">&nbsp;</div>
+<div class="col-last even-row-color method-summary-table method-summary-table-tab2 method-summary-table-tab4">&nbsp;</div>
 </div>
 </div>
 </div>
@@ -230,6 +234,14 @@ implements com.viaversion.viaversion.api.connection.StorableObject</span></div>
 <div class="horizontal-scroll">
 <div class="member-signature"><span class="modifiers">public</span>&nbsp;<span class="return-type"><a href="https://docs.oracle.com/en/java/javase/25/docs/api/java.base/java/util/Map.html" title="class or interface in java.util" class="external-link">Map</a>&lt;<a href="https://docs.oracle.com/en/java/javase/25/docs/api/java.base/java/util/UUID.html" title="class or interface in java.util" class="external-link">UUID</a>,<wbr><a href="../data/enums/java/generated/GameMode.html" title="enum class in net.raphimc.viabedrock.protocol.data.enums.java.generated">GameMode</a>&gt;</span>&nbsp;<span class="element-name">getGameModeUpdates</span><wbr><span class="parameters">(<a href="../data/enums/bedrock/generated/GameType.html" title="enum class in net.raphimc.viabedrock.protocol.data.enums.bedrock.generated">GameType</a>&nbsp;previousDefault,
  <a href="../data/enums/bedrock/generated/GameType.html" title="enum class in net.raphimc.viabedrock.protocol.data.enums.bedrock.generated">GameType</a>&nbsp;nextDefault)</span></div>
+</div>
+</section>
+</li>
+<li>
+<section class="detail" id="retainDepartedNames(java.util.Set)">
+<h3>retainDepartedNames</h3>
+<div class="horizontal-scroll">
+<div class="member-signature"><span class="modifiers">public</span>&nbsp;<span class="return-type">void</span>&nbsp;<span class="element-name">retainDepartedNames</span><wbr><span class="parameters">(<a href="https://docs.oracle.com/en/java/javase/25/docs/api/java.base/java/util/Set.html" title="class or interface in java.util" class="external-link">Set</a>&lt;<a href="https://docs.oracle.com/en/java/javase/25/docs/api/java.base/java/lang/String.html" title="class or interface in java.lang" class="external-link">String</a>&gt;&nbsp;names)</span></div>
 </div>
 </section>
 </li>

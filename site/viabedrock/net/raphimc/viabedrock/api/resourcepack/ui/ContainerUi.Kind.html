@@ -80,6 +80,7 @@ loadScripts(document, 'script');</script>
 <li><a href="#ANVIL" tabindex="0">ANVIL</a></li>
 <li><a href="#BEACON" tabindex="0">BEACON</a></li>
 <li><a href="#LOGICAL_CHEST" tabindex="0">LOGICAL_CHEST</a></li>
+<li><a href="#VIRTUAL_CONTAINER" tabindex="0">VIRTUAL_CONTAINER</a></li>
 </ol>
 </li>
 <li><a href="#field-detail" tabindex="0">Field Details</a>
@@ -212,6 +213,8 @@ loadScripts(document, 'script');</script>
 <div class="col-last even-row-color">
 <div class="block">The stonecutter's input and result.</div>
 </div>
+<div class="col-first odd-row-color"><code><a href="#VIRTUAL_CONTAINER" class="member-name-link">VIRTUAL_CONTAINER</a></code></div>
+<div class="col-last odd-row-color">&nbsp;</div>
 </div>
 </section>
 </li>
@@ -266,7 +269,7 @@ loadScripts(document, 'script');</script>
 <div class="col-first even-row-color method-summary-table method-summary-table-tab2 method-summary-table-tab4"><code>int</code></div>
 <div class="col-second even-row-color method-summary-table method-summary-table-tab2 method-summary-table-tab4"><code><a href="#containerSlots()" class="member-name-link">containerSlots</a>()</code></div>
 <div class="col-last even-row-color method-summary-table method-summary-table-tab2 method-summary-table-tab4">
-<div class="block">The fixed container slot count, or -1 for <a href="#LOGICAL_CHEST"><code>LOGICAL_CHEST</code></a>, whose size travels separately.</div>
+<div class="block">The fixed container slot count, or -1 when the size travels separately.</div>
 </div>
 <div class="col-first odd-row-color method-summary-table method-summary-table-tab2 method-summary-table-tab4"><code>int</code></div>
 <div class="col-second odd-row-color method-summary-table method-summary-table-tab2 method-summary-table-tab4"><code><a href="#extraSlots()" class="member-name-link">extraSlots</a>()</code></div>
@@ -523,6 +526,14 @@ screen, and its authored grids address every logical slot.</div>
 </div>
 </section>
 </li>
+<li>
+<section class="detail" id="VIRTUAL_CONTAINER">
+<h3>VIRTUAL_CONTAINER</h3>
+<div class="horizontal-scroll">
+<div class="member-signature"><span class="modifiers">public static final</span>&nbsp;<span class="return-type"><a href="ContainerUi.Kind.html" title="enum class in net.raphimc.viabedrock.api.resourcepack.ui">ContainerUi.Kind</a></span>&nbsp;<span class="element-name">VIRTUAL_CONTAINER</span></div>
+</div>
+</section>
+</li>
 </ul>
 </section>
 </li>
@@ -672,7 +683,7 @@ not permitted.)</div>
 <h3>containerSlots</h3>
 <div class="horizontal-scroll">
 <div class="member-signature"><span class="modifiers">public</span>&nbsp;<span class="return-type">int</span>&nbsp;<span class="element-name">containerSlots</span>()</div>
-<div class="block">The fixed container slot count, or -1 for <a href="#LOGICAL_CHEST"><code>LOGICAL_CHEST</code></a>, whose size travels separately.</div>
+<div class="block">The fixed container slot count, or -1 when the size travels separately.</div>
 </div>
 </section>
 </li>

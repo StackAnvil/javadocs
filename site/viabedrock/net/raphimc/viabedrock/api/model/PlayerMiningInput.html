@@ -65,8 +65,9 @@ loadScripts(document, 'script');</script>
 </li>
 <li><a href="#constructor-detail" tabindex="0">Constructor Details</a>
 <ol class="toc-list">
-<li><a href="#%3Cinit%3E(boolean)" tabindex="0">PlayerMiningInput(boolean)</a></li>
 <li><a href="#%3Cinit%3E(boolean,boolean)" tabindex="0">PlayerMiningInput(boolean, boolean)</a></li>
+<li><a href="#%3Cinit%3E(boolean)" tabindex="0">PlayerMiningInput(boolean)</a></li>
+<li><a href="#%3Cinit%3E(boolean,boolean,boolean)" tabindex="0">PlayerMiningInput(boolean, boolean, boolean)</a></li>
 </ol>
 </li>
 <li><a href="#method-detail" tabindex="0">Method Details</a>
@@ -76,6 +77,7 @@ loadScripts(document, 'script');</script>
 <li><a href="#equals(java.lang.Object)" tabindex="0">equals(Object)</a></li>
 <li><a href="#continuing()" tabindex="0">continuing()</a></li>
 <li><a href="#instantBreak()" tabindex="0">instantBreak()</a></li>
+<li><a href="#holdingFrame()" tabindex="0">holdingFrame()</a></li>
 </ol>
 </li>
 </ol>
@@ -93,7 +95,7 @@ loadScripts(document, 'script');</script>
 <section class="class-description" id="class-description">
 <hr>
 <div class="horizontal-scroll">
-<div class="type-signature"><span class="modifiers">public record </span><span class="element-name type-name-label">PlayerMiningInput</span>(boolean&nbsp;continuing, boolean&nbsp;instantBreak)
+<div class="type-signature"><span class="modifiers">public record </span><span class="element-name type-name-label">PlayerMiningInput</span>(boolean&nbsp;continuing, boolean&nbsp;instantBreak, boolean&nbsp;holdingFrame)
 <span class="extends-implements">extends <a href="https://docs.oracle.com/en/java/javase/25/docs/api/java.base/java/lang/Record.html" title="class or interface in java.lang" class="external-link">Record</a></span></div>
 <div class="block">Held target admission and successful one-hit survival breaks.</div>
 </div>
@@ -130,7 +132,11 @@ loadScripts(document, 'script');</script>
 <div class="col-last even-row-color">&nbsp;</div>
 <div class="col-constructor-name odd-row-color"><code><a href="#%3Cinit%3E(boolean,boolean)" class="member-name-link">PlayerMiningInput</a><wbr>(boolean&nbsp;continuing,
  boolean&nbsp;instantBreak)</code></div>
-<div class="col-last odd-row-color">
+<div class="col-last odd-row-color">&nbsp;</div>
+<div class="col-constructor-name even-row-color"><code><a href="#%3Cinit%3E(boolean,boolean,boolean)" class="member-name-link">PlayerMiningInput</a><wbr>(boolean&nbsp;continuing,
+ boolean&nbsp;instantBreak,
+ boolean&nbsp;holdingFrame)</code></div>
+<div class="col-last even-row-color">
 <div class="block">Creates an instance of a <code>PlayerMiningInput</code> record class.</div>
 </div>
 </div>
@@ -163,13 +169,18 @@ loadScripts(document, 'script');</script>
 <div class="block">Returns a hash code value for this object.</div>
 </div>
 <div class="col-first odd-row-color method-summary-table method-summary-table-tab2 method-summary-table-tab4"><code>boolean</code></div>
-<div class="col-second odd-row-color method-summary-table method-summary-table-tab2 method-summary-table-tab4"><code><a href="#instantBreak()" class="member-name-link">instantBreak</a>()</code></div>
+<div class="col-second odd-row-color method-summary-table method-summary-table-tab2 method-summary-table-tab4"><code><a href="#holdingFrame()" class="member-name-link">holdingFrame</a>()</code></div>
 <div class="col-last odd-row-color method-summary-table method-summary-table-tab2 method-summary-table-tab4">
+<div class="block">Returns the value of the <code>holdingFrame</code> record component.</div>
+</div>
+<div class="col-first even-row-color method-summary-table method-summary-table-tab2 method-summary-table-tab4"><code>boolean</code></div>
+<div class="col-second even-row-color method-summary-table method-summary-table-tab2 method-summary-table-tab4"><code><a href="#instantBreak()" class="member-name-link">instantBreak</a>()</code></div>
+<div class="col-last even-row-color method-summary-table method-summary-table-tab2 method-summary-table-tab4">
 <div class="block">Returns the value of the <code>instantBreak</code> record component.</div>
 </div>
-<div class="col-first even-row-color method-summary-table method-summary-table-tab2 method-summary-table-tab4"><code>final <a href="https://docs.oracle.com/en/java/javase/25/docs/api/java.base/java/lang/String.html" title="class or interface in java.lang" class="external-link">String</a></code></div>
-<div class="col-second even-row-color method-summary-table method-summary-table-tab2 method-summary-table-tab4"><code><a href="#toString()" class="member-name-link">toString</a>()</code></div>
-<div class="col-last even-row-color method-summary-table method-summary-table-tab2 method-summary-table-tab4">
+<div class="col-first odd-row-color method-summary-table method-summary-table-tab2 method-summary-table-tab4"><code>final <a href="https://docs.oracle.com/en/java/javase/25/docs/api/java.base/java/lang/String.html" title="class or interface in java.lang" class="external-link">String</a></code></div>
+<div class="col-second odd-row-color method-summary-table method-summary-table-tab2 method-summary-table-tab4"><code><a href="#toString()" class="member-name-link">toString</a>()</code></div>
+<div class="col-last odd-row-color method-summary-table method-summary-table-tab2 method-summary-table-tab4">
 <div class="block">Returns a string representation of this record class.</div>
 </div>
 </div>
@@ -222,6 +233,15 @@ loadScripts(document, 'script');</script>
 <h2>Constructor Details</h2>
 <ul class="member-list">
 <li>
+<section class="detail" id="&lt;init&gt;(boolean,boolean)">
+<h3>PlayerMiningInput</h3>
+<div class="horizontal-scroll">
+<div class="member-signature"><span class="modifiers">public</span>&nbsp;<span class="element-name">PlayerMiningInput</span><wbr><span class="parameters">(boolean&nbsp;continuing,
+ boolean&nbsp;instantBreak)</span></div>
+</div>
+</section>
+</li>
+<li>
 <section class="detail" id="&lt;init&gt;(boolean)">
 <h3>PlayerMiningInput</h3>
 <div class="horizontal-scroll">
@@ -230,16 +250,18 @@ loadScripts(document, 'script');</script>
 </section>
 </li>
 <li>
-<section class="detail" id="&lt;init&gt;(boolean,boolean)">
+<section class="detail" id="&lt;init&gt;(boolean,boolean,boolean)">
 <h3>PlayerMiningInput</h3>
 <div class="horizontal-scroll">
 <div class="member-signature"><span class="modifiers">public</span>&nbsp;<span class="element-name">PlayerMiningInput</span><wbr><span class="parameters">(boolean&nbsp;continuing,
- boolean&nbsp;instantBreak)</span></div>
+ boolean&nbsp;instantBreak,
+ boolean&nbsp;holdingFrame)</span></div>
 <div class="block">Creates an instance of a <code>PlayerMiningInput</code> record class.</div>
 <dl class="notes">
 <dt>Parameters:</dt>
 <dd><code>continuing</code> - the value for the <code>continuing</code> record component</dd>
 <dd><code>instantBreak</code> - the value for the <code>instantBreak</code> record component</dd>
+<dd><code>holdingFrame</code> - the value for the <code>holdingFrame</code> record component</dd>
 </dl>
 </div>
 </section>
@@ -321,6 +343,19 @@ loadScripts(document, 'script');</script>
 <dl class="notes">
 <dt>Returns:</dt>
 <dd>the value of the <code>instantBreak</code> record component</dd>
+</dl>
+</div>
+</section>
+</li>
+<li>
+<section class="detail" id="holdingFrame()">
+<h3>holdingFrame</h3>
+<div class="horizontal-scroll">
+<div class="member-signature"><span class="modifiers">public</span>&nbsp;<span class="return-type">boolean</span>&nbsp;<span class="element-name">holdingFrame</span>()</div>
+<div class="block">Returns the value of the <code>holdingFrame</code> record component.</div>
+<dl class="notes">
+<dt>Returns:</dt>
+<dd>the value of the <code>holdingFrame</code> record component</dd>
 </dl>
 </div>
 </section>

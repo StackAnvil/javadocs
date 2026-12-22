@@ -58,11 +58,13 @@ loadScripts(document, 'script');</script>
 <li><a href="#method-summary" tabindex="0">Method Summary</a></li>
 <li><a href="#constructor-detail" tabindex="0">Constructor Details</a>
 <ol class="toc-list">
+<li><a href="#%3Cinit%3E(java.lang.String,int,boolean,int,com.viaversion.nbt.tag.CompoundTag)" tabindex="0">ItemEntry(String, int, boolean, int, CompoundTag)</a></li>
 <li><a href="#%3Cinit%3E(java.lang.String,int,boolean,net.raphimc.viabedrock.protocol.data.enums.bedrock.generated.ItemVersion,com.viaversion.nbt.tag.CompoundTag)" tabindex="0">ItemEntry(String, int, boolean, ItemVersion, CompoundTag)</a></li>
 </ol>
 </li>
 <li><a href="#method-detail" tabindex="0">Method Details</a>
 <ol class="toc-list">
+<li><a href="#version()" tabindex="0">version()</a></li>
 <li><a href="#componentData()" tabindex="0">componentData()</a></li>
 <li><a href="#toString()" tabindex="0">toString()</a></li>
 <li><a href="#hashCode()" tabindex="0">hashCode()</a></li>
@@ -70,7 +72,7 @@ loadScripts(document, 'script');</script>
 <li><a href="#identifier()" tabindex="0">identifier()</a></li>
 <li><a href="#id()" tabindex="0">id()</a></li>
 <li><a href="#componentBased()" tabindex="0">componentBased()</a></li>
-<li><a href="#version()" tabindex="0">version()</a></li>
+<li><a href="#versionId()" tabindex="0">versionId()</a></li>
 </ol>
 </li>
 </ol>
@@ -88,7 +90,7 @@ loadScripts(document, 'script');</script>
 <section class="class-description" id="class-description">
 <hr>
 <div class="horizontal-scroll">
-<div class="type-signature"><span class="modifiers">public record </span><span class="element-name type-name-label">ItemEntry</span>(<a href="https://docs.oracle.com/en/java/javase/25/docs/api/java.base/java/lang/String.html" title="class or interface in java.lang" class="external-link">String</a>&nbsp;identifier, int&nbsp;id, boolean&nbsp;componentBased, <a href="../data/enums/bedrock/generated/ItemVersion.html" title="enum class in net.raphimc.viabedrock.protocol.data.enums.bedrock.generated">ItemVersion</a>&nbsp;version, com.viaversion.nbt.tag.CompoundTag&nbsp;componentData)
+<div class="type-signature"><span class="modifiers">public record </span><span class="element-name type-name-label">ItemEntry</span>(<a href="https://docs.oracle.com/en/java/javase/25/docs/api/java.base/java/lang/String.html" title="class or interface in java.lang" class="external-link">String</a>&nbsp;identifier, int&nbsp;id, boolean&nbsp;componentBased, int&nbsp;versionId, com.viaversion.nbt.tag.CompoundTag&nbsp;componentData)
 <span class="extends-implements">extends <a href="https://docs.oracle.com/en/java/javase/25/docs/api/java.base/java/lang/Record.html" title="class or interface in java.lang" class="external-link">Record</a></span></div>
 </div>
 </section>
@@ -102,14 +104,20 @@ loadScripts(document, 'script');</script>
 <div class="summary-table two-column-summary">
 <div class="table-header col-first">Constructor</div>
 <div class="table-header col-last">Description</div>
-<div class="col-constructor-name even-row-color"><code><a href="#%3Cinit%3E(java.lang.String,int,boolean,net.raphimc.viabedrock.protocol.data.enums.bedrock.generated.ItemVersion,com.viaversion.nbt.tag.CompoundTag)" class="member-name-link">ItemEntry</a><wbr>(<a href="https://docs.oracle.com/en/java/javase/25/docs/api/java.base/java/lang/String.html" title="class or interface in java.lang" class="external-link">String</a>&nbsp;identifier,
+<div class="col-constructor-name even-row-color"><code><a href="#%3Cinit%3E(java.lang.String,int,boolean,int,com.viaversion.nbt.tag.CompoundTag)" class="member-name-link">ItemEntry</a><wbr>(<a href="https://docs.oracle.com/en/java/javase/25/docs/api/java.base/java/lang/String.html" title="class or interface in java.lang" class="external-link">String</a>&nbsp;identifier,
  int&nbsp;id,
  boolean&nbsp;componentBased,
- <a href="../data/enums/bedrock/generated/ItemVersion.html" title="enum class in net.raphimc.viabedrock.protocol.data.enums.bedrock.generated">ItemVersion</a>&nbsp;version,
+ int&nbsp;versionId,
  com.viaversion.nbt.tag.CompoundTag&nbsp;componentData)</code></div>
 <div class="col-last even-row-color">
 <div class="block">Creates an instance of a <code>ItemEntry</code> record class.</div>
 </div>
+<div class="col-constructor-name odd-row-color"><code><a href="#%3Cinit%3E(java.lang.String,int,boolean,net.raphimc.viabedrock.protocol.data.enums.bedrock.generated.ItemVersion,com.viaversion.nbt.tag.CompoundTag)" class="member-name-link">ItemEntry</a><wbr>(<a href="https://docs.oracle.com/en/java/javase/25/docs/api/java.base/java/lang/String.html" title="class or interface in java.lang" class="external-link">String</a>&nbsp;identifier,
+ int&nbsp;id,
+ boolean&nbsp;componentBased,
+ <a href="../data/enums/bedrock/generated/ItemVersion.html" title="enum class in net.raphimc.viabedrock.protocol.data.enums.bedrock.generated">ItemVersion</a>&nbsp;version,
+ com.viaversion.nbt.tag.CompoundTag&nbsp;componentData)</code></div>
+<div class="col-last odd-row-color">&nbsp;</div>
 </div>
 </section>
 </li>
@@ -162,7 +170,12 @@ loadScripts(document, 'script');</script>
 <div class="col-first odd-row-color method-summary-table method-summary-table-tab2 method-summary-table-tab4"><code><a href="../data/enums/bedrock/generated/ItemVersion.html" title="enum class in net.raphimc.viabedrock.protocol.data.enums.bedrock.generated">ItemVersion</a></code></div>
 <div class="col-second odd-row-color method-summary-table method-summary-table-tab2 method-summary-table-tab4"><code><a href="#version()" class="member-name-link">version</a>()</code></div>
 <div class="col-last odd-row-color method-summary-table method-summary-table-tab2 method-summary-table-tab4">
-<div class="block">Returns the value of the <code>version</code> record component.</div>
+<div class="block">Existing definition consumers use None for unrecognized versions.</div>
+</div>
+<div class="col-first even-row-color method-summary-table method-summary-table-tab2 method-summary-table-tab4"><code>int</code></div>
+<div class="col-second even-row-color method-summary-table method-summary-table-tab2 method-summary-table-tab4"><code><a href="#versionId()" class="member-name-link">versionId</a>()</code></div>
+<div class="col-last even-row-color method-summary-table method-summary-table-tab2 method-summary-table-tab4">
+<div class="block">Returns the value of the <code>versionId</code> record component.</div>
 </div>
 </div>
 </div>
@@ -182,6 +195,27 @@ loadScripts(document, 'script');</script>
 <h2>Constructor Details</h2>
 <ul class="member-list">
 <li>
+<section class="detail" id="&lt;init&gt;(java.lang.String,int,boolean,int,com.viaversion.nbt.tag.CompoundTag)">
+<h3>ItemEntry</h3>
+<div class="horizontal-scroll">
+<div class="member-signature"><span class="modifiers">public</span>&nbsp;<span class="element-name">ItemEntry</span><wbr><span class="parameters">(<a href="https://docs.oracle.com/en/java/javase/25/docs/api/java.base/java/lang/String.html" title="class or interface in java.lang" class="external-link">String</a>&nbsp;identifier,
+ int&nbsp;id,
+ boolean&nbsp;componentBased,
+ int&nbsp;versionId,
+ com.viaversion.nbt.tag.CompoundTag&nbsp;componentData)</span></div>
+<div class="block">Creates an instance of a <code>ItemEntry</code> record class.</div>
+<dl class="notes">
+<dt>Parameters:</dt>
+<dd><code>identifier</code> - the value for the <code>identifier</code> record component</dd>
+<dd><code>id</code> - the value for the <code>id</code> record component</dd>
+<dd><code>componentBased</code> - the value for the <code>componentBased</code> record component</dd>
+<dd><code>versionId</code> - the value for the <code>versionId</code> record component</dd>
+<dd><code>componentData</code> - the value for the <code>componentData</code> record component</dd>
+</dl>
+</div>
+</section>
+</li>
+<li>
 <section class="detail" id="&lt;init&gt;(java.lang.String,int,boolean,net.raphimc.viabedrock.protocol.data.enums.bedrock.generated.ItemVersion,com.viaversion.nbt.tag.CompoundTag)">
 <h3>ItemEntry</h3>
 <div class="horizontal-scroll">
@@ -190,15 +224,6 @@ loadScripts(document, 'script');</script>
  boolean&nbsp;componentBased,
  <a href="../data/enums/bedrock/generated/ItemVersion.html" title="enum class in net.raphimc.viabedrock.protocol.data.enums.bedrock.generated">ItemVersion</a>&nbsp;version,
  com.viaversion.nbt.tag.CompoundTag&nbsp;componentData)</span></div>
-<div class="block">Creates an instance of a <code>ItemEntry</code> record class.</div>
-<dl class="notes">
-<dt>Parameters:</dt>
-<dd><code>identifier</code> - the value for the <code>identifier</code> record component</dd>
-<dd><code>id</code> - the value for the <code>id</code> record component</dd>
-<dd><code>componentBased</code> - the value for the <code>componentBased</code> record component</dd>
-<dd><code>version</code> - the value for the <code>version</code> record component</dd>
-<dd><code>componentData</code> - the value for the <code>componentData</code> record component</dd>
-</dl>
 </div>
 </section>
 </li>
@@ -210,6 +235,15 @@ loadScripts(document, 'script');</script>
 <section class="method-details" id="method-detail">
 <h2>Method Details</h2>
 <ul class="member-list">
+<li>
+<section class="detail" id="version()">
+<h3>version</h3>
+<div class="horizontal-scroll">
+<div class="member-signature"><span class="modifiers">public</span>&nbsp;<span class="return-type"><a href="../data/enums/bedrock/generated/ItemVersion.html" title="enum class in net.raphimc.viabedrock.protocol.data.enums.bedrock.generated">ItemVersion</a></span>&nbsp;<span class="element-name">version</span>()</div>
+<div class="block">Existing definition consumers use None for unrecognized versions. The wire value remains available through versionId().</div>
+</div>
+</section>
+</li>
 <li>
 <section class="detail" id="componentData()">
 <h3>componentData</h3>
@@ -310,14 +344,14 @@ loadScripts(document, 'script');</script>
 </section>
 </li>
 <li>
-<section class="detail" id="version()">
-<h3>version</h3>
+<section class="detail" id="versionId()">
+<h3>versionId</h3>
 <div class="horizontal-scroll">
-<div class="member-signature"><span class="modifiers">public</span>&nbsp;<span class="return-type"><a href="../data/enums/bedrock/generated/ItemVersion.html" title="enum class in net.raphimc.viabedrock.protocol.data.enums.bedrock.generated">ItemVersion</a></span>&nbsp;<span class="element-name">version</span>()</div>
-<div class="block">Returns the value of the <code>version</code> record component.</div>
+<div class="member-signature"><span class="modifiers">public</span>&nbsp;<span class="return-type">int</span>&nbsp;<span class="element-name">versionId</span>()</div>
+<div class="block">Returns the value of the <code>versionId</code> record component.</div>
 <dl class="notes">
 <dt>Returns:</dt>
-<dd>the value of the <code>version</code> record component</dd>
+<dd>the value of the <code>versionId</code> record component</dd>
 </dl>
 </div>
 </section>

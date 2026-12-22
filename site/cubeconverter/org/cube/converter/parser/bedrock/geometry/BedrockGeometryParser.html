@@ -109,8 +109,14 @@ loadScripts(document, 'script');</script>
 <div class="col-second even-row-color method-summary-table method-summary-table-tab1 method-summary-table-tab4"><code><a href="#parse(com.google.gson.JsonObject)" class="member-name-link">parse</a><wbr>(com.google.gson.JsonObject&nbsp;json)</code></div>
 <div class="col-last even-row-color method-summary-table method-summary-table-tab1 method-summary-table-tab4">&nbsp;</div>
 <div class="col-first odd-row-color method-summary-table method-summary-table-tab1 method-summary-table-tab4"><code>static <a href="https://docs.oracle.com/en/java/javase/17/docs/api/java.base/java/util/List.html" title="class or interface in java.util" class="external-link">List</a>&lt;<a href="../../../model/impl/bedrock/BedrockGeometryModel.html" title="class in org.cube.converter.model.impl.bedrock">BedrockGeometryModel</a>&gt;</code></div>
-<div class="col-second odd-row-color method-summary-table method-summary-table-tab1 method-summary-table-tab4"><code><a href="#parse(java.lang.String)" class="member-name-link">parse</a><wbr>(<a href="https://docs.oracle.com/en/java/javase/17/docs/api/java.base/java/lang/String.html" title="class or interface in java.lang" class="external-link">String</a>&nbsp;json)</code></div>
-<div class="col-last odd-row-color method-summary-table method-summary-table-tab1 method-summary-table-tab4">&nbsp;</div>
+<div class="col-second odd-row-color method-summary-table method-summary-table-tab1 method-summary-table-tab4"><code><a href="#parse(com.google.gson.JsonObject,java.util.function.Function)" class="member-name-link">parse</a><wbr>(com.google.gson.JsonObject&nbsp;json,
+ <a href="https://docs.oracle.com/en/java/javase/17/docs/api/java.base/java/util/function/Function.html" title="class or interface in java.util.function" class="external-link">Function</a>&lt;<a href="https://docs.oracle.com/en/java/javase/17/docs/api/java.base/java/lang/String.html" title="class or interface in java.lang" class="external-link">String</a>,<wbr>com.google.gson.JsonObject&gt;&nbsp;lookup)</code></div>
+<div class="col-last odd-row-color method-summary-table method-summary-table-tab1 method-summary-table-tab4">
+<div class="block">The lookup supplies parent documents from other files in a pack.</div>
+</div>
+<div class="col-first even-row-color method-summary-table method-summary-table-tab1 method-summary-table-tab4"><code>static <a href="https://docs.oracle.com/en/java/javase/17/docs/api/java.base/java/util/List.html" title="class or interface in java.util" class="external-link">List</a>&lt;<a href="../../../model/impl/bedrock/BedrockGeometryModel.html" title="class in org.cube.converter.model.impl.bedrock">BedrockGeometryModel</a>&gt;</code></div>
+<div class="col-second even-row-color method-summary-table method-summary-table-tab1 method-summary-table-tab4"><code><a href="#parse(java.lang.String)" class="member-name-link">parse</a><wbr>(<a href="https://docs.oracle.com/en/java/javase/17/docs/api/java.base/java/lang/String.html" title="class or interface in java.lang" class="external-link">String</a>&nbsp;json)</code></div>
+<div class="col-last even-row-color method-summary-table method-summary-table-tab1 method-summary-table-tab4">&nbsp;</div>
 </div>
 </div>
 </div>
@@ -152,6 +158,15 @@ loadScripts(document, 'script');</script>
 <section class="detail" id="parse(com.google.gson.JsonObject)">
 <h3>parse</h3>
 <div class="member-signature"><span class="modifiers">public static</span>&nbsp;<span class="return-type"><a href="https://docs.oracle.com/en/java/javase/17/docs/api/java.base/java/util/List.html" title="class or interface in java.util" class="external-link">List</a>&lt;<a href="../../../model/impl/bedrock/BedrockGeometryModel.html" title="class in org.cube.converter.model.impl.bedrock">BedrockGeometryModel</a>&gt;</span>&nbsp;<span class="element-name">parse</span><wbr><span class="parameters">(com.google.gson.JsonObject&nbsp;json)</span></div>
+</section>
+</li>
+<li>
+<section class="detail" id="parse(com.google.gson.JsonObject,java.util.function.Function)">
+<h3>parse</h3>
+<div class="member-signature"><span class="modifiers">public static</span>&nbsp;<span class="return-type"><a href="https://docs.oracle.com/en/java/javase/17/docs/api/java.base/java/util/List.html" title="class or interface in java.util" class="external-link">List</a>&lt;<a href="../../../model/impl/bedrock/BedrockGeometryModel.html" title="class in org.cube.converter.model.impl.bedrock">BedrockGeometryModel</a>&gt;</span>&nbsp;<span class="element-name">parse</span><wbr><span class="parameters">(com.google.gson.JsonObject&nbsp;json,
+ <a href="https://docs.oracle.com/en/java/javase/17/docs/api/java.base/java/util/function/Function.html" title="class or interface in java.util.function" class="external-link">Function</a>&lt;<a href="https://docs.oracle.com/en/java/javase/17/docs/api/java.base/java/lang/String.html" title="class or interface in java.lang" class="external-link">String</a>,<wbr>com.google.gson.JsonObject&gt;&nbsp;lookup)</span></div>
+<div class="block">The lookup supplies parent documents from other files in a pack. Skip unresolved legacy
+ chains when siblings are available. An entirely unresolved document still fails.</div>
 </section>
 </li>
 </ul>

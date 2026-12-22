@@ -64,6 +64,7 @@ loadScripts(document, 'script');</script>
 <ol class="toc-list">
 <li><a href="#getSharedFlag(int)" tabindex="0">getSharedFlag(int)</a></li>
 <li><a href="#setSharedFlag(int,boolean)" tabindex="0">setSharedFlag(int, boolean)</a></li>
+<li><a href="#applyMovementFlags(boolean,boolean,boolean,boolean)" tabindex="0">applyMovementFlags(boolean, boolean, boolean, boolean)</a></li>
 <li><a href="#captureBasePhysics(com.viaversion.viafabricplus.bedrock.movement.replay.PhysicalState.Builder)" tabindex="0">captureBasePhysics(PhysicalState.Builder)</a></li>
 <li><a href="#captureRelationships(com.viaversion.viafabricplus.bedrock.movement.replay.PhysicalState.Builder)" tabindex="0">captureRelationships(PhysicalState.Builder)</a></li>
 </ol>
@@ -117,18 +118,24 @@ implements <a href="../../../../movement/replay/PhysicalStateAccess.Base.html" t
 <div class="table-header col-second">Method</div>
 <div class="table-header col-last">Description</div>
 <div class="col-first even-row-color method-summary-table method-summary-table-tab2 method-summary-table-tab4"><code>void</code></div>
-<div class="col-second even-row-color method-summary-table method-summary-table-tab2 method-summary-table-tab4"><code><a href="#captureBasePhysics(com.viaversion.viafabricplus.bedrock.movement.replay.PhysicalState.Builder)" class="member-name-link">captureBasePhysics</a><wbr>(<a href="../../../../movement/replay/PhysicalState.Builder.html" title="class in com.viaversion.viafabricplus.bedrock.movement.replay">PhysicalState.Builder</a>&nbsp;state)</code></div>
+<div class="col-second even-row-color method-summary-table method-summary-table-tab2 method-summary-table-tab4"><code><a href="#applyMovementFlags(boolean,boolean,boolean,boolean)" class="member-name-link">applyMovementFlags</a><wbr>(boolean&nbsp;sneaking,
+ boolean&nbsp;sprinting,
+ boolean&nbsp;swimming,
+ boolean&nbsp;gliding)</code></div>
 <div class="col-last even-row-color method-summary-table method-summary-table-tab2 method-summary-table-tab4">&nbsp;</div>
 <div class="col-first odd-row-color method-summary-table method-summary-table-tab2 method-summary-table-tab4"><code>void</code></div>
-<div class="col-second odd-row-color method-summary-table method-summary-table-tab2 method-summary-table-tab4"><code><a href="#captureRelationships(com.viaversion.viafabricplus.bedrock.movement.replay.PhysicalState.Builder)" class="member-name-link">captureRelationships</a><wbr>(<a href="../../../../movement/replay/PhysicalState.Builder.html" title="class in com.viaversion.viafabricplus.bedrock.movement.replay">PhysicalState.Builder</a>&nbsp;state)</code></div>
+<div class="col-second odd-row-color method-summary-table method-summary-table-tab2 method-summary-table-tab4"><code><a href="#captureBasePhysics(com.viaversion.viafabricplus.bedrock.movement.replay.PhysicalState.Builder)" class="member-name-link">captureBasePhysics</a><wbr>(<a href="../../../../movement/replay/PhysicalState.Builder.html" title="class in com.viaversion.viafabricplus.bedrock.movement.replay">PhysicalState.Builder</a>&nbsp;state)</code></div>
 <div class="col-last odd-row-color method-summary-table method-summary-table-tab2 method-summary-table-tab4">&nbsp;</div>
-<div class="col-first even-row-color method-summary-table method-summary-table-tab2 method-summary-table-tab3"><code>protected abstract boolean</code></div>
-<div class="col-second even-row-color method-summary-table method-summary-table-tab2 method-summary-table-tab3"><code><a href="#getSharedFlag(int)" class="member-name-link">getSharedFlag</a><wbr>(int&nbsp;flag)</code></div>
-<div class="col-last even-row-color method-summary-table method-summary-table-tab2 method-summary-table-tab3">&nbsp;</div>
-<div class="col-first odd-row-color method-summary-table method-summary-table-tab2 method-summary-table-tab3"><code>protected abstract void</code></div>
-<div class="col-second odd-row-color method-summary-table method-summary-table-tab2 method-summary-table-tab3"><code><a href="#setSharedFlag(int,boolean)" class="member-name-link">setSharedFlag</a><wbr>(int&nbsp;flag,
- boolean&nbsp;value)</code></div>
+<div class="col-first even-row-color method-summary-table method-summary-table-tab2 method-summary-table-tab4"><code>void</code></div>
+<div class="col-second even-row-color method-summary-table method-summary-table-tab2 method-summary-table-tab4"><code><a href="#captureRelationships(com.viaversion.viafabricplus.bedrock.movement.replay.PhysicalState.Builder)" class="member-name-link">captureRelationships</a><wbr>(<a href="../../../../movement/replay/PhysicalState.Builder.html" title="class in com.viaversion.viafabricplus.bedrock.movement.replay">PhysicalState.Builder</a>&nbsp;state)</code></div>
+<div class="col-last even-row-color method-summary-table method-summary-table-tab2 method-summary-table-tab4">&nbsp;</div>
+<div class="col-first odd-row-color method-summary-table method-summary-table-tab2 method-summary-table-tab3"><code>protected abstract boolean</code></div>
+<div class="col-second odd-row-color method-summary-table method-summary-table-tab2 method-summary-table-tab3"><code><a href="#getSharedFlag(int)" class="member-name-link">getSharedFlag</a><wbr>(int&nbsp;flag)</code></div>
 <div class="col-last odd-row-color method-summary-table method-summary-table-tab2 method-summary-table-tab3">&nbsp;</div>
+<div class="col-first even-row-color method-summary-table method-summary-table-tab2 method-summary-table-tab3"><code>protected abstract void</code></div>
+<div class="col-second even-row-color method-summary-table method-summary-table-tab2 method-summary-table-tab3"><code><a href="#setSharedFlag(int,boolean)" class="member-name-link">setSharedFlag</a><wbr>(int&nbsp;flag,
+ boolean&nbsp;value)</code></div>
+<div class="col-last even-row-color method-summary-table method-summary-table-tab2 method-summary-table-tab3">&nbsp;</div>
 </div>
 </div>
 </div>
@@ -176,6 +183,21 @@ implements <a href="../../../../movement/replay/PhysicalStateAccess.Base.html" t
 <div class="horizontal-scroll">
 <div class="member-signature"><span class="modifiers">protected abstract</span>&nbsp;<span class="return-type">void</span>&nbsp;<span class="element-name">setSharedFlag</span><wbr><span class="parameters">(int&nbsp;flag,
  boolean&nbsp;value)</span></div>
+</div>
+</section>
+</li>
+<li>
+<section class="detail" id="applyMovementFlags(boolean,boolean,boolean,boolean)">
+<h3>applyMovementFlags</h3>
+<div class="horizontal-scroll">
+<div class="member-signature"><span class="modifiers">public</span>&nbsp;<span class="return-type">void</span>&nbsp;<span class="element-name">applyMovementFlags</span><wbr><span class="parameters">(boolean&nbsp;sneaking,
+ boolean&nbsp;sprinting,
+ boolean&nbsp;swimming,
+ boolean&nbsp;gliding)</span></div>
+<dl class="notes">
+<dt>Specified by:</dt>
+<dd><code><a href="../../../../movement/replay/PhysicalStateAccess.Base.html#applyMovementFlags(boolean,boolean,boolean,boolean)">applyMovementFlags</a></code>&nbsp;in interface&nbsp;<code><a href="../../../../movement/replay/PhysicalStateAccess.Base.html" title="interface in com.viaversion.viafabricplus.bedrock.movement.replay">PhysicalStateAccess.Base</a></code></dd>
+</dl>
 </div>
 </section>
 </li>

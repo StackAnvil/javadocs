@@ -71,7 +71,8 @@ loadScripts(document, 'script');</script>
 <li><a href="#getBedrockDimensionDefinitions()" tabindex="0">getBedrockDimensionDefinitions()</a></li>
 <li><a href="#putBedrockDimensionDefinition(java.lang.String,net.raphimc.viabedrock.protocol.model.DimensionDefinition)" tabindex="0">putBedrockDimensionDefinition(String, DimensionDefinition)</a></li>
 <li><a href="#getAvailableEntityIdentifiers()" tabindex="0">getAvailableEntityIdentifiers()</a></li>
-<li><a href="#addEntityIdentifier(java.lang.String)" tabindex="0">addEntityIdentifier(String)</a></li>
+<li><a href="#addEntityIdentifiers(com.viaversion.nbt.tag.CompoundTag)" tabindex="0">addEntityIdentifiers(CompoundTag)</a></li>
+<li><a href="#getEntityBaseType(java.lang.String)" tabindex="0">getEntityBaseType(String)</a></li>
 <li><a href="#getBedrockBaseGameVersion()" tabindex="0">getBedrockBaseGameVersion()</a></li>
 <li><a href="#setBedrockBaseGameVersion(net.raphimc.viabedrock.protocol.model.BaseGameVersion)" tabindex="0">setBedrockBaseGameVersion(BaseGameVersion)</a></li>
 <li><a href="#getBedrockVanillaVersion()" tabindex="0">getBedrockVanillaVersion()</a></li>
@@ -164,7 +165,7 @@ loadScripts(document, 'script');</script>
 <div class="table-header col-second">Method</div>
 <div class="table-header col-last">Description</div>
 <div class="col-first even-row-color method-summary-table method-summary-table-tab2 method-summary-table-tab4"><code>void</code></div>
-<div class="col-second even-row-color method-summary-table method-summary-table-tab2 method-summary-table-tab4"><code><a href="#addEntityIdentifier(java.lang.String)" class="member-name-link">addEntityIdentifier</a><wbr>(<a href="https://docs.oracle.com/en/java/javase/25/docs/api/java.base/java/lang/String.html" title="class or interface in java.lang" class="external-link">String</a>&nbsp;entityIdentifier)</code></div>
+<div class="col-second even-row-color method-summary-table method-summary-table-tab2 method-summary-table-tab4"><code><a href="#addEntityIdentifiers(com.viaversion.nbt.tag.CompoundTag)" class="member-name-link">addEntityIdentifiers</a><wbr>(com.viaversion.nbt.tag.CompoundTag&nbsp;identifiers)</code></div>
 <div class="col-last even-row-color method-summary-table method-summary-table-tab2 method-summary-table-tab4">&nbsp;</div>
 <div class="col-first odd-row-color method-summary-table method-summary-table-tab2 method-summary-table-tab4"><code>boolean</code></div>
 <div class="col-second odd-row-color method-summary-table method-summary-table-tab2 method-summary-table-tab4"><code><a href="#areCommandsEnabled()" class="member-name-link">areCommandsEnabled</a>()</code></div>
@@ -202,115 +203,118 @@ loadScripts(document, 'script');</script>
 <div class="col-first even-row-color method-summary-table method-summary-table-tab2 method-summary-table-tab4"><code><a href="../data/enums/bedrock/generated/Difficulty.html" title="enum class in net.raphimc.viabedrock.protocol.data.enums.bedrock.generated">Difficulty</a></code></div>
 <div class="col-second even-row-color method-summary-table method-summary-table-tab2 method-summary-table-tab4"><code><a href="#getDifficulty()" class="member-name-link">getDifficulty</a>()</code></div>
 <div class="col-last even-row-color method-summary-table method-summary-table-tab2 method-summary-table-tab4">&nbsp;</div>
-<div class="col-first odd-row-color method-summary-table method-summary-table-tab2 method-summary-table-tab4"><code>com.viaversion.nbt.tag.CompoundTag</code></div>
-<div class="col-second odd-row-color method-summary-table method-summary-table-tab2 method-summary-table-tab4"><code><a href="#getJavaRegistries()" class="member-name-link">getJavaRegistries</a>()</code></div>
+<div class="col-first odd-row-color method-summary-table method-summary-table-tab2 method-summary-table-tab4"><code>com.viaversion.viaversion.api.minecraft.entities.EntityTypes26_4</code></div>
+<div class="col-second odd-row-color method-summary-table method-summary-table-tab2 method-summary-table-tab4"><code><a href="#getEntityBaseType(java.lang.String)" class="member-name-link">getEntityBaseType</a><wbr>(<a href="https://docs.oracle.com/en/java/javase/25/docs/api/java.base/java/lang/String.html" title="class or interface in java.lang" class="external-link">String</a>&nbsp;identifier)</code></div>
 <div class="col-last odd-row-color method-summary-table method-summary-table-tab2 method-summary-table-tab4">&nbsp;</div>
-<div class="col-first even-row-color method-summary-table method-summary-table-tab2 method-summary-table-tab4"><code><a href="../data/enums/bedrock/generated/GameType.html" title="enum class in net.raphimc.viabedrock.protocol.data.enums.bedrock.generated">GameType</a></code></div>
-<div class="col-second even-row-color method-summary-table method-summary-table-tab2 method-summary-table-tab4"><code><a href="#getLevelGameType()" class="member-name-link">getLevelGameType</a>()</code></div>
+<div class="col-first even-row-color method-summary-table method-summary-table-tab2 method-summary-table-tab4"><code>com.viaversion.nbt.tag.CompoundTag</code></div>
+<div class="col-second even-row-color method-summary-table method-summary-table-tab2 method-summary-table-tab4"><code><a href="#getJavaRegistries()" class="member-name-link">getJavaRegistries</a>()</code></div>
 <div class="col-last even-row-color method-summary-table method-summary-table-tab2 method-summary-table-tab4">&nbsp;</div>
-<div class="col-first odd-row-color method-summary-table method-summary-table-tab2 method-summary-table-tab4"><code>long</code></div>
-<div class="col-second odd-row-color method-summary-table method-summary-table-tab2 method-summary-table-tab4"><code><a href="#getLevelTime()" class="member-name-link">getLevelTime</a>()</code></div>
+<div class="col-first odd-row-color method-summary-table method-summary-table-tab2 method-summary-table-tab4"><code><a href="../data/enums/bedrock/generated/GameType.html" title="enum class in net.raphimc.viabedrock.protocol.data.enums.bedrock.generated">GameType</a></code></div>
+<div class="col-second odd-row-color method-summary-table method-summary-table-tab2 method-summary-table-tab4"><code><a href="#getLevelGameType()" class="member-name-link">getLevelGameType</a>()</code></div>
 <div class="col-last odd-row-color method-summary-table method-summary-table-tab2 method-summary-table-tab4">&nbsp;</div>
-<div class="col-first even-row-color method-summary-table method-summary-table-tab2 method-summary-table-tab4"><code>int</code></div>
-<div class="col-second even-row-color method-summary-table method-summary-table-tab2 method-summary-table-tab4"><code><a href="#getMovementRewindHistorySize()" class="member-name-link">getMovementRewindHistorySize</a>()</code></div>
+<div class="col-first even-row-color method-summary-table method-summary-table-tab2 method-summary-table-tab4"><code>long</code></div>
+<div class="col-second even-row-color method-summary-table method-summary-table-tab2 method-summary-table-tab4"><code><a href="#getLevelTime()" class="member-name-link">getLevelTime</a>()</code></div>
 <div class="col-last even-row-color method-summary-table method-summary-table-tab2 method-summary-table-tab4">&nbsp;</div>
-<div class="col-first odd-row-color method-summary-table method-summary-table-tab2 method-summary-table-tab4"><code>boolean</code></div>
-<div class="col-second odd-row-color method-summary-table method-summary-table-tab2 method-summary-table-tab4"><code><a href="#isBlockBreakingServerAuthoritative()" class="member-name-link">isBlockBreakingServerAuthoritative</a>()</code></div>
+<div class="col-first odd-row-color method-summary-table method-summary-table-tab2 method-summary-table-tab4"><code>int</code></div>
+<div class="col-second odd-row-color method-summary-table method-summary-table-tab2 method-summary-table-tab4"><code><a href="#getMovementRewindHistorySize()" class="member-name-link">getMovementRewindHistorySize</a>()</code></div>
 <div class="col-last odd-row-color method-summary-table method-summary-table-tab2 method-summary-table-tab4">&nbsp;</div>
 <div class="col-first even-row-color method-summary-table method-summary-table-tab2 method-summary-table-tab4"><code>boolean</code></div>
-<div class="col-second even-row-color method-summary-table method-summary-table-tab2 method-summary-table-tab4"><code><a href="#isEmoteChatMuted()" class="member-name-link">isEmoteChatMuted</a>()</code></div>
+<div class="col-second even-row-color method-summary-table method-summary-table-tab2 method-summary-table-tab4"><code><a href="#isBlockBreakingServerAuthoritative()" class="member-name-link">isBlockBreakingServerAuthoritative</a>()</code></div>
 <div class="col-last even-row-color method-summary-table method-summary-table-tab2 method-summary-table-tab4">&nbsp;</div>
 <div class="col-first odd-row-color method-summary-table method-summary-table-tab2 method-summary-table-tab4"><code>boolean</code></div>
-<div class="col-second odd-row-color method-summary-table method-summary-table-tab2 method-summary-table-tab4"><code><a href="#isFlatGenerator()" class="member-name-link">isFlatGenerator</a>()</code></div>
+<div class="col-second odd-row-color method-summary-table method-summary-table-tab2 method-summary-table-tab4"><code><a href="#isEmoteChatMuted()" class="member-name-link">isEmoteChatMuted</a>()</code></div>
 <div class="col-last odd-row-color method-summary-table method-summary-table-tab2 method-summary-table-tab4">&nbsp;</div>
 <div class="col-first even-row-color method-summary-table method-summary-table-tab2 method-summary-table-tab4"><code>boolean</code></div>
-<div class="col-second even-row-color method-summary-table method-summary-table-tab2 method-summary-table-tab4"><code><a href="#isHardcoreMode()" class="member-name-link">isHardcoreMode</a>()</code></div>
+<div class="col-second even-row-color method-summary-table method-summary-table-tab2 method-summary-table-tab4"><code><a href="#isFlatGenerator()" class="member-name-link">isFlatGenerator</a>()</code></div>
 <div class="col-last even-row-color method-summary-table method-summary-table-tab2 method-summary-table-tab4">&nbsp;</div>
 <div class="col-first odd-row-color method-summary-table method-summary-table-tab2 method-summary-table-tab4"><code>boolean</code></div>
-<div class="col-second odd-row-color method-summary-table method-summary-table-tab2 method-summary-table-tab4"><code><a href="#isImmutableWorld()" class="member-name-link">isImmutableWorld</a>()</code></div>
+<div class="col-second odd-row-color method-summary-table method-summary-table-tab2 method-summary-table-tab4"><code><a href="#isHardcoreMode()" class="member-name-link">isHardcoreMode</a>()</code></div>
 <div class="col-last odd-row-color method-summary-table method-summary-table-tab2 method-summary-table-tab4">&nbsp;</div>
 <div class="col-first even-row-color method-summary-table method-summary-table-tab2 method-summary-table-tab4"><code>boolean</code></div>
-<div class="col-second even-row-color method-summary-table method-summary-table-tab2 method-summary-table-tab4"><code><a href="#isInventoryServerAuthoritative()" class="member-name-link">isInventoryServerAuthoritative</a>()</code></div>
+<div class="col-second even-row-color method-summary-table method-summary-table-tab2 method-summary-table-tab4"><code><a href="#isImmutableWorld()" class="member-name-link">isImmutableWorld</a>()</code></div>
 <div class="col-last even-row-color method-summary-table method-summary-table-tab2 method-summary-table-tab4">&nbsp;</div>
 <div class="col-first odd-row-color method-summary-table method-summary-table-tab2 method-summary-table-tab4"><code>boolean</code></div>
-<div class="col-second odd-row-color method-summary-table method-summary-table-tab2 method-summary-table-tab4"><code><a href="#isItemRegistryReceived()" class="member-name-link">isItemRegistryReceived</a>()</code></div>
+<div class="col-second odd-row-color method-summary-table method-summary-table-tab2 method-summary-table-tab4"><code><a href="#isInventoryServerAuthoritative()" class="member-name-link">isInventoryServerAuthoritative</a>()</code></div>
 <div class="col-last odd-row-color method-summary-table method-summary-table-tab2 method-summary-table-tab4">&nbsp;</div>
 <div class="col-first even-row-color method-summary-table method-summary-table-tab2 method-summary-table-tab4"><code>boolean</code></div>
-<div class="col-second even-row-color method-summary-table method-summary-table-tab2 method-summary-table-tab4"><code><a href="#isOffhandParity()" class="member-name-link">isOffhandParity</a>()</code></div>
+<div class="col-second even-row-color method-summary-table method-summary-table-tab2 method-summary-table-tab4"><code><a href="#isItemRegistryReceived()" class="member-name-link">isItemRegistryReceived</a>()</code></div>
 <div class="col-last even-row-color method-summary-table method-summary-table-tab2 method-summary-table-tab4">&nbsp;</div>
 <div class="col-first odd-row-color method-summary-table method-summary-table-tab2 method-summary-table-tab4"><code>boolean</code></div>
-<div class="col-second odd-row-color method-summary-table method-summary-table-tab2 method-summary-table-tab4"><code><a href="#isSoundServerAuthoritative()" class="member-name-link">isSoundServerAuthoritative</a>()</code></div>
+<div class="col-second odd-row-color method-summary-table method-summary-table-tab2 method-summary-table-tab4"><code><a href="#isOffhandParity()" class="member-name-link">isOffhandParity</a>()</code></div>
 <div class="col-last odd-row-color method-summary-table method-summary-table-tab2 method-summary-table-tab4">&nbsp;</div>
-<div class="col-first even-row-color method-summary-table method-summary-table-tab2 method-summary-table-tab4"><code>void</code></div>
-<div class="col-second even-row-color method-summary-table method-summary-table-tab2 method-summary-table-tab4"><code><a href="#putBedrockDimensionDefinition(java.lang.String,net.raphimc.viabedrock.protocol.model.DimensionDefinition)" class="member-name-link">putBedrockDimensionDefinition</a><wbr>(<a href="https://docs.oracle.com/en/java/javase/25/docs/api/java.base/java/lang/String.html" title="class or interface in java.lang" class="external-link">String</a>&nbsp;dimensionIdentifier,
+<div class="col-first even-row-color method-summary-table method-summary-table-tab2 method-summary-table-tab4"><code>boolean</code></div>
+<div class="col-second even-row-color method-summary-table method-summary-table-tab2 method-summary-table-tab4"><code><a href="#isSoundServerAuthoritative()" class="member-name-link">isSoundServerAuthoritative</a>()</code></div>
+<div class="col-last even-row-color method-summary-table method-summary-table-tab2 method-summary-table-tab4">&nbsp;</div>
+<div class="col-first odd-row-color method-summary-table method-summary-table-tab2 method-summary-table-tab4"><code>void</code></div>
+<div class="col-second odd-row-color method-summary-table method-summary-table-tab2 method-summary-table-tab4"><code><a href="#putBedrockDimensionDefinition(java.lang.String,net.raphimc.viabedrock.protocol.model.DimensionDefinition)" class="member-name-link">putBedrockDimensionDefinition</a><wbr>(<a href="https://docs.oracle.com/en/java/javase/25/docs/api/java.base/java/lang/String.html" title="class or interface in java.lang" class="external-link">String</a>&nbsp;dimensionIdentifier,
  <a href="../model/DimensionDefinition.html" title="class in net.raphimc.viabedrock.protocol.model">DimensionDefinition</a>&nbsp;dimensionDefinition)</code></div>
-<div class="col-last even-row-color method-summary-table method-summary-table-tab2 method-summary-table-tab4">&nbsp;</div>
-<div class="col-first odd-row-color method-summary-table method-summary-table-tab2 method-summary-table-tab4"><code>void</code></div>
-<div class="col-second odd-row-color method-summary-table method-summary-table-tab2 method-summary-table-tab4"><code><a href="#setBedrockBaseGameVersion(net.raphimc.viabedrock.protocol.model.BaseGameVersion)" class="member-name-link">setBedrockBaseGameVersion</a><wbr>(<a href="../model/BaseGameVersion.html" title="class in net.raphimc.viabedrock.protocol.model">BaseGameVersion</a>&nbsp;bedrockBaseGameVersion)</code></div>
 <div class="col-last odd-row-color method-summary-table method-summary-table-tab2 method-summary-table-tab4">&nbsp;</div>
 <div class="col-first even-row-color method-summary-table method-summary-table-tab2 method-summary-table-tab4"><code>void</code></div>
-<div class="col-second even-row-color method-summary-table method-summary-table-tab2 method-summary-table-tab4"><code><a href="#setBedrockBaseGameVersionText(java.lang.String)" class="member-name-link">setBedrockBaseGameVersionText</a><wbr>(<a href="https://docs.oracle.com/en/java/javase/25/docs/api/java.base/java/lang/String.html" title="class or interface in java.lang" class="external-link">String</a>&nbsp;version)</code></div>
+<div class="col-second even-row-color method-summary-table method-summary-table-tab2 method-summary-table-tab4"><code><a href="#setBedrockBaseGameVersion(net.raphimc.viabedrock.protocol.model.BaseGameVersion)" class="member-name-link">setBedrockBaseGameVersion</a><wbr>(<a href="../model/BaseGameVersion.html" title="class in net.raphimc.viabedrock.protocol.model">BaseGameVersion</a>&nbsp;bedrockBaseGameVersion)</code></div>
 <div class="col-last even-row-color method-summary-table method-summary-table-tab2 method-summary-table-tab4">&nbsp;</div>
 <div class="col-first odd-row-color method-summary-table method-summary-table-tab2 method-summary-table-tab4"><code>void</code></div>
-<div class="col-second odd-row-color method-summary-table method-summary-table-tab2 method-summary-table-tab4"><code><a href="#setBedrockBiomeDefinitions(com.viaversion.nbt.tag.CompoundTag)" class="member-name-link">setBedrockBiomeDefinitions</a><wbr>(com.viaversion.nbt.tag.CompoundTag&nbsp;bedrockBiomeDefinitions)</code></div>
+<div class="col-second odd-row-color method-summary-table method-summary-table-tab2 method-summary-table-tab4"><code><a href="#setBedrockBaseGameVersionText(java.lang.String)" class="member-name-link">setBedrockBaseGameVersionText</a><wbr>(<a href="https://docs.oracle.com/en/java/javase/25/docs/api/java.base/java/lang/String.html" title="class or interface in java.lang" class="external-link">String</a>&nbsp;version)</code></div>
 <div class="col-last odd-row-color method-summary-table method-summary-table-tab2 method-summary-table-tab4">&nbsp;</div>
 <div class="col-first even-row-color method-summary-table method-summary-table-tab2 method-summary-table-tab4"><code>void</code></div>
-<div class="col-second even-row-color method-summary-table method-summary-table-tab2 method-summary-table-tab4"><code><a href="#setBedrockGenerator(int)" class="member-name-link">setBedrockGenerator</a><wbr>(int&nbsp;generator)</code></div>
+<div class="col-second even-row-color method-summary-table method-summary-table-tab2 method-summary-table-tab4"><code><a href="#setBedrockBiomeDefinitions(com.viaversion.nbt.tag.CompoundTag)" class="member-name-link">setBedrockBiomeDefinitions</a><wbr>(com.viaversion.nbt.tag.CompoundTag&nbsp;bedrockBiomeDefinitions)</code></div>
 <div class="col-last even-row-color method-summary-table method-summary-table-tab2 method-summary-table-tab4">&nbsp;</div>
 <div class="col-first odd-row-color method-summary-table method-summary-table-tab2 method-summary-table-tab4"><code>void</code></div>
-<div class="col-second odd-row-color method-summary-table method-summary-table-tab2 method-summary-table-tab4"><code><a href="#setBedrockVanillaVersion(com.vdurmont.semver4j.Semver)" class="member-name-link">setBedrockVanillaVersion</a><wbr>(com.vdurmont.semver4j.Semver&nbsp;bedrockVanillaVersion)</code></div>
+<div class="col-second odd-row-color method-summary-table method-summary-table-tab2 method-summary-table-tab4"><code><a href="#setBedrockGenerator(int)" class="member-name-link">setBedrockGenerator</a><wbr>(int&nbsp;generator)</code></div>
 <div class="col-last odd-row-color method-summary-table method-summary-table-tab2 method-summary-table-tab4">&nbsp;</div>
 <div class="col-first even-row-color method-summary-table method-summary-table-tab2 method-summary-table-tab4"><code>void</code></div>
-<div class="col-second even-row-color method-summary-table method-summary-table-tab2 method-summary-table-tab4"><code><a href="#setBlockBreakingServerAuthoritative(boolean)" class="member-name-link">setBlockBreakingServerAuthoritative</a><wbr>(boolean&nbsp;blockBreakingServerAuthoritative)</code></div>
+<div class="col-second even-row-color method-summary-table method-summary-table-tab2 method-summary-table-tab4"><code><a href="#setBedrockVanillaVersion(com.vdurmont.semver4j.Semver)" class="member-name-link">setBedrockVanillaVersion</a><wbr>(com.vdurmont.semver4j.Semver&nbsp;bedrockVanillaVersion)</code></div>
 <div class="col-last even-row-color method-summary-table method-summary-table-tab2 method-summary-table-tab4">&nbsp;</div>
 <div class="col-first odd-row-color method-summary-table method-summary-table-tab2 method-summary-table-tab4"><code>void</code></div>
-<div class="col-second odd-row-color method-summary-table method-summary-table-tab2 method-summary-table-tab4"><code><a href="#setChatRestrictionLevel(net.raphimc.viabedrock.protocol.data.enums.bedrock.generated.ChatRestrictionLevel)" class="member-name-link">setChatRestrictionLevel</a><wbr>(<a href="../data/enums/bedrock/generated/ChatRestrictionLevel.html" title="enum class in net.raphimc.viabedrock.protocol.data.enums.bedrock.generated">ChatRestrictionLevel</a>&nbsp;chatRestrictionLevel)</code></div>
+<div class="col-second odd-row-color method-summary-table method-summary-table-tab2 method-summary-table-tab4"><code><a href="#setBlockBreakingServerAuthoritative(boolean)" class="member-name-link">setBlockBreakingServerAuthoritative</a><wbr>(boolean&nbsp;blockBreakingServerAuthoritative)</code></div>
 <div class="col-last odd-row-color method-summary-table method-summary-table-tab2 method-summary-table-tab4">&nbsp;</div>
 <div class="col-first even-row-color method-summary-table method-summary-table-tab2 method-summary-table-tab4"><code>void</code></div>
-<div class="col-second even-row-color method-summary-table method-summary-table-tab2 method-summary-table-tab4"><code><a href="#setCommandsEnabled(boolean)" class="member-name-link">setCommandsEnabled</a><wbr>(boolean&nbsp;commandsEnabled)</code></div>
+<div class="col-second even-row-color method-summary-table method-summary-table-tab2 method-summary-table-tab4"><code><a href="#setChatRestrictionLevel(net.raphimc.viabedrock.protocol.data.enums.bedrock.generated.ChatRestrictionLevel)" class="member-name-link">setChatRestrictionLevel</a><wbr>(<a href="../data/enums/bedrock/generated/ChatRestrictionLevel.html" title="enum class in net.raphimc.viabedrock.protocol.data.enums.bedrock.generated">ChatRestrictionLevel</a>&nbsp;chatRestrictionLevel)</code></div>
 <div class="col-last even-row-color method-summary-table method-summary-table-tab2 method-summary-table-tab4">&nbsp;</div>
 <div class="col-first odd-row-color method-summary-table method-summary-table-tab2 method-summary-table-tab4"><code>void</code></div>
-<div class="col-second odd-row-color method-summary-table method-summary-table-tab2 method-summary-table-tab4"><code><a href="#setDeathMessage(com.viaversion.viaversion.libs.mcstructs.text.TextComponent)" class="member-name-link">setDeathMessage</a><wbr>(com.viaversion.viaversion.libs.mcstructs.text.TextComponent&nbsp;deathMessage)</code></div>
+<div class="col-second odd-row-color method-summary-table method-summary-table-tab2 method-summary-table-tab4"><code><a href="#setCommandsEnabled(boolean)" class="member-name-link">setCommandsEnabled</a><wbr>(boolean&nbsp;commandsEnabled)</code></div>
 <div class="col-last odd-row-color method-summary-table method-summary-table-tab2 method-summary-table-tab4">&nbsp;</div>
 <div class="col-first even-row-color method-summary-table method-summary-table-tab2 method-summary-table-tab4"><code>void</code></div>
-<div class="col-second even-row-color method-summary-table method-summary-table-tab2 method-summary-table-tab4"><code><a href="#setDeathMessageSource(java.lang.String)" class="member-name-link">setDeathMessageSource</a><wbr>(<a href="https://docs.oracle.com/en/java/javase/25/docs/api/java.base/java/lang/String.html" title="class or interface in java.lang" class="external-link">String</a>&nbsp;deathMessageSource)</code></div>
+<div class="col-second even-row-color method-summary-table method-summary-table-tab2 method-summary-table-tab4"><code><a href="#setDeathMessage(com.viaversion.viaversion.libs.mcstructs.text.TextComponent)" class="member-name-link">setDeathMessage</a><wbr>(com.viaversion.viaversion.libs.mcstructs.text.TextComponent&nbsp;deathMessage)</code></div>
 <div class="col-last even-row-color method-summary-table method-summary-table-tab2 method-summary-table-tab4">&nbsp;</div>
 <div class="col-first odd-row-color method-summary-table method-summary-table-tab2 method-summary-table-tab4"><code>void</code></div>
-<div class="col-second odd-row-color method-summary-table method-summary-table-tab2 method-summary-table-tab4"><code><a href="#setDifficulty(net.raphimc.viabedrock.protocol.data.enums.bedrock.generated.Difficulty)" class="member-name-link">setDifficulty</a><wbr>(<a href="../data/enums/bedrock/generated/Difficulty.html" title="enum class in net.raphimc.viabedrock.protocol.data.enums.bedrock.generated">Difficulty</a>&nbsp;difficulty)</code></div>
+<div class="col-second odd-row-color method-summary-table method-summary-table-tab2 method-summary-table-tab4"><code><a href="#setDeathMessageSource(java.lang.String)" class="member-name-link">setDeathMessageSource</a><wbr>(<a href="https://docs.oracle.com/en/java/javase/25/docs/api/java.base/java/lang/String.html" title="class or interface in java.lang" class="external-link">String</a>&nbsp;deathMessageSource)</code></div>
 <div class="col-last odd-row-color method-summary-table method-summary-table-tab2 method-summary-table-tab4">&nbsp;</div>
 <div class="col-first even-row-color method-summary-table method-summary-table-tab2 method-summary-table-tab4"><code>void</code></div>
-<div class="col-second even-row-color method-summary-table method-summary-table-tab2 method-summary-table-tab4"><code><a href="#setEmoteChatMuted(boolean)" class="member-name-link">setEmoteChatMuted</a><wbr>(boolean&nbsp;emoteChatMuted)</code></div>
+<div class="col-second even-row-color method-summary-table method-summary-table-tab2 method-summary-table-tab4"><code><a href="#setDifficulty(net.raphimc.viabedrock.protocol.data.enums.bedrock.generated.Difficulty)" class="member-name-link">setDifficulty</a><wbr>(<a href="../data/enums/bedrock/generated/Difficulty.html" title="enum class in net.raphimc.viabedrock.protocol.data.enums.bedrock.generated">Difficulty</a>&nbsp;difficulty)</code></div>
 <div class="col-last even-row-color method-summary-table method-summary-table-tab2 method-summary-table-tab4">&nbsp;</div>
 <div class="col-first odd-row-color method-summary-table method-summary-table-tab2 method-summary-table-tab4"><code>void</code></div>
-<div class="col-second odd-row-color method-summary-table method-summary-table-tab2 method-summary-table-tab4"><code><a href="#setFlatGenerator(boolean)" class="member-name-link">setFlatGenerator</a><wbr>(boolean&nbsp;flatGenerator)</code></div>
+<div class="col-second odd-row-color method-summary-table method-summary-table-tab2 method-summary-table-tab4"><code><a href="#setEmoteChatMuted(boolean)" class="member-name-link">setEmoteChatMuted</a><wbr>(boolean&nbsp;emoteChatMuted)</code></div>
 <div class="col-last odd-row-color method-summary-table method-summary-table-tab2 method-summary-table-tab4">&nbsp;</div>
 <div class="col-first even-row-color method-summary-table method-summary-table-tab2 method-summary-table-tab4"><code>void</code></div>
-<div class="col-second even-row-color method-summary-table method-summary-table-tab2 method-summary-table-tab4"><code><a href="#setHardcoreMode(boolean)" class="member-name-link">setHardcoreMode</a><wbr>(boolean&nbsp;hardcoreMode)</code></div>
+<div class="col-second even-row-color method-summary-table method-summary-table-tab2 method-summary-table-tab4"><code><a href="#setFlatGenerator(boolean)" class="member-name-link">setFlatGenerator</a><wbr>(boolean&nbsp;flatGenerator)</code></div>
 <div class="col-last even-row-color method-summary-table method-summary-table-tab2 method-summary-table-tab4">&nbsp;</div>
 <div class="col-first odd-row-color method-summary-table method-summary-table-tab2 method-summary-table-tab4"><code>void</code></div>
-<div class="col-second odd-row-color method-summary-table method-summary-table-tab2 method-summary-table-tab4"><code><a href="#setImmutableWorld(boolean)" class="member-name-link">setImmutableWorld</a><wbr>(boolean&nbsp;immutableWorld)</code></div>
+<div class="col-second odd-row-color method-summary-table method-summary-table-tab2 method-summary-table-tab4"><code><a href="#setHardcoreMode(boolean)" class="member-name-link">setHardcoreMode</a><wbr>(boolean&nbsp;hardcoreMode)</code></div>
 <div class="col-last odd-row-color method-summary-table method-summary-table-tab2 method-summary-table-tab4">&nbsp;</div>
 <div class="col-first even-row-color method-summary-table method-summary-table-tab2 method-summary-table-tab4"><code>void</code></div>
-<div class="col-second even-row-color method-summary-table method-summary-table-tab2 method-summary-table-tab4"><code><a href="#setInventoryServerAuthoritative(boolean)" class="member-name-link">setInventoryServerAuthoritative</a><wbr>(boolean&nbsp;inventoryServerAuthoritative)</code></div>
+<div class="col-second even-row-color method-summary-table method-summary-table-tab2 method-summary-table-tab4"><code><a href="#setImmutableWorld(boolean)" class="member-name-link">setImmutableWorld</a><wbr>(boolean&nbsp;immutableWorld)</code></div>
 <div class="col-last even-row-color method-summary-table method-summary-table-tab2 method-summary-table-tab4">&nbsp;</div>
 <div class="col-first odd-row-color method-summary-table method-summary-table-tab2 method-summary-table-tab4"><code>void</code></div>
-<div class="col-second odd-row-color method-summary-table method-summary-table-tab2 method-summary-table-tab4"><code><a href="#setItemRegistryReceived(boolean)" class="member-name-link">setItemRegistryReceived</a><wbr>(boolean&nbsp;itemRegistryReceived)</code></div>
+<div class="col-second odd-row-color method-summary-table method-summary-table-tab2 method-summary-table-tab4"><code><a href="#setInventoryServerAuthoritative(boolean)" class="member-name-link">setInventoryServerAuthoritative</a><wbr>(boolean&nbsp;inventoryServerAuthoritative)</code></div>
 <div class="col-last odd-row-color method-summary-table method-summary-table-tab2 method-summary-table-tab4">&nbsp;</div>
 <div class="col-first even-row-color method-summary-table method-summary-table-tab2 method-summary-table-tab4"><code>void</code></div>
-<div class="col-second even-row-color method-summary-table method-summary-table-tab2 method-summary-table-tab4"><code><a href="#setLevelGameType(net.raphimc.viabedrock.protocol.data.enums.bedrock.generated.GameType)" class="member-name-link">setLevelGameType</a><wbr>(<a href="../data/enums/bedrock/generated/GameType.html" title="enum class in net.raphimc.viabedrock.protocol.data.enums.bedrock.generated">GameType</a>&nbsp;levelGameType)</code></div>
+<div class="col-second even-row-color method-summary-table method-summary-table-tab2 method-summary-table-tab4"><code><a href="#setItemRegistryReceived(boolean)" class="member-name-link">setItemRegistryReceived</a><wbr>(boolean&nbsp;itemRegistryReceived)</code></div>
 <div class="col-last even-row-color method-summary-table method-summary-table-tab2 method-summary-table-tab4">&nbsp;</div>
 <div class="col-first odd-row-color method-summary-table method-summary-table-tab2 method-summary-table-tab4"><code>void</code></div>
-<div class="col-second odd-row-color method-summary-table method-summary-table-tab2 method-summary-table-tab4"><code><a href="#setLevelTime(long)" class="member-name-link">setLevelTime</a><wbr>(long&nbsp;levelTime)</code></div>
+<div class="col-second odd-row-color method-summary-table method-summary-table-tab2 method-summary-table-tab4"><code><a href="#setLevelGameType(net.raphimc.viabedrock.protocol.data.enums.bedrock.generated.GameType)" class="member-name-link">setLevelGameType</a><wbr>(<a href="../data/enums/bedrock/generated/GameType.html" title="enum class in net.raphimc.viabedrock.protocol.data.enums.bedrock.generated">GameType</a>&nbsp;levelGameType)</code></div>
 <div class="col-last odd-row-color method-summary-table method-summary-table-tab2 method-summary-table-tab4">&nbsp;</div>
 <div class="col-first even-row-color method-summary-table method-summary-table-tab2 method-summary-table-tab4"><code>void</code></div>
-<div class="col-second even-row-color method-summary-table method-summary-table-tab2 method-summary-table-tab4"><code><a href="#setMovementRewindHistorySize(int)" class="member-name-link">setMovementRewindHistorySize</a><wbr>(int&nbsp;movementRewindHistorySize)</code></div>
+<div class="col-second even-row-color method-summary-table method-summary-table-tab2 method-summary-table-tab4"><code><a href="#setLevelTime(long)" class="member-name-link">setLevelTime</a><wbr>(long&nbsp;levelTime)</code></div>
 <div class="col-last even-row-color method-summary-table method-summary-table-tab2 method-summary-table-tab4">&nbsp;</div>
 <div class="col-first odd-row-color method-summary-table method-summary-table-tab2 method-summary-table-tab4"><code>void</code></div>
-<div class="col-second odd-row-color method-summary-table method-summary-table-tab2 method-summary-table-tab4"><code><a href="#setOffhandParity(boolean)" class="member-name-link">setOffhandParity</a><wbr>(boolean&nbsp;offhandParity)</code></div>
+<div class="col-second odd-row-color method-summary-table method-summary-table-tab2 method-summary-table-tab4"><code><a href="#setMovementRewindHistorySize(int)" class="member-name-link">setMovementRewindHistorySize</a><wbr>(int&nbsp;movementRewindHistorySize)</code></div>
 <div class="col-last odd-row-color method-summary-table method-summary-table-tab2 method-summary-table-tab4">&nbsp;</div>
 <div class="col-first even-row-color method-summary-table method-summary-table-tab2 method-summary-table-tab4"><code>void</code></div>
-<div class="col-second even-row-color method-summary-table method-summary-table-tab2 method-summary-table-tab4"><code><a href="#setSoundServerAuthoritative(boolean)" class="member-name-link">setSoundServerAuthoritative</a><wbr>(boolean&nbsp;soundServerAuthoritative)</code></div>
+<div class="col-second even-row-color method-summary-table method-summary-table-tab2 method-summary-table-tab4"><code><a href="#setOffhandParity(boolean)" class="member-name-link">setOffhandParity</a><wbr>(boolean&nbsp;offhandParity)</code></div>
 <div class="col-last even-row-color method-summary-table method-summary-table-tab2 method-summary-table-tab4">&nbsp;</div>
+<div class="col-first odd-row-color method-summary-table method-summary-table-tab2 method-summary-table-tab4"><code>void</code></div>
+<div class="col-second odd-row-color method-summary-table method-summary-table-tab2 method-summary-table-tab4"><code><a href="#setSoundServerAuthoritative(boolean)" class="member-name-link">setSoundServerAuthoritative</a><wbr>(boolean&nbsp;soundServerAuthoritative)</code></div>
+<div class="col-last odd-row-color method-summary-table method-summary-table-tab2 method-summary-table-tab4">&nbsp;</div>
 </div>
 </div>
 </div>
@@ -416,10 +420,18 @@ loadScripts(document, 'script');</script>
 </section>
 </li>
 <li>
-<section class="detail" id="addEntityIdentifier(java.lang.String)">
-<h3>addEntityIdentifier</h3>
+<section class="detail" id="addEntityIdentifiers(com.viaversion.nbt.tag.CompoundTag)">
+<h3>addEntityIdentifiers</h3>
 <div class="horizontal-scroll">
-<div class="member-signature"><span class="modifiers">public</span>&nbsp;<span class="return-type">void</span>&nbsp;<span class="element-name">addEntityIdentifier</span><wbr><span class="parameters">(<a href="https://docs.oracle.com/en/java/javase/25/docs/api/java.base/java/lang/String.html" title="class or interface in java.lang" class="external-link">String</a>&nbsp;entityIdentifier)</span></div>
+<div class="member-signature"><span class="modifiers">public</span>&nbsp;<span class="return-type">void</span>&nbsp;<span class="element-name">addEntityIdentifiers</span><wbr><span class="parameters">(com.viaversion.nbt.tag.CompoundTag&nbsp;identifiers)</span></div>
+</div>
+</section>
+</li>
+<li>
+<section class="detail" id="getEntityBaseType(java.lang.String)">
+<h3>getEntityBaseType</h3>
+<div class="horizontal-scroll">
+<div class="member-signature"><span class="modifiers">public</span>&nbsp;<span class="return-type">com.viaversion.viaversion.api.minecraft.entities.EntityTypes26_4</span>&nbsp;<span class="element-name">getEntityBaseType</span><wbr><span class="parameters">(<a href="https://docs.oracle.com/en/java/javase/25/docs/api/java.base/java/lang/String.html" title="class or interface in java.lang" class="external-link">String</a>&nbsp;identifier)</span></div>
 </div>
 </section>
 </li>

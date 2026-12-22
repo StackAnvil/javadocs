@@ -70,6 +70,7 @@ loadScripts(document, 'script');</script>
 <li><a href="#sendBedrockInventoryRequest(com.viaversion.viaversion.api.connection.UserConnection,net.raphimc.viabedrock.protocol.model.inventory.ItemStackRequestInfo%5B%5D)" tabindex="0">sendBedrockInventoryRequest(UserConnection, ItemStackRequestInfo[])</a></li>
 <li><a href="#sendJavaGameEvent(com.viaversion.viaversion.api.connection.UserConnection,net.raphimc.viabedrock.protocol.data.enums.java.GameEventType,float)" tabindex="0">sendJavaGameEvent(UserConnection, GameEventType, float)</a></li>
 <li><a href="#sendJavaEntityEvent(com.viaversion.viaversion.api.connection.UserConnection,net.raphimc.viabedrock.api.model.entity.Entity,net.raphimc.viabedrock.protocol.data.enums.java.EntityEvent)" tabindex="0">sendJavaEntityEvent(UserConnection, Entity, EntityEvent)</a></li>
+<li><a href="#requestVirtualScreenClose(com.viaversion.viaversion.api.connection.UserConnection,int,long)" tabindex="0">requestVirtualScreenClose(UserConnection, int, long)</a></li>
 <li><a href="#sendJavaContainerClose(com.viaversion.viaversion.api.connection.UserConnection,int)" tabindex="0">sendJavaContainerClose(UserConnection, int)</a></li>
 <li><a href="#sendJavaRotateHead(com.viaversion.viaversion.api.connection.UserConnection,net.raphimc.viabedrock.api.model.entity.Entity)" tabindex="0">sendJavaRotateHead(UserConnection, Entity)</a></li>
 <li><a href="#sendJavaEntityMotion(com.viaversion.viaversion.api.connection.UserConnection,net.raphimc.viabedrock.api.model.entity.Entity,net.raphimc.viabedrock.protocol.model.Position3f)" tabindex="0">sendJavaEntityMotion(UserConnection, Entity, Position3f)</a></li>
@@ -78,6 +79,7 @@ loadScripts(document, 'script');</script>
 <li><a href="#sendJavaLevelParticles(com.viaversion.viaversion.api.connection.UserConnection,net.raphimc.viabedrock.protocol.model.Position3f,net.raphimc.viabedrock.protocol.data.BedrockMappingData.JavaParticle)" tabindex="0">sendJavaLevelParticles(UserConnection, Position3f, BedrockMappingData.JavaParticle)</a></li>
 <li><a href="#sendBedrockCursorItemDrag(com.viaversion.viaversion.api.connection.UserConnection,boolean)" tabindex="0">sendBedrockCursorItemDrag(UserConnection, boolean)</a></li>
 <li><a href="#sendBedrockStonecutterSelection(com.viaversion.viaversion.api.connection.UserConnection,byte,int)" tabindex="0">sendBedrockStonecutterSelection(UserConnection, byte, int)</a></li>
+<li><a href="#sendBedrockVirtualContainerClose(com.viaversion.viaversion.api.connection.UserConnection,long,net.raphimc.viabedrock.protocol.data.enums.bedrock.generated.VirtualContainerCloseCause)" tabindex="0">sendBedrockVirtualContainerClose(UserConnection, long, VirtualContainerCloseCause)</a></li>
 <li><a href="#sendBedrockContainerClose(com.viaversion.viaversion.api.connection.UserConnection,byte,net.raphimc.viabedrock.protocol.data.enums.bedrock.generated.ContainerType)" tabindex="0">sendBedrockContainerClose(UserConnection, byte, ContainerType)</a></li>
 <li><a href="#sendBedrockLoadingScreen(com.viaversion.viaversion.api.connection.UserConnection,net.raphimc.viabedrock.protocol.data.enums.bedrock.generated.ServerboundLoadingScreenPacketType,java.lang.Long)" tabindex="0">sendBedrockLoadingScreen(UserConnection, ServerboundLoadingScreenPacketType, Long)</a></li>
 <li><a href="#writeJavaDisconnect(com.viaversion.viaversion.api.protocol.packet.PacketWrapper,java.lang.String)" tabindex="0">writeJavaDisconnect(PacketWrapper, String)</a></li>
@@ -122,27 +124,37 @@ loadScripts(document, 'script');</script>
 <div class="block">Replays an already received Bedrock packet without applying base protocols a second time.</div>
 </div>
 <div class="col-first odd-row-color method-summary-table method-summary-table-tab1 method-summary-table-tab4"><code>static void</code></div>
-<div class="col-second odd-row-color method-summary-table method-summary-table-tab1 method-summary-table-tab4"><code><a href="#sendBedrockContainerClose(com.viaversion.viaversion.api.connection.UserConnection,byte,net.raphimc.viabedrock.protocol.data.enums.bedrock.generated.ContainerType)" class="member-name-link">sendBedrockContainerClose</a><wbr>(com.viaversion.viaversion.api.connection.UserConnection&nbsp;user,
+<div class="col-second odd-row-color method-summary-table method-summary-table-tab1 method-summary-table-tab4"><code><a href="#requestVirtualScreenClose(com.viaversion.viaversion.api.connection.UserConnection,int,long)" class="member-name-link">requestVirtualScreenClose</a><wbr>(com.viaversion.viaversion.api.connection.UserConnection&nbsp;user,
+ int&nbsp;menuId,
+ long&nbsp;sequence)</code></div>
+<div class="col-last odd-row-color method-summary-table method-summary-table-tab1 method-summary-table-tab4">&nbsp;</div>
+<div class="col-first even-row-color method-summary-table method-summary-table-tab1 method-summary-table-tab4"><code>static void</code></div>
+<div class="col-second even-row-color method-summary-table method-summary-table-tab1 method-summary-table-tab4"><code><a href="#sendBedrockContainerClose(com.viaversion.viaversion.api.connection.UserConnection,byte,net.raphimc.viabedrock.protocol.data.enums.bedrock.generated.ContainerType)" class="member-name-link">sendBedrockContainerClose</a><wbr>(com.viaversion.viaversion.api.connection.UserConnection&nbsp;user,
  byte&nbsp;containerId,
  <a href="../../protocol/data/enums/bedrock/generated/ContainerType.html" title="enum class in net.raphimc.viabedrock.protocol.data.enums.bedrock.generated">ContainerType</a>&nbsp;containerType)</code></div>
-<div class="col-last odd-row-color method-summary-table method-summary-table-tab1 method-summary-table-tab4">&nbsp;</div>
-<div class="col-first even-row-color method-summary-table method-summary-table-tab1 method-summary-table-tab4"><code>static void</code></div>
-<div class="col-second even-row-color method-summary-table method-summary-table-tab1 method-summary-table-tab4"><code><a href="#sendBedrockCursorItemDrag(com.viaversion.viaversion.api.connection.UserConnection,boolean)" class="member-name-link">sendBedrockCursorItemDrag</a><wbr>(com.viaversion.viaversion.api.connection.UserConnection&nbsp;user,
- boolean&nbsp;dragging)</code></div>
 <div class="col-last even-row-color method-summary-table method-summary-table-tab1 method-summary-table-tab4">&nbsp;</div>
 <div class="col-first odd-row-color method-summary-table method-summary-table-tab1 method-summary-table-tab4"><code>static void</code></div>
-<div class="col-second odd-row-color method-summary-table method-summary-table-tab1 method-summary-table-tab4"><code><a href="#sendBedrockInventoryRequest(com.viaversion.viaversion.api.connection.UserConnection,net.raphimc.viabedrock.protocol.model.inventory.ItemStackRequestInfo%5B%5D)" class="member-name-link">sendBedrockInventoryRequest</a><wbr>(com.viaversion.viaversion.api.connection.UserConnection&nbsp;user,
- <a href="../../protocol/model/inventory/ItemStackRequestInfo.html" title="class in net.raphimc.viabedrock.protocol.model.inventory">ItemStackRequestInfo</a>[]&nbsp;requests)</code></div>
+<div class="col-second odd-row-color method-summary-table method-summary-table-tab1 method-summary-table-tab4"><code><a href="#sendBedrockCursorItemDrag(com.viaversion.viaversion.api.connection.UserConnection,boolean)" class="member-name-link">sendBedrockCursorItemDrag</a><wbr>(com.viaversion.viaversion.api.connection.UserConnection&nbsp;user,
+ boolean&nbsp;dragging)</code></div>
 <div class="col-last odd-row-color method-summary-table method-summary-table-tab1 method-summary-table-tab4">&nbsp;</div>
 <div class="col-first even-row-color method-summary-table method-summary-table-tab1 method-summary-table-tab4"><code>static void</code></div>
-<div class="col-second even-row-color method-summary-table method-summary-table-tab1 method-summary-table-tab4"><code><a href="#sendBedrockLoadingScreen(com.viaversion.viaversion.api.connection.UserConnection,net.raphimc.viabedrock.protocol.data.enums.bedrock.generated.ServerboundLoadingScreenPacketType,java.lang.Long)" class="member-name-link">sendBedrockLoadingScreen</a><wbr>(com.viaversion.viaversion.api.connection.UserConnection&nbsp;user,
+<div class="col-second even-row-color method-summary-table method-summary-table-tab1 method-summary-table-tab4"><code><a href="#sendBedrockInventoryRequest(com.viaversion.viaversion.api.connection.UserConnection,net.raphimc.viabedrock.protocol.model.inventory.ItemStackRequestInfo%5B%5D)" class="member-name-link">sendBedrockInventoryRequest</a><wbr>(com.viaversion.viaversion.api.connection.UserConnection&nbsp;user,
+ <a href="../../protocol/model/inventory/ItemStackRequestInfo.html" title="class in net.raphimc.viabedrock.protocol.model.inventory">ItemStackRequestInfo</a>[]&nbsp;requests)</code></div>
+<div class="col-last even-row-color method-summary-table method-summary-table-tab1 method-summary-table-tab4">&nbsp;</div>
+<div class="col-first odd-row-color method-summary-table method-summary-table-tab1 method-summary-table-tab4"><code>static void</code></div>
+<div class="col-second odd-row-color method-summary-table method-summary-table-tab1 method-summary-table-tab4"><code><a href="#sendBedrockLoadingScreen(com.viaversion.viaversion.api.connection.UserConnection,net.raphimc.viabedrock.protocol.data.enums.bedrock.generated.ServerboundLoadingScreenPacketType,java.lang.Long)" class="member-name-link">sendBedrockLoadingScreen</a><wbr>(com.viaversion.viaversion.api.connection.UserConnection&nbsp;user,
  <a href="../../protocol/data/enums/bedrock/generated/ServerboundLoadingScreenPacketType.html" title="enum class in net.raphimc.viabedrock.protocol.data.enums.bedrock.generated">ServerboundLoadingScreenPacketType</a>&nbsp;type,
  <a href="https://docs.oracle.com/en/java/javase/25/docs/api/java.base/java/lang/Long.html" title="class or interface in java.lang" class="external-link">Long</a>&nbsp;loadingScreenId)</code></div>
-<div class="col-last even-row-color method-summary-table method-summary-table-tab1 method-summary-table-tab4">&nbsp;</div>
-<div class="col-first odd-row-color method-summary-table method-summary-table-tab1 method-summary-table-tab4"><code>static void</code></div>
-<div class="col-second odd-row-color method-summary-table method-summary-table-tab1 method-summary-table-tab4"><code><a href="#sendBedrockStonecutterSelection(com.viaversion.viaversion.api.connection.UserConnection,byte,int)" class="member-name-link">sendBedrockStonecutterSelection</a><wbr>(com.viaversion.viaversion.api.connection.UserConnection&nbsp;user,
+<div class="col-last odd-row-color method-summary-table method-summary-table-tab1 method-summary-table-tab4">&nbsp;</div>
+<div class="col-first even-row-color method-summary-table method-summary-table-tab1 method-summary-table-tab4"><code>static void</code></div>
+<div class="col-second even-row-color method-summary-table method-summary-table-tab1 method-summary-table-tab4"><code><a href="#sendBedrockStonecutterSelection(com.viaversion.viaversion.api.connection.UserConnection,byte,int)" class="member-name-link">sendBedrockStonecutterSelection</a><wbr>(com.viaversion.viaversion.api.connection.UserConnection&nbsp;user,
  byte&nbsp;containerId,
  int&nbsp;recipeIndex)</code></div>
+<div class="col-last even-row-color method-summary-table method-summary-table-tab1 method-summary-table-tab4">&nbsp;</div>
+<div class="col-first odd-row-color method-summary-table method-summary-table-tab1 method-summary-table-tab4"><code>static void</code></div>
+<div class="col-second odd-row-color method-summary-table method-summary-table-tab1 method-summary-table-tab4"><code><a href="#sendBedrockVirtualContainerClose(com.viaversion.viaversion.api.connection.UserConnection,long,net.raphimc.viabedrock.protocol.data.enums.bedrock.generated.VirtualContainerCloseCause)" class="member-name-link">sendBedrockVirtualContainerClose</a><wbr>(com.viaversion.viaversion.api.connection.UserConnection&nbsp;user,
+ long&nbsp;session,
+ <a href="../../protocol/data/enums/bedrock/generated/VirtualContainerCloseCause.html" title="enum class in net.raphimc.viabedrock.protocol.data.enums.bedrock.generated">VirtualContainerCloseCause</a>&nbsp;cause)</code></div>
 <div class="col-last odd-row-color method-summary-table method-summary-table-tab1 method-summary-table-tab4">&nbsp;</div>
 <div class="col-first even-row-color method-summary-table method-summary-table-tab1 method-summary-table-tab4"><code>static void</code></div>
 <div class="col-second even-row-color method-summary-table method-summary-table-tab1 method-summary-table-tab4"><code><a href="#sendJavaBlockChangedAck(com.viaversion.viaversion.api.connection.UserConnection,int)" class="member-name-link">sendJavaBlockChangedAck</a><wbr>(com.viaversion.viaversion.api.connection.UserConnection&nbsp;user,
@@ -392,6 +404,16 @@ path that refreshes that menu also refreshes the logical item state.</div>
 </section>
 </li>
 <li>
+<section class="detail" id="requestVirtualScreenClose(com.viaversion.viaversion.api.connection.UserConnection,int,long)">
+<h3>requestVirtualScreenClose</h3>
+<div class="horizontal-scroll">
+<div class="member-signature"><span class="modifiers">public static</span>&nbsp;<span class="return-type">void</span>&nbsp;<span class="element-name">requestVirtualScreenClose</span><wbr><span class="parameters">(com.viaversion.viaversion.api.connection.UserConnection&nbsp;user,
+ int&nbsp;menuId,
+ long&nbsp;sequence)</span></div>
+</div>
+</section>
+</li>
+<li>
 <section class="detail" id="sendJavaContainerClose(com.viaversion.viaversion.api.connection.UserConnection,int)">
 <h3>sendJavaContainerClose</h3>
 <div class="horizontal-scroll">
@@ -464,6 +486,16 @@ path that refreshes that menu also refreshes the logical item state.</div>
 <div class="member-signature"><span class="modifiers">public static</span>&nbsp;<span class="return-type">void</span>&nbsp;<span class="element-name">sendBedrockStonecutterSelection</span><wbr><span class="parameters">(com.viaversion.viaversion.api.connection.UserConnection&nbsp;user,
  byte&nbsp;containerId,
  int&nbsp;recipeIndex)</span></div>
+</div>
+</section>
+</li>
+<li>
+<section class="detail" id="sendBedrockVirtualContainerClose(com.viaversion.viaversion.api.connection.UserConnection,long,net.raphimc.viabedrock.protocol.data.enums.bedrock.generated.VirtualContainerCloseCause)">
+<h3>sendBedrockVirtualContainerClose</h3>
+<div class="horizontal-scroll">
+<div class="member-signature"><span class="modifiers">public static</span>&nbsp;<span class="return-type">void</span>&nbsp;<span class="element-name">sendBedrockVirtualContainerClose</span><wbr><span class="parameters">(com.viaversion.viaversion.api.connection.UserConnection&nbsp;user,
+ long&nbsp;session,
+ <a href="../../protocol/data/enums/bedrock/generated/VirtualContainerCloseCause.html" title="enum class in net.raphimc.viabedrock.protocol.data.enums.bedrock.generated">VirtualContainerCloseCause</a>&nbsp;cause)</span></div>
 </div>
 </section>
 </li>

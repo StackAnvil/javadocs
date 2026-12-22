@@ -108,6 +108,16 @@ loadScripts(document, 'script');</script>
 <div class="table-header col-second">Method</div>
 <div class="table-header col-last">Description</div>
 <div class="col-first even-row-color method-summary-table method-summary-table-tab2 method-summary-table-tab4"><code><a href="UVMap.html" title="class in org.cube.converter.util.element">UVMap</a></code></div>
+<div class="col-second even-row-color method-summary-table method-summary-table-tab2 method-summary-table-tab4"><code><a href="#authoredFaces()" class="member-name-link">authoredFaces</a>()</code></div>
+<div class="col-last even-row-color method-summary-table method-summary-table-tab2 method-summary-table-tab4">
+<div class="block">Box expansion pre-reflects U, whereas explicit faces leave that to the cube mirror flag.</div>
+</div>
+<div class="col-first odd-row-color method-summary-table method-summary-table-tab2 method-summary-table-tab4"><code><a href="Position2V.html" title="class in org.cube.converter.util.element">Position2V</a></code></div>
+<div class="col-second odd-row-color method-summary-table method-summary-table-tab2 method-summary-table-tab4"><code><a href="#boxOrigin()" class="member-name-link">boxOrigin</a>()</code></div>
+<div class="col-last odd-row-color method-summary-table method-summary-table-tab2 method-summary-table-tab4">
+<div class="block">A face edit takes precedence over the compact box layout.</div>
+</div>
+<div class="col-first even-row-color method-summary-table method-summary-table-tab2 method-summary-table-tab4"><code><a href="UVMap.html" title="class in org.cube.converter.util.element">UVMap</a></code></div>
 <div class="col-second even-row-color method-summary-table method-summary-table-tab2 method-summary-table-tab4"><code><a href="#clone()" class="member-name-link">clone</a>()</code></div>
 <div class="col-last even-row-color method-summary-table method-summary-table-tab2 method-summary-table-tab4">&nbsp;</div>
 <div class="col-first odd-row-color method-summary-table method-summary-table-tab1 method-summary-table-tab4"><code>static <a href="UVMap.html" title="class in org.cube.converter.util.element">UVMap</a></code></div>
@@ -119,13 +129,24 @@ loadScripts(document, 'script');</script>
 <div class="col-second even-row-color method-summary-table method-summary-table-tab1 method-summary-table-tab4"><code><a href="#fromPerfaceUV(com.google.gson.JsonObject)" class="member-name-link">fromPerfaceUV</a><wbr>(com.google.gson.JsonObject&nbsp;object)</code></div>
 <div class="col-last even-row-color method-summary-table method-summary-table-tab1 method-summary-table-tab4">&nbsp;</div>
 <div class="col-first odd-row-color method-summary-table method-summary-table-tab2 method-summary-table-tab4"><code>void</code></div>
-<div class="col-second odd-row-color method-summary-table method-summary-table-tab2 method-summary-table-tab4"><code><a href="#rotate(org.cube.converter.util.element.Direction,int)" class="member-name-link">rotate</a><wbr>(<a href="Direction.html" title="enum class in org.cube.converter.util.element">Direction</a>&nbsp;direction,
- int&nbsp;roll)</code></div>
+<div class="col-second odd-row-color method-summary-table method-summary-table-tab2 method-summary-table-tab4"><code><a href="#mirrorForJava()" class="member-name-link">mirrorForJava</a>()</code></div>
 <div class="col-last odd-row-color method-summary-table method-summary-table-tab2 method-summary-table-tab4">&nbsp;</div>
-<div class="col-first even-row-color method-summary-table method-summary-table-tab2 method-summary-table-tab4"><code><a href="UVMap.html" title="class in org.cube.converter.util.element">UVMap</a></code></div>
-<div class="col-second even-row-color method-summary-table method-summary-table-tab2 method-summary-table-tab4"><code><a href="#toJavaPerfaceUV(float,float)" class="member-name-link">toJavaPerfaceUV</a><wbr>(float&nbsp;textureWidth,
- float&nbsp;textureHeight)</code></div>
+<div class="col-first even-row-color method-summary-table method-summary-table-tab2 method-summary-table-tab4"><code>void</code></div>
+<div class="col-second even-row-color method-summary-table method-summary-table-tab2 method-summary-table-tab4"><code><a href="#mirrorPerFace()" class="member-name-link">mirrorPerFace</a>()</code></div>
 <div class="col-last even-row-color method-summary-table method-summary-table-tab2 method-summary-table-tab4">&nbsp;</div>
+<div class="col-first odd-row-color method-summary-table method-summary-table-tab2 method-summary-table-tab4"><code>void</code></div>
+<div class="col-second odd-row-color method-summary-table method-summary-table-tab2 method-summary-table-tab4"><code><a href="#resizeBox(org.cube.converter.util.element.Position3V)" class="member-name-link">resizeBox</a><wbr>(<a href="Position3V.html" title="class in org.cube.converter.util.element">Position3V</a>&nbsp;size)</code></div>
+<div class="col-last odd-row-color method-summary-table method-summary-table-tab2 method-summary-table-tab4">
+<div class="block">Refresh a copy before inflation, which changes bounds but not texture dimensions.</div>
+</div>
+<div class="col-first even-row-color method-summary-table method-summary-table-tab2 method-summary-table-tab4"><code>void</code></div>
+<div class="col-second even-row-color method-summary-table method-summary-table-tab2 method-summary-table-tab4"><code><a href="#rotate(org.cube.converter.util.element.Direction,int)" class="member-name-link">rotate</a><wbr>(<a href="Direction.html" title="enum class in org.cube.converter.util.element">Direction</a>&nbsp;direction,
+ int&nbsp;roll)</code></div>
+<div class="col-last even-row-color method-summary-table method-summary-table-tab2 method-summary-table-tab4">&nbsp;</div>
+<div class="col-first odd-row-color method-summary-table method-summary-table-tab2 method-summary-table-tab4"><code><a href="UVMap.html" title="class in org.cube.converter.util.element">UVMap</a></code></div>
+<div class="col-second odd-row-color method-summary-table method-summary-table-tab2 method-summary-table-tab4"><code><a href="#toJavaPerfaceUV(float,float)" class="member-name-link">toJavaPerfaceUV</a><wbr>(float&nbsp;textureWidth,
+ float&nbsp;textureHeight)</code></div>
+<div class="col-last odd-row-color method-summary-table method-summary-table-tab2 method-summary-table-tab4">&nbsp;</div>
 </div>
 </div>
 </div>
@@ -143,6 +164,25 @@ loadScripts(document, 'script');</script>
 <section class="method-details" id="method-detail">
 <h2>Method Details</h2>
 <ul class="member-list">
+<li>
+<section class="detail" id="mirrorForJava()">
+<h3>mirrorForJava</h3>
+<div class="member-signature"><span class="modifiers">public</span>&nbsp;<span class="return-type">void</span>&nbsp;<span class="element-name">mirrorForJava</span>()</div>
+</section>
+</li>
+<li>
+<section class="detail" id="mirrorPerFace()">
+<h3>mirrorPerFace</h3>
+<div class="member-signature"><span class="modifiers">public</span>&nbsp;<span class="return-type">void</span>&nbsp;<span class="element-name">mirrorPerFace</span>()</div>
+</section>
+</li>
+<li>
+<section class="detail" id="authoredFaces()">
+<h3>authoredFaces</h3>
+<div class="member-signature"><span class="modifiers">public</span>&nbsp;<span class="return-type"><a href="UVMap.html" title="class in org.cube.converter.util.element">UVMap</a></span>&nbsp;<span class="element-name">authoredFaces</span>()</div>
+<div class="block">Box expansion pre-reflects U, whereas explicit faces leave that to the cube mirror flag.</div>
+</section>
+</li>
 <li>
 <section class="detail" id="rotate(org.cube.converter.util.element.Direction,int)">
 <h3>rotate</h3>
@@ -163,6 +203,20 @@ loadScripts(document, 'script');</script>
 <div class="member-signature"><span class="modifiers">public static</span>&nbsp;<span class="return-type"><a href="UVMap.html" title="class in org.cube.converter.util.element">UVMap</a></span>&nbsp;<span class="element-name">fromBoxUV</span><wbr><span class="parameters">(<a href="Position3V.html" title="class in org.cube.converter.util.element">Position3V</a>&nbsp;size,
  <a href="https://docs.oracle.com/en/java/javase/17/docs/api/java.base/java/lang/Float.html" title="class or interface in java.lang" class="external-link">Float</a>[]&nbsp;offset,
  boolean&nbsp;mirror)</span></div>
+</section>
+</li>
+<li>
+<section class="detail" id="boxOrigin()">
+<h3>boxOrigin</h3>
+<div class="member-signature"><span class="modifiers">public</span>&nbsp;<span class="return-type"><a href="Position2V.html" title="class in org.cube.converter.util.element">Position2V</a></span>&nbsp;<span class="element-name">boxOrigin</span>()</div>
+<div class="block">A face edit takes precedence over the compact box layout.</div>
+</section>
+</li>
+<li>
+<section class="detail" id="resizeBox(org.cube.converter.util.element.Position3V)">
+<h3>resizeBox</h3>
+<div class="member-signature"><span class="modifiers">public</span>&nbsp;<span class="return-type">void</span>&nbsp;<span class="element-name">resizeBox</span><wbr><span class="parameters">(<a href="Position3V.html" title="class in org.cube.converter.util.element">Position3V</a>&nbsp;size)</span></div>
+<div class="block">Refresh a copy before inflation, which changes bounds but not texture dimensions.</div>
 </section>
 </li>
 <li>

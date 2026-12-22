@@ -89,11 +89,7 @@ loadScripts(document, 'script');</script>
 <div class="horizontal-scroll">
 <div class="type-signature"><span class="modifiers">public final class </span><span class="element-name type-name-label">DataStoreActionType</span>
 <span class="extends-implements">extends com.viaversion.viaversion.api.type.Type&lt;<a href="../../model/DataStoreAction.html" title="interface in net.raphimc.viabedrock.protocol.model">DataStoreAction</a>&gt;</span></div>
-<div class="block">Protocol 2225 cereal layout. Each action starts with its unsigned VarInt variant index: 0 update, 1 change and
-2 removal. An update writes name, property and path strings, a VarInt value variant (0 double, 1 boolean,
-2 string), then the property and path update counts as little-endian uint32. A change writes name and property,
-its little-endian uint32 update count, then a dynamic value whose little-endian int32 tag selects null, boolean,
-int64, double, string, list or map.</div>
+<div class="block">The action and scalar discriminants are unsigned VarInts. Only the counters are fixed-width.</div>
 </div>
 </section>
 <section class="summary">
@@ -108,8 +104,13 @@ int64, double, string, list or map.</div>
 <div class="table-header col-second">Class</div>
 <div class="table-header col-last">Description</div>
 <div class="col-first even-row-color"><code>static final class&nbsp;</code></div>
-<div class="col-second even-row-color"><code><a href="DataStoreActionType.UpdateType.html" class="type-name-link" title="class in net.raphimc.viabedrock.protocol.types.model">DataStoreActionType.UpdateType</a></code></div>
+<div class="col-second even-row-color"><code><a href="DataStoreActionType.BatchType.html" class="type-name-link" title="class in net.raphimc.viabedrock.protocol.types.model">DataStoreActionType.BatchType</a></code></div>
 <div class="col-last even-row-color">
+<div class="block">Decode the complete batch before the caller applies any changes.</div>
+</div>
+<div class="col-first odd-row-color"><code>static final class&nbsp;</code></div>
+<div class="col-second odd-row-color"><code><a href="DataStoreActionType.UpdateType.html" class="type-name-link" title="class in net.raphimc.viabedrock.protocol.types.model">DataStoreActionType.UpdateType</a></code></div>
+<div class="col-last odd-row-color">
 <div class="block">The serverbound packet carries one update without the action variant index.</div>
 </div>
 </div>

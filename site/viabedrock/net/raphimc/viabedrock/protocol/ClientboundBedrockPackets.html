@@ -95,6 +95,8 @@ loadScripts(document, 'script');</script>
 <li><a href="#ANIMATE" tabindex="0">ANIMATE</a></li>
 <li><a href="#RESPAWN" tabindex="0">RESPAWN</a></li>
 <li><a href="#CONTAINER_OPEN" tabindex="0">CONTAINER_OPEN</a></li>
+<li><a href="#VIRTUAL_CONTAINER_OPEN" tabindex="0">VIRTUAL_CONTAINER_OPEN</a></li>
+<li><a href="#VIRTUAL_CONTAINER_CLOSE" tabindex="0">VIRTUAL_CONTAINER_CLOSE</a></li>
 <li><a href="#CONTAINER_CLOSE" tabindex="0">CONTAINER_CLOSE</a></li>
 <li><a href="#PLAYER_HOTBAR" tabindex="0">PLAYER_HOTBAR</a></li>
 <li><a href="#INVENTORY_CONTENT" tabindex="0">INVENTORY_CONTENT</a></li>
@@ -230,6 +232,7 @@ loadScripts(document, 'script');</script>
 <li><a href="#RECORD_STARTED" tabindex="0">RECORD_STARTED</a></li>
 <li><a href="#STONECUTTER_SET_RECIPE" tabindex="0">STONECUTTER_SET_RECIPE</a></li>
 <li><a href="#SET_PASSENGER_OF_BLOCK" tabindex="0">SET_PASSENGER_OF_BLOCK</a></li>
+<li><a href="#MUSIC_PLAYBACK_FAILURE" tabindex="0">MUSIC_PLAYBACK_FAILURE</a></li>
 <li><a href="#PLAY_AUDIO_CONTENT" tabindex="0">PLAY_AUDIO_CONTENT</a></li>
 <li><a href="#UPDATE_SOUND_DATA" tabindex="0">UPDATE_SOUND_DATA</a></li>
 <li><a href="#CAMERA_AIM_ASSIST_ACTOR_PRIORITY" tabindex="0">CAMERA_AIM_ASSIST_ACTOR_PRIORITY</a></li>
@@ -238,6 +241,7 @@ loadScripts(document, 'script');</script>
 <li><a href="#DATA_DRIVEN_UI_SHOW_SCREEN" tabindex="0">DATA_DRIVEN_UI_SHOW_SCREEN</a></li>
 <li><a href="#DATA_DRIVEN_UI_CLOSE_SCREEN" tabindex="0">DATA_DRIVEN_UI_CLOSE_SCREEN</a></li>
 <li><a href="#DATA_DRIVEN_UI_RELOAD" tabindex="0">DATA_DRIVEN_UI_RELOAD</a></li>
+<li><a href="#SEND_PARTY_DESTINATION_COOKIE" tabindex="0">SEND_PARTY_DESTINATION_COOKIE</a></li>
 <li><a href="#MATCHMAKING_STATE" tabindex="0">MATCHMAKING_STATE</a></li>
 </ol>
 </li>
@@ -473,71 +477,75 @@ implements com.viaversion.viaversion.api.protocol.packet.ClientboundPacketType</
 <div class="col-last even-row-color">&nbsp;</div>
 <div class="col-first odd-row-color"><code><a href="#MULTIPLAYER_SETTINGS" class="member-name-link">MULTIPLAYER_SETTINGS</a></code></div>
 <div class="col-last odd-row-color">&nbsp;</div>
-<div class="col-first even-row-color"><code><a href="#NETWORK_CHUNK_PUBLISHER_UPDATE" class="member-name-link">NETWORK_CHUNK_PUBLISHER_UPDATE</a></code></div>
+<div class="col-first even-row-color"><code><a href="#MUSIC_PLAYBACK_FAILURE" class="member-name-link">MUSIC_PLAYBACK_FAILURE</a></code></div>
 <div class="col-last even-row-color">&nbsp;</div>
-<div class="col-first odd-row-color"><code><a href="#NETWORK_SETTINGS" class="member-name-link">NETWORK_SETTINGS</a></code></div>
+<div class="col-first odd-row-color"><code><a href="#NETWORK_CHUNK_PUBLISHER_UPDATE" class="member-name-link">NETWORK_CHUNK_PUBLISHER_UPDATE</a></code></div>
 <div class="col-last odd-row-color">&nbsp;</div>
-<div class="col-first even-row-color"><code><a href="#NETWORK_STACK_LATENCY" class="member-name-link">NETWORK_STACK_LATENCY</a></code></div>
+<div class="col-first even-row-color"><code><a href="#NETWORK_SETTINGS" class="member-name-link">NETWORK_SETTINGS</a></code></div>
 <div class="col-last even-row-color">&nbsp;</div>
-<div class="col-first odd-row-color"><code><a href="#NPC_DIALOGUE" class="member-name-link">NPC_DIALOGUE</a></code></div>
+<div class="col-first odd-row-color"><code><a href="#NETWORK_STACK_LATENCY" class="member-name-link">NETWORK_STACK_LATENCY</a></code></div>
 <div class="col-last odd-row-color">&nbsp;</div>
-<div class="col-first even-row-color"><code><a href="#ON_SCREEN_TEXTURE_ANIMATION" class="member-name-link">ON_SCREEN_TEXTURE_ANIMATION</a></code></div>
+<div class="col-first even-row-color"><code><a href="#NPC_DIALOGUE" class="member-name-link">NPC_DIALOGUE</a></code></div>
 <div class="col-last even-row-color">&nbsp;</div>
-<div class="col-first odd-row-color"><code><a href="#OPEN_SIGN" class="member-name-link">OPEN_SIGN</a></code></div>
+<div class="col-first odd-row-color"><code><a href="#ON_SCREEN_TEXTURE_ANIMATION" class="member-name-link">ON_SCREEN_TEXTURE_ANIMATION</a></code></div>
 <div class="col-last odd-row-color">&nbsp;</div>
-<div class="col-first even-row-color"><code><a href="#PACKET_VIOLATION_WARNING" class="member-name-link">PACKET_VIOLATION_WARNING</a></code></div>
+<div class="col-first even-row-color"><code><a href="#OPEN_SIGN" class="member-name-link">OPEN_SIGN</a></code></div>
 <div class="col-last even-row-color">&nbsp;</div>
-<div class="col-first odd-row-color"><code><a href="#PHOTO_TRANSFER" class="member-name-link">PHOTO_TRANSFER</a></code></div>
+<div class="col-first odd-row-color"><code><a href="#PACKET_VIOLATION_WARNING" class="member-name-link">PACKET_VIOLATION_WARNING</a></code></div>
 <div class="col-last odd-row-color">&nbsp;</div>
-<div class="col-first even-row-color"><code><a href="#PLAY_AUDIO_CONTENT" class="member-name-link">PLAY_AUDIO_CONTENT</a></code></div>
+<div class="col-first even-row-color"><code><a href="#PHOTO_TRANSFER" class="member-name-link">PHOTO_TRANSFER</a></code></div>
 <div class="col-last even-row-color">&nbsp;</div>
-<div class="col-first odd-row-color"><code><a href="#PLAY_SOUND" class="member-name-link">PLAY_SOUND</a></code></div>
+<div class="col-first odd-row-color"><code><a href="#PLAY_AUDIO_CONTENT" class="member-name-link">PLAY_AUDIO_CONTENT</a></code></div>
 <div class="col-last odd-row-color">&nbsp;</div>
-<div class="col-first even-row-color"><code><a href="#PLAY_STATUS" class="member-name-link">PLAY_STATUS</a></code></div>
+<div class="col-first even-row-color"><code><a href="#PLAY_SOUND" class="member-name-link">PLAY_SOUND</a></code></div>
 <div class="col-last even-row-color">&nbsp;</div>
-<div class="col-first odd-row-color"><code><a href="#PLAYER_ACTION" class="member-name-link">PLAYER_ACTION</a></code></div>
+<div class="col-first odd-row-color"><code><a href="#PLAY_STATUS" class="member-name-link">PLAY_STATUS</a></code></div>
 <div class="col-last odd-row-color">&nbsp;</div>
-<div class="col-first even-row-color"><code><a href="#PLAYER_ARMOR_DAMAGE" class="member-name-link">PLAYER_ARMOR_DAMAGE</a></code></div>
+<div class="col-first even-row-color"><code><a href="#PLAYER_ACTION" class="member-name-link">PLAYER_ACTION</a></code></div>
 <div class="col-last even-row-color">&nbsp;</div>
-<div class="col-first odd-row-color"><code><a href="#PLAYER_ENCHANT_OPTIONS" class="member-name-link">PLAYER_ENCHANT_OPTIONS</a></code></div>
+<div class="col-first odd-row-color"><code><a href="#PLAYER_ARMOR_DAMAGE" class="member-name-link">PLAYER_ARMOR_DAMAGE</a></code></div>
 <div class="col-last odd-row-color">&nbsp;</div>
-<div class="col-first even-row-color"><code><a href="#PLAYER_FOG" class="member-name-link">PLAYER_FOG</a></code></div>
+<div class="col-first even-row-color"><code><a href="#PLAYER_ENCHANT_OPTIONS" class="member-name-link">PLAYER_ENCHANT_OPTIONS</a></code></div>
 <div class="col-last even-row-color">&nbsp;</div>
-<div class="col-first odd-row-color"><code><a href="#PLAYER_HOTBAR" class="member-name-link">PLAYER_HOTBAR</a></code></div>
+<div class="col-first odd-row-color"><code><a href="#PLAYER_FOG" class="member-name-link">PLAYER_FOG</a></code></div>
 <div class="col-last odd-row-color">&nbsp;</div>
-<div class="col-first even-row-color"><code><a href="#PLAYER_LIST" class="member-name-link">PLAYER_LIST</a></code></div>
+<div class="col-first even-row-color"><code><a href="#PLAYER_HOTBAR" class="member-name-link">PLAYER_HOTBAR</a></code></div>
 <div class="col-last even-row-color">&nbsp;</div>
-<div class="col-first odd-row-color"><code><a href="#PLAYER_LOCATION" class="member-name-link">PLAYER_LOCATION</a></code></div>
+<div class="col-first odd-row-color"><code><a href="#PLAYER_LIST" class="member-name-link">PLAYER_LIST</a></code></div>
 <div class="col-last odd-row-color">&nbsp;</div>
-<div class="col-first even-row-color"><code><a href="#PLAYER_SKIN" class="member-name-link">PLAYER_SKIN</a></code></div>
+<div class="col-first even-row-color"><code><a href="#PLAYER_LOCATION" class="member-name-link">PLAYER_LOCATION</a></code></div>
 <div class="col-last even-row-color">&nbsp;</div>
-<div class="col-first odd-row-color"><code><a href="#PLAYER_START_ITEM_COOLDOWN" class="member-name-link">PLAYER_START_ITEM_COOLDOWN</a></code></div>
+<div class="col-first odd-row-color"><code><a href="#PLAYER_SKIN" class="member-name-link">PLAYER_SKIN</a></code></div>
 <div class="col-last odd-row-color">&nbsp;</div>
-<div class="col-first even-row-color"><code><a href="#PLAYER_UPDATE_ENTITY_OVERRIDES" class="member-name-link">PLAYER_UPDATE_ENTITY_OVERRIDES</a></code></div>
+<div class="col-first even-row-color"><code><a href="#PLAYER_START_ITEM_COOLDOWN" class="member-name-link">PLAYER_START_ITEM_COOLDOWN</a></code></div>
 <div class="col-last even-row-color">&nbsp;</div>
-<div class="col-first odd-row-color"><code><a href="#PLAYER_VIDEO_CAPTURE" class="member-name-link">PLAYER_VIDEO_CAPTURE</a></code></div>
+<div class="col-first odd-row-color"><code><a href="#PLAYER_UPDATE_ENTITY_OVERRIDES" class="member-name-link">PLAYER_UPDATE_ENTITY_OVERRIDES</a></code></div>
 <div class="col-last odd-row-color">&nbsp;</div>
-<div class="col-first even-row-color"><code><a href="#POSITION_TRACKING_DB_SERVER_BROADCAST" class="member-name-link">POSITION_TRACKING_DB_SERVER_BROADCAST</a></code></div>
+<div class="col-first even-row-color"><code><a href="#PLAYER_VIDEO_CAPTURE" class="member-name-link">PLAYER_VIDEO_CAPTURE</a></code></div>
 <div class="col-last even-row-color">&nbsp;</div>
-<div class="col-first odd-row-color"><code><a href="#PRIMITIVE_SHAPES" class="member-name-link">PRIMITIVE_SHAPES</a></code></div>
+<div class="col-first odd-row-color"><code><a href="#POSITION_TRACKING_DB_SERVER_BROADCAST" class="member-name-link">POSITION_TRACKING_DB_SERVER_BROADCAST</a></code></div>
 <div class="col-last odd-row-color">&nbsp;</div>
-<div class="col-first even-row-color"><code><a href="#RECORD_STARTED" class="member-name-link">RECORD_STARTED</a></code></div>
+<div class="col-first even-row-color"><code><a href="#PRIMITIVE_SHAPES" class="member-name-link">PRIMITIVE_SHAPES</a></code></div>
 <div class="col-last even-row-color">&nbsp;</div>
-<div class="col-first odd-row-color"><code><a href="#REMOVE_ENTITY" class="member-name-link">REMOVE_ENTITY</a></code></div>
+<div class="col-first odd-row-color"><code><a href="#RECORD_STARTED" class="member-name-link">RECORD_STARTED</a></code></div>
 <div class="col-last odd-row-color">&nbsp;</div>
-<div class="col-first even-row-color"><code><a href="#REMOVE_OBJECTIVE" class="member-name-link">REMOVE_OBJECTIVE</a></code></div>
+<div class="col-first even-row-color"><code><a href="#REMOVE_ENTITY" class="member-name-link">REMOVE_ENTITY</a></code></div>
 <div class="col-last even-row-color">&nbsp;</div>
-<div class="col-first odd-row-color"><code><a href="#RESOURCE_PACK_CHUNK_DATA" class="member-name-link">RESOURCE_PACK_CHUNK_DATA</a></code></div>
+<div class="col-first odd-row-color"><code><a href="#REMOVE_OBJECTIVE" class="member-name-link">REMOVE_OBJECTIVE</a></code></div>
 <div class="col-last odd-row-color">&nbsp;</div>
-<div class="col-first even-row-color"><code><a href="#RESOURCE_PACK_DATA_INFO" class="member-name-link">RESOURCE_PACK_DATA_INFO</a></code></div>
+<div class="col-first even-row-color"><code><a href="#RESOURCE_PACK_CHUNK_DATA" class="member-name-link">RESOURCE_PACK_CHUNK_DATA</a></code></div>
 <div class="col-last even-row-color">&nbsp;</div>
-<div class="col-first odd-row-color"><code><a href="#RESOURCE_PACK_STACK" class="member-name-link">RESOURCE_PACK_STACK</a></code></div>
+<div class="col-first odd-row-color"><code><a href="#RESOURCE_PACK_DATA_INFO" class="member-name-link">RESOURCE_PACK_DATA_INFO</a></code></div>
 <div class="col-last odd-row-color">&nbsp;</div>
-<div class="col-first even-row-color"><code><a href="#RESOURCE_PACKS_INFO" class="member-name-link">RESOURCE_PACKS_INFO</a></code></div>
+<div class="col-first even-row-color"><code><a href="#RESOURCE_PACK_STACK" class="member-name-link">RESOURCE_PACK_STACK</a></code></div>
 <div class="col-last even-row-color">&nbsp;</div>
-<div class="col-first odd-row-color"><code><a href="#RESPAWN" class="member-name-link">RESPAWN</a></code></div>
+<div class="col-first odd-row-color"><code><a href="#RESOURCE_PACKS_INFO" class="member-name-link">RESOURCE_PACKS_INFO</a></code></div>
 <div class="col-last odd-row-color">&nbsp;</div>
-<div class="col-first even-row-color"><code><a href="#SCRIPT_MESSAGE" class="member-name-link">SCRIPT_MESSAGE</a></code></div>
+<div class="col-first even-row-color"><code><a href="#RESPAWN" class="member-name-link">RESPAWN</a></code></div>
+<div class="col-last even-row-color">&nbsp;</div>
+<div class="col-first odd-row-color"><code><a href="#SCRIPT_MESSAGE" class="member-name-link">SCRIPT_MESSAGE</a></code></div>
+<div class="col-last odd-row-color">&nbsp;</div>
+<div class="col-first even-row-color"><code><a href="#SEND_PARTY_DESTINATION_COOKIE" class="member-name-link">SEND_PARTY_DESTINATION_COOKIE</a></code></div>
 <div class="col-last even-row-color">&nbsp;</div>
 <div class="col-first odd-row-color"><code><a href="#SERVER_PLAYER_POST_MOVE_POSITION" class="member-name-link">SERVER_PLAYER_POST_MOVE_POSITION</a></code></div>
 <div class="col-last odd-row-color">&nbsp;</div>
@@ -650,6 +658,10 @@ implements com.viaversion.viaversion.api.protocol.packet.ClientboundPacketType</
 <div class="col-first odd-row-color"><code><a href="#UPDATE_SUB_CHUNK_BLOCKS" class="member-name-link">UPDATE_SUB_CHUNK_BLOCKS</a></code></div>
 <div class="col-last odd-row-color">&nbsp;</div>
 <div class="col-first even-row-color"><code><a href="#UPDATE_TRADE" class="member-name-link">UPDATE_TRADE</a></code></div>
+<div class="col-last even-row-color">&nbsp;</div>
+<div class="col-first odd-row-color"><code><a href="#VIRTUAL_CONTAINER_CLOSE" class="member-name-link">VIRTUAL_CONTAINER_CLOSE</a></code></div>
+<div class="col-last odd-row-color">&nbsp;</div>
+<div class="col-first even-row-color"><code><a href="#VIRTUAL_CONTAINER_OPEN" class="member-name-link">VIRTUAL_CONTAINER_OPEN</a></code></div>
 <div class="col-last even-row-color">&nbsp;</div>
 <div class="col-first odd-row-color"><code><a href="#VOXEL_SHAPES" class="member-name-link">VOXEL_SHAPES</a></code></div>
 <div class="col-last odd-row-color">&nbsp;</div>
@@ -998,6 +1010,22 @@ the order they are declared.</div>
 <h3>CONTAINER_OPEN</h3>
 <div class="horizontal-scroll">
 <div class="member-signature"><span class="modifiers">public static final</span>&nbsp;<span class="return-type"><a href="ClientboundBedrockPackets.html" title="enum class in net.raphimc.viabedrock.protocol">ClientboundBedrockPackets</a></span>&nbsp;<span class="element-name">CONTAINER_OPEN</span></div>
+</div>
+</section>
+</li>
+<li>
+<section class="detail" id="VIRTUAL_CONTAINER_OPEN">
+<h3>VIRTUAL_CONTAINER_OPEN</h3>
+<div class="horizontal-scroll">
+<div class="member-signature"><span class="modifiers">public static final</span>&nbsp;<span class="return-type"><a href="ClientboundBedrockPackets.html" title="enum class in net.raphimc.viabedrock.protocol">ClientboundBedrockPackets</a></span>&nbsp;<span class="element-name">VIRTUAL_CONTAINER_OPEN</span></div>
+</div>
+</section>
+</li>
+<li>
+<section class="detail" id="VIRTUAL_CONTAINER_CLOSE">
+<h3>VIRTUAL_CONTAINER_CLOSE</h3>
+<div class="horizontal-scroll">
+<div class="member-signature"><span class="modifiers">public static final</span>&nbsp;<span class="return-type"><a href="ClientboundBedrockPackets.html" title="enum class in net.raphimc.viabedrock.protocol">ClientboundBedrockPackets</a></span>&nbsp;<span class="element-name">VIRTUAL_CONTAINER_CLOSE</span></div>
 </div>
 </section>
 </li>
@@ -2082,6 +2110,14 @@ the order they are declared.</div>
 </section>
 </li>
 <li>
+<section class="detail" id="MUSIC_PLAYBACK_FAILURE">
+<h3>MUSIC_PLAYBACK_FAILURE</h3>
+<div class="horizontal-scroll">
+<div class="member-signature"><span class="modifiers">public static final</span>&nbsp;<span class="return-type"><a href="ClientboundBedrockPackets.html" title="enum class in net.raphimc.viabedrock.protocol">ClientboundBedrockPackets</a></span>&nbsp;<span class="element-name">MUSIC_PLAYBACK_FAILURE</span></div>
+</div>
+</section>
+</li>
+<li>
 <section class="detail" id="PLAY_AUDIO_CONTENT">
 <h3>PLAY_AUDIO_CONTENT</h3>
 <div class="horizontal-scroll">
@@ -2142,6 +2178,14 @@ the order they are declared.</div>
 <h3>DATA_DRIVEN_UI_RELOAD</h3>
 <div class="horizontal-scroll">
 <div class="member-signature"><span class="modifiers">public static final</span>&nbsp;<span class="return-type"><a href="ClientboundBedrockPackets.html" title="enum class in net.raphimc.viabedrock.protocol">ClientboundBedrockPackets</a></span>&nbsp;<span class="element-name">DATA_DRIVEN_UI_RELOAD</span></div>
+</div>
+</section>
+</li>
+<li>
+<section class="detail" id="SEND_PARTY_DESTINATION_COOKIE">
+<h3>SEND_PARTY_DESTINATION_COOKIE</h3>
+<div class="horizontal-scroll">
+<div class="member-signature"><span class="modifiers">public static final</span>&nbsp;<span class="return-type"><a href="ClientboundBedrockPackets.html" title="enum class in net.raphimc.viabedrock.protocol">ClientboundBedrockPackets</a></span>&nbsp;<span class="element-name">SEND_PARTY_DESTINATION_COOKIE</span></div>
 </div>
 </section>
 </li>
