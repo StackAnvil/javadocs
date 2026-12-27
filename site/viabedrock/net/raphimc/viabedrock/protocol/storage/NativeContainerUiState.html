@@ -70,6 +70,7 @@ loadScripts(document, 'script');</script>
 <li><a href="#prepareActions(int,int,net.raphimc.viabedrock.api.resourcepack.ui.ContainerUi.Kind,int,net.raphimc.viabedrock.api.resourcepack.ui.ContainerUi.Title,net.raphimc.viabedrock.api.resourcepack.ui.ContainerUi,java.util.function.Function)" tabindex="0">prepareActions(int, int, ContainerUi.Kind, int, ContainerUi.Title, ContainerUi, Function)</a></li>
 <li><a href="#virtualSequence(int)" tabindex="0">virtualSequence(int)</a></li>
 <li><a href="#matchesVirtualPresentation(int,long)" tabindex="0">matchesVirtualPresentation(int, long)</a></li>
+<li><a href="#oversized()" tabindex="0">oversized()</a></li>
 <li><a href="#handleAction(net.raphimc.viabedrock.api.model.NativeContainerAction)" tabindex="0">handleAction(NativeContainerAction)</a></li>
 <li><a href="#blocksVanillaClicks()" tabindex="0">blocksVanillaClicks()</a></li>
 <li><a href="#enchantNames(int,java.util.List)" tabindex="0">enchantNames(int, List)</a></li>
@@ -161,55 +162,58 @@ implements com.viaversion.viaversion.api.connection.StorableObject</span></div>
 <div class="col-second even-row-color method-summary-table method-summary-table-tab2 method-summary-table-tab4"><code><a href="#matchesVirtualPresentation(int,long)" class="member-name-link">matchesVirtualPresentation</a><wbr>(int&nbsp;menuId,
  long&nbsp;sequence)</code></div>
 <div class="col-last even-row-color method-summary-table method-summary-table-tab2 method-summary-table-tab4">&nbsp;</div>
-<div class="col-first odd-row-color method-summary-table method-summary-table-tab2 method-summary-table-tab4"><code><a href="../../api/model/NativeContainerMessage.html" title="class in net.raphimc.viabedrock.api.model">NativeContainerMessage</a></code></div>
-<div class="col-second odd-row-color method-summary-table method-summary-table-tab2 method-summary-table-tab4"><code><a href="#prepare(int,int,net.raphimc.viabedrock.api.resourcepack.ui.ContainerUi.Kind,net.raphimc.viabedrock.api.resourcepack.ui.ContainerUi.Title,net.raphimc.viabedrock.api.resourcepack.ui.ContainerUi,java.util.List)" class="member-name-link">prepare</a><wbr>(int&nbsp;context,
+<div class="col-first odd-row-color method-summary-table method-summary-table-tab2 method-summary-table-tab4"><code>boolean</code></div>
+<div class="col-second odd-row-color method-summary-table method-summary-table-tab2 method-summary-table-tab4"><code><a href="#oversized()" class="member-name-link">oversized</a>()</code></div>
+<div class="col-last odd-row-color method-summary-table method-summary-table-tab2 method-summary-table-tab4">&nbsp;</div>
+<div class="col-first even-row-color method-summary-table method-summary-table-tab2 method-summary-table-tab4"><code><a href="../../api/model/NativeContainerMessage.html" title="class in net.raphimc.viabedrock.api.model">NativeContainerMessage</a></code></div>
+<div class="col-second even-row-color method-summary-table method-summary-table-tab2 method-summary-table-tab4"><code><a href="#prepare(int,int,net.raphimc.viabedrock.api.resourcepack.ui.ContainerUi.Kind,net.raphimc.viabedrock.api.resourcepack.ui.ContainerUi.Title,net.raphimc.viabedrock.api.resourcepack.ui.ContainerUi,java.util.List)" class="member-name-link">prepare</a><wbr>(int&nbsp;context,
  int&nbsp;menuId,
  <a href="../../api/resourcepack/ui/ContainerUi.Kind.html" title="enum class in net.raphimc.viabedrock.api.resourcepack.ui">ContainerUi.Kind</a>&nbsp;kind,
  <a href="../../api/resourcepack/ui/ContainerUi.Title.html" title="class in net.raphimc.viabedrock.api.resourcepack.ui">ContainerUi.Title</a>&nbsp;title,
  <a href="../../api/resourcepack/ui/ContainerUi.html" title="class in net.raphimc.viabedrock.api.resourcepack.ui">ContainerUi</a>&nbsp;ui,
  <a href="https://docs.oracle.com/en/java/javase/25/docs/api/java.base/java/util/List.html" title="class or interface in java.util" class="external-link">List</a>&lt;<a href="https://docs.oracle.com/en/java/javase/25/docs/api/java.base/java/lang/Integer.html" title="class or interface in java.lang" class="external-link">Integer</a>&gt;&nbsp;data)</code></div>
-<div class="col-last odd-row-color method-summary-table method-summary-table-tab2 method-summary-table-tab4">&nbsp;</div>
-<div class="col-first even-row-color method-summary-table method-summary-table-tab2 method-summary-table-tab4"><code><a href="../../api/model/NativeContainerMessage.html" title="class in net.raphimc.viabedrock.api.model">NativeContainerMessage</a></code></div>
-<div class="col-second even-row-color method-summary-table method-summary-table-tab2 method-summary-table-tab4"><code><a href="#prepareActions(int,int,net.raphimc.viabedrock.api.resourcepack.ui.ContainerUi.Kind,int,net.raphimc.viabedrock.api.resourcepack.ui.ContainerUi.Title,net.raphimc.viabedrock.api.resourcepack.ui.ContainerUi,java.util.function.Function)" class="member-name-link">prepareActions</a><wbr>(int&nbsp;context,
+<div class="col-last even-row-color method-summary-table method-summary-table-tab2 method-summary-table-tab4">&nbsp;</div>
+<div class="col-first odd-row-color method-summary-table method-summary-table-tab2 method-summary-table-tab4"><code><a href="../../api/model/NativeContainerMessage.html" title="class in net.raphimc.viabedrock.api.model">NativeContainerMessage</a></code></div>
+<div class="col-second odd-row-color method-summary-table method-summary-table-tab2 method-summary-table-tab4"><code><a href="#prepareActions(int,int,net.raphimc.viabedrock.api.resourcepack.ui.ContainerUi.Kind,int,net.raphimc.viabedrock.api.resourcepack.ui.ContainerUi.Title,net.raphimc.viabedrock.api.resourcepack.ui.ContainerUi,java.util.function.Function)" class="member-name-link">prepareActions</a><wbr>(int&nbsp;context,
  int&nbsp;menuId,
  <a href="../../api/resourcepack/ui/ContainerUi.Kind.html" title="enum class in net.raphimc.viabedrock.api.resourcepack.ui">ContainerUi.Kind</a>&nbsp;kind,
  int&nbsp;containerSlots,
  <a href="../../api/resourcepack/ui/ContainerUi.Title.html" title="class in net.raphimc.viabedrock.api.resourcepack.ui">ContainerUi.Title</a>&nbsp;title,
  <a href="../../api/resourcepack/ui/ContainerUi.html" title="class in net.raphimc.viabedrock.api.resourcepack.ui">ContainerUi</a>&nbsp;ui,
  <a href="https://docs.oracle.com/en/java/javase/25/docs/api/java.base/java/util/function/Function.html" title="class or interface in java.util.function" class="external-link">Function</a>&lt;<a href="../../api/model/NativeContainerMessage.html" title="class in net.raphimc.viabedrock.api.model">NativeContainerMessage</a>, <a href="NativeContainerUiState.Actions.html" title="interface in net.raphimc.viabedrock.protocol.storage">NativeContainerUiState.Actions</a>&gt;&nbsp;backend)</code></div>
-<div class="col-last even-row-color method-summary-table method-summary-table-tab2 method-summary-table-tab4">
+<div class="col-last odd-row-color method-summary-table method-summary-table-tab2 method-summary-table-tab4">
 <div class="block">A logical family needs native actions, because its high slots have no Java menu slot for vanilla input.</div>
 </div>
-<div class="col-first odd-row-color method-summary-table method-summary-table-tab2 method-summary-table-tab4"><code><a href="../../api/model/NativeContainerMessage.html" title="class in net.raphimc.viabedrock.api.model">NativeContainerMessage</a></code></div>
-<div class="col-second odd-row-color method-summary-table method-summary-table-tab2 method-summary-table-tab4"><code><a href="#prepareActions(int,int,net.raphimc.viabedrock.api.resourcepack.ui.ContainerUi.Kind,net.raphimc.viabedrock.api.resourcepack.ui.ContainerUi.Title,net.raphimc.viabedrock.api.resourcepack.ui.ContainerUi,java.util.function.Function)" class="member-name-link">prepareActions</a><wbr>(int&nbsp;context,
+<div class="col-first even-row-color method-summary-table method-summary-table-tab2 method-summary-table-tab4"><code><a href="../../api/model/NativeContainerMessage.html" title="class in net.raphimc.viabedrock.api.model">NativeContainerMessage</a></code></div>
+<div class="col-second even-row-color method-summary-table method-summary-table-tab2 method-summary-table-tab4"><code><a href="#prepareActions(int,int,net.raphimc.viabedrock.api.resourcepack.ui.ContainerUi.Kind,net.raphimc.viabedrock.api.resourcepack.ui.ContainerUi.Title,net.raphimc.viabedrock.api.resourcepack.ui.ContainerUi,java.util.function.Function)" class="member-name-link">prepareActions</a><wbr>(int&nbsp;context,
  int&nbsp;menuId,
  <a href="../../api/resourcepack/ui/ContainerUi.Kind.html" title="enum class in net.raphimc.viabedrock.api.resourcepack.ui">ContainerUi.Kind</a>&nbsp;kind,
  <a href="../../api/resourcepack/ui/ContainerUi.Title.html" title="class in net.raphimc.viabedrock.api.resourcepack.ui">ContainerUi.Title</a>&nbsp;title,
  <a href="../../api/resourcepack/ui/ContainerUi.html" title="class in net.raphimc.viabedrock.api.resourcepack.ui">ContainerUi</a>&nbsp;ui,
  <a href="https://docs.oracle.com/en/java/javase/25/docs/api/java.base/java/util/function/Function.html" title="class or interface in java.util.function" class="external-link">Function</a>&lt;<a href="../../api/model/NativeContainerMessage.html" title="class in net.raphimc.viabedrock.api.model">NativeContainerMessage</a>, <a href="NativeContainerUiState.Actions.html" title="interface in net.raphimc.viabedrock.protocol.storage">NativeContainerUiState.Actions</a>&gt;&nbsp;backend)</code></div>
-<div class="col-last odd-row-color method-summary-table method-summary-table-tab2 method-summary-table-tab4">&nbsp;</div>
-<div class="col-first even-row-color method-summary-table method-summary-table-tab2 method-summary-table-tab4"><code><a href="../../api/model/NativeContainerMessage.html" title="class in net.raphimc.viabedrock.api.model">NativeContainerMessage</a></code></div>
-<div class="col-second even-row-color method-summary-table method-summary-table-tab2 method-summary-table-tab4"><code><a href="#prepareVirtual(int,int,int,net.raphimc.viabedrock.api.resourcepack.ui.ContainerUi.Title,net.raphimc.viabedrock.api.resourcepack.ui.ContainerUi)" class="member-name-link">prepareVirtual</a><wbr>(int&nbsp;context,
+<div class="col-last even-row-color method-summary-table method-summary-table-tab2 method-summary-table-tab4">&nbsp;</div>
+<div class="col-first odd-row-color method-summary-table method-summary-table-tab2 method-summary-table-tab4"><code><a href="../../api/model/NativeContainerMessage.html" title="class in net.raphimc.viabedrock.api.model">NativeContainerMessage</a></code></div>
+<div class="col-second odd-row-color method-summary-table method-summary-table-tab2 method-summary-table-tab4"><code><a href="#prepareVirtual(int,int,int,net.raphimc.viabedrock.api.resourcepack.ui.ContainerUi.Title,net.raphimc.viabedrock.api.resourcepack.ui.ContainerUi)" class="member-name-link">prepareVirtual</a><wbr>(int&nbsp;context,
  int&nbsp;menuId,
  int&nbsp;slots,
  <a href="../../api/resourcepack/ui/ContainerUi.Title.html" title="class in net.raphimc.viabedrock.api.resourcepack.ui">ContainerUi.Title</a>&nbsp;title,
  <a href="../../api/resourcepack/ui/ContainerUi.html" title="class in net.raphimc.viabedrock.api.resourcepack.ui">ContainerUi</a>&nbsp;ui)</code></div>
-<div class="col-last even-row-color method-summary-table method-summary-table-tab2 method-summary-table-tab4">&nbsp;</div>
-<div class="col-first odd-row-color method-summary-table method-summary-table-tab2 method-summary-table-tab4"><code><a href="https://docs.oracle.com/en/java/javase/25/docs/api/java.base/java/util/List.html" title="class or interface in java.util" class="external-link">List</a><wbr>&lt;<a href="../../api/model/NativeContainerItems.html" title="class in net.raphimc.viabedrock.api.model">NativeContainerItems</a>&gt;</code></div>
-<div class="col-second odd-row-color method-summary-table method-summary-table-tab2 method-summary-table-tab4"><code><a href="#publishItems(int,net.raphimc.viabedrock.protocol.model.BedrockItem%5B%5D,java.util.function.IntFunction)" class="member-name-link">publishItems</a><wbr>(int&nbsp;menuId,
+<div class="col-last odd-row-color method-summary-table method-summary-table-tab2 method-summary-table-tab4">&nbsp;</div>
+<div class="col-first even-row-color method-summary-table method-summary-table-tab2 method-summary-table-tab4"><code><a href="https://docs.oracle.com/en/java/javase/25/docs/api/java.base/java/util/List.html" title="class or interface in java.util" class="external-link">List</a><wbr>&lt;<a href="../../api/model/NativeContainerItems.html" title="class in net.raphimc.viabedrock.api.model">NativeContainerItems</a>&gt;</code></div>
+<div class="col-second even-row-color method-summary-table method-summary-table-tab2 method-summary-table-tab4"><code><a href="#publishItems(int,net.raphimc.viabedrock.protocol.model.BedrockItem%5B%5D,java.util.function.IntFunction)" class="member-name-link">publishItems</a><wbr>(int&nbsp;menuId,
  <a href="../model/BedrockItem.html" title="class in net.raphimc.viabedrock.protocol.model">BedrockItem</a>[]&nbsp;items,
  <a href="https://docs.oracle.com/en/java/javase/25/docs/api/java.base/java/util/function/IntFunction.html" title="class or interface in java.util.function" class="external-link">IntFunction</a>&lt;com.viaversion.viaversion.api.minecraft.item.Item&gt;&nbsp;javaItem)</code></div>
-<div class="col-last odd-row-color method-summary-table method-summary-table-tab2 method-summary-table-tab4">
+<div class="col-last even-row-color method-summary-table method-summary-table-tab2 method-summary-table-tab4">
 <div class="block">Returns the messages that bring the presented logical container up to date with <code>items</code>.</div>
 </div>
-<div class="col-first even-row-color method-summary-table method-summary-table-tab2 method-summary-table-tab4"><code><a href="../../api/model/NativeContainerData.html" title="class in net.raphimc.viabedrock.api.model">NativeContainerData</a></code></div>
-<div class="col-second even-row-color method-summary-table method-summary-table-tab2 method-summary-table-tab4"><code><a href="#updateData(int,net.raphimc.viabedrock.api.resourcepack.ui.ContainerUi.Kind,java.util.List)" class="member-name-link">updateData</a><wbr>(int&nbsp;menuId,
+<div class="col-first odd-row-color method-summary-table method-summary-table-tab2 method-summary-table-tab4"><code><a href="../../api/model/NativeContainerData.html" title="class in net.raphimc.viabedrock.api.model">NativeContainerData</a></code></div>
+<div class="col-second odd-row-color method-summary-table method-summary-table-tab2 method-summary-table-tab4"><code><a href="#updateData(int,net.raphimc.viabedrock.api.resourcepack.ui.ContainerUi.Kind,java.util.List)" class="member-name-link">updateData</a><wbr>(int&nbsp;menuId,
  <a href="../../api/resourcepack/ui/ContainerUi.Kind.html" title="enum class in net.raphimc.viabedrock.api.resourcepack.ui">ContainerUi.Kind</a>&nbsp;kind,
  <a href="https://docs.oracle.com/en/java/javase/25/docs/api/java.base/java/util/List.html" title="class or interface in java.util" class="external-link">List</a>&lt;<a href="https://docs.oracle.com/en/java/javase/25/docs/api/java.base/java/lang/Integer.html" title="class or interface in java.lang" class="external-link">Integer</a>&gt;&nbsp;data)</code></div>
-<div class="col-last even-row-color method-summary-table method-summary-table-tab2 method-summary-table-tab4">&nbsp;</div>
-<div class="col-first odd-row-color method-summary-table method-summary-table-tab2 method-summary-table-tab4"><code>long</code></div>
-<div class="col-second odd-row-color method-summary-table method-summary-table-tab2 method-summary-table-tab4"><code><a href="#virtualSequence(int)" class="member-name-link">virtualSequence</a><wbr>(int&nbsp;menuId)</code></div>
 <div class="col-last odd-row-color method-summary-table method-summary-table-tab2 method-summary-table-tab4">&nbsp;</div>
+<div class="col-first even-row-color method-summary-table method-summary-table-tab2 method-summary-table-tab4"><code>long</code></div>
+<div class="col-second even-row-color method-summary-table method-summary-table-tab2 method-summary-table-tab4"><code><a href="#virtualSequence(int)" class="member-name-link">virtualSequence</a><wbr>(int&nbsp;menuId)</code></div>
+<div class="col-last even-row-color method-summary-table method-summary-table-tab2 method-summary-table-tab4">&nbsp;</div>
 </div>
 </div>
 </div>
@@ -313,6 +317,14 @@ implements com.viaversion.viaversion.api.connection.StorableObject</span></div>
 <div class="horizontal-scroll">
 <div class="member-signature"><span class="modifiers">public</span>&nbsp;<span class="return-type">boolean</span>&nbsp;<span class="element-name">matchesVirtualPresentation</span><wbr><span class="parameters">(int&nbsp;menuId,
  long&nbsp;sequence)</span></div>
+</div>
+</section>
+</li>
+<li>
+<section class="detail" id="oversized()">
+<h3>oversized</h3>
+<div class="horizontal-scroll">
+<div class="member-signature"><span class="modifiers">public</span>&nbsp;<span class="return-type">boolean</span>&nbsp;<span class="element-name">oversized</span>()</div>
 </div>
 </section>
 </li>

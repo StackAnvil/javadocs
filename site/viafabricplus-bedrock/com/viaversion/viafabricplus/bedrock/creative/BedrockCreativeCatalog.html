@@ -57,7 +57,7 @@ loadScripts(document, 'script');</script>
 <li><a href="#method-detail" tabindex="0">Method Details</a>
 <ol class="toc-list">
 <li><a href="#current()" tabindex="0">current()</a></li>
-<li><a href="#entriesForDisplay(net.raphimc.viabedrock.protocol.model.CreativeCatalog,int)" tabindex="0">entriesForDisplay(CreativeCatalog, int)</a></li>
+<li><a href="#entriesForDisplay(net.raphimc.viabedrock.protocol.model.CreativeCatalog)" tabindex="0">entriesForDisplay(CreativeCatalog)</a></li>
 <li><a href="#toNative(net.raphimc.viabedrock.protocol.model.CreativeCatalog.Entry)" tabindex="0">toNative(CreativeCatalog.Entry)</a></li>
 <li><a href="#toNative(com.viaversion.viaversion.api.minecraft.item.Item,net.minecraft.core.RegistryAccess)" tabindex="0">toNative(Item, RegistryAccess)</a></li>
 <li><a href="#decodeFrom(com.viaversion.viaversion.api.minecraft.item.Item,net.minecraft.network.RegistryFriendlyByteBuf)" tabindex="0">decodeFrom(Item, RegistryFriendlyByteBuf)</a></li>
@@ -100,11 +100,10 @@ loadScripts(document, 'script');</script>
 <div class="col-second odd-row-color method-summary-table method-summary-table-tab1 method-summary-table-tab4"><code><a href="#decodeFrom(com.viaversion.viaversion.api.minecraft.item.Item,net.minecraft.network.RegistryFriendlyByteBuf)" class="member-name-link">decodeFrom</a><wbr>(com.viaversion.viaversion.api.minecraft.item.Item&nbsp;item,
  net.minecraft.network.RegistryFriendlyByteBuf&nbsp;source)</code></div>
 <div class="col-last odd-row-color method-summary-table method-summary-table-tab1 method-summary-table-tab4">&nbsp;</div>
-<div class="col-first even-row-color method-summary-table method-summary-table-tab1 method-summary-table-tab4"><code>static <a href="https://docs.oracle.com/en/java/javase/25/docs/api/java.base/java/util/List.html" title="class or interface in java.util" class="external-link">List</a><wbr>&lt;net.raphimc.viabedrock.protocol.model.CreativeCatalog.Entry&gt;</code></div>
-<div class="col-second even-row-color method-summary-table method-summary-table-tab1 method-summary-table-tab4"><code><a href="#entriesForDisplay(net.raphimc.viabedrock.protocol.model.CreativeCatalog,int)" class="member-name-link">entriesForDisplay</a><wbr>(net.raphimc.viabedrock.protocol.model.CreativeCatalog&nbsp;catalog,
- int&nbsp;javaItemId)</code></div>
+<div class="col-first even-row-color method-summary-table method-summary-table-tab1 method-summary-table-tab4"><code>static <a href="https://docs.oracle.com/en/java/javase/25/docs/api/java.base/java/util/Map.html" title="class or interface in java.util" class="external-link">Map</a><wbr>&lt;<a href="https://docs.oracle.com/en/java/javase/25/docs/api/java.base/java/lang/Integer.html" title="class or interface in java.lang" class="external-link">Integer</a>, <a href="https://docs.oracle.com/en/java/javase/25/docs/api/java.base/java/util/List.html" title="class or interface in java.util" class="external-link">List</a>&lt;net.raphimc.viabedrock.protocol.model.CreativeCatalog.Entry&gt;&gt;</code></div>
+<div class="col-second even-row-color method-summary-table method-summary-table-tab1 method-summary-table-tab4"><code><a href="#entriesForDisplay(net.raphimc.viabedrock.protocol.model.CreativeCatalog)" class="member-name-link">entriesForDisplay</a><wbr>(net.raphimc.viabedrock.protocol.model.CreativeCatalog&nbsp;catalog)</code></div>
 <div class="col-last even-row-color method-summary-table method-summary-table-tab1 method-summary-table-tab4">
-<div class="block">Use the native group icon as the anchor in Java's more detailed creative tabs.</div>
+<div class="block">Group entries once per tab build.</div>
 </div>
 <div class="col-first odd-row-color method-summary-table method-summary-table-tab1 method-summary-table-tab4"><code>static net.minecraft.world.item.ItemStack</code></div>
 <div class="col-second odd-row-color method-summary-table method-summary-table-tab1 method-summary-table-tab4"><code><a href="#toNative(com.viaversion.viaversion.api.minecraft.item.Item,net.minecraft.core.RegistryAccess)" class="member-name-link">toNative</a><wbr>(com.viaversion.viaversion.api.minecraft.item.Item&nbsp;item,
@@ -140,12 +139,11 @@ loadScripts(document, 'script');</script>
 </section>
 </li>
 <li>
-<section class="detail" id="entriesForDisplay(net.raphimc.viabedrock.protocol.model.CreativeCatalog,int)">
+<section class="detail" id="entriesForDisplay(net.raphimc.viabedrock.protocol.model.CreativeCatalog)">
 <h3>entriesForDisplay</h3>
 <div class="horizontal-scroll">
-<div class="member-signature"><span class="modifiers">public static</span>&nbsp;<span class="return-type"><a href="https://docs.oracle.com/en/java/javase/25/docs/api/java.base/java/util/List.html" title="class or interface in java.util" class="external-link">List</a>&lt;net.raphimc.viabedrock.protocol.model.CreativeCatalog.Entry&gt;</span>&nbsp;<span class="element-name">entriesForDisplay</span><wbr><span class="parameters">(net.raphimc.viabedrock.protocol.model.CreativeCatalog&nbsp;catalog,
- int&nbsp;javaItemId)</span></div>
-<div class="block">Use the native group icon as the anchor in Java's more detailed creative tabs.</div>
+<div class="member-signature"><span class="modifiers">public static</span>&nbsp;<span class="return-type"><a href="https://docs.oracle.com/en/java/javase/25/docs/api/java.base/java/util/Map.html" title="class or interface in java.util" class="external-link">Map</a>&lt;<a href="https://docs.oracle.com/en/java/javase/25/docs/api/java.base/java/lang/Integer.html" title="class or interface in java.lang" class="external-link">Integer</a>, <a href="https://docs.oracle.com/en/java/javase/25/docs/api/java.base/java/util/List.html" title="class or interface in java.util" class="external-link">List</a>&lt;net.raphimc.viabedrock.protocol.model.CreativeCatalog.Entry&gt;&gt;</span>&nbsp;<span class="element-name">entriesForDisplay</span><wbr><span class="parameters">(net.raphimc.viabedrock.protocol.model.CreativeCatalog&nbsp;catalog)</span></div>
+<div class="block">Group entries once per tab build. The native group icon anchors the group in Java's more detailed tabs.</div>
 </div>
 </section>
 </li>

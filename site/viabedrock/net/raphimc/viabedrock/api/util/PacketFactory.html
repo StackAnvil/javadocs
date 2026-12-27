@@ -72,6 +72,7 @@ loadScripts(document, 'script');</script>
 <li><a href="#sendJavaEntityEvent(com.viaversion.viaversion.api.connection.UserConnection,net.raphimc.viabedrock.api.model.entity.Entity,net.raphimc.viabedrock.protocol.data.enums.java.EntityEvent)" tabindex="0">sendJavaEntityEvent(UserConnection, Entity, EntityEvent)</a></li>
 <li><a href="#requestVirtualScreenClose(com.viaversion.viaversion.api.connection.UserConnection,int,long)" tabindex="0">requestVirtualScreenClose(UserConnection, int, long)</a></li>
 <li><a href="#sendJavaContainerClose(com.viaversion.viaversion.api.connection.UserConnection,int)" tabindex="0">sendJavaContainerClose(UserConnection, int)</a></li>
+<li><a href="#sendJavaSpawn(com.viaversion.viaversion.api.protocol.packet.PacketWrapper,java.lang.Runnable)" tabindex="0">sendJavaSpawn(PacketWrapper, Runnable)</a></li>
 <li><a href="#sendJavaRotateHead(com.viaversion.viaversion.api.connection.UserConnection,net.raphimc.viabedrock.api.model.entity.Entity)" tabindex="0">sendJavaRotateHead(UserConnection, Entity)</a></li>
 <li><a href="#sendJavaEntityMotion(com.viaversion.viaversion.api.connection.UserConnection,net.raphimc.viabedrock.api.model.entity.Entity,net.raphimc.viabedrock.protocol.model.Position3f)" tabindex="0">sendJavaEntityMotion(UserConnection, Entity, Position3f)</a></li>
 <li><a href="#sendJavaBlockChangedAck(com.viaversion.viaversion.api.connection.UserConnection,int)" tabindex="0">sendJavaBlockChangedAck(UserConnection, int)</a></li>
@@ -233,28 +234,34 @@ loadScripts(document, 'script');</script>
  <a href="../model/entity/Entity.html" title="class in net.raphimc.viabedrock.api.model.entity">Entity</a>&nbsp;entity)</code></div>
 <div class="col-last odd-row-color method-summary-table method-summary-table-tab1 method-summary-table-tab4">&nbsp;</div>
 <div class="col-first even-row-color method-summary-table method-summary-table-tab1 method-summary-table-tab4"><code>static void</code></div>
-<div class="col-second even-row-color method-summary-table method-summary-table-tab1 method-summary-table-tab4"><code><a href="#sendJavaSystemChat(com.viaversion.viaversion.api.connection.UserConnection,com.viaversion.nbt.tag.Tag)" class="member-name-link">sendJavaSystemChat</a><wbr>(com.viaversion.viaversion.api.connection.UserConnection&nbsp;user,
- com.viaversion.nbt.tag.Tag&nbsp;message)</code></div>
-<div class="col-last even-row-color method-summary-table method-summary-table-tab1 method-summary-table-tab4">&nbsp;</div>
-<div class="col-first odd-row-color method-summary-table method-summary-table-tab1 method-summary-table-tab4"><code>static void</code></div>
-<div class="col-second odd-row-color method-summary-table method-summary-table-tab1 method-summary-table-tab4"><code><a href="#sendNativeContainerItems(com.viaversion.viaversion.api.connection.UserConnection,net.raphimc.viabedrock.api.model.container.Container)" class="member-name-link">sendNativeContainerItems</a><wbr>(com.viaversion.viaversion.api.connection.UserConnection&nbsp;user,
- <a href="../model/container/Container.html" title="class in net.raphimc.viabedrock.api.model.container">Container</a>&nbsp;container)</code></div>
-<div class="col-last odd-row-color method-summary-table method-summary-table-tab1 method-summary-table-tab4">
-<div class="block">Sends the changed slots of a presented logical container.</div>
+<div class="col-second even-row-color method-summary-table method-summary-table-tab1 method-summary-table-tab4"><code><a href="#sendJavaSpawn(com.viaversion.viaversion.api.protocol.packet.PacketWrapper,java.lang.Runnable)" class="member-name-link">sendJavaSpawn</a><wbr>(com.viaversion.viaversion.api.protocol.packet.PacketWrapper&nbsp;spawn,
+ <a href="https://docs.oracle.com/en/java/javase/25/docs/api/java.base/java/lang/Runnable.html" title="class or interface in java.lang" class="external-link">Runnable</a>&nbsp;initialState)</code></div>
+<div class="col-last even-row-color method-summary-table method-summary-table-tab1 method-summary-table-tab4">
+<div class="block">Keep Java from ticking or rendering the new entity with its default metadata.</div>
 </div>
-<div class="col-first even-row-color method-summary-table method-summary-table-tab1 method-summary-table-tab4"><code>static void</code></div>
-<div class="col-second even-row-color method-summary-table method-summary-table-tab1 method-summary-table-tab4"><code><a href="#writeJavaContainerSetContent(com.viaversion.viaversion.api.protocol.packet.PacketWrapper,net.raphimc.viabedrock.api.model.container.Container)" class="member-name-link">writeJavaContainerSetContent</a><wbr>(com.viaversion.viaversion.api.protocol.packet.PacketWrapper&nbsp;wrapper,
- <a href="../model/container/Container.html" title="class in net.raphimc.viabedrock.api.model.container">Container</a>&nbsp;container)</code></div>
-<div class="col-last even-row-color method-summary-table method-summary-table-tab1 method-summary-table-tab4">&nbsp;</div>
 <div class="col-first odd-row-color method-summary-table method-summary-table-tab1 method-summary-table-tab4"><code>static void</code></div>
-<div class="col-second odd-row-color method-summary-table method-summary-table-tab1 method-summary-table-tab4"><code><a href="#writeJavaDisconnect(com.viaversion.viaversion.api.protocol.packet.PacketWrapper,java.lang.String)" class="member-name-link">writeJavaDisconnect</a><wbr>(com.viaversion.viaversion.api.protocol.packet.PacketWrapper&nbsp;wrapper,
- <a href="https://docs.oracle.com/en/java/javase/25/docs/api/java.base/java/lang/String.html" title="class or interface in java.lang" class="external-link">String</a>&nbsp;reason)</code></div>
+<div class="col-second odd-row-color method-summary-table method-summary-table-tab1 method-summary-table-tab4"><code><a href="#sendJavaSystemChat(com.viaversion.viaversion.api.connection.UserConnection,com.viaversion.nbt.tag.Tag)" class="member-name-link">sendJavaSystemChat</a><wbr>(com.viaversion.viaversion.api.connection.UserConnection&nbsp;user,
+ com.viaversion.nbt.tag.Tag&nbsp;message)</code></div>
 <div class="col-last odd-row-color method-summary-table method-summary-table-tab1 method-summary-table-tab4">&nbsp;</div>
 <div class="col-first even-row-color method-summary-table method-summary-table-tab1 method-summary-table-tab4"><code>static void</code></div>
-<div class="col-second even-row-color method-summary-table method-summary-table-tab1 method-summary-table-tab4"><code><a href="#writeJavaLevelParticles(com.viaversion.viaversion.api.protocol.packet.PacketWrapper,net.raphimc.viabedrock.protocol.model.Position3f,net.raphimc.viabedrock.protocol.data.BedrockMappingData.JavaParticle)" class="member-name-link">writeJavaLevelParticles</a><wbr>(com.viaversion.viaversion.api.protocol.packet.PacketWrapper&nbsp;wrapper,
+<div class="col-second even-row-color method-summary-table method-summary-table-tab1 method-summary-table-tab4"><code><a href="#sendNativeContainerItems(com.viaversion.viaversion.api.connection.UserConnection,net.raphimc.viabedrock.api.model.container.Container)" class="member-name-link">sendNativeContainerItems</a><wbr>(com.viaversion.viaversion.api.connection.UserConnection&nbsp;user,
+ <a href="../model/container/Container.html" title="class in net.raphimc.viabedrock.api.model.container">Container</a>&nbsp;container)</code></div>
+<div class="col-last even-row-color method-summary-table method-summary-table-tab1 method-summary-table-tab4">
+<div class="block">Sends the changed slots of a presented logical container.</div>
+</div>
+<div class="col-first odd-row-color method-summary-table method-summary-table-tab1 method-summary-table-tab4"><code>static void</code></div>
+<div class="col-second odd-row-color method-summary-table method-summary-table-tab1 method-summary-table-tab4"><code><a href="#writeJavaContainerSetContent(com.viaversion.viaversion.api.protocol.packet.PacketWrapper,net.raphimc.viabedrock.api.model.container.Container)" class="member-name-link">writeJavaContainerSetContent</a><wbr>(com.viaversion.viaversion.api.protocol.packet.PacketWrapper&nbsp;wrapper,
+ <a href="../model/container/Container.html" title="class in net.raphimc.viabedrock.api.model.container">Container</a>&nbsp;container)</code></div>
+<div class="col-last odd-row-color method-summary-table method-summary-table-tab1 method-summary-table-tab4">&nbsp;</div>
+<div class="col-first even-row-color method-summary-table method-summary-table-tab1 method-summary-table-tab4"><code>static void</code></div>
+<div class="col-second even-row-color method-summary-table method-summary-table-tab1 method-summary-table-tab4"><code><a href="#writeJavaDisconnect(com.viaversion.viaversion.api.protocol.packet.PacketWrapper,java.lang.String)" class="member-name-link">writeJavaDisconnect</a><wbr>(com.viaversion.viaversion.api.protocol.packet.PacketWrapper&nbsp;wrapper,
+ <a href="https://docs.oracle.com/en/java/javase/25/docs/api/java.base/java/lang/String.html" title="class or interface in java.lang" class="external-link">String</a>&nbsp;reason)</code></div>
+<div class="col-last even-row-color method-summary-table method-summary-table-tab1 method-summary-table-tab4">&nbsp;</div>
+<div class="col-first odd-row-color method-summary-table method-summary-table-tab1 method-summary-table-tab4"><code>static void</code></div>
+<div class="col-second odd-row-color method-summary-table method-summary-table-tab1 method-summary-table-tab4"><code><a href="#writeJavaLevelParticles(com.viaversion.viaversion.api.protocol.packet.PacketWrapper,net.raphimc.viabedrock.protocol.model.Position3f,net.raphimc.viabedrock.protocol.data.BedrockMappingData.JavaParticle)" class="member-name-link">writeJavaLevelParticles</a><wbr>(com.viaversion.viaversion.api.protocol.packet.PacketWrapper&nbsp;wrapper,
  <a href="../../protocol/model/Position3f.html" title="class in net.raphimc.viabedrock.protocol.model">Position3f</a>&nbsp;position,
  <a href="../../protocol/data/BedrockMappingData.JavaParticle.html" title="class in net.raphimc.viabedrock.protocol.data">BedrockMappingData.JavaParticle</a>&nbsp;particle)</code></div>
-<div class="col-last even-row-color method-summary-table method-summary-table-tab1 method-summary-table-tab4">&nbsp;</div>
+<div class="col-last odd-row-color method-summary-table method-summary-table-tab1 method-summary-table-tab4">&nbsp;</div>
 </div>
 </div>
 </div>
@@ -419,6 +426,16 @@ path that refreshes that menu also refreshes the logical item state.</div>
 <div class="horizontal-scroll">
 <div class="member-signature"><span class="modifiers">public static</span>&nbsp;<span class="return-type">void</span>&nbsp;<span class="element-name">sendJavaContainerClose</span><wbr><span class="parameters">(com.viaversion.viaversion.api.connection.UserConnection&nbsp;user,
  int&nbsp;containerId)</span></div>
+</div>
+</section>
+</li>
+<li>
+<section class="detail" id="sendJavaSpawn(com.viaversion.viaversion.api.protocol.packet.PacketWrapper,java.lang.Runnable)">
+<h3>sendJavaSpawn</h3>
+<div class="horizontal-scroll">
+<div class="member-signature"><span class="modifiers">public static</span>&nbsp;<span class="return-type">void</span>&nbsp;<span class="element-name">sendJavaSpawn</span><wbr><span class="parameters">(com.viaversion.viaversion.api.protocol.packet.PacketWrapper&nbsp;spawn,
+ <a href="https://docs.oracle.com/en/java/javase/25/docs/api/java.base/java/lang/Runnable.html" title="class or interface in java.lang" class="external-link">Runnable</a>&nbsp;initialState)</span></div>
+<div class="block">Keep Java from ticking or rendering the new entity with its default metadata.</div>
 </div>
 </section>
 </li>

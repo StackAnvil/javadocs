@@ -60,21 +60,24 @@ loadScripts(document, 'script');</script>
 <li><a href="#field-detail" tabindex="0">Field Details</a>
 <ol class="toc-list">
 <li><a href="#TYPE" tabindex="0">TYPE</a></li>
+<li><a href="#OVERSIZED_TYPE" tabindex="0">OVERSIZED_TYPE</a></li>
 <li><a href="#CODEC" tabindex="0">CODEC</a></li>
+<li><a href="#OVERSIZED_CODEC" tabindex="0">OVERSIZED_CODEC</a></li>
 </ol>
 </li>
 <li><a href="#constructor-detail" tabindex="0">Constructor Details</a>
 <ol class="toc-list">
 <li><a href="#%3Cinit%3E(net.raphimc.viabedrock.api.model.NativeContainerMessage)" tabindex="0">NativeContainerFamiliesPayload(NativeContainerMessage)</a></li>
+<li><a href="#%3Cinit%3E(net.raphimc.viabedrock.api.model.NativeContainerMessage,net.minecraft.network.protocol.common.custom.CustomPacketPayload.Type)" tabindex="0">NativeContainerFamiliesPayload(NativeContainerMessage, CustomPacketPayload.Type)</a></li>
 </ol>
 </li>
 <li><a href="#method-detail" tabindex="0">Method Details</a>
 <ol class="toc-list">
-<li><a href="#type()" tabindex="0">type()</a></li>
 <li><a href="#toString()" tabindex="0">toString()</a></li>
 <li><a href="#hashCode()" tabindex="0">hashCode()</a></li>
 <li><a href="#equals(java.lang.Object)" tabindex="0">equals(Object)</a></li>
 <li><a href="#message()" tabindex="0">message()</a></li>
+<li><a href="#type()" tabindex="0">type()</a></li>
 </ol>
 </li>
 </ol>
@@ -96,9 +99,10 @@ loadScripts(document, 'script');</script>
 </dl>
 <hr>
 <div class="horizontal-scroll">
-<div class="type-signature"><span class="modifiers">public record </span><span class="element-name type-name-label">NativeContainerFamiliesPayload</span>(net.raphimc.viabedrock.api.model.NativeContainerMessage&nbsp;message)
+<div class="type-signature"><span class="modifiers">public record </span><span class="element-name type-name-label">NativeContainerFamiliesPayload</span>(net.raphimc.viabedrock.api.model.NativeContainerMessage&nbsp;message, net.minecraft.network.protocol.common.custom.CustomPacketPayload.Type&lt;<a href="NativeContainerFamiliesPayload.html" title="class in com.viaversion.viafabricplus.bedrock.screen.container">NativeContainerFamiliesPayload</a>&gt;&nbsp;type)
 <span class="extends-implements">extends <a href="https://docs.oracle.com/en/java/javase/25/docs/api/java.base/java/lang/Record.html" title="class or interface in java.lang" class="external-link">Record</a>
 implements net.minecraft.network.protocol.common.custom.CustomPacketPayload</span></div>
+<div class="block">Both receivers use the family codec, but Java feel requests only menus that exceed six rows.</div>
 </div>
 </section>
 <section class="summary">
@@ -124,6 +128,12 @@ implements net.minecraft.network.protocol.common.custom.CustomPacketPayload</spa
 <div class="col-first even-row-color"><code>static final net.minecraft.network.codec.StreamCodec<wbr>&lt;net.minecraft.network.RegistryFriendlyByteBuf, <a href="NativeContainerFamiliesPayload.html" title="class in com.viaversion.viafabricplus.bedrock.screen.container">NativeContainerFamiliesPayload</a>&gt;</code></div>
 <div class="col-second even-row-color"><code><a href="#CODEC" class="member-name-link">CODEC</a></code></div>
 <div class="col-last even-row-color">&nbsp;</div>
+<div class="col-first odd-row-color"><code>static final net.minecraft.network.codec.StreamCodec<wbr>&lt;net.minecraft.network.RegistryFriendlyByteBuf, <a href="NativeContainerFamiliesPayload.html" title="class in com.viaversion.viafabricplus.bedrock.screen.container">NativeContainerFamiliesPayload</a>&gt;</code></div>
+<div class="col-second odd-row-color"><code><a href="#OVERSIZED_CODEC" class="member-name-link">OVERSIZED_CODEC</a></code></div>
+<div class="col-last odd-row-color">&nbsp;</div>
+<div class="col-first even-row-color"><code>static final net.minecraft.network.protocol.common.custom.CustomPacketPayload.Type<wbr>&lt;<a href="NativeContainerFamiliesPayload.html" title="class in com.viaversion.viafabricplus.bedrock.screen.container">NativeContainerFamiliesPayload</a>&gt;</code></div>
+<div class="col-second even-row-color"><code><a href="#OVERSIZED_TYPE" class="member-name-link">OVERSIZED_TYPE</a></code></div>
+<div class="col-last even-row-color">&nbsp;</div>
 <div class="col-first odd-row-color"><code>static final net.minecraft.network.protocol.common.custom.CustomPacketPayload.Type<wbr>&lt;<a href="NativeContainerFamiliesPayload.html" title="class in com.viaversion.viafabricplus.bedrock.screen.container">NativeContainerFamiliesPayload</a>&gt;</code></div>
 <div class="col-second odd-row-color"><code><a href="#TYPE" class="member-name-link">TYPE</a></code></div>
 <div class="col-last odd-row-color">&nbsp;</div>
@@ -139,7 +149,10 @@ implements net.minecraft.network.protocol.common.custom.CustomPacketPayload</spa
 <div class="table-header col-first">Constructor</div>
 <div class="table-header col-last">Description</div>
 <div class="col-constructor-name even-row-color"><code><a href="#%3Cinit%3E(net.raphimc.viabedrock.api.model.NativeContainerMessage)" class="member-name-link">NativeContainerFamiliesPayload</a><wbr>(net.raphimc.viabedrock.api.model.NativeContainerMessage&nbsp;message)</code></div>
-<div class="col-last even-row-color">
+<div class="col-last even-row-color">&nbsp;</div>
+<div class="col-constructor-name odd-row-color"><code><a href="#%3Cinit%3E(net.raphimc.viabedrock.api.model.NativeContainerMessage,net.minecraft.network.protocol.common.custom.CustomPacketPayload.Type)" class="member-name-link">NativeContainerFamiliesPayload</a><wbr>(net.raphimc.viabedrock.api.model.NativeContainerMessage&nbsp;message,
+ net.minecraft.network.protocol.common.custom.CustomPacketPayload.Type&lt;<a href="NativeContainerFamiliesPayload.html" title="class in com.viaversion.viafabricplus.bedrock.screen.container">NativeContainerFamiliesPayload</a>&gt;&nbsp;type)</code></div>
+<div class="col-last odd-row-color">
 <div class="block">Creates an instance of a <code>NativeContainerFamiliesPayload</code> record class.</div>
 </div>
 </div>
@@ -178,7 +191,9 @@ implements net.minecraft.network.protocol.common.custom.CustomPacketPayload</spa
 </div>
 <div class="col-first even-row-color method-summary-table method-summary-table-tab2 method-summary-table-tab4"><code>net.minecraft.network.protocol.common.custom.CustomPacketPayload.Type<wbr>&lt;<a href="NativeContainerFamiliesPayload.html" title="class in com.viaversion.viafabricplus.bedrock.screen.container">NativeContainerFamiliesPayload</a>&gt;</code></div>
 <div class="col-second even-row-color method-summary-table method-summary-table-tab2 method-summary-table-tab4"><code><a href="#type()" class="member-name-link">type</a>()</code></div>
-<div class="col-last even-row-color method-summary-table method-summary-table-tab2 method-summary-table-tab4">&nbsp;</div>
+<div class="col-last even-row-color method-summary-table method-summary-table-tab2 method-summary-table-tab4">
+<div class="block">Returns the value of the <code>type</code> record component.</div>
+</div>
 </div>
 </div>
 </div>
@@ -205,10 +220,26 @@ implements net.minecraft.network.protocol.common.custom.CustomPacketPayload</spa
 </section>
 </li>
 <li>
+<section class="detail" id="OVERSIZED_TYPE">
+<h3>OVERSIZED_TYPE</h3>
+<div class="horizontal-scroll">
+<div class="member-signature"><span class="modifiers">public static final</span>&nbsp;<span class="return-type">net.minecraft.network.protocol.common.custom.CustomPacketPayload.Type&lt;<a href="NativeContainerFamiliesPayload.html" title="class in com.viaversion.viafabricplus.bedrock.screen.container">NativeContainerFamiliesPayload</a>&gt;</span>&nbsp;<span class="element-name">OVERSIZED_TYPE</span></div>
+</div>
+</section>
+</li>
+<li>
 <section class="detail" id="CODEC">
 <h3>CODEC</h3>
 <div class="horizontal-scroll">
 <div class="member-signature"><span class="modifiers">public static final</span>&nbsp;<span class="return-type">net.minecraft.network.codec.StreamCodec&lt;net.minecraft.network.RegistryFriendlyByteBuf, <a href="NativeContainerFamiliesPayload.html" title="class in com.viaversion.viafabricplus.bedrock.screen.container">NativeContainerFamiliesPayload</a>&gt;</span>&nbsp;<span class="element-name">CODEC</span></div>
+</div>
+</section>
+</li>
+<li>
+<section class="detail" id="OVERSIZED_CODEC">
+<h3>OVERSIZED_CODEC</h3>
+<div class="horizontal-scroll">
+<div class="member-signature"><span class="modifiers">public static final</span>&nbsp;<span class="return-type">net.minecraft.network.codec.StreamCodec&lt;net.minecraft.network.RegistryFriendlyByteBuf, <a href="NativeContainerFamiliesPayload.html" title="class in com.viaversion.viafabricplus.bedrock.screen.container">NativeContainerFamiliesPayload</a>&gt;</span>&nbsp;<span class="element-name">OVERSIZED_CODEC</span></div>
 </div>
 </section>
 </li>
@@ -225,10 +256,20 @@ implements net.minecraft.network.protocol.common.custom.CustomPacketPayload</spa
 <h3>NativeContainerFamiliesPayload</h3>
 <div class="horizontal-scroll">
 <div class="member-signature"><span class="modifiers">public</span>&nbsp;<span class="element-name">NativeContainerFamiliesPayload</span><wbr><span class="parameters">(net.raphimc.viabedrock.api.model.NativeContainerMessage&nbsp;message)</span></div>
+</div>
+</section>
+</li>
+<li>
+<section class="detail" id="&lt;init&gt;(net.raphimc.viabedrock.api.model.NativeContainerMessage,net.minecraft.network.protocol.common.custom.CustomPacketPayload.Type)">
+<h3>NativeContainerFamiliesPayload</h3>
+<div class="horizontal-scroll">
+<div class="member-signature"><span class="modifiers">public</span>&nbsp;<span class="element-name">NativeContainerFamiliesPayload</span><wbr><span class="parameters">(net.raphimc.viabedrock.api.model.NativeContainerMessage&nbsp;message,
+ net.minecraft.network.protocol.common.custom.CustomPacketPayload.Type&lt;<a href="NativeContainerFamiliesPayload.html" title="class in com.viaversion.viafabricplus.bedrock.screen.container">NativeContainerFamiliesPayload</a>&gt;&nbsp;type)</span></div>
 <div class="block">Creates an instance of a <code>NativeContainerFamiliesPayload</code> record class.</div>
 <dl class="notes">
 <dt>Parameters:</dt>
 <dd><code>message</code> - the value for the <code>message</code> record component</dd>
+<dd><code>type</code> - the value for the <code>type</code> record component</dd>
 </dl>
 </div>
 </section>
@@ -241,18 +282,6 @@ implements net.minecraft.network.protocol.common.custom.CustomPacketPayload</spa
 <section class="method-details" id="method-detail">
 <h2>Method Details</h2>
 <ul class="member-list">
-<li>
-<section class="detail" id="type()">
-<h3>type</h3>
-<div class="horizontal-scroll">
-<div class="member-signature"><span class="modifiers">public</span>&nbsp;<span class="return-type">net.minecraft.network.protocol.common.custom.CustomPacketPayload.Type&lt;<a href="NativeContainerFamiliesPayload.html" title="class in com.viaversion.viafabricplus.bedrock.screen.container">NativeContainerFamiliesPayload</a>&gt;</span>&nbsp;<span class="element-name">type</span>()</div>
-<dl class="notes">
-<dt>Specified by:</dt>
-<dd><code>type</code>&nbsp;in interface&nbsp;<code>net.minecraft.network.protocol.common.custom.CustomPacketPayload</code></dd>
-</dl>
-</div>
-</section>
-</li>
 <li>
 <section class="detail" id="toString()">
 <h3>toString</h3>
@@ -309,6 +338,21 @@ implements net.minecraft.network.protocol.common.custom.CustomPacketPayload</spa
 <dl class="notes">
 <dt>Returns:</dt>
 <dd>the value of the <code>message</code> record component</dd>
+</dl>
+</div>
+</section>
+</li>
+<li>
+<section class="detail" id="type()">
+<h3>type</h3>
+<div class="horizontal-scroll">
+<div class="member-signature"><span class="modifiers">public</span>&nbsp;<span class="return-type">net.minecraft.network.protocol.common.custom.CustomPacketPayload.Type&lt;<a href="NativeContainerFamiliesPayload.html" title="class in com.viaversion.viafabricplus.bedrock.screen.container">NativeContainerFamiliesPayload</a>&gt;</span>&nbsp;<span class="element-name">type</span>()</div>
+<div class="block">Returns the value of the <code>type</code> record component.</div>
+<dl class="notes">
+<dt>Specified by:</dt>
+<dd><code>type</code>&nbsp;in interface&nbsp;<code>net.minecraft.network.protocol.common.custom.CustomPacketPayload</code></dd>
+<dt>Returns:</dt>
+<dd>the value of the <code>type</code> record component</dd>
 </dl>
 </div>
 </section>

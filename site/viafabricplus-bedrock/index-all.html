@@ -64,8 +64,10 @@ loadScripts(document, 'script');</script>
 </dd>
 <dt><a href="com/viaversion/viafabricplus/bedrock/render/BedrockActorPickingState.html#accept(long,net.raphimc.viabedrock.api.model.NativeActorPickingMessage,java.util.function.Function,java.util.UUID)" class="member-name-link">accept(long, NativeActorPickingMessage, Function, UUID)</a> - Method in class com.viaversion.viafabricplus.bedrock.render.<a href="com/viaversion/viafabricplus/bedrock/render/BedrockActorPickingState.html" title="class in com.viaversion.viafabricplus.bedrock.render">BedrockActorPickingState</a></dt>
 <dd>&nbsp;</dd>
-<dt><a href="net/minecraft/world/item/BedrockCreativeTab.html#accept(java.lang.Object,net.minecraft.world.item.ItemStack,java.lang.Object)" class="member-name-link">accept(Object, ItemStack, Object)</a> - Static method in class net.minecraft.world.item.<a href="net/minecraft/world/item/BedrockCreativeTab.html" title="class in net.minecraft.world.item">BedrockCreativeTab</a></dt>
-<dd>&nbsp;</dd>
+<dt><a href="net/minecraft/world/item/BedrockCreativeTab.html#accept(java.lang.Object,int,java.lang.Object)" class="member-name-link">accept(Object, int, Object)</a> - Method in class net.minecraft.world.item.<a href="net/minecraft/world/item/BedrockCreativeTab.html" title="class in net.minecraft.world.item">BedrockCreativeTab</a></dt>
+<dd>
+<div class="block">Java can publish the category and search entries for the same item in separate passes.</div>
+</dd>
 <dt><a href="com/viaversion/viafabricplus/bedrock/render/BedrockPlayerSkins.html#accept(net.minecraft.network.Connection,java.util.UUID,net.raphimc.viabedrock.protocol.model.SkinData)" class="member-name-link">accept(Connection, UUID, SkinData)</a> - Static method in class com.viaversion.viafabricplus.bedrock.render.<a href="com/viaversion/viafabricplus/bedrock/render/BedrockPlayerSkins.html" title="class in com.viaversion.viafabricplus.bedrock.render">BedrockPlayerSkins</a></dt>
 <dd>
 <div class="block">Installs a received or locally selected skin only in the connection that supplied it.</div>
@@ -1440,6 +1442,8 @@ workers.</div>
 <dd>
 <div class="block">Bridges the protected creative tab display API in Minecraft's own package.</div>
 </dd>
+<dt><a href="net/minecraft/world/item/BedrockCreativeTab.html#%3Cinit%3E(java.util.Map)" class="member-name-link">BedrockCreativeTab(Map)</a> - Constructor for class net.minecraft.world.item.<a href="net/minecraft/world/item/BedrockCreativeTab.html" title="class in net.minecraft.world.item">BedrockCreativeTab</a></dt>
+<dd>&nbsp;</dd>
 <dt><a href="com/viaversion/viafabricplus/bedrock/block/BedrockCustomBlockResources.html" class="type-name-link" title="class in com.viaversion.viafabricplus.bedrock.block">BedrockCustomBlockResources</a> - Class in <a href="com/viaversion/viafabricplus/bedrock/block/package-summary.html">com.viaversion.viafabricplus.bedrock.block</a></dt>
 <dd>
 <div class="block">Physical block properties from the accepted, versioned server pack on either connection route.</div>
@@ -5217,9 +5221,9 @@ flags have none of 0x1, 0x4 and 0x10 and that excludes no actors, or that has fl
 </dd>
 <dt><a href="com/viaversion/viafabricplus/bedrock/render/BedrockShaderPipelines.html#entitySnippet(net.minecraft.client.renderer.pipeline.variant.EntityRenderPipelineVariant)" class="member-name-link">entitySnippet(EntityRenderPipelineVariant)</a> - Static method in class com.viaversion.viafabricplus.bedrock.render.<a href="com/viaversion/viafabricplus/bedrock/render/BedrockShaderPipelines.html" title="class in com.viaversion.viafabricplus.bedrock.render">BedrockShaderPipelines</a></dt>
 <dd>&nbsp;</dd>
-<dt><a href="com/viaversion/viafabricplus/bedrock/creative/BedrockCreativeCatalog.html#entriesForDisplay(net.raphimc.viabedrock.protocol.model.CreativeCatalog,int)" class="member-name-link">entriesForDisplay(CreativeCatalog, int)</a> - Static method in class com.viaversion.viafabricplus.bedrock.creative.<a href="com/viaversion/viafabricplus/bedrock/creative/BedrockCreativeCatalog.html" title="class in com.viaversion.viafabricplus.bedrock.creative">BedrockCreativeCatalog</a></dt>
+<dt><a href="com/viaversion/viafabricplus/bedrock/creative/BedrockCreativeCatalog.html#entriesForDisplay(net.raphimc.viabedrock.protocol.model.CreativeCatalog)" class="member-name-link">entriesForDisplay(CreativeCatalog)</a> - Static method in class com.viaversion.viafabricplus.bedrock.creative.<a href="com/viaversion/viafabricplus/bedrock/creative/BedrockCreativeCatalog.html" title="class in com.viaversion.viafabricplus.bedrock.creative">BedrockCreativeCatalog</a></dt>
 <dd>
-<div class="block">Use the native group icon as the anchor in Java's more detailed creative tabs.</div>
+<div class="block">Group entries once per tab build.</div>
 </dd>
 <dt><a href="com/viaversion/viafabricplus/bedrock/appearance/BedrockQueryLayer.html#entrySet()" class="member-name-link">entrySet()</a> - Method in class com.viaversion.viafabricplus.bedrock.appearance.<a href="com/viaversion/viafabricplus/bedrock/appearance/BedrockQueryLayer.html" title="class in com.viaversion.viafabricplus.bedrock.appearance">BedrockQueryLayer</a></dt>
 <dd>&nbsp;</dd>
@@ -10936,6 +10940,10 @@ while the death route is open.</div>
 </dd>
 <dt><a href="com/viaversion/viafabricplus/bedrock/injection/mixin/features/screen/MixinBedrockNativeDeathScreen.html#%3Cinit%3E(net.minecraft.network.chat.Component)" class="member-name-link">MixinBedrockNativeDeathScreen(Component)</a> - Constructor for class com.viaversion.viafabricplus.bedrock.injection.mixin.features.screen.<a href="com/viaversion/viafabricplus/bedrock/injection/mixin/features/screen/MixinBedrockNativeDeathScreen.html" title="class in com.viaversion.viafabricplus.bedrock.injection.mixin.features.screen">MixinBedrockNativeDeathScreen</a></dt>
 <dd>&nbsp;</dd>
+<dt><a href="com/viaversion/viafabricplus/bedrock/injection/mixin/features/render/MixinBedrockPackReload.html" class="type-name-link" title="class in com.viaversion.viafabricplus.bedrock.injection.mixin.features.render">MixinBedrockPackReload</a> - Class in <a href="com/viaversion/viafabricplus/bedrock/injection/mixin/features/render/package-summary.html">com.viaversion.viafabricplus.bedrock.injection.mixin.features.render</a></dt>
+<dd>&nbsp;</dd>
+<dt><a href="com/viaversion/viafabricplus/bedrock/injection/mixin/features/render/MixinBedrockPackReload.html#%3Cinit%3E()" class="member-name-link">MixinBedrockPackReload()</a> - Constructor for class com.viaversion.viafabricplus.bedrock.injection.mixin.features.render.<a href="com/viaversion/viafabricplus/bedrock/injection/mixin/features/render/MixinBedrockPackReload.html" title="class in com.viaversion.viafabricplus.bedrock.injection.mixin.features.render">MixinBedrockPackReload</a></dt>
+<dd>&nbsp;</dd>
 <dt><a href="com/viaversion/viafabricplus/bedrock/injection/mixin/features/particle/MixinBedrockParticleEngine.html" class="type-name-link" title="class in com.viaversion.viafabricplus.bedrock.injection.mixin.features.particle">MixinBedrockParticleEngine</a> - Class in <a href="com/viaversion/viafabricplus/bedrock/injection/mixin/features/particle/package-summary.html">com.viaversion.viafabricplus.bedrock.injection.mixin.features.particle</a></dt>
 <dd>&nbsp;</dd>
 <dt><a href="com/viaversion/viafabricplus/bedrock/injection/mixin/features/particle/MixinBedrockParticleEngine.html#%3Cinit%3E()" class="member-name-link">MixinBedrockParticleEngine()</a> - Constructor for class com.viaversion.viafabricplus.bedrock.injection.mixin.features.particle.<a href="com/viaversion/viafabricplus/bedrock/injection/mixin/features/particle/MixinBedrockParticleEngine.html" title="class in com.viaversion.viafabricplus.bedrock.injection.mixin.features.particle">MixinBedrockParticleEngine</a></dt>
@@ -12332,6 +12340,10 @@ the same native vertex rule.</div>
 <dd>&nbsp;</dd>
 <dt><a href="com/viaversion/viafabricplus/bedrock/settings/base/FeelFeature.html#NATIVE_TITLES" class="member-name-link">NATIVE_TITLES</a> - Enum constant in enum class com.viaversion.viafabricplus.bedrock.settings.base.<a href="com/viaversion/viafabricplus/bedrock/settings/base/FeelFeature.html" title="enum class in com.viaversion.viafabricplus.bedrock.settings.base">FeelFeature</a></dt>
 <dd>&nbsp;</dd>
+<dt><a href="com/viaversion/viafabricplus/bedrock/settings/base/FeelFeature.html#NATIVE_TOASTS" class="member-name-link">NATIVE_TOASTS</a> - Enum constant in enum class com.viaversion.viafabricplus.bedrock.settings.base.<a href="com/viaversion/viafabricplus/bedrock/settings/base/FeelFeature.html" title="enum class in com.viaversion.viafabricplus.bedrock.settings.base">FeelFeature</a></dt>
+<dd>&nbsp;</dd>
+<dt><a href="com/viaversion/viafabricplus/bedrock/settings/base/FeelFeature.html#NATIVE_USE_CONTROLS" class="member-name-link">NATIVE_USE_CONTROLS</a> - Enum constant in enum class com.viaversion.viafabricplus.bedrock.settings.base.<a href="com/viaversion/viafabricplus/bedrock/settings/base/FeelFeature.html" title="enum class in com.viaversion.viafabricplus.bedrock.settings.base">FeelFeature</a></dt>
+<dd>&nbsp;</dd>
 <dt><a href="com/viaversion/viafabricplus/bedrock/input/BedrockBoatInput.html#NATIVE_WATER_SLIP" class="member-name-link">NATIVE_WATER_SLIP</a> - Static variable in class com.viaversion.viafabricplus.bedrock.input.<a href="com/viaversion/viafabricplus/bedrock/input/BedrockBoatInput.html" title="class in com.viaversion.viafabricplus.bedrock.input">BedrockBoatInput</a></dt>
 <dd>
 <div class="block">The friction system's water branch slips 0.9 and keeps the paddles active.</div>
@@ -12443,8 +12455,12 @@ the same native vertex rule.</div>
 <div class="block">Creates an instance of a <code>NativeContainerDataPayload</code> record class.</div>
 </dd>
 <dt><a href="com/viaversion/viafabricplus/bedrock/screen/container/NativeContainerFamiliesPayload.html" class="type-name-link" title="class in com.viaversion.viafabricplus.bedrock.screen.container">NativeContainerFamiliesPayload</a> - Record Class in <a href="com/viaversion/viafabricplus/bedrock/screen/container/package-summary.html">com.viaversion.viafabricplus.bedrock.screen.container</a></dt>
-<dd>&nbsp;</dd>
+<dd>
+<div class="block">Both receivers use the family codec, but Java feel requests only menus that exceed six rows.</div>
+</dd>
 <dt><a href="com/viaversion/viafabricplus/bedrock/screen/container/NativeContainerFamiliesPayload.html#%3Cinit%3E(net.raphimc.viabedrock.api.model.NativeContainerMessage)" class="member-name-link">NativeContainerFamiliesPayload(NativeContainerMessage)</a> - Constructor for record class com.viaversion.viafabricplus.bedrock.screen.container.<a href="com/viaversion/viafabricplus/bedrock/screen/container/NativeContainerFamiliesPayload.html" title="class in com.viaversion.viafabricplus.bedrock.screen.container">NativeContainerFamiliesPayload</a></dt>
+<dd>&nbsp;</dd>
+<dt><a href="com/viaversion/viafabricplus/bedrock/screen/container/NativeContainerFamiliesPayload.html#%3Cinit%3E(net.raphimc.viabedrock.api.model.NativeContainerMessage,net.minecraft.network.protocol.common.custom.CustomPacketPayload.Type)" class="member-name-link">NativeContainerFamiliesPayload(NativeContainerMessage, CustomPacketPayload.Type)</a> - Constructor for record class com.viaversion.viafabricplus.bedrock.screen.container.<a href="com/viaversion/viafabricplus/bedrock/screen/container/NativeContainerFamiliesPayload.html" title="class in com.viaversion.viafabricplus.bedrock.screen.container">NativeContainerFamiliesPayload</a></dt>
 <dd>
 <div class="block">Creates an instance of a <code>NativeContainerFamiliesPayload</code> record class.</div>
 </dd>
@@ -13722,6 +13738,10 @@ further use, while held food repeats.</div>
 <div class="block">Returns the value of the <code>oversample</code> record component.</div>
 </dd>
 <dt><a href="com/viaversion/viafabricplus/bedrock/movement/BedrockClimbingPhysics.html#overScaffolding(net.minecraft.client.player.LocalPlayer)" class="member-name-link">overScaffolding(LocalPlayer)</a> - Static method in class com.viaversion.viafabricplus.bedrock.movement.<a href="com/viaversion/viafabricplus/bedrock/movement/BedrockClimbingPhysics.html" title="class in com.viaversion.viafabricplus.bedrock.movement">BedrockClimbingPhysics</a></dt>
+<dd>&nbsp;</dd>
+<dt><a href="com/viaversion/viafabricplus/bedrock/screen/container/NativeContainerFamiliesPayload.html#OVERSIZED_CODEC" class="member-name-link">OVERSIZED_CODEC</a> - Static variable in record class com.viaversion.viafabricplus.bedrock.screen.container.<a href="com/viaversion/viafabricplus/bedrock/screen/container/NativeContainerFamiliesPayload.html" title="class in com.viaversion.viafabricplus.bedrock.screen.container">NativeContainerFamiliesPayload</a></dt>
+<dd>&nbsp;</dd>
+<dt><a href="com/viaversion/viafabricplus/bedrock/screen/container/NativeContainerFamiliesPayload.html#OVERSIZED_TYPE" class="member-name-link">OVERSIZED_TYPE</a> - Static variable in record class com.viaversion.viafabricplus.bedrock.screen.container.<a href="com/viaversion/viafabricplus/bedrock/screen/container/NativeContainerFamiliesPayload.html" title="class in com.viaversion.viafabricplus.bedrock.screen.container">NativeContainerFamiliesPayload</a></dt>
 <dd>&nbsp;</dd>
 <dt><a href="com/viaversion/viafabricplus/bedrock/render/light/BedrockLightmapMath.html#overworldAngle(long,float)" class="member-name-link">overworldAngle(long, float)</a> - Static method in class com.viaversion.viafabricplus.bedrock.render.light.<a href="com/viaversion/viafabricplus/bedrock/render/light/BedrockLightmapMath.html" title="class in com.viaversion.viafabricplus.bedrock.render.light">BedrockLightmapMath</a></dt>
 <dd>&nbsp;</dd>
@@ -19003,7 +19023,9 @@ block.</div>
 <dt><a href="com/viaversion/viafabricplus/bedrock/screen/container/NativeContainerDataPayload.html#type()" class="member-name-link">type()</a> - Method in record class com.viaversion.viafabricplus.bedrock.screen.container.<a href="com/viaversion/viafabricplus/bedrock/screen/container/NativeContainerDataPayload.html" title="class in com.viaversion.viafabricplus.bedrock.screen.container">NativeContainerDataPayload</a></dt>
 <dd>&nbsp;</dd>
 <dt><a href="com/viaversion/viafabricplus/bedrock/screen/container/NativeContainerFamiliesPayload.html#type()" class="member-name-link">type()</a> - Method in record class com.viaversion.viafabricplus.bedrock.screen.container.<a href="com/viaversion/viafabricplus/bedrock/screen/container/NativeContainerFamiliesPayload.html" title="class in com.viaversion.viafabricplus.bedrock.screen.container">NativeContainerFamiliesPayload</a></dt>
-<dd>&nbsp;</dd>
+<dd>
+<div class="block">Returns the value of the <code>type</code> record component.</div>
+</dd>
 <dt><a href="com/viaversion/viafabricplus/bedrock/screen/container/NativeContainerItemsPayload.html#type()" class="member-name-link">type()</a> - Method in record class com.viaversion.viafabricplus.bedrock.screen.container.<a href="com/viaversion/viafabricplus/bedrock/screen/container/NativeContainerItemsPayload.html" title="class in com.viaversion.viafabricplus.bedrock.screen.container">NativeContainerItemsPayload</a></dt>
 <dd>&nbsp;</dd>
 <dt><a href="com/viaversion/viafabricplus/bedrock/screen/container/NativeContainerPayload.html#type()" class="member-name-link">type()</a> - Method in record class com.viaversion.viafabricplus.bedrock.screen.container.<a href="com/viaversion/viafabricplus/bedrock/screen/container/NativeContainerPayload.html" title="class in com.viaversion.viafabricplus.bedrock.screen.container">NativeContainerPayload</a></dt>
