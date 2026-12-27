@@ -86,6 +86,7 @@ loadScripts(document, 'script');</script>
 <li><a href="#getUiContextGeneration()" tabindex="0">getUiContextGeneration()</a></li>
 <li><a href="#setLoadedOnJavaClient()" tabindex="0">setLoadedOnJavaClient()</a></li>
 <li><a href="#getConverterData()" tabindex="0">getConverterData()</a></li>
+<li><a href="#texture(java.lang.String)" tabindex="0">texture(String)</a></li>
 <li><a href="#getTextFormatting()" tabindex="0">getTextFormatting()</a></li>
 <li><a href="#getJsonUiProgram()" tabindex="0">getJsonUiProgram()</a></li>
 <li><a href="#getCookingUi()" tabindex="0">getCookingUi()</a></li>
@@ -94,17 +95,17 @@ loadScripts(document, 'script');</script>
 <li><a href="#getDataDrivenScreenUi()" tabindex="0">getDataDrivenScreenUi()</a></li>
 <li><a href="#reloadDataDrivenScreenUi()" tabindex="0">reloadDataDrivenScreenUi()</a></li>
 <li><a href="#getScoreboardUi()" tabindex="0">getScoreboardUi()</a></li>
+<li><a href="#resources()" tabindex="0">resources()</a></li>
 <li><a href="#getTexts()" tabindex="0">getTexts()</a></li>
 <li><a href="#getBlockCulling()" tabindex="0">getBlockCulling()</a></li>
 <li><a href="#getVoxelShapes()" tabindex="0">getVoxelShapes()</a></li>
 <li><a href="#setVoxelShapes(net.raphimc.viabedrock.protocol.storage.VoxelShapeRegistry.Snapshot)" tabindex="0">setVoxelShapes(VoxelShapeRegistry.Snapshot)</a></li>
-<li><a href="#getBlocks()" tabindex="0">getBlocks()</a></li>
 <li><a href="#getItems()" tabindex="0">getItems()</a></li>
+<li><a href="#setRegisteredItems(java.util.Map)" tabindex="0">setRegisteredItems(Map)</a></li>
 <li><a href="#getAttachables()" tabindex="0">getAttachables()</a></li>
 <li><a href="#getTextures()" tabindex="0">getTextures()</a></li>
-<li><a href="#getSounds()" tabindex="0">getSounds()</a></li>
+<li><a href="#stockSounds()" tabindex="0">stockSounds()</a></li>
 <li><a href="#getParticles()" tabindex="0">getParticles()</a></li>
-<li><a href="#getEntities()" tabindex="0">getEntities()</a></li>
 <li><a href="#getModels()" tabindex="0">getModels()</a></li>
 <li><a href="#getFogs()" tabindex="0">getFogs()</a></li>
 <li><a href="#getBiomes()" tabindex="0">getBiomes()</a></li>
@@ -191,34 +192,28 @@ implements com.viaversion.viaversion.api.connection.StorableObject</span></div>
 <div class="col-first odd-row-color method-summary-table method-summary-table-tab2 method-summary-table-tab4"><code><a href="../../api/resourcepack/definition/BlockCullingDefinitions.html" title="class in net.raphimc.viabedrock.api.resourcepack.definition">BlockCullingDefinitions</a></code></div>
 <div class="col-second odd-row-color method-summary-table method-summary-table-tab2 method-summary-table-tab4"><code><a href="#getBlockCulling()" class="member-name-link">getBlockCulling</a>()</code></div>
 <div class="col-last odd-row-color method-summary-table method-summary-table-tab2 method-summary-table-tab4">&nbsp;</div>
-<div class="col-first even-row-color method-summary-table method-summary-table-tab2 method-summary-table-tab4"><code><a href="../../api/resourcepack/definition/BlockDefinitions.html" title="class in net.raphimc.viabedrock.api.resourcepack.definition">BlockDefinitions</a></code></div>
-<div class="col-second even-row-color method-summary-table method-summary-table-tab2 method-summary-table-tab4"><code><a href="#getBlocks()" class="member-name-link">getBlocks</a>()</code></div>
+<div class="col-first even-row-color method-summary-table method-summary-table-tab2 method-summary-table-tab4"><code><a href="../../api/resourcepack/ui/ContainerUi.html" title="class in net.raphimc.viabedrock.api.resourcepack.ui">ContainerUi</a></code></div>
+<div class="col-second even-row-color method-summary-table method-summary-table-tab2 method-summary-table-tab4"><code><a href="#getContainerUi()" class="member-name-link">getContainerUi</a>()</code></div>
 <div class="col-last even-row-color method-summary-table method-summary-table-tab2 method-summary-table-tab4">&nbsp;</div>
-<div class="col-first odd-row-color method-summary-table method-summary-table-tab2 method-summary-table-tab4"><code><a href="../../api/resourcepack/ui/ContainerUi.html" title="class in net.raphimc.viabedrock.api.resourcepack.ui">ContainerUi</a></code></div>
-<div class="col-second odd-row-color method-summary-table method-summary-table-tab2 method-summary-table-tab4"><code><a href="#getContainerUi()" class="member-name-link">getContainerUi</a>()</code></div>
+<div class="col-first odd-row-color method-summary-table method-summary-table-tab2 method-summary-table-tab4"><code><a href="https://docs.oracle.com/en/java/javase/25/docs/api/java.base/java/util/Map.html" title="class or interface in java.util" class="external-link">Map</a><wbr>&lt;<a href="https://docs.oracle.com/en/java/javase/25/docs/api/java.base/java/lang/String.html" title="class or interface in java.lang" class="external-link">String</a>,<wbr><a href="https://docs.oracle.com/en/java/javase/25/docs/api/java.base/java/lang/Object.html" title="class or interface in java.lang" class="external-link">Object</a>&gt;</code></div>
+<div class="col-second odd-row-color method-summary-table method-summary-table-tab2 method-summary-table-tab4"><code><a href="#getConverterData()" class="member-name-link">getConverterData</a>()</code></div>
 <div class="col-last odd-row-color method-summary-table method-summary-table-tab2 method-summary-table-tab4">&nbsp;</div>
-<div class="col-first even-row-color method-summary-table method-summary-table-tab2 method-summary-table-tab4"><code><a href="https://docs.oracle.com/en/java/javase/25/docs/api/java.base/java/util/Map.html" title="class or interface in java.util" class="external-link">Map</a><wbr>&lt;<a href="https://docs.oracle.com/en/java/javase/25/docs/api/java.base/java/lang/String.html" title="class or interface in java.lang" class="external-link">String</a>,<wbr><a href="https://docs.oracle.com/en/java/javase/25/docs/api/java.base/java/lang/Object.html" title="class or interface in java.lang" class="external-link">Object</a>&gt;</code></div>
-<div class="col-second even-row-color method-summary-table method-summary-table-tab2 method-summary-table-tab4"><code><a href="#getConverterData()" class="member-name-link">getConverterData</a>()</code></div>
+<div class="col-first even-row-color method-summary-table method-summary-table-tab2 method-summary-table-tab4"><code><a href="../../api/resourcepack/ui/CookingUi.html" title="class in net.raphimc.viabedrock.api.resourcepack.ui">CookingUi</a></code></div>
+<div class="col-second even-row-color method-summary-table method-summary-table-tab2 method-summary-table-tab4"><code><a href="#getCookingUi()" class="member-name-link">getCookingUi</a>()</code></div>
 <div class="col-last even-row-color method-summary-table method-summary-table-tab2 method-summary-table-tab4">&nbsp;</div>
-<div class="col-first odd-row-color method-summary-table method-summary-table-tab2 method-summary-table-tab4"><code><a href="../../api/resourcepack/ui/CookingUi.html" title="class in net.raphimc.viabedrock.api.resourcepack.ui">CookingUi</a></code></div>
-<div class="col-second odd-row-color method-summary-table method-summary-table-tab2 method-summary-table-tab4"><code><a href="#getCookingUi()" class="member-name-link">getCookingUi</a>()</code></div>
+<div class="col-first odd-row-color method-summary-table method-summary-table-tab2 method-summary-table-tab4"><code><a href="https://docs.oracle.com/en/java/javase/25/docs/api/java.base/java/util/Map.html" title="class or interface in java.util" class="external-link">Map</a><wbr>&lt;<a href="https://docs.oracle.com/en/java/javase/25/docs/api/java.base/java/lang/String.html" title="class or interface in java.lang" class="external-link">String</a>,<wbr><a href="https://docs.oracle.com/en/java/javase/25/docs/api/java.base/java/lang/Integer.html" title="class or interface in java.lang" class="external-link">Integer</a>&gt;</code></div>
+<div class="col-second odd-row-color method-summary-table method-summary-table-tab2 method-summary-table-tab4"><code><a href="#getCustomBlockStateMappings()" class="member-name-link">getCustomBlockStateMappings</a>()</code></div>
 <div class="col-last odd-row-color method-summary-table method-summary-table-tab2 method-summary-table-tab4">&nbsp;</div>
-<div class="col-first even-row-color method-summary-table method-summary-table-tab2 method-summary-table-tab4"><code><a href="https://docs.oracle.com/en/java/javase/25/docs/api/java.base/java/util/Map.html" title="class or interface in java.util" class="external-link">Map</a><wbr>&lt;<a href="https://docs.oracle.com/en/java/javase/25/docs/api/java.base/java/lang/String.html" title="class or interface in java.lang" class="external-link">String</a>,<wbr><a href="https://docs.oracle.com/en/java/javase/25/docs/api/java.base/java/lang/Integer.html" title="class or interface in java.lang" class="external-link">Integer</a>&gt;</code></div>
-<div class="col-second even-row-color method-summary-table method-summary-table-tab2 method-summary-table-tab4"><code><a href="#getCustomBlockStateMappings()" class="member-name-link">getCustomBlockStateMappings</a>()</code></div>
+<div class="col-first even-row-color method-summary-table method-summary-table-tab2 method-summary-table-tab4"><code><a href="https://docs.oracle.com/en/java/javase/25/docs/api/java.base/java/util/Map.html" title="class or interface in java.util" class="external-link">Map</a><wbr>&lt;<a href="https://docs.oracle.com/en/java/javase/25/docs/api/java.base/java/lang/Integer.html" title="class or interface in java.lang" class="external-link">Integer</a>, <a href="../../api/model/CustomBlockVisual.html" title="class in net.raphimc.viabedrock.api.model">CustomBlockVisual</a>&gt;</code></div>
+<div class="col-second even-row-color method-summary-table method-summary-table-tab2 method-summary-table-tab4"><code><a href="#getCustomBlockVisuals()" class="member-name-link">getCustomBlockVisuals</a>()</code></div>
 <div class="col-last even-row-color method-summary-table method-summary-table-tab2 method-summary-table-tab4">&nbsp;</div>
-<div class="col-first odd-row-color method-summary-table method-summary-table-tab2 method-summary-table-tab4"><code><a href="https://docs.oracle.com/en/java/javase/25/docs/api/java.base/java/util/Map.html" title="class or interface in java.util" class="external-link">Map</a><wbr>&lt;<a href="https://docs.oracle.com/en/java/javase/25/docs/api/java.base/java/lang/Integer.html" title="class or interface in java.lang" class="external-link">Integer</a>, <a href="../../api/model/CustomBlockVisual.html" title="class in net.raphimc.viabedrock.api.model">CustomBlockVisual</a>&gt;</code></div>
-<div class="col-second odd-row-color method-summary-table method-summary-table-tab2 method-summary-table-tab4"><code><a href="#getCustomBlockVisuals()" class="member-name-link">getCustomBlockVisuals</a>()</code></div>
-<div class="col-last odd-row-color method-summary-table method-summary-table-tab2 method-summary-table-tab4">&nbsp;</div>
-<div class="col-first even-row-color method-summary-table method-summary-table-tab2 method-summary-table-tab4"><code><a href="../../api/resourcepack/ui/DataDrivenScreenUi.html" title="class in net.raphimc.viabedrock.api.resourcepack.ui">DataDrivenScreenUi</a></code></div>
-<div class="col-second even-row-color method-summary-table method-summary-table-tab2 method-summary-table-tab4"><code><a href="#getDataDrivenScreenUi()" class="member-name-link">getDataDrivenScreenUi</a>()</code></div>
-<div class="col-last even-row-color method-summary-table method-summary-table-tab2 method-summary-table-tab4">&nbsp;</div>
-<div class="col-first odd-row-color method-summary-table method-summary-table-tab2 method-summary-table-tab4"><code><a href="../../api/resourcepack/definition/EntityDefinitions.html" title="class in net.raphimc.viabedrock.api.resourcepack.definition">EntityDefinitions</a></code></div>
-<div class="col-second odd-row-color method-summary-table method-summary-table-tab2 method-summary-table-tab4"><code><a href="#getEntities()" class="member-name-link">getEntities</a>()</code></div>
+<div class="col-first odd-row-color method-summary-table method-summary-table-tab2 method-summary-table-tab4"><code><a href="../../api/resourcepack/ui/DataDrivenScreenUi.html" title="class in net.raphimc.viabedrock.api.resourcepack.ui">DataDrivenScreenUi</a></code></div>
+<div class="col-second odd-row-color method-summary-table method-summary-table-tab2 method-summary-table-tab4"><code><a href="#getDataDrivenScreenUi()" class="member-name-link">getDataDrivenScreenUi</a>()</code></div>
 <div class="col-last odd-row-color method-summary-table method-summary-table-tab2 method-summary-table-tab4">&nbsp;</div>
 <div class="col-first even-row-color method-summary-table method-summary-table-tab2 method-summary-table-tab4"><code><a href="../../api/resourcepack/definition/FogDefinitions.html" title="class in net.raphimc.viabedrock.api.resourcepack.definition">FogDefinitions</a></code></div>
 <div class="col-second even-row-color method-summary-table method-summary-table-tab2 method-summary-table-tab4"><code><a href="#getFogs()" class="member-name-link">getFogs</a>()</code></div>
 <div class="col-last even-row-color method-summary-table method-summary-table-tab2 method-summary-table-tab4">&nbsp;</div>
-<div class="col-first odd-row-color method-summary-table method-summary-table-tab2 method-summary-table-tab4"><code><a href="../../api/resourcepack/definition/ItemDefinitions.html" title="class in net.raphimc.viabedrock.api.resourcepack.definition">ItemDefinitions</a></code></div>
+<div class="col-first odd-row-color method-summary-table method-summary-table-tab2 method-summary-table-tab4"><code><a href="https://docs.oracle.com/en/java/javase/25/docs/api/java.base/java/util/Map.html" title="class or interface in java.util" class="external-link">Map</a><wbr>&lt;<a href="https://docs.oracle.com/en/java/javase/25/docs/api/java.base/java/lang/String.html" title="class or interface in java.lang" class="external-link">String</a>, net.pistonmaster.cubeconverter.resource.ClientItem&gt;</code></div>
 <div class="col-second odd-row-color method-summary-table method-summary-table-tab2 method-summary-table-tab4"><code><a href="#getItems()" class="member-name-link">getItems</a>()</code></div>
 <div class="col-last odd-row-color method-summary-table method-summary-table-tab2 method-summary-table-tab4">&nbsp;</div>
 <div class="col-first even-row-color method-summary-table method-summary-table-tab2 method-summary-table-tab4"><code><a href="../../api/resourcepack/ui/JsonUiProgram.html" title="class in net.raphimc.viabedrock.api.resourcepack.ui">JsonUiProgram</a></code></div>
@@ -248,57 +243,57 @@ implements com.viaversion.viaversion.api.connection.StorableObject</span></div>
 <div class="col-first even-row-color method-summary-table method-summary-table-tab2 method-summary-table-tab4"><code><a href="../../api/resourcepack/ui/ServerFormUi.html" title="class in net.raphimc.viabedrock.api.resourcepack.ui">ServerFormUi</a></code></div>
 <div class="col-second even-row-color method-summary-table method-summary-table-tab2 method-summary-table-tab4"><code><a href="#getServerFormUi()" class="member-name-link">getServerFormUi</a>()</code></div>
 <div class="col-last even-row-color method-summary-table method-summary-table-tab2 method-summary-table-tab4">&nbsp;</div>
-<div class="col-first odd-row-color method-summary-table method-summary-table-tab2 method-summary-table-tab4"><code><a href="../../api/resourcepack/definition/SoundDefinitions.html" title="class in net.raphimc.viabedrock.api.resourcepack.definition">SoundDefinitions</a></code></div>
-<div class="col-second odd-row-color method-summary-table method-summary-table-tab2 method-summary-table-tab4"><code><a href="#getSounds()" class="member-name-link">getSounds</a>()</code></div>
+<div class="col-first odd-row-color method-summary-table method-summary-table-tab2 method-summary-table-tab4"><code><a href="../../api/resourcepack/definition/TextFormattingDefinitions.html" title="class in net.raphimc.viabedrock.api.resourcepack.definition">TextFormattingDefinitions</a></code></div>
+<div class="col-second odd-row-color method-summary-table method-summary-table-tab2 method-summary-table-tab4"><code><a href="#getTextFormatting()" class="member-name-link">getTextFormatting</a>()</code></div>
 <div class="col-last odd-row-color method-summary-table method-summary-table-tab2 method-summary-table-tab4">&nbsp;</div>
-<div class="col-first even-row-color method-summary-table method-summary-table-tab2 method-summary-table-tab4"><code><a href="../../api/resourcepack/definition/TextFormattingDefinitions.html" title="class in net.raphimc.viabedrock.api.resourcepack.definition">TextFormattingDefinitions</a></code></div>
-<div class="col-second even-row-color method-summary-table method-summary-table-tab2 method-summary-table-tab4"><code><a href="#getTextFormatting()" class="member-name-link">getTextFormatting</a>()</code></div>
+<div class="col-first even-row-color method-summary-table method-summary-table-tab2 method-summary-table-tab4"><code>net.pistonmaster.cubeconverter.resource.LanguageTable</code></div>
+<div class="col-second even-row-color method-summary-table method-summary-table-tab2 method-summary-table-tab4"><code><a href="#getTexts()" class="member-name-link">getTexts</a>()</code></div>
 <div class="col-last even-row-color method-summary-table method-summary-table-tab2 method-summary-table-tab4">&nbsp;</div>
-<div class="col-first odd-row-color method-summary-table method-summary-table-tab2 method-summary-table-tab4"><code><a href="../../api/resourcepack/definition/TextDefinitions.html" title="class in net.raphimc.viabedrock.api.resourcepack.definition">TextDefinitions</a></code></div>
-<div class="col-second odd-row-color method-summary-table method-summary-table-tab2 method-summary-table-tab4"><code><a href="#getTexts()" class="member-name-link">getTexts</a>()</code></div>
+<div class="col-first odd-row-color method-summary-table method-summary-table-tab2 method-summary-table-tab4"><code><a href="../../api/resourcepack/definition/TextureDefinitions.html" title="class in net.raphimc.viabedrock.api.resourcepack.definition">TextureDefinitions</a></code></div>
+<div class="col-second odd-row-color method-summary-table method-summary-table-tab2 method-summary-table-tab4"><code><a href="#getTextures()" class="member-name-link">getTextures</a>()</code></div>
 <div class="col-last odd-row-color method-summary-table method-summary-table-tab2 method-summary-table-tab4">&nbsp;</div>
-<div class="col-first even-row-color method-summary-table method-summary-table-tab2 method-summary-table-tab4"><code><a href="../../api/resourcepack/definition/TextureDefinitions.html" title="class in net.raphimc.viabedrock.api.resourcepack.definition">TextureDefinitions</a></code></div>
-<div class="col-second even-row-color method-summary-table method-summary-table-tab2 method-summary-table-tab4"><code><a href="#getTextures()" class="member-name-link">getTextures</a>()</code></div>
-<div class="col-last even-row-color method-summary-table method-summary-table-tab2 method-summary-table-tab4">&nbsp;</div>
-<div class="col-first odd-row-color method-summary-table method-summary-table-tab2 method-summary-table-tab4"><code>int</code></div>
-<div class="col-second odd-row-color method-summary-table method-summary-table-tab2 method-summary-table-tab4"><code><a href="#getUiContextGeneration()" class="member-name-link">getUiContextGeneration</a>()</code></div>
-<div class="col-last odd-row-color method-summary-table method-summary-table-tab2 method-summary-table-tab4">
+<div class="col-first even-row-color method-summary-table method-summary-table-tab2 method-summary-table-tab4"><code>int</code></div>
+<div class="col-second even-row-color method-summary-table method-summary-table-tab2 method-summary-table-tab4"><code><a href="#getUiContextGeneration()" class="member-name-link">getUiContextGeneration</a>()</code></div>
+<div class="col-last even-row-color method-summary-table method-summary-table-tab2 method-summary-table-tab4">
 <div class="block">The confirmed frontend generation that resolves native UI inputs for this stack, or 0.</div>
 </div>
-<div class="col-first even-row-color method-summary-table method-summary-table-tab2 method-summary-table-tab4"><code><a href="VoxelShapeRegistry.Snapshot.html" title="class in net.raphimc.viabedrock.protocol.storage">VoxelShapeRegistry.Snapshot</a></code></div>
-<div class="col-second even-row-color method-summary-table method-summary-table-tab2 method-summary-table-tab4"><code><a href="#getVoxelShapes()" class="member-name-link">getVoxelShapes</a>()</code></div>
-<div class="col-last even-row-color method-summary-table method-summary-table-tab2 method-summary-table-tab4">&nbsp;</div>
-<div class="col-first odd-row-color method-summary-table method-summary-table-tab2 method-summary-table-tab4"><code>boolean</code></div>
-<div class="col-second odd-row-color method-summary-table method-summary-table-tab2 method-summary-table-tab4"><code><a href="#isLoadedOnJavaClient()" class="member-name-link">isLoadedOnJavaClient</a>()</code></div>
+<div class="col-first odd-row-color method-summary-table method-summary-table-tab2 method-summary-table-tab4"><code><a href="VoxelShapeRegistry.Snapshot.html" title="class in net.raphimc.viabedrock.protocol.storage">VoxelShapeRegistry.Snapshot</a></code></div>
+<div class="col-second odd-row-color method-summary-table method-summary-table-tab2 method-summary-table-tab4"><code><a href="#getVoxelShapes()" class="member-name-link">getVoxelShapes</a>()</code></div>
 <div class="col-last odd-row-color method-summary-table method-summary-table-tab2 method-summary-table-tab4">&nbsp;</div>
 <div class="col-first even-row-color method-summary-table method-summary-table-tab2 method-summary-table-tab4"><code>boolean</code></div>
-<div class="col-second even-row-color method-summary-table method-summary-table-tab2 method-summary-table-tab4"><code><a href="#isOfferedToJavaClient()" class="member-name-link">isOfferedToJavaClient</a>()</code></div>
-<div class="col-last even-row-color method-summary-table method-summary-table-tab2 method-summary-table-tab4">
+<div class="col-second even-row-color method-summary-table method-summary-table-tab2 method-summary-table-tab4"><code><a href="#isLoadedOnJavaClient()" class="member-name-link">isLoadedOnJavaClient</a>()</code></div>
+<div class="col-last even-row-color method-summary-table method-summary-table-tab2 method-summary-table-tab4">&nbsp;</div>
+<div class="col-first odd-row-color method-summary-table method-summary-table-tab2 method-summary-table-tab4"><code>boolean</code></div>
+<div class="col-second odd-row-color method-summary-table method-summary-table-tab2 method-summary-table-tab4"><code><a href="#isOfferedToJavaClient()" class="member-name-link">isOfferedToJavaClient</a>()</code></div>
+<div class="col-last odd-row-color method-summary-table method-summary-table-tab2 method-summary-table-tab4">
 <div class="block">Whether the converted stack goes to the Java client.</div>
 </div>
-<div class="col-first odd-row-color method-summary-table method-summary-table-tab2 method-summary-table-tab4"><code>boolean</code></div>
-<div class="col-second odd-row-color method-summary-table method-summary-table-tab2 method-summary-table-tab4"><code><a href="#isServerPack(net.raphimc.viabedrock.api.resourcepack.ResourcePack)" class="member-name-link">isServerPack</a><wbr>(<a href="../../api/resourcepack/ResourcePack.html" title="class in net.raphimc.viabedrock.api.resourcepack">ResourcePack</a>&nbsp;pack)</code></div>
-<div class="col-last odd-row-color method-summary-table method-summary-table-tab2 method-summary-table-tab4">&nbsp;</div>
-<div class="col-first even-row-color method-summary-table method-summary-table-tab1 method-summary-table-tab4"><code>static <a href="ResourcePackStorage.html" title="class in net.raphimc.viabedrock.protocol.storage">ResourcePackStorage</a></code></div>
-<div class="col-second even-row-color method-summary-table method-summary-table-tab1 method-summary-table-tab4"><code><a href="#nativeActors(java.util.List,net.raphimc.viabedrock.api.resourcepack.BaseGameVersion)" class="member-name-link">nativeActors</a><wbr>(<a href="https://docs.oracle.com/en/java/javase/25/docs/api/java.base/java/util/List.html" title="class or interface in java.util" class="external-link">List</a>&lt;<a href="../../api/resourcepack/NativeActorLibrary.Layer.html" title="class in net.raphimc.viabedrock.api.resourcepack">NativeActorLibrary.Layer</a>&gt;&nbsp;layers,
+<div class="col-first even-row-color method-summary-table method-summary-table-tab2 method-summary-table-tab4"><code>boolean</code></div>
+<div class="col-second even-row-color method-summary-table method-summary-table-tab2 method-summary-table-tab4"><code><a href="#isServerPack(net.raphimc.viabedrock.api.resourcepack.ResourcePack)" class="member-name-link">isServerPack</a><wbr>(<a href="../../api/resourcepack/ResourcePack.html" title="class in net.raphimc.viabedrock.api.resourcepack">ResourcePack</a>&nbsp;pack)</code></div>
+<div class="col-last even-row-color method-summary-table method-summary-table-tab2 method-summary-table-tab4">&nbsp;</div>
+<div class="col-first odd-row-color method-summary-table method-summary-table-tab1 method-summary-table-tab4"><code>static <a href="ResourcePackStorage.html" title="class in net.raphimc.viabedrock.protocol.storage">ResourcePackStorage</a></code></div>
+<div class="col-second odd-row-color method-summary-table method-summary-table-tab1 method-summary-table-tab4"><code><a href="#nativeActors(java.util.List,net.raphimc.viabedrock.api.resourcepack.BaseGameVersion)" class="member-name-link">nativeActors</a><wbr>(<a href="https://docs.oracle.com/en/java/javase/25/docs/api/java.base/java/util/List.html" title="class or interface in java.util" class="external-link">List</a>&lt;<a href="../../api/resourcepack/NativeActorLibrary.Layer.html" title="class in net.raphimc.viabedrock.api.resourcepack">NativeActorLibrary.Layer</a>&gt;&nbsp;layers,
  <a href="../../api/resourcepack/BaseGameVersion.html" title="class in net.raphimc.viabedrock.api.resourcepack">BaseGameVersion</a>&nbsp;baseGameVersion)</code></div>
-<div class="col-last even-row-color method-summary-table method-summary-table-tab1 method-summary-table-tab4">
+<div class="col-last odd-row-color method-summary-table method-summary-table-tab1 method-summary-table-tab4">
 <div class="block">Reconstructs actor dependencies only.</div>
 </div>
-<div class="col-first odd-row-color method-summary-table method-summary-table-tab1 method-summary-table-tab4"><code>static int</code></div>
-<div class="col-second odd-row-color method-summary-table method-summary-table-tab1 method-summary-table-tab4"><code><a href="#nativeUiContext(com.viaversion.viaversion.api.connection.UserConnection,java.lang.String)" class="member-name-link">nativeUiContext</a><wbr>(com.viaversion.viaversion.api.connection.UserConnection&nbsp;user,
+<div class="col-first even-row-color method-summary-table method-summary-table-tab1 method-summary-table-tab4"><code>static int</code></div>
+<div class="col-second even-row-color method-summary-table method-summary-table-tab1 method-summary-table-tab4"><code><a href="#nativeUiContext(com.viaversion.viaversion.api.connection.UserConnection,java.lang.String)" class="member-name-link">nativeUiContext</a><wbr>(com.viaversion.viaversion.api.connection.UserConnection&nbsp;user,
  <a href="https://docs.oracle.com/en/java/javase/25/docs/api/java.base/java/lang/String.html" title="class or interface in java.lang" class="external-link">String</a>&nbsp;channel)</code></div>
-<div class="col-last odd-row-color method-summary-table method-summary-table-tab1 method-summary-table-tab4">
+<div class="col-last even-row-color method-summary-table method-summary-table-tab1 method-summary-table-tab4">
 <div class="block">The confirmed frontend generation for native UI inputs on a negotiated channel, or 0.</div>
 </div>
-<div class="col-first even-row-color method-summary-table method-summary-table-tab2 method-summary-table-tab4"><code>void</code></div>
-<div class="col-second even-row-color method-summary-table method-summary-table-tab2 method-summary-table-tab4"><code><a href="#offerToJavaClient()" class="member-name-link">offerToJavaClient</a>()</code></div>
-<div class="col-last even-row-color method-summary-table method-summary-table-tab2 method-summary-table-tab4">&nbsp;</div>
 <div class="col-first odd-row-color method-summary-table method-summary-table-tab2 method-summary-table-tab4"><code>void</code></div>
-<div class="col-second odd-row-color method-summary-table method-summary-table-tab2 method-summary-table-tab4"><code><a href="#reloadDataDrivenScreenUi()" class="member-name-link">reloadDataDrivenScreenUi</a>()</code></div>
-<div class="col-last odd-row-color method-summary-table method-summary-table-tab2 method-summary-table-tab4">
+<div class="col-second odd-row-color method-summary-table method-summary-table-tab2 method-summary-table-tab4"><code><a href="#offerToJavaClient()" class="member-name-link">offerToJavaClient</a>()</code></div>
+<div class="col-last odd-row-color method-summary-table method-summary-table-tab2 method-summary-table-tab4">&nbsp;</div>
+<div class="col-first even-row-color method-summary-table method-summary-table-tab2 method-summary-table-tab4"><code>void</code></div>
+<div class="col-second even-row-color method-summary-table method-summary-table-tab2 method-summary-table-tab4"><code><a href="#reloadDataDrivenScreenUi()" class="member-name-link">reloadDataDrivenScreenUi</a>()</code></div>
+<div class="col-last even-row-color method-summary-table method-summary-table-tab2 method-summary-table-tab4">
 <div class="block">A data-driven UI reload reads the definitions again on the next screen.</div>
 </div>
+<div class="col-first odd-row-color method-summary-table method-summary-table-tab2 method-summary-table-tab4"><code>net.pistonmaster.cubeconverter.resource.PackResources</code></div>
+<div class="col-second odd-row-color method-summary-table method-summary-table-tab2 method-summary-table-tab4"><code><a href="#resources()" class="member-name-link">resources</a>()</code></div>
+<div class="col-last odd-row-color method-summary-table method-summary-table-tab2 method-summary-table-tab4">&nbsp;</div>
 <div class="col-first even-row-color method-summary-table method-summary-table-tab2 method-summary-table-tab4"><code>void</code></div>
 <div class="col-second even-row-color method-summary-table method-summary-table-tab2 method-summary-table-tab4"><code><a href="#setCustomBlockStateMappings(java.util.Map)" class="member-name-link">setCustomBlockStateMappings</a><wbr>(<a href="https://docs.oracle.com/en/java/javase/25/docs/api/java.base/java/util/Map.html" title="class or interface in java.util" class="external-link">Map</a>&lt;<a href="https://docs.oracle.com/en/java/javase/25/docs/api/java.base/java/lang/String.html" title="class or interface in java.lang" class="external-link">String</a>,<wbr><a href="https://docs.oracle.com/en/java/javase/25/docs/api/java.base/java/lang/Integer.html" title="class or interface in java.lang" class="external-link">Integer</a>&gt;&nbsp;states)</code></div>
 <div class="col-last even-row-color method-summary-table method-summary-table-tab2 method-summary-table-tab4">&nbsp;</div>
@@ -309,13 +304,22 @@ implements com.viaversion.viaversion.api.connection.StorableObject</span></div>
 <div class="col-second even-row-color method-summary-table method-summary-table-tab2 method-summary-table-tab4"><code><a href="#setLoadedOnJavaClient()" class="member-name-link">setLoadedOnJavaClient</a>()</code></div>
 <div class="col-last even-row-color method-summary-table method-summary-table-tab2 method-summary-table-tab4">&nbsp;</div>
 <div class="col-first odd-row-color method-summary-table method-summary-table-tab2 method-summary-table-tab4"><code>void</code></div>
-<div class="col-second odd-row-color method-summary-table method-summary-table-tab2 method-summary-table-tab4"><code><a href="#setUiContextToken(java.lang.String)" class="member-name-link">setUiContextToken</a><wbr>(<a href="https://docs.oracle.com/en/java/javase/25/docs/api/java.base/java/lang/String.html" title="class or interface in java.lang" class="external-link">String</a>&nbsp;token)</code></div>
-<div class="col-last odd-row-color method-summary-table method-summary-table-tab2 method-summary-table-tab4">
+<div class="col-second odd-row-color method-summary-table method-summary-table-tab2 method-summary-table-tab4"><code><a href="#setRegisteredItems(java.util.Map)" class="member-name-link">setRegisteredItems</a><wbr>(<a href="https://docs.oracle.com/en/java/javase/25/docs/api/java.base/java/util/Map.html" title="class or interface in java.util" class="external-link">Map</a>&lt;<a href="https://docs.oracle.com/en/java/javase/25/docs/api/java.base/java/lang/String.html" title="class or interface in java.lang" class="external-link">String</a>, net.pistonmaster.cubeconverter.resource.ClientItem&gt;&nbsp;items)</code></div>
+<div class="col-last odd-row-color method-summary-table method-summary-table-tab2 method-summary-table-tab4">&nbsp;</div>
+<div class="col-first even-row-color method-summary-table method-summary-table-tab2 method-summary-table-tab4"><code>void</code></div>
+<div class="col-second even-row-color method-summary-table method-summary-table-tab2 method-summary-table-tab4"><code><a href="#setUiContextToken(java.lang.String)" class="member-name-link">setUiContextToken</a><wbr>(<a href="https://docs.oracle.com/en/java/javase/25/docs/api/java.base/java/lang/String.html" title="class or interface in java.lang" class="external-link">String</a>&nbsp;token)</code></div>
+<div class="col-last even-row-color method-summary-table method-summary-table-tab2 method-summary-table-tab4">
 <div class="block">The frontend program token for the Java pack advertised for this stack.</div>
 </div>
-<div class="col-first even-row-color method-summary-table method-summary-table-tab2 method-summary-table-tab4"><code>void</code></div>
-<div class="col-second even-row-color method-summary-table method-summary-table-tab2 method-summary-table-tab4"><code><a href="#setVoxelShapes(net.raphimc.viabedrock.protocol.storage.VoxelShapeRegistry.Snapshot)" class="member-name-link">setVoxelShapes</a><wbr>(<a href="VoxelShapeRegistry.Snapshot.html" title="class in net.raphimc.viabedrock.protocol.storage">VoxelShapeRegistry.Snapshot</a>&nbsp;shapes)</code></div>
+<div class="col-first odd-row-color method-summary-table method-summary-table-tab2 method-summary-table-tab4"><code>void</code></div>
+<div class="col-second odd-row-color method-summary-table method-summary-table-tab2 method-summary-table-tab4"><code><a href="#setVoxelShapes(net.raphimc.viabedrock.protocol.storage.VoxelShapeRegistry.Snapshot)" class="member-name-link">setVoxelShapes</a><wbr>(<a href="VoxelShapeRegistry.Snapshot.html" title="class in net.raphimc.viabedrock.protocol.storage">VoxelShapeRegistry.Snapshot</a>&nbsp;shapes)</code></div>
+<div class="col-last odd-row-color method-summary-table method-summary-table-tab2 method-summary-table-tab4">&nbsp;</div>
+<div class="col-first even-row-color method-summary-table method-summary-table-tab2 method-summary-table-tab4"><code><a href="../../api/resourcepack/definition/StockSounds.html" title="class in net.raphimc.viabedrock.api.resourcepack.definition">StockSounds</a></code></div>
+<div class="col-second even-row-color method-summary-table method-summary-table-tab2 method-summary-table-tab4"><code><a href="#stockSounds()" class="member-name-link">stockSounds</a>()</code></div>
 <div class="col-last even-row-color method-summary-table method-summary-table-tab2 method-summary-table-tab4">&nbsp;</div>
+<div class="col-first odd-row-color method-summary-table method-summary-table-tab2 method-summary-table-tab4"><code><a href="../../api/resourcepack/content/Content.LazyImage.html" title="class in net.raphimc.viabedrock.api.resourcepack.content">Content.LazyImage</a></code></div>
+<div class="col-second odd-row-color method-summary-table method-summary-table-tab2 method-summary-table-tab4"><code><a href="#texture(java.lang.String)" class="member-name-link">texture</a><wbr>(<a href="https://docs.oracle.com/en/java/javase/25/docs/api/java.base/java/lang/String.html" title="class or interface in java.lang" class="external-link">String</a>&nbsp;path)</code></div>
+<div class="col-last odd-row-color method-summary-table method-summary-table-tab2 method-summary-table-tab4">&nbsp;</div>
 </div>
 </div>
 </div>
@@ -559,6 +563,14 @@ keeps the vanilla presentation of that UI.</div>
 </section>
 </li>
 <li>
+<section class="detail" id="texture(java.lang.String)">
+<h3>texture</h3>
+<div class="horizontal-scroll">
+<div class="member-signature"><span class="modifiers">public</span>&nbsp;<span class="return-type"><a href="../../api/resourcepack/content/Content.LazyImage.html" title="class in net.raphimc.viabedrock.api.resourcepack.content">Content.LazyImage</a></span>&nbsp;<span class="element-name">texture</span><wbr><span class="parameters">(<a href="https://docs.oracle.com/en/java/javase/25/docs/api/java.base/java/lang/String.html" title="class or interface in java.lang" class="external-link">String</a>&nbsp;path)</span></div>
+</div>
+</section>
+</li>
+<li>
 <section class="detail" id="getTextFormatting()">
 <h3>getTextFormatting</h3>
 <div class="horizontal-scroll">
@@ -624,10 +636,18 @@ keeps the vanilla presentation of that UI.</div>
 </section>
 </li>
 <li>
+<section class="detail" id="resources()">
+<h3>resources</h3>
+<div class="horizontal-scroll">
+<div class="member-signature"><span class="modifiers">public</span>&nbsp;<span class="return-type">net.pistonmaster.cubeconverter.resource.PackResources</span>&nbsp;<span class="element-name">resources</span>()</div>
+</div>
+</section>
+</li>
+<li>
 <section class="detail" id="getTexts()">
 <h3>getTexts</h3>
 <div class="horizontal-scroll">
-<div class="member-signature"><span class="modifiers">public</span>&nbsp;<span class="return-type"><a href="../../api/resourcepack/definition/TextDefinitions.html" title="class in net.raphimc.viabedrock.api.resourcepack.definition">TextDefinitions</a></span>&nbsp;<span class="element-name">getTexts</span>()</div>
+<div class="member-signature"><span class="modifiers">public</span>&nbsp;<span class="return-type">net.pistonmaster.cubeconverter.resource.LanguageTable</span>&nbsp;<span class="element-name">getTexts</span>()</div>
 </div>
 </section>
 </li>
@@ -656,18 +676,18 @@ keeps the vanilla presentation of that UI.</div>
 </section>
 </li>
 <li>
-<section class="detail" id="getBlocks()">
-<h3>getBlocks</h3>
+<section class="detail" id="getItems()">
+<h3>getItems</h3>
 <div class="horizontal-scroll">
-<div class="member-signature"><span class="modifiers">public</span>&nbsp;<span class="return-type"><a href="../../api/resourcepack/definition/BlockDefinitions.html" title="class in net.raphimc.viabedrock.api.resourcepack.definition">BlockDefinitions</a></span>&nbsp;<span class="element-name">getBlocks</span>()</div>
+<div class="member-signature"><span class="modifiers">public</span>&nbsp;<span class="return-type"><a href="https://docs.oracle.com/en/java/javase/25/docs/api/java.base/java/util/Map.html" title="class or interface in java.util" class="external-link">Map</a>&lt;<a href="https://docs.oracle.com/en/java/javase/25/docs/api/java.base/java/lang/String.html" title="class or interface in java.lang" class="external-link">String</a>, net.pistonmaster.cubeconverter.resource.ClientItem&gt;</span>&nbsp;<span class="element-name">getItems</span>()</div>
 </div>
 </section>
 </li>
 <li>
-<section class="detail" id="getItems()">
-<h3>getItems</h3>
+<section class="detail" id="setRegisteredItems(java.util.Map)">
+<h3>setRegisteredItems</h3>
 <div class="horizontal-scroll">
-<div class="member-signature"><span class="modifiers">public</span>&nbsp;<span class="return-type"><a href="../../api/resourcepack/definition/ItemDefinitions.html" title="class in net.raphimc.viabedrock.api.resourcepack.definition">ItemDefinitions</a></span>&nbsp;<span class="element-name">getItems</span>()</div>
+<div class="member-signature"><span class="modifiers">public</span>&nbsp;<span class="return-type">void</span>&nbsp;<span class="element-name">setRegisteredItems</span><wbr><span class="parameters">(<a href="https://docs.oracle.com/en/java/javase/25/docs/api/java.base/java/util/Map.html" title="class or interface in java.util" class="external-link">Map</a>&lt;<a href="https://docs.oracle.com/en/java/javase/25/docs/api/java.base/java/lang/String.html" title="class or interface in java.lang" class="external-link">String</a>, net.pistonmaster.cubeconverter.resource.ClientItem&gt;&nbsp;items)</span></div>
 </div>
 </section>
 </li>
@@ -688,10 +708,10 @@ keeps the vanilla presentation of that UI.</div>
 </section>
 </li>
 <li>
-<section class="detail" id="getSounds()">
-<h3>getSounds</h3>
+<section class="detail" id="stockSounds()">
+<h3>stockSounds</h3>
 <div class="horizontal-scroll">
-<div class="member-signature"><span class="modifiers">public</span>&nbsp;<span class="return-type"><a href="../../api/resourcepack/definition/SoundDefinitions.html" title="class in net.raphimc.viabedrock.api.resourcepack.definition">SoundDefinitions</a></span>&nbsp;<span class="element-name">getSounds</span>()</div>
+<div class="member-signature"><span class="modifiers">public</span>&nbsp;<span class="return-type"><a href="../../api/resourcepack/definition/StockSounds.html" title="class in net.raphimc.viabedrock.api.resourcepack.definition">StockSounds</a></span>&nbsp;<span class="element-name">stockSounds</span>()</div>
 </div>
 </section>
 </li>
@@ -700,14 +720,6 @@ keeps the vanilla presentation of that UI.</div>
 <h3>getParticles</h3>
 <div class="horizontal-scroll">
 <div class="member-signature"><span class="modifiers">public</span>&nbsp;<span class="return-type"><a href="../../api/resourcepack/definition/ParticleDefinitions.html" title="class in net.raphimc.viabedrock.api.resourcepack.definition">ParticleDefinitions</a></span>&nbsp;<span class="element-name">getParticles</span>()</div>
-</div>
-</section>
-</li>
-<li>
-<section class="detail" id="getEntities()">
-<h3>getEntities</h3>
-<div class="horizontal-scroll">
-<div class="member-signature"><span class="modifiers">public</span>&nbsp;<span class="return-type"><a href="../../api/resourcepack/definition/EntityDefinitions.html" title="class in net.raphimc.viabedrock.api.resourcepack.definition">EntityDefinitions</a></span>&nbsp;<span class="element-name">getEntities</span>()</div>
 </div>
 </section>
 </li>

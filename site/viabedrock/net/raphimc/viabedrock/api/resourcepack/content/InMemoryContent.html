@@ -70,11 +70,6 @@ loadScripts(document, 'script');</script>
 </li>
 <li><a href="#method-detail" tabindex="0">Method Details</a>
 <ol class="toc-list">
-<li><a href="#getFilesShallow(java.lang.String,java.lang.String)" tabindex="0">getFilesShallow(String, String)</a></li>
-<li><a href="#getFilesDeep(java.lang.String,java.lang.String)" tabindex="0">getFilesDeep(String, String)</a></li>
-<li><a href="#contains(java.lang.String)" tabindex="0">contains(String)</a></li>
-<li><a href="#get(java.lang.String)" tabindex="0">get(String)</a></li>
-<li><a href="#putBytes(java.lang.String,byte%5B%5D)" tabindex="0">putBytes(String, byte[])</a></li>
 <li><a href="#size()" tabindex="0">size()</a></li>
 </ol>
 </li>
@@ -91,6 +86,10 @@ loadScripts(document, 'script');</script>
 </div>
 </div>
 <section class="class-description" id="class-description">
+<dl class="notes">
+<dt>All Implemented Interfaces:</dt>
+<dd><code>net.pistonmaster.cubeconverter.resource.PackFiles&lt;byte[]&gt;</code></dd>
+</dl>
 <dl class="notes">
 <dt>Direct Known Subclasses:</dt>
 <dd><code><a href="../../../protocol/rewriter/resourcepack/ItemModelResourceRewriter.ItemModelContent.html" title="class in net.raphimc.viabedrock.protocol.rewriter.resourcepack">ItemModelResourceRewriter.ItemModelContent</a>, <a href="ZipContent.html" title="class in net.raphimc.viabedrock.api.resourcepack.content">ZipContent</a></code></dd>
@@ -125,6 +124,9 @@ loadScripts(document, 'script');</script>
 <div class="col-second even-row-color"><code><a href="#content" class="member-name-link">content</a></code></div>
 <div class="col-last even-row-color">&nbsp;</div>
 </div>
+<div class="inherited-list">
+<h3 id="fields-inherited-from-class-net.pistonmaster.cubeconverter.resource.PackFiles">Fields inherited from interface&nbsp;net.pistonmaster.cubeconverter.resource.PackFiles</h3>
+<code>TEXTURE_EXTENSIONS</code></div>
 </section>
 </li>
 <!-- ======== CONSTRUCTOR SUMMARY ======== -->
@@ -151,36 +153,21 @@ loadScripts(document, 'script');</script>
 <div class="table-header col-first">Modifier and Type</div>
 <div class="table-header col-second">Method</div>
 <div class="table-header col-last">Description</div>
-<div class="col-first even-row-color method-summary-table method-summary-table-tab2 method-summary-table-tab4"><code>boolean</code></div>
-<div class="col-second even-row-color method-summary-table method-summary-table-tab2 method-summary-table-tab4"><code><a href="#contains(java.lang.String)" class="member-name-link">contains</a><wbr>(<a href="https://docs.oracle.com/en/java/javase/25/docs/api/java.base/java/lang/String.html" title="class or interface in java.lang" class="external-link">String</a>&nbsp;path)</code></div>
+<div class="col-first even-row-color method-summary-table method-summary-table-tab2 method-summary-table-tab4"><code>int</code></div>
+<div class="col-second even-row-color method-summary-table method-summary-table-tab2 method-summary-table-tab4"><code><a href="#size()" class="member-name-link">size</a>()</code></div>
 <div class="col-last even-row-color method-summary-table method-summary-table-tab2 method-summary-table-tab4">&nbsp;</div>
-<div class="col-first odd-row-color method-summary-table method-summary-table-tab2 method-summary-table-tab4"><code>byte[]</code></div>
-<div class="col-second odd-row-color method-summary-table method-summary-table-tab2 method-summary-table-tab4"><code><a href="#get(java.lang.String)" class="member-name-link">get</a><wbr>(<a href="https://docs.oracle.com/en/java/javase/25/docs/api/java.base/java/lang/String.html" title="class or interface in java.lang" class="external-link">String</a>&nbsp;path)</code></div>
-<div class="col-last odd-row-color method-summary-table method-summary-table-tab2 method-summary-table-tab4">&nbsp;</div>
-<div class="col-first even-row-color method-summary-table method-summary-table-tab2 method-summary-table-tab4"><code><a href="https://docs.oracle.com/en/java/javase/25/docs/api/java.base/java/util/List.html" title="class or interface in java.util" class="external-link">List</a><wbr>&lt;<a href="https://docs.oracle.com/en/java/javase/25/docs/api/java.base/java/lang/String.html" title="class or interface in java.lang" class="external-link">String</a>&gt;</code></div>
-<div class="col-second even-row-color method-summary-table method-summary-table-tab2 method-summary-table-tab4"><code><a href="#getFilesDeep(java.lang.String,java.lang.String)" class="member-name-link">getFilesDeep</a><wbr>(<a href="https://docs.oracle.com/en/java/javase/25/docs/api/java.base/java/lang/String.html" title="class or interface in java.lang" class="external-link">String</a>&nbsp;path,
- <a href="https://docs.oracle.com/en/java/javase/25/docs/api/java.base/java/lang/String.html" title="class or interface in java.lang" class="external-link">String</a>&nbsp;extension)</code></div>
-<div class="col-last even-row-color method-summary-table method-summary-table-tab2 method-summary-table-tab4">&nbsp;</div>
-<div class="col-first odd-row-color method-summary-table method-summary-table-tab2 method-summary-table-tab4"><code><a href="https://docs.oracle.com/en/java/javase/25/docs/api/java.base/java/util/List.html" title="class or interface in java.util" class="external-link">List</a><wbr>&lt;<a href="https://docs.oracle.com/en/java/javase/25/docs/api/java.base/java/lang/String.html" title="class or interface in java.lang" class="external-link">String</a>&gt;</code></div>
-<div class="col-second odd-row-color method-summary-table method-summary-table-tab2 method-summary-table-tab4"><code><a href="#getFilesShallow(java.lang.String,java.lang.String)" class="member-name-link">getFilesShallow</a><wbr>(<a href="https://docs.oracle.com/en/java/javase/25/docs/api/java.base/java/lang/String.html" title="class or interface in java.lang" class="external-link">String</a>&nbsp;path,
- <a href="https://docs.oracle.com/en/java/javase/25/docs/api/java.base/java/lang/String.html" title="class or interface in java.lang" class="external-link">String</a>&nbsp;extension)</code></div>
-<div class="col-last odd-row-color method-summary-table method-summary-table-tab2 method-summary-table-tab4">&nbsp;</div>
-<div class="col-first even-row-color method-summary-table method-summary-table-tab2 method-summary-table-tab4"><code>protected boolean</code></div>
-<div class="col-second even-row-color method-summary-table method-summary-table-tab2 method-summary-table-tab4"><code><a href="#putBytes(java.lang.String,byte%5B%5D)" class="member-name-link">putBytes</a><wbr>(<a href="https://docs.oracle.com/en/java/javase/25/docs/api/java.base/java/lang/String.html" title="class or interface in java.lang" class="external-link">String</a>&nbsp;path,
- byte[]&nbsp;data)</code></div>
-<div class="col-last even-row-color method-summary-table method-summary-table-tab2 method-summary-table-tab4">&nbsp;</div>
-<div class="col-first odd-row-color method-summary-table method-summary-table-tab2 method-summary-table-tab4"><code>int</code></div>
-<div class="col-second odd-row-color method-summary-table method-summary-table-tab2 method-summary-table-tab4"><code><a href="#size()" class="member-name-link">size</a>()</code></div>
-<div class="col-last odd-row-color method-summary-table method-summary-table-tab2 method-summary-table-tab4">&nbsp;</div>
 </div>
 </div>
 </div>
 <div class="inherited-list">
 <h3 id="methods-inherited-from-class-net.raphimc.viabedrock.api.resourcepack.content.Content">Methods inherited from class&nbsp;<a href="Content.html#method-summary" title="class in net.raphimc.viabedrock.api.resourcepack.content">Content</a></h3>
-<code><a href="Content.html#copyFrom(net.raphimc.viabedrock.api.resourcepack.content.Content,java.lang.String,java.lang.String)" title="copyFrom(Content, String, String)">copyFrom</a>, <a href="Content.html#getFullPath(java.lang.String,java.lang.String...)" title="getFullPath(String, String...)">getFullPath</a>, <a href="Content.html#getImage(java.lang.String)" title="getImage(String)">getImage</a>, <a href="Content.html#getJson(java.lang.String)" title="getJson(String)">getJson</a>, <a href="Content.html#getLang(java.lang.String)" title="getLang(String)">getLang</a>, <a href="Content.html#getLines(java.lang.String)" title="getLines(String)">getLines</a>, <a href="Content.html#getShortnameImage(java.lang.String)" title="getShortnameImage(String)">getShortnameImage</a>, <a href="Content.html#getSortedJson(java.lang.String)" title="getSortedJson(String)">getSortedJson</a>, <a href="Content.html#getString(java.lang.String)" title="getString(String)">getString</a>, <a href="Content.html#isStored(java.lang.String)" title="isStored(String)">isStored</a>, <a href="Content.html#parseJson(byte%5B%5D)" title="parseJson(byte[])">parseJson</a>, <a href="Content.html#put(java.lang.String,byte%5B%5D)" title="put(String, byte[])">put</a>, <a href="Content.html#putAll(net.raphimc.viabedrock.api.resourcepack.content.Content)" title="putAll(Content)">putAll</a>, <a href="Content.html#putJson(java.lang.String,com.viaversion.viaversion.libs.gson.JsonObject)" title="putJson(String, JsonObject)">putJson</a>, <a href="Content.html#putLines(java.lang.String,java.util.List)" title="putLines(String, List)">putLines</a>, <a href="Content.html#putPngImage(java.lang.String,java.awt.image.BufferedImage)" title="putPngImage(String, BufferedImage)">putPngImage</a>, <a href="Content.html#putPngImage(java.lang.String,net.raphimc.viabedrock.api.resourcepack.content.Content.LazyImage)" title="putPngImage(String, Content.LazyImage)">putPngImage</a>, <a href="Content.html#putStored(java.lang.String,byte%5B%5D)" title="putStored(String, byte[])">putStored</a>, <a href="Content.html#putString(java.lang.String,java.lang.String)" title="putString(String, String)">putString</a>, <a href="Content.html#toZip()" title="toZip()">toZip</a>, <a href="Content.html#writeZip(java.io.OutputStream)" title="writeZip(OutputStream)">writeZip</a></code></div>
+<code><a href="Content.html#contains(java.lang.String)" title="contains(String)">contains</a>, <a href="Content.html#copyFrom(net.raphimc.viabedrock.api.resourcepack.content.Content,java.lang.String,java.lang.String)" title="copyFrom(Content, String, String)">copyFrom</a>, <a href="Content.html#files()" title="files()">files</a>, <a href="Content.html#get(java.lang.String)" title="get(String)">get</a>, <a href="Content.html#getImage(java.lang.String)" title="getImage(String)">getImage</a>, <a href="Content.html#getJson(java.lang.String)" title="getJson(String)">getJson</a>, <a href="Content.html#getLang(java.lang.String)" title="getLang(String)">getLang</a>, <a href="Content.html#getShortnameImage(java.lang.String)" title="getShortnameImage(String)">getShortnameImage</a>, <a href="Content.html#getSortedJson(java.lang.String)" title="getSortedJson(String)">getSortedJson</a>, <a href="Content.html#getString(java.lang.String)" title="getString(String)">getString</a>, <a href="Content.html#isStored(java.lang.String)" title="isStored(String)">isStored</a>, <a href="Content.html#of(net.pistonmaster.cubeconverter.resource.PackFiles)" title="of(PackFiles)">of</a>, <a href="Content.html#parseJson(byte%5B%5D)" title="parseJson(byte[])">parseJson</a>, <a href="Content.html#put(java.lang.String,byte%5B%5D)" title="put(String, byte[])">put</a>, <a href="Content.html#putAll(net.raphimc.viabedrock.api.resourcepack.content.Content)" title="putAll(Content)">putAll</a>, <a href="Content.html#putBytes(java.lang.String,byte%5B%5D)" title="putBytes(String, byte[])">putBytes</a>, <a href="Content.html#putJson(java.lang.String,com.viaversion.viaversion.libs.gson.JsonObject)" title="putJson(String, JsonObject)">putJson</a>, <a href="Content.html#putPngImage(java.lang.String,java.awt.image.BufferedImage)" title="putPngImage(String, BufferedImage)">putPngImage</a>, <a href="Content.html#putPngImage(java.lang.String,net.raphimc.viabedrock.api.resourcepack.content.Content.LazyImage)" title="putPngImage(String, Content.LazyImage)">putPngImage</a>, <a href="Content.html#putStored(java.lang.String,byte%5B%5D)" title="putStored(String, byte[])">putStored</a>, <a href="Content.html#putString(java.lang.String,java.lang.String)" title="putString(String, String)">putString</a>, <a href="Content.html#readableImage(java.lang.String)" title="readableImage(String)">readableImage</a>, <a href="Content.html#selectedSubpack()" title="selectedSubpack()">selectedSubpack</a>, <a href="Content.html#source()" title="source()">source</a>, <a href="Content.html#textureSetColor(net.pistonmaster.cubeconverter.resource.PackResources,java.lang.String)" title="textureSetColor(PackResources, String)">textureSetColor</a>, <a href="Content.html#toZip()" title="toZip()">toZip</a>, <a href="Content.html#writeZip(java.io.OutputStream)" title="writeZip(OutputStream)">writeZip</a></code></div>
 <div class="inherited-list">
 <h3 id="methods-inherited-from-class-java.lang.Object">Methods inherited from class&nbsp;<a href="https://docs.oracle.com/en/java/javase/25/docs/api/java.base/java/lang/Object.html#method-summary" title="class or interface in java.lang" class="external-link">Object</a></h3>
 <code><a href="https://docs.oracle.com/en/java/javase/25/docs/api/java.base/java/lang/Object.html#clone()" title="class or interface in java.lang" class="external-link">clone</a>, <a href="https://docs.oracle.com/en/java/javase/25/docs/api/java.base/java/lang/Object.html#equals(java.lang.Object)" title="class or interface in java.lang" class="external-link">equals</a>, <a href="https://docs.oracle.com/en/java/javase/25/docs/api/java.base/java/lang/Object.html#finalize()" title="class or interface in java.lang" class="external-link">finalize</a>, <a href="https://docs.oracle.com/en/java/javase/25/docs/api/java.base/java/lang/Object.html#getClass()" title="class or interface in java.lang" class="external-link">getClass</a>, <a href="https://docs.oracle.com/en/java/javase/25/docs/api/java.base/java/lang/Object.html#hashCode()" title="class or interface in java.lang" class="external-link">hashCode</a>, <a href="https://docs.oracle.com/en/java/javase/25/docs/api/java.base/java/lang/Object.html#notify()" title="class or interface in java.lang" class="external-link">notify</a>, <a href="https://docs.oracle.com/en/java/javase/25/docs/api/java.base/java/lang/Object.html#notifyAll()" title="class or interface in java.lang" class="external-link">notifyAll</a>, <a href="https://docs.oracle.com/en/java/javase/25/docs/api/java.base/java/lang/Object.html#toString()" title="class or interface in java.lang" class="external-link">toString</a>, <a href="https://docs.oracle.com/en/java/javase/25/docs/api/java.base/java/lang/Object.html#wait()" title="class or interface in java.lang" class="external-link">wait</a>, <a href="https://docs.oracle.com/en/java/javase/25/docs/api/java.base/java/lang/Object.html#wait(long)" title="class or interface in java.lang" class="external-link">wait</a>, <a href="https://docs.oracle.com/en/java/javase/25/docs/api/java.base/java/lang/Object.html#wait(long,int)" title="class or interface in java.lang" class="external-link">wait</a></code></div>
+<div class="inherited-list">
+<h3 id="methods-inherited-from-class-net.pistonmaster.cubeconverter.resource.PackFiles">Methods inherited from interface&nbsp;net.pistonmaster.cubeconverter.resource.PackFiles</h3>
+<code>files, resolvePath, resolveTexture, rootedAt, select, shallowFiles</code></div>
 </section>
 </li>
 </ul>
@@ -224,69 +211,6 @@ loadScripts(document, 'script');</script>
 <section class="method-details" id="method-detail">
 <h2>Method Details</h2>
 <ul class="member-list">
-<li>
-<section class="detail" id="getFilesShallow(java.lang.String,java.lang.String)">
-<h3>getFilesShallow</h3>
-<div class="horizontal-scroll">
-<div class="member-signature"><span class="modifiers">public</span>&nbsp;<span class="return-type"><a href="https://docs.oracle.com/en/java/javase/25/docs/api/java.base/java/util/List.html" title="class or interface in java.util" class="external-link">List</a>&lt;<a href="https://docs.oracle.com/en/java/javase/25/docs/api/java.base/java/lang/String.html" title="class or interface in java.lang" class="external-link">String</a>&gt;</span>&nbsp;<span class="element-name">getFilesShallow</span><wbr><span class="parameters">(<a href="https://docs.oracle.com/en/java/javase/25/docs/api/java.base/java/lang/String.html" title="class or interface in java.lang" class="external-link">String</a>&nbsp;path,
- <a href="https://docs.oracle.com/en/java/javase/25/docs/api/java.base/java/lang/String.html" title="class or interface in java.lang" class="external-link">String</a>&nbsp;extension)</span></div>
-<dl class="notes">
-<dt>Specified by:</dt>
-<dd><code><a href="Content.html#getFilesShallow(java.lang.String,java.lang.String)">getFilesShallow</a></code>&nbsp;in class&nbsp;<code><a href="Content.html" title="class in net.raphimc.viabedrock.api.resourcepack.content">Content</a></code></dd>
-</dl>
-</div>
-</section>
-</li>
-<li>
-<section class="detail" id="getFilesDeep(java.lang.String,java.lang.String)">
-<h3>getFilesDeep</h3>
-<div class="horizontal-scroll">
-<div class="member-signature"><span class="modifiers">public</span>&nbsp;<span class="return-type"><a href="https://docs.oracle.com/en/java/javase/25/docs/api/java.base/java/util/List.html" title="class or interface in java.util" class="external-link">List</a>&lt;<a href="https://docs.oracle.com/en/java/javase/25/docs/api/java.base/java/lang/String.html" title="class or interface in java.lang" class="external-link">String</a>&gt;</span>&nbsp;<span class="element-name">getFilesDeep</span><wbr><span class="parameters">(<a href="https://docs.oracle.com/en/java/javase/25/docs/api/java.base/java/lang/String.html" title="class or interface in java.lang" class="external-link">String</a>&nbsp;path,
- <a href="https://docs.oracle.com/en/java/javase/25/docs/api/java.base/java/lang/String.html" title="class or interface in java.lang" class="external-link">String</a>&nbsp;extension)</span></div>
-<dl class="notes">
-<dt>Specified by:</dt>
-<dd><code><a href="Content.html#getFilesDeep(java.lang.String,java.lang.String)">getFilesDeep</a></code>&nbsp;in class&nbsp;<code><a href="Content.html" title="class in net.raphimc.viabedrock.api.resourcepack.content">Content</a></code></dd>
-</dl>
-</div>
-</section>
-</li>
-<li>
-<section class="detail" id="contains(java.lang.String)">
-<h3>contains</h3>
-<div class="horizontal-scroll">
-<div class="member-signature"><span class="modifiers">public</span>&nbsp;<span class="return-type">boolean</span>&nbsp;<span class="element-name">contains</span><wbr><span class="parameters">(<a href="https://docs.oracle.com/en/java/javase/25/docs/api/java.base/java/lang/String.html" title="class or interface in java.lang" class="external-link">String</a>&nbsp;path)</span></div>
-<dl class="notes">
-<dt>Specified by:</dt>
-<dd><code><a href="Content.html#contains(java.lang.String)">contains</a></code>&nbsp;in class&nbsp;<code><a href="Content.html" title="class in net.raphimc.viabedrock.api.resourcepack.content">Content</a></code></dd>
-</dl>
-</div>
-</section>
-</li>
-<li>
-<section class="detail" id="get(java.lang.String)">
-<h3>get</h3>
-<div class="horizontal-scroll">
-<div class="member-signature"><span class="modifiers">public</span>&nbsp;<span class="return-type">byte[]</span>&nbsp;<span class="element-name">get</span><wbr><span class="parameters">(<a href="https://docs.oracle.com/en/java/javase/25/docs/api/java.base/java/lang/String.html" title="class or interface in java.lang" class="external-link">String</a>&nbsp;path)</span></div>
-<dl class="notes">
-<dt>Specified by:</dt>
-<dd><code><a href="Content.html#get(java.lang.String)">get</a></code>&nbsp;in class&nbsp;<code><a href="Content.html" title="class in net.raphimc.viabedrock.api.resourcepack.content">Content</a></code></dd>
-</dl>
-</div>
-</section>
-</li>
-<li>
-<section class="detail" id="putBytes(java.lang.String,byte[])">
-<h3>putBytes</h3>
-<div class="horizontal-scroll">
-<div class="member-signature"><span class="modifiers">protected</span>&nbsp;<span class="return-type">boolean</span>&nbsp;<span class="element-name">putBytes</span><wbr><span class="parameters">(<a href="https://docs.oracle.com/en/java/javase/25/docs/api/java.base/java/lang/String.html" title="class or interface in java.lang" class="external-link">String</a>&nbsp;path,
- byte[]&nbsp;data)</span></div>
-<dl class="notes">
-<dt>Specified by:</dt>
-<dd><code><a href="Content.html#putBytes(java.lang.String,byte%5B%5D)">putBytes</a></code>&nbsp;in class&nbsp;<code><a href="Content.html" title="class in net.raphimc.viabedrock.api.resourcepack.content">Content</a></code></dd>
-</dl>
-</div>
-</section>
-</li>
 <li>
 <section class="detail" id="size()">
 <h3>size</h3>

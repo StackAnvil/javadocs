@@ -59,7 +59,7 @@ loadScripts(document, 'script');</script>
 <li><a href="#method-summary" tabindex="0">Method Summary</a></li>
 <li><a href="#constructor-detail" tabindex="0">Constructor Details</a>
 <ol class="toc-list">
-<li><a href="#%3Cinit%3E(java.lang.String,int,net.raphimc.viabedrock.api.model.CustomBlockCulling.Direction,net.raphimc.viabedrock.api.model.CustomBlockCulling.Rule)" tabindex="0">Part(String, int, CustomBlockCulling.Direction, CustomBlockCulling.Rule)</a></li>
+<li><a href="#%3Cinit%3E(net.pistonmaster.cubeconverter.resource.BlockCulling.Rule,net.raphimc.viabedrock.api.model.CustomBlockCulling.Rule)" tabindex="0">Part(BlockCulling.Rule, CustomBlockCulling.Rule)</a></li>
 </ol>
 </li>
 <li><a href="#method-detail" tabindex="0">Method Details</a>
@@ -68,9 +68,7 @@ loadScripts(document, 'script');</script>
 <li><a href="#toString()" tabindex="0">toString()</a></li>
 <li><a href="#hashCode()" tabindex="0">hashCode()</a></li>
 <li><a href="#equals(java.lang.Object)" tabindex="0">equals(Object)</a></li>
-<li><a href="#bone()" tabindex="0">bone()</a></li>
-<li><a href="#cube()" tabindex="0">cube()</a></li>
-<li><a href="#face()" tabindex="0">face()</a></li>
+<li><a href="#selection()" tabindex="0">selection()</a></li>
 <li><a href="#rule()" tabindex="0">rule()</a></li>
 </ol>
 </li>
@@ -93,7 +91,7 @@ loadScripts(document, 'script');</script>
 </dl>
 <hr>
 <div class="horizontal-scroll">
-<div class="type-signature"><span class="modifiers">public static record </span><span class="element-name type-name-label">BlockCullingDefinitions.Part</span>(<a href="https://docs.oracle.com/en/java/javase/25/docs/api/java.base/java/lang/String.html" title="class or interface in java.lang" class="external-link">String</a>&nbsp;bone, int&nbsp;cube, <a href="../../model/CustomBlockCulling.Direction.html" title="enum class in net.raphimc.viabedrock.api.model">CustomBlockCulling.Direction</a>&nbsp;face, <a href="../../model/CustomBlockCulling.Rule.html" title="class in net.raphimc.viabedrock.api.model">CustomBlockCulling.Rule</a>&nbsp;rule)
+<div class="type-signature"><span class="modifiers">public static record </span><span class="element-name type-name-label">BlockCullingDefinitions.Part</span>(net.pistonmaster.cubeconverter.resource.BlockCulling.Rule&nbsp;selection, <a href="../../model/CustomBlockCulling.Rule.html" title="class in net.raphimc.viabedrock.api.model">CustomBlockCulling.Rule</a>&nbsp;rule)
 <span class="extends-implements">extends <a href="https://docs.oracle.com/en/java/javase/25/docs/api/java.base/java/lang/Record.html" title="class or interface in java.lang" class="external-link">Record</a></span></div>
 </div>
 </section>
@@ -107,9 +105,7 @@ loadScripts(document, 'script');</script>
 <div class="summary-table two-column-summary">
 <div class="table-header col-first">Constructor</div>
 <div class="table-header col-last">Description</div>
-<div class="col-constructor-name even-row-color"><code><a href="#%3Cinit%3E(java.lang.String,int,net.raphimc.viabedrock.api.model.CustomBlockCulling.Direction,net.raphimc.viabedrock.api.model.CustomBlockCulling.Rule)" class="member-name-link">Part</a><wbr>(<a href="https://docs.oracle.com/en/java/javase/25/docs/api/java.base/java/lang/String.html" title="class or interface in java.lang" class="external-link">String</a>&nbsp;bone,
- int&nbsp;cube,
- <a href="../../model/CustomBlockCulling.Direction.html" title="enum class in net.raphimc.viabedrock.api.model">CustomBlockCulling.Direction</a>&nbsp;face,
+<div class="col-constructor-name even-row-color"><code><a href="#%3Cinit%3E(net.pistonmaster.cubeconverter.resource.BlockCulling.Rule,net.raphimc.viabedrock.api.model.CustomBlockCulling.Rule)" class="member-name-link">Part</a><wbr>(net.pistonmaster.cubeconverter.resource.BlockCulling.Rule&nbsp;selection,
  <a href="../../model/CustomBlockCulling.Rule.html" title="class in net.raphimc.viabedrock.api.model">CustomBlockCulling.Rule</a>&nbsp;rule)</code></div>
 <div class="col-last even-row-color">
 <div class="block">Creates an instance of a <code>Part</code> record class.</div>
@@ -128,40 +124,30 @@ loadScripts(document, 'script');</script>
 <div class="table-header col-first">Modifier and Type</div>
 <div class="table-header col-second">Method</div>
 <div class="table-header col-last">Description</div>
-<div class="col-first even-row-color method-summary-table method-summary-table-tab2 method-summary-table-tab4"><code><a href="https://docs.oracle.com/en/java/javase/25/docs/api/java.base/java/lang/String.html" title="class or interface in java.lang" class="external-link">String</a></code></div>
-<div class="col-second even-row-color method-summary-table method-summary-table-tab2 method-summary-table-tab4"><code><a href="#bone()" class="member-name-link">bone</a>()</code></div>
-<div class="col-last even-row-color method-summary-table method-summary-table-tab2 method-summary-table-tab4">
-<div class="block">Returns the value of the <code>bone</code> record component.</div>
-</div>
-<div class="col-first odd-row-color method-summary-table method-summary-table-tab2 method-summary-table-tab4"><code>int</code></div>
-<div class="col-second odd-row-color method-summary-table method-summary-table-tab2 method-summary-table-tab4"><code><a href="#cube()" class="member-name-link">cube</a>()</code></div>
-<div class="col-last odd-row-color method-summary-table method-summary-table-tab2 method-summary-table-tab4">
-<div class="block">Returns the value of the <code>cube</code> record component.</div>
-</div>
 <div class="col-first even-row-color method-summary-table method-summary-table-tab2 method-summary-table-tab4"><code>final boolean</code></div>
 <div class="col-second even-row-color method-summary-table method-summary-table-tab2 method-summary-table-tab4"><code><a href="#equals(java.lang.Object)" class="member-name-link">equals</a><wbr>(<a href="https://docs.oracle.com/en/java/javase/25/docs/api/java.base/java/lang/Object.html" title="class or interface in java.lang" class="external-link">Object</a>&nbsp;o)</code></div>
 <div class="col-last even-row-color method-summary-table method-summary-table-tab2 method-summary-table-tab4">
 <div class="block">Indicates whether some other object is "equal to" this one.</div>
 </div>
-<div class="col-first odd-row-color method-summary-table method-summary-table-tab2 method-summary-table-tab4"><code><a href="../../model/CustomBlockCulling.Direction.html" title="enum class in net.raphimc.viabedrock.api.model">CustomBlockCulling.Direction</a></code></div>
-<div class="col-second odd-row-color method-summary-table method-summary-table-tab2 method-summary-table-tab4"><code><a href="#face()" class="member-name-link">face</a>()</code></div>
+<div class="col-first odd-row-color method-summary-table method-summary-table-tab2 method-summary-table-tab4"><code>final int</code></div>
+<div class="col-second odd-row-color method-summary-table method-summary-table-tab2 method-summary-table-tab4"><code><a href="#hashCode()" class="member-name-link">hashCode</a>()</code></div>
 <div class="col-last odd-row-color method-summary-table method-summary-table-tab2 method-summary-table-tab4">
-<div class="block">Returns the value of the <code>face</code> record component.</div>
-</div>
-<div class="col-first even-row-color method-summary-table method-summary-table-tab2 method-summary-table-tab4"><code>final int</code></div>
-<div class="col-second even-row-color method-summary-table method-summary-table-tab2 method-summary-table-tab4"><code><a href="#hashCode()" class="member-name-link">hashCode</a>()</code></div>
-<div class="col-last even-row-color method-summary-table method-summary-table-tab2 method-summary-table-tab4">
 <div class="block">Returns a hash code value for this object.</div>
 </div>
-<div class="col-first odd-row-color method-summary-table method-summary-table-tab2 method-summary-table-tab4"><code>boolean</code></div>
-<div class="col-second odd-row-color method-summary-table method-summary-table-tab2 method-summary-table-tab4"><code><a href="#matches(java.lang.String,int,net.raphimc.viabedrock.api.model.CustomBlockCulling.Direction)" class="member-name-link">matches</a><wbr>(<a href="https://docs.oracle.com/en/java/javase/25/docs/api/java.base/java/lang/String.html" title="class or interface in java.lang" class="external-link">String</a>&nbsp;boneName,
+<div class="col-first even-row-color method-summary-table method-summary-table-tab2 method-summary-table-tab4"><code>boolean</code></div>
+<div class="col-second even-row-color method-summary-table method-summary-table-tab2 method-summary-table-tab4"><code><a href="#matches(java.lang.String,int,net.raphimc.viabedrock.api.model.CustomBlockCulling.Direction)" class="member-name-link">matches</a><wbr>(<a href="https://docs.oracle.com/en/java/javase/25/docs/api/java.base/java/lang/String.html" title="class or interface in java.lang" class="external-link">String</a>&nbsp;boneName,
  int&nbsp;cubeIndex,
- <a href="../../model/CustomBlockCulling.Direction.html" title="enum class in net.raphimc.viabedrock.api.model">CustomBlockCulling.Direction</a>&nbsp;cubeFace)</code></div>
-<div class="col-last odd-row-color method-summary-table method-summary-table-tab2 method-summary-table-tab4">&nbsp;</div>
-<div class="col-first even-row-color method-summary-table method-summary-table-tab2 method-summary-table-tab4"><code><a href="../../model/CustomBlockCulling.Rule.html" title="class in net.raphimc.viabedrock.api.model">CustomBlockCulling.Rule</a></code></div>
-<div class="col-second even-row-color method-summary-table method-summary-table-tab2 method-summary-table-tab4"><code><a href="#rule()" class="member-name-link">rule</a>()</code></div>
-<div class="col-last even-row-color method-summary-table method-summary-table-tab2 method-summary-table-tab4">
+ <a href="../../model/CustomBlockCulling.Direction.html" title="enum class in net.raphimc.viabedrock.api.model">CustomBlockCulling.Direction</a>&nbsp;face)</code></div>
+<div class="col-last even-row-color method-summary-table method-summary-table-tab2 method-summary-table-tab4">&nbsp;</div>
+<div class="col-first odd-row-color method-summary-table method-summary-table-tab2 method-summary-table-tab4"><code><a href="../../model/CustomBlockCulling.Rule.html" title="class in net.raphimc.viabedrock.api.model">CustomBlockCulling.Rule</a></code></div>
+<div class="col-second odd-row-color method-summary-table method-summary-table-tab2 method-summary-table-tab4"><code><a href="#rule()" class="member-name-link">rule</a>()</code></div>
+<div class="col-last odd-row-color method-summary-table method-summary-table-tab2 method-summary-table-tab4">
 <div class="block">Returns the value of the <code>rule</code> record component.</div>
+</div>
+<div class="col-first even-row-color method-summary-table method-summary-table-tab2 method-summary-table-tab4"><code>net.pistonmaster.cubeconverter.resource.BlockCulling.Rule</code></div>
+<div class="col-second even-row-color method-summary-table method-summary-table-tab2 method-summary-table-tab4"><code><a href="#selection()" class="member-name-link">selection</a>()</code></div>
+<div class="col-last even-row-color method-summary-table method-summary-table-tab2 method-summary-table-tab4">
+<div class="block">Returns the value of the <code>selection</code> record component.</div>
 </div>
 <div class="col-first odd-row-color method-summary-table method-summary-table-tab2 method-summary-table-tab4"><code>final <a href="https://docs.oracle.com/en/java/javase/25/docs/api/java.base/java/lang/String.html" title="class or interface in java.lang" class="external-link">String</a></code></div>
 <div class="col-second odd-row-color method-summary-table method-summary-table-tab2 method-summary-table-tab4"><code><a href="#toString()" class="member-name-link">toString</a>()</code></div>
@@ -186,19 +172,15 @@ loadScripts(document, 'script');</script>
 <h2>Constructor Details</h2>
 <ul class="member-list">
 <li>
-<section class="detail" id="&lt;init&gt;(java.lang.String,int,net.raphimc.viabedrock.api.model.CustomBlockCulling.Direction,net.raphimc.viabedrock.api.model.CustomBlockCulling.Rule)">
+<section class="detail" id="&lt;init&gt;(net.pistonmaster.cubeconverter.resource.BlockCulling.Rule,net.raphimc.viabedrock.api.model.CustomBlockCulling.Rule)">
 <h3>Part</h3>
 <div class="horizontal-scroll">
-<div class="member-signature"><span class="modifiers">public</span>&nbsp;<span class="element-name">Part</span><wbr><span class="parameters">(<a href="https://docs.oracle.com/en/java/javase/25/docs/api/java.base/java/lang/String.html" title="class or interface in java.lang" class="external-link">String</a>&nbsp;bone,
- int&nbsp;cube,
- <a href="../../model/CustomBlockCulling.Direction.html" title="enum class in net.raphimc.viabedrock.api.model">CustomBlockCulling.Direction</a>&nbsp;face,
+<div class="member-signature"><span class="modifiers">public</span>&nbsp;<span class="element-name">Part</span><wbr><span class="parameters">(net.pistonmaster.cubeconverter.resource.BlockCulling.Rule&nbsp;selection,
  <a href="../../model/CustomBlockCulling.Rule.html" title="class in net.raphimc.viabedrock.api.model">CustomBlockCulling.Rule</a>&nbsp;rule)</span></div>
 <div class="block">Creates an instance of a <code>Part</code> record class.</div>
 <dl class="notes">
 <dt>Parameters:</dt>
-<dd><code>bone</code> - the value for the <code>bone</code> record component</dd>
-<dd><code>cube</code> - the value for the <code>cube</code> record component</dd>
-<dd><code>face</code> - the value for the <code>face</code> record component</dd>
+<dd><code>selection</code> - the value for the <code>selection</code> record component</dd>
 <dd><code>rule</code> - the value for the <code>rule</code> record component</dd>
 </dl>
 </div>
@@ -218,7 +200,7 @@ loadScripts(document, 'script');</script>
 <div class="horizontal-scroll">
 <div class="member-signature"><span class="modifiers">public</span>&nbsp;<span class="return-type">boolean</span>&nbsp;<span class="element-name">matches</span><wbr><span class="parameters">(<a href="https://docs.oracle.com/en/java/javase/25/docs/api/java.base/java/lang/String.html" title="class or interface in java.lang" class="external-link">String</a>&nbsp;boneName,
  int&nbsp;cubeIndex,
- <a href="../../model/CustomBlockCulling.Direction.html" title="enum class in net.raphimc.viabedrock.api.model">CustomBlockCulling.Direction</a>&nbsp;cubeFace)</span></div>
+ <a href="../../model/CustomBlockCulling.Direction.html" title="enum class in net.raphimc.viabedrock.api.model">CustomBlockCulling.Direction</a>&nbsp;face)</span></div>
 </div>
 </section>
 </li>
@@ -257,7 +239,7 @@ loadScripts(document, 'script');</script>
 <h3>equals</h3>
 <div class="horizontal-scroll">
 <div class="member-signature"><span class="modifiers">public final</span>&nbsp;<span class="return-type">boolean</span>&nbsp;<span class="element-name">equals</span><wbr><span class="parameters">(<a href="https://docs.oracle.com/en/java/javase/25/docs/api/java.base/java/lang/Object.html" title="class or interface in java.lang" class="external-link">Object</a>&nbsp;o)</span></div>
-<div class="block">Indicates whether some other object is "equal to" this one. The objects are equal if the other object is of the same class and if all the record components are equal. Reference components are compared with <a href="https://docs.oracle.com/en/java/javase/25/docs/api/java.base/java/util/Objects.html#equals(java.lang.Object,java.lang.Object)" title="class or interface in java.util" class="external-link"><code>Objects::equals(Object,Object)</code></a>; primitive components are compared with the <code>compare</code> method from their corresponding wrapper classes.</div>
+<div class="block">Indicates whether some other object is "equal to" this one. The objects are equal if the other object is of the same class and if all the record components are equal. All components in this record class are compared with <a href="https://docs.oracle.com/en/java/javase/25/docs/api/java.base/java/util/Objects.html#equals(java.lang.Object,java.lang.Object)" title="class or interface in java.util" class="external-link"><code>Objects::equals(Object,Object)</code></a>.</div>
 <dl class="notes">
 <dt>Specified by:</dt>
 <dd><code><a href="https://docs.oracle.com/en/java/javase/25/docs/api/java.base/java/lang/Record.html#equals(java.lang.Object)" title="class or interface in java.lang" class="external-link">equals</a></code>&nbsp;in class&nbsp;<code><a href="https://docs.oracle.com/en/java/javase/25/docs/api/java.base/java/lang/Record.html" title="class or interface in java.lang" class="external-link">Record</a></code></dd>
@@ -270,40 +252,14 @@ loadScripts(document, 'script');</script>
 </section>
 </li>
 <li>
-<section class="detail" id="bone()">
-<h3>bone</h3>
+<section class="detail" id="selection()">
+<h3>selection</h3>
 <div class="horizontal-scroll">
-<div class="member-signature"><span class="modifiers">public</span>&nbsp;<span class="return-type"><a href="https://docs.oracle.com/en/java/javase/25/docs/api/java.base/java/lang/String.html" title="class or interface in java.lang" class="external-link">String</a></span>&nbsp;<span class="element-name">bone</span>()</div>
-<div class="block">Returns the value of the <code>bone</code> record component.</div>
+<div class="member-signature"><span class="modifiers">public</span>&nbsp;<span class="return-type">net.pistonmaster.cubeconverter.resource.BlockCulling.Rule</span>&nbsp;<span class="element-name">selection</span>()</div>
+<div class="block">Returns the value of the <code>selection</code> record component.</div>
 <dl class="notes">
 <dt>Returns:</dt>
-<dd>the value of the <code>bone</code> record component</dd>
-</dl>
-</div>
-</section>
-</li>
-<li>
-<section class="detail" id="cube()">
-<h3>cube</h3>
-<div class="horizontal-scroll">
-<div class="member-signature"><span class="modifiers">public</span>&nbsp;<span class="return-type">int</span>&nbsp;<span class="element-name">cube</span>()</div>
-<div class="block">Returns the value of the <code>cube</code> record component.</div>
-<dl class="notes">
-<dt>Returns:</dt>
-<dd>the value of the <code>cube</code> record component</dd>
-</dl>
-</div>
-</section>
-</li>
-<li>
-<section class="detail" id="face()">
-<h3>face</h3>
-<div class="horizontal-scroll">
-<div class="member-signature"><span class="modifiers">public</span>&nbsp;<span class="return-type"><a href="../../model/CustomBlockCulling.Direction.html" title="enum class in net.raphimc.viabedrock.api.model">CustomBlockCulling.Direction</a></span>&nbsp;<span class="element-name">face</span>()</div>
-<div class="block">Returns the value of the <code>face</code> record component.</div>
-<dl class="notes">
-<dt>Returns:</dt>
-<dd>the value of the <code>face</code> record component</dd>
+<dd>the value of the <code>selection</code> record component</dd>
 </dl>
 </div>
 </section>
