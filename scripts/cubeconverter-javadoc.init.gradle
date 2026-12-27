@@ -1,0 +1,10 @@
+// The distribution bundles several modules. Earlier releases put all of their
+// sources in sourcesJar, but left the root Javadoc task without any inputs.
+gradle.projectsEvaluated {
+    def root = gradle.rootProject
+    def sources = root.tasks.named('sourcesJar')
+    root.tasks.named('javadoc', Javadoc) {
+        dependsOn sources
+        setSource(root.zipTree(sources.flatMap { it.archiveFile }).matching { include '**/*.java' })
+    }
+}

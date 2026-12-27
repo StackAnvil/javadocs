@@ -159,8 +159,10 @@ async function publish(): Promise<void> {
       const home = javaHome(project.java);
       const dir = join(source, ".worktrees", project.id);
       const args = ["./gradlew", "--no-daemon", ...dependencies];
-      if (project.id === "viaproxy") args.push("-I", join(root, "scripts", "viaproxy-javadoc.init.gradle"));
-      args.push("javadoc");
+      if (project.id === "viaproxy" || project.id === "cubeconverter") {
+        args.push("-I", join(root, "scripts", `${project.id}-javadoc.init.gradle`));
+      }
+      args.push(project.id === "cubeconverter" ? ":javadoc" : "javadoc");
       await run("bash", args, dir, { ...process.env, JAVA_HOME: home, PATH: `${join(home, "bin")}:${process.env["PATH"] ?? ""}` });
       const docs = join(dir, "build", "docs", "javadoc");
       if (!existsSync(join(docs, "index.html"))) throw new Error(`No Javadocs generated for ${project.id}`);
