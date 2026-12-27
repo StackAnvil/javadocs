@@ -774,9 +774,9 @@ loadScripts(document, 'script');</script>
 </dd>
 <dt><a href="com/viaversion/viafabricplus/bedrock/render/BedrockPlayerAttachables.html#armorHidden(net.minecraft.world.entity.Avatar)" class="member-name-link">armorHidden(Avatar)</a> - Static method in class com.viaversion.viafabricplus.bedrock.render.<a href="com/viaversion/viafabricplus/bedrock/render/BedrockPlayerAttachables.html" title="class in com.viaversion.viafabricplus.bedrock.render">BedrockPlayerAttachables</a></dt>
 <dd>&nbsp;</dd>
-<dt><a href="com/viaversion/viafabricplus/bedrock/input/ItemUseState.html#armRelease(int,java.lang.String)" class="member-name-link">armRelease(int, String)</a> - Method in class com.viaversion.viafabricplus.bedrock.input.<a href="com/viaversion/viafabricplus/bedrock/input/ItemUseState.html" title="class in com.viaversion.viafabricplus.bedrock.input">ItemUseState</a></dt>
+<dt><a href="com/viaversion/viafabricplus/bedrock/input/ItemUseState.html#armRelease(int,java.lang.String,java.lang.Integer)" class="member-name-link">armRelease(int, String, Integer)</a> - Method in class com.viaversion.viafabricplus.bedrock.input.<a href="com/viaversion/viafabricplus/bedrock/input/ItemUseState.html" title="class in com.viaversion.viafabricplus.bedrock.input">ItemUseState</a></dt>
 <dd>
-<div class="block">A native shooter can remain active even when its Java carrier has no use cycle.</div>
+<div class="block">A Java carrier may not start a use cycle.</div>
 </dd>
 <dt><a href="com/viaversion/viafabricplus/bedrock/appearance/BedrockCharacterProfiles.Category.html#ARMS" class="member-name-link">ARMS</a> - Enum constant in enum class com.viaversion.viafabricplus.bedrock.appearance.<a href="com/viaversion/viafabricplus/bedrock/appearance/BedrockCharacterProfiles.Category.html" title="enum class in com.viaversion.viafabricplus.bedrock.appearance">BedrockCharacterProfiles.Category</a></dt>
 <dd>&nbsp;</dd>
@@ -1854,7 +1854,7 @@ already moves with air or water physics.</div>
 <dd>
 <div class="block">Decodes immutable native item components once, independently of live item use state.</div>
 </dd>
-<dt><a href="com/viaversion/viafabricplus/bedrock/appearance/BedrockItemMetadata.html#%3Cinit%3E(java.lang.String,net.raphimc.viabedrock.protocol.model.ItemAnimationData,java.lang.Boolean,boolean)" class="member-name-link">BedrockItemMetadata(String, ItemAnimationData, Boolean, boolean)</a> - Constructor for record class com.viaversion.viafabricplus.bedrock.appearance.<a href="com/viaversion/viafabricplus/bedrock/appearance/BedrockItemMetadata.html" title="class in com.viaversion.viafabricplus.bedrock.appearance">BedrockItemMetadata</a></dt>
+<dt><a href="com/viaversion/viafabricplus/bedrock/appearance/BedrockItemMetadata.html#%3Cinit%3E(java.lang.String,net.raphimc.viabedrock.protocol.model.ItemAnimationData,java.lang.Boolean,boolean,java.lang.Integer)" class="member-name-link">BedrockItemMetadata(String, ItemAnimationData, Boolean, boolean, Integer)</a> - Constructor for record class com.viaversion.viafabricplus.bedrock.appearance.<a href="com/viaversion/viafabricplus/bedrock/appearance/BedrockItemMetadata.html" title="class in com.viaversion.viafabricplus.bedrock.appearance">BedrockItemMetadata</a></dt>
 <dd>
 <div class="block">Creates an instance of a <code>BedrockItemMetadata</code> record class.</div>
 </dd>
@@ -17371,6 +17371,8 @@ non-breaking so that they survive whitespace collapsing.</div>
 <dd>
 <div class="block">Returns the value of the <code>ticks</code> record component.</div>
 </dd>
+<dt><a href="com/viaversion/viafabricplus/bedrock/input/ItemUseState.html#tickUse(int,java.lang.String)" class="member-name-link">tickUse(int, String)</a> - Method in class com.viaversion.viafabricplus.bedrock.input.<a href="com/viaversion/viafabricplus/bedrock/input/ItemUseState.html" title="class in com.viaversion.viafabricplus.bedrock.input">ItemUseState</a></dt>
+<dd>&nbsp;</dd>
 <dt><a href="com/viaversion/viafabricplus/bedrock/render/BedrockWalkingAnimation.html#tickView(float,float,float,boolean,boolean,boolean,boolean)" class="member-name-link">tickView(float, float, float, boolean, boolean, boolean, boolean)</a> - Method in class com.viaversion.viafabricplus.bedrock.render.<a href="com/viaversion/viafabricplus/bedrock/render/BedrockWalkingAnimation.html" title="class in com.viaversion.viafabricplus.bedrock.render">BedrockWalkingAnimation</a></dt>
 <dd>&nbsp;</dd>
 <dt><a href="com/viaversion/viafabricplus/bedrock/render/BedrockActorGlint.html#tileAlpha()" class="member-name-link">tileAlpha()</a> - Method in record class com.viaversion.viafabricplus.bedrock.render.<a href="com/viaversion/viafabricplus/bedrock/render/BedrockActorGlint.html" title="class in com.viaversion.viafabricplus.bedrock.render">BedrockActorGlint</a></dt>
@@ -17400,6 +17402,12 @@ non-breaking so that they survive whitespace collapsing.</div>
 <dt><a href="com/viaversion/viafabricplus/bedrock/party/BedrockPartyChat.Message.html#time()" class="member-name-link">time()</a> - Method in record class com.viaversion.viafabricplus.bedrock.party.<a href="com/viaversion/viafabricplus/bedrock/party/BedrockPartyChat.Message.html" title="class in com.viaversion.viafabricplus.bedrock.party">BedrockPartyChat.Message</a></dt>
 <dd>
 <div class="block">Returns the value of the <code>time</code> record component.</div>
+</dd>
+<dt><a href="com/viaversion/viafabricplus/bedrock/input/ItemUseState.html#timedUseActive()" class="member-name-link">timedUseActive()</a> - Method in class com.viaversion.viafabricplus.bedrock.input.<a href="com/viaversion/viafabricplus/bedrock/input/ItemUseState.html" title="class in com.viaversion.viafabricplus.bedrock.input">ItemUseState</a></dt>
+<dd>&nbsp;</dd>
+<dt><a href="com/viaversion/viafabricplus/bedrock/appearance/BedrockItemMetadata.html#timedUseTicks()" class="member-name-link">timedUseTicks()</a> - Method in record class com.viaversion.viafabricplus.bedrock.appearance.<a href="com/viaversion/viafabricplus/bedrock/appearance/BedrockItemMetadata.html" title="class in com.viaversion.viafabricplus.bedrock.appearance">BedrockItemMetadata</a></dt>
+<dd>
+<div class="block">Returns the value of the <code>timedUseTicks</code> record component.</div>
 </dd>
 <dt><a href="com/viaversion/viafabricplus/bedrock/features/realms/BedrockRealmsError.html#timelineOptInRequired(java.lang.Throwable)" class="member-name-link">timelineOptInRequired(Throwable)</a> - Static method in class com.viaversion.viafabricplus.bedrock.features.realms.<a href="com/viaversion/viafabricplus/bedrock/features/realms/BedrockRealmsError.html" title="class in com.viaversion.viafabricplus.bedrock.features.realms">BedrockRealmsError</a></dt>
 <dd>&nbsp;</dd>

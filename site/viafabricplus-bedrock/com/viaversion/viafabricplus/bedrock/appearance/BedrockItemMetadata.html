@@ -57,7 +57,7 @@ loadScripts(document, 'script');</script>
 <li><a href="#method-summary" tabindex="0">Method Summary</a></li>
 <li><a href="#constructor-detail" tabindex="0">Constructor Details</a>
 <ol class="toc-list">
-<li><a href="#%3Cinit%3E(java.lang.String,net.raphimc.viabedrock.protocol.model.ItemAnimationData,java.lang.Boolean,boolean)" tabindex="0">BedrockItemMetadata(String, ItemAnimationData, Boolean, boolean)</a></li>
+<li><a href="#%3Cinit%3E(java.lang.String,net.raphimc.viabedrock.protocol.model.ItemAnimationData,java.lang.Boolean,boolean,java.lang.Integer)" tabindex="0">BedrockItemMetadata(String, ItemAnimationData, Boolean, boolean, Integer)</a></li>
 </ol>
 </li>
 <li><a href="#method-detail" tabindex="0">Method Details</a>
@@ -71,6 +71,7 @@ loadScripts(document, 'script');</script>
 <li><a href="#animation()" tabindex="0">animation()</a></li>
 <li><a href="#retainsAirUse()" tabindex="0">retainsAirUse()</a></li>
 <li><a href="#releaseOnStop()" tabindex="0">releaseOnStop()</a></li>
+<li><a href="#timedUseTicks()" tabindex="0">timedUseTicks()</a></li>
 </ol>
 </li>
 </ol>
@@ -88,7 +89,7 @@ loadScripts(document, 'script');</script>
 <section class="class-description" id="class-description">
 <hr>
 <div class="horizontal-scroll">
-<div class="type-signature"><span class="modifiers">public record </span><span class="element-name type-name-label">BedrockItemMetadata</span>(<a href="https://docs.oracle.com/en/java/javase/25/docs/api/java.base/java/lang/String.html" title="class or interface in java.lang" class="external-link">String</a>&nbsp;identifier, net.raphimc.viabedrock.protocol.model.ItemAnimationData&nbsp;animation, <a href="https://docs.oracle.com/en/java/javase/25/docs/api/java.base/java/lang/Boolean.html" title="class or interface in java.lang" class="external-link">Boolean</a>&nbsp;retainsAirUse, boolean&nbsp;releaseOnStop)
+<div class="type-signature"><span class="modifiers">public record </span><span class="element-name type-name-label">BedrockItemMetadata</span>(<a href="https://docs.oracle.com/en/java/javase/25/docs/api/java.base/java/lang/String.html" title="class or interface in java.lang" class="external-link">String</a>&nbsp;identifier, net.raphimc.viabedrock.protocol.model.ItemAnimationData&nbsp;animation, <a href="https://docs.oracle.com/en/java/javase/25/docs/api/java.base/java/lang/Boolean.html" title="class or interface in java.lang" class="external-link">Boolean</a>&nbsp;retainsAirUse, boolean&nbsp;releaseOnStop, <a href="https://docs.oracle.com/en/java/javase/25/docs/api/java.base/java/lang/Integer.html" title="class or interface in java.lang" class="external-link">Integer</a>&nbsp;timedUseTicks)
 <span class="extends-implements">extends <a href="https://docs.oracle.com/en/java/javase/25/docs/api/java.base/java/lang/Record.html" title="class or interface in java.lang" class="external-link">Record</a></span></div>
 <div class="block">Decodes immutable native item components once, independently of live item use state.</div>
 </div>
@@ -103,10 +104,11 @@ loadScripts(document, 'script');</script>
 <div class="summary-table two-column-summary">
 <div class="table-header col-first">Constructor</div>
 <div class="table-header col-last">Description</div>
-<div class="col-constructor-name even-row-color"><code><a href="#%3Cinit%3E(java.lang.String,net.raphimc.viabedrock.protocol.model.ItemAnimationData,java.lang.Boolean,boolean)" class="member-name-link">BedrockItemMetadata</a><wbr>(<a href="https://docs.oracle.com/en/java/javase/25/docs/api/java.base/java/lang/String.html" title="class or interface in java.lang" class="external-link">String</a>&nbsp;identifier,
+<div class="col-constructor-name even-row-color"><code><a href="#%3Cinit%3E(java.lang.String,net.raphimc.viabedrock.protocol.model.ItemAnimationData,java.lang.Boolean,boolean,java.lang.Integer)" class="member-name-link">BedrockItemMetadata</a><wbr>(<a href="https://docs.oracle.com/en/java/javase/25/docs/api/java.base/java/lang/String.html" title="class or interface in java.lang" class="external-link">String</a>&nbsp;identifier,
  net.raphimc.viabedrock.protocol.model.ItemAnimationData&nbsp;animation,
  <a href="https://docs.oracle.com/en/java/javase/25/docs/api/java.base/java/lang/Boolean.html" title="class or interface in java.lang" class="external-link">Boolean</a>&nbsp;retainsAirUse,
- boolean&nbsp;releaseOnStop)</code></div>
+ boolean&nbsp;releaseOnStop,
+ <a href="https://docs.oracle.com/en/java/javase/25/docs/api/java.base/java/lang/Integer.html" title="class or interface in java.lang" class="external-link">Integer</a>&nbsp;timedUseTicks)</code></div>
 <div class="col-last even-row-color">
 <div class="block">Creates an instance of a <code>BedrockItemMetadata</code> record class.</div>
 </div>
@@ -160,9 +162,14 @@ loadScripts(document, 'script');</script>
 <div class="col-last odd-row-color method-summary-table method-summary-table-tab2 method-summary-table-tab4">
 <div class="block">Returns the value of the <code>retainsAirUse</code> record component.</div>
 </div>
-<div class="col-first even-row-color method-summary-table method-summary-table-tab2 method-summary-table-tab4"><code>final <a href="https://docs.oracle.com/en/java/javase/25/docs/api/java.base/java/lang/String.html" title="class or interface in java.lang" class="external-link">String</a></code></div>
-<div class="col-second even-row-color method-summary-table method-summary-table-tab2 method-summary-table-tab4"><code><a href="#toString()" class="member-name-link">toString</a>()</code></div>
+<div class="col-first even-row-color method-summary-table method-summary-table-tab2 method-summary-table-tab4"><code><a href="https://docs.oracle.com/en/java/javase/25/docs/api/java.base/java/lang/Integer.html" title="class or interface in java.lang" class="external-link">Integer</a></code></div>
+<div class="col-second even-row-color method-summary-table method-summary-table-tab2 method-summary-table-tab4"><code><a href="#timedUseTicks()" class="member-name-link">timedUseTicks</a>()</code></div>
 <div class="col-last even-row-color method-summary-table method-summary-table-tab2 method-summary-table-tab4">
+<div class="block">Returns the value of the <code>timedUseTicks</code> record component.</div>
+</div>
+<div class="col-first odd-row-color method-summary-table method-summary-table-tab2 method-summary-table-tab4"><code>final <a href="https://docs.oracle.com/en/java/javase/25/docs/api/java.base/java/lang/String.html" title="class or interface in java.lang" class="external-link">String</a></code></div>
+<div class="col-second odd-row-color method-summary-table method-summary-table-tab2 method-summary-table-tab4"><code><a href="#toString()" class="member-name-link">toString</a>()</code></div>
+<div class="col-last odd-row-color method-summary-table method-summary-table-tab2 method-summary-table-tab4">
 <div class="block">Returns a string representation of this record class.</div>
 </div>
 </div>
@@ -183,13 +190,14 @@ loadScripts(document, 'script');</script>
 <h2>Constructor Details</h2>
 <ul class="member-list">
 <li>
-<section class="detail" id="&lt;init&gt;(java.lang.String,net.raphimc.viabedrock.protocol.model.ItemAnimationData,java.lang.Boolean,boolean)">
+<section class="detail" id="&lt;init&gt;(java.lang.String,net.raphimc.viabedrock.protocol.model.ItemAnimationData,java.lang.Boolean,boolean,java.lang.Integer)">
 <h3>BedrockItemMetadata</h3>
 <div class="horizontal-scroll">
 <div class="member-signature"><span class="modifiers">public</span>&nbsp;<span class="element-name">BedrockItemMetadata</span><wbr><span class="parameters">(<a href="https://docs.oracle.com/en/java/javase/25/docs/api/java.base/java/lang/String.html" title="class or interface in java.lang" class="external-link">String</a>&nbsp;identifier,
  net.raphimc.viabedrock.protocol.model.ItemAnimationData&nbsp;animation,
  <a href="https://docs.oracle.com/en/java/javase/25/docs/api/java.base/java/lang/Boolean.html" title="class or interface in java.lang" class="external-link">Boolean</a>&nbsp;retainsAirUse,
- boolean&nbsp;releaseOnStop)</span></div>
+ boolean&nbsp;releaseOnStop,
+ <a href="https://docs.oracle.com/en/java/javase/25/docs/api/java.base/java/lang/Integer.html" title="class or interface in java.lang" class="external-link">Integer</a>&nbsp;timedUseTicks)</span></div>
 <div class="block">Creates an instance of a <code>BedrockItemMetadata</code> record class.</div>
 <dl class="notes">
 <dt>Parameters:</dt>
@@ -197,6 +205,7 @@ loadScripts(document, 'script');</script>
 <dd><code>animation</code> - the value for the <code>animation</code> record component</dd>
 <dd><code>retainsAirUse</code> - the value for the <code>retainsAirUse</code> record component</dd>
 <dd><code>releaseOnStop</code> - the value for the <code>releaseOnStop</code> record component</dd>
+<dd><code>timedUseTicks</code> - the value for the <code>timedUseTicks</code> record component</dd>
 </dl>
 </div>
 </section>
@@ -320,6 +329,19 @@ loadScripts(document, 'script');</script>
 <dl class="notes">
 <dt>Returns:</dt>
 <dd>the value of the <code>releaseOnStop</code> record component</dd>
+</dl>
+</div>
+</section>
+</li>
+<li>
+<section class="detail" id="timedUseTicks()">
+<h3>timedUseTicks</h3>
+<div class="horizontal-scroll">
+<div class="member-signature"><span class="modifiers">public</span>&nbsp;<span class="return-type"><a href="https://docs.oracle.com/en/java/javase/25/docs/api/java.base/java/lang/Integer.html" title="class or interface in java.lang" class="external-link">Integer</a></span>&nbsp;<span class="element-name">timedUseTicks</span>()</div>
+<div class="block">Returns the value of the <code>timedUseTicks</code> record component.</div>
+<dl class="notes">
+<dt>Returns:</dt>
+<dd>the value of the <code>timedUseTicks</code> record component</dd>
 </dl>
 </div>
 </section>

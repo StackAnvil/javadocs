@@ -57,7 +57,8 @@ loadScripts(document, 'script');</script>
 <li><a href="#method-summary" tabindex="0">Method Summary</a></li>
 <li><a href="#method-detail" tabindex="0">Method Details</a>
 <ol class="toc-list">
-<li><a href="#handle(com.viaversion.viaversion.api.connection.UserConnection,net.raphimc.viabedrock.api.model.container.Container,net.raphimc.viabedrock.api.model.container.Container,int,net.raphimc.viabedrock.protocol.storage.CraftingDataTracker.RecipeMatch,int,boolean,java.lang.Runnable,java.lang.Runnable)" tabindex="0">handle(UserConnection, Container, Container, int, CraftingDataTracker.RecipeMatch, int, boolean, Runnable, Runnable)</a></li>
+<li><a href="#handle(com.viaversion.viaversion.api.connection.UserConnection,net.raphimc.viabedrock.api.model.container.Container,net.raphimc.viabedrock.api.model.container.Container,int,net.raphimc.viabedrock.protocol.storage.CraftingDataTracker.RecipeMatch,int,net.raphimc.viabedrock.protocol.data.enums.java.generated.ContainerInput,int,java.lang.Runnable,java.lang.Runnable)" tabindex="0">handle(UserConnection, Container, Container, int, CraftingDataTracker.RecipeMatch, int, ContainerInput, int, Runnable, Runnable)</a></li>
+<li><a href="#handleLoom(com.viaversion.viaversion.api.connection.UserConnection,net.raphimc.viabedrock.api.model.container.Container,java.lang.String,net.raphimc.viabedrock.protocol.model.BedrockItem,int,net.raphimc.viabedrock.protocol.data.enums.java.generated.ContainerInput,int,java.lang.Runnable)" tabindex="0">handleLoom(UserConnection, Container, String, BedrockItem, int, ContainerInput, int, Runnable)</a></li>
 </ol>
 </li>
 </ol>
@@ -92,16 +93,27 @@ loadScripts(document, 'script');</script>
 <div class="table-header col-second">Method</div>
 <div class="table-header col-last">Description</div>
 <div class="col-first even-row-color method-summary-table method-summary-table-tab1 method-summary-table-tab4"><code>static boolean</code></div>
-<div class="col-second even-row-color method-summary-table method-summary-table-tab1 method-summary-table-tab4"><code><a href="#handle(com.viaversion.viaversion.api.connection.UserConnection,net.raphimc.viabedrock.api.model.container.Container,net.raphimc.viabedrock.api.model.container.Container,int,net.raphimc.viabedrock.protocol.storage.CraftingDataTracker.RecipeMatch,int,boolean,java.lang.Runnable,java.lang.Runnable)" class="member-name-link">handle</a><wbr>(com.viaversion.viaversion.api.connection.UserConnection&nbsp;user,
+<div class="col-second even-row-color method-summary-table method-summary-table-tab1 method-summary-table-tab4"><code><a href="#handle(com.viaversion.viaversion.api.connection.UserConnection,net.raphimc.viabedrock.api.model.container.Container,net.raphimc.viabedrock.api.model.container.Container,int,net.raphimc.viabedrock.protocol.storage.CraftingDataTracker.RecipeMatch,int,net.raphimc.viabedrock.protocol.data.enums.java.generated.ContainerInput,int,java.lang.Runnable,java.lang.Runnable)" class="member-name-link">handle</a><wbr>(com.viaversion.viaversion.api.connection.UserConnection&nbsp;user,
  <a href="Container.html" title="class in net.raphimc.viabedrock.api.model.container">Container</a>&nbsp;owner,
  <a href="Container.html" title="class in net.raphimc.viabedrock.api.model.container">Container</a>&nbsp;grid,
  int&nbsp;firstGridSlot,
  <a href="../../../protocol/storage/CraftingDataTracker.RecipeMatch.html" title="class in net.raphimc.viabedrock.protocol.storage">CraftingDataTracker.RecipeMatch</a>&nbsp;match,
  int&nbsp;revision,
- boolean&nbsp;toInventory,
+ <a href="../../../protocol/data/enums/java/generated/ContainerInput.html" title="enum class in net.raphimc.viabedrock.protocol.data.enums.java.generated">ContainerInput</a>&nbsp;action,
+ int&nbsp;button,
  <a href="https://docs.oracle.com/en/java/javase/25/docs/api/java.base/java/lang/Runnable.html" title="class or interface in java.lang" class="external-link">Runnable</a>&nbsp;updateOutput,
  <a href="https://docs.oracle.com/en/java/javase/25/docs/api/java.base/java/lang/Runnable.html" title="class or interface in java.lang" class="external-link">Runnable</a>&nbsp;refreshOutput)</code></div>
 <div class="col-last even-row-color method-summary-table method-summary-table-tab1 method-summary-table-tab4">&nbsp;</div>
+<div class="col-first odd-row-color method-summary-table method-summary-table-tab1 method-summary-table-tab4"><code>static boolean</code></div>
+<div class="col-second odd-row-color method-summary-table method-summary-table-tab1 method-summary-table-tab4"><code><a href="#handleLoom(com.viaversion.viaversion.api.connection.UserConnection,net.raphimc.viabedrock.api.model.container.Container,java.lang.String,net.raphimc.viabedrock.protocol.model.BedrockItem,int,net.raphimc.viabedrock.protocol.data.enums.java.generated.ContainerInput,int,java.lang.Runnable)" class="member-name-link">handleLoom</a><wbr>(com.viaversion.viaversion.api.connection.UserConnection&nbsp;user,
+ <a href="Container.html" title="class in net.raphimc.viabedrock.api.model.container">Container</a>&nbsp;loom,
+ <a href="https://docs.oracle.com/en/java/javase/25/docs/api/java.base/java/lang/String.html" title="class or interface in java.lang" class="external-link">String</a>&nbsp;pattern,
+ <a href="../../../protocol/model/BedrockItem.html" title="class in net.raphimc.viabedrock.protocol.model">BedrockItem</a>&nbsp;result,
+ int&nbsp;revision,
+ <a href="../../../protocol/data/enums/java/generated/ContainerInput.html" title="enum class in net.raphimc.viabedrock.protocol.data.enums.java.generated">ContainerInput</a>&nbsp;action,
+ int&nbsp;button,
+ <a href="https://docs.oracle.com/en/java/javase/25/docs/api/java.base/java/lang/Runnable.html" title="class or interface in java.lang" class="external-link">Runnable</a>&nbsp;refreshOutput)</code></div>
+<div class="col-last odd-row-color method-summary-table method-summary-table-tab1 method-summary-table-tab4">&nbsp;</div>
 </div>
 </div>
 </div>
@@ -120,7 +132,7 @@ loadScripts(document, 'script');</script>
 <h2>Method Details</h2>
 <ul class="member-list">
 <li>
-<section class="detail" id="handle(com.viaversion.viaversion.api.connection.UserConnection,net.raphimc.viabedrock.api.model.container.Container,net.raphimc.viabedrock.api.model.container.Container,int,net.raphimc.viabedrock.protocol.storage.CraftingDataTracker.RecipeMatch,int,boolean,java.lang.Runnable,java.lang.Runnable)">
+<section class="detail" id="handle(com.viaversion.viaversion.api.connection.UserConnection,net.raphimc.viabedrock.api.model.container.Container,net.raphimc.viabedrock.api.model.container.Container,int,net.raphimc.viabedrock.protocol.storage.CraftingDataTracker.RecipeMatch,int,net.raphimc.viabedrock.protocol.data.enums.java.generated.ContainerInput,int,java.lang.Runnable,java.lang.Runnable)">
 <h3>handle</h3>
 <div class="horizontal-scroll">
 <div class="member-signature"><span class="modifiers">public static</span>&nbsp;<span class="return-type">boolean</span>&nbsp;<span class="element-name">handle</span><wbr><span class="parameters">(com.viaversion.viaversion.api.connection.UserConnection&nbsp;user,
@@ -129,8 +141,24 @@ loadScripts(document, 'script');</script>
  int&nbsp;firstGridSlot,
  <a href="../../../protocol/storage/CraftingDataTracker.RecipeMatch.html" title="class in net.raphimc.viabedrock.protocol.storage">CraftingDataTracker.RecipeMatch</a>&nbsp;match,
  int&nbsp;revision,
- boolean&nbsp;toInventory,
+ <a href="../../../protocol/data/enums/java/generated/ContainerInput.html" title="enum class in net.raphimc.viabedrock.protocol.data.enums.java.generated">ContainerInput</a>&nbsp;action,
+ int&nbsp;button,
  <a href="https://docs.oracle.com/en/java/javase/25/docs/api/java.base/java/lang/Runnable.html" title="class or interface in java.lang" class="external-link">Runnable</a>&nbsp;updateOutput,
+ <a href="https://docs.oracle.com/en/java/javase/25/docs/api/java.base/java/lang/Runnable.html" title="class or interface in java.lang" class="external-link">Runnable</a>&nbsp;refreshOutput)</span></div>
+</div>
+</section>
+</li>
+<li>
+<section class="detail" id="handleLoom(com.viaversion.viaversion.api.connection.UserConnection,net.raphimc.viabedrock.api.model.container.Container,java.lang.String,net.raphimc.viabedrock.protocol.model.BedrockItem,int,net.raphimc.viabedrock.protocol.data.enums.java.generated.ContainerInput,int,java.lang.Runnable)">
+<h3>handleLoom</h3>
+<div class="horizontal-scroll">
+<div class="member-signature"><span class="modifiers">public static</span>&nbsp;<span class="return-type">boolean</span>&nbsp;<span class="element-name">handleLoom</span><wbr><span class="parameters">(com.viaversion.viaversion.api.connection.UserConnection&nbsp;user,
+ <a href="Container.html" title="class in net.raphimc.viabedrock.api.model.container">Container</a>&nbsp;loom,
+ <a href="https://docs.oracle.com/en/java/javase/25/docs/api/java.base/java/lang/String.html" title="class or interface in java.lang" class="external-link">String</a>&nbsp;pattern,
+ <a href="../../../protocol/model/BedrockItem.html" title="class in net.raphimc.viabedrock.protocol.model">BedrockItem</a>&nbsp;result,
+ int&nbsp;revision,
+ <a href="../../../protocol/data/enums/java/generated/ContainerInput.html" title="enum class in net.raphimc.viabedrock.protocol.data.enums.java.generated">ContainerInput</a>&nbsp;action,
+ int&nbsp;button,
  <a href="https://docs.oracle.com/en/java/javase/25/docs/api/java.base/java/lang/Runnable.html" title="class or interface in java.lang" class="external-link">Runnable</a>&nbsp;refreshOutput)</span></div>
 </div>
 </section>

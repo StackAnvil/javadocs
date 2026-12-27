@@ -78,7 +78,9 @@ loadScripts(document, 'script');</script>
 <li><a href="#pace(boolean,boolean,float,boolean)" tabindex="0">pace(boolean, boolean, float, boolean)</a></li>
 <li><a href="#frameReady(long)" tabindex="0">frameReady(long)</a></li>
 <li><a href="#cancelPlacement()" tabindex="0">cancelPlacement()</a></li>
-<li><a href="#armRelease(int,java.lang.String)" tabindex="0">armRelease(int, String)</a></li>
+<li><a href="#armRelease(int,java.lang.String,java.lang.Integer)" tabindex="0">armRelease(int, String, Integer)</a></li>
+<li><a href="#timedUseActive()" tabindex="0">timedUseActive()</a></li>
+<li><a href="#tickUse(int,java.lang.String)" tabindex="0">tickUse(int, String)</a></li>
 <li><a href="#takeRelease(int,java.lang.String)" tabindex="0">takeRelease(int, String)</a></li>
 <li><a href="#observeCrossbowUse(boolean)" tabindex="0">observeCrossbowUse(boolean)</a></li>
 <li><a href="#finishCrossbowCharge()" tabindex="0">finishCrossbowCharge()</a></li>
@@ -164,10 +166,11 @@ loadScripts(document, 'script');</script>
  boolean&nbsp;canEatFromOffhand)</code></div>
 <div class="col-last odd-row-color method-summary-table method-summary-table-tab2 method-summary-table-tab4">&nbsp;</div>
 <div class="col-first even-row-color method-summary-table method-summary-table-tab2 method-summary-table-tab4"><code>void</code></div>
-<div class="col-second even-row-color method-summary-table method-summary-table-tab2 method-summary-table-tab4"><code><a href="#armRelease(int,java.lang.String)" class="member-name-link">armRelease</a><wbr>(int&nbsp;slot,
- <a href="https://docs.oracle.com/en/java/javase/25/docs/api/java.base/java/lang/String.html" title="class or interface in java.lang" class="external-link">String</a>&nbsp;definition)</code></div>
+<div class="col-second even-row-color method-summary-table method-summary-table-tab2 method-summary-table-tab4"><code><a href="#armRelease(int,java.lang.String,java.lang.Integer)" class="member-name-link">armRelease</a><wbr>(int&nbsp;slot,
+ <a href="https://docs.oracle.com/en/java/javase/25/docs/api/java.base/java/lang/String.html" title="class or interface in java.lang" class="external-link">String</a>&nbsp;definition,
+ <a href="https://docs.oracle.com/en/java/javase/25/docs/api/java.base/java/lang/Integer.html" title="class or interface in java.lang" class="external-link">Integer</a>&nbsp;durationTicks)</code></div>
 <div class="col-last even-row-color method-summary-table method-summary-table-tab2 method-summary-table-tab4">
-<div class="block">A native shooter can remain active even when its Java carrier has no use cycle.</div>
+<div class="block">A Java carrier may not start a use cycle.</div>
 </div>
 <div class="col-first odd-row-color method-summary-table method-summary-table-tab2 method-summary-table-tab4"><code>void</code></div>
 <div class="col-second odd-row-color method-summary-table method-summary-table-tab2 method-summary-table-tab4"><code><a href="#attemptedBlock(long,boolean)" class="member-name-link">attemptedBlock</a><wbr>(long&nbsp;now,
@@ -235,6 +238,13 @@ further use, while held food repeats.</div>
 <div class="col-first even-row-color method-summary-table method-summary-table-tab2 method-summary-table-tab4"><code>boolean</code></div>
 <div class="col-second even-row-color method-summary-table method-summary-table-tab2 method-summary-table-tab4"><code><a href="#takeRelease(int,java.lang.String)" class="member-name-link">takeRelease</a><wbr>(int&nbsp;slot,
  <a href="https://docs.oracle.com/en/java/javase/25/docs/api/java.base/java/lang/String.html" title="class or interface in java.lang" class="external-link">String</a>&nbsp;definition)</code></div>
+<div class="col-last even-row-color method-summary-table method-summary-table-tab2 method-summary-table-tab4">&nbsp;</div>
+<div class="col-first odd-row-color method-summary-table method-summary-table-tab2 method-summary-table-tab4"><code>void</code></div>
+<div class="col-second odd-row-color method-summary-table method-summary-table-tab2 method-summary-table-tab4"><code><a href="#tickUse(int,java.lang.String)" class="member-name-link">tickUse</a><wbr>(int&nbsp;slot,
+ <a href="https://docs.oracle.com/en/java/javase/25/docs/api/java.base/java/lang/String.html" title="class or interface in java.lang" class="external-link">String</a>&nbsp;definition)</code></div>
+<div class="col-last odd-row-color method-summary-table method-summary-table-tab2 method-summary-table-tab4">&nbsp;</div>
+<div class="col-first even-row-color method-summary-table method-summary-table-tab2 method-summary-table-tab4"><code>boolean</code></div>
+<div class="col-second even-row-color method-summary-table method-summary-table-tab2 method-summary-table-tab4"><code><a href="#timedUseActive()" class="member-name-link">timedUseActive</a>()</code></div>
 <div class="col-last even-row-color method-summary-table method-summary-table-tab2 method-summary-table-tab4">&nbsp;</div>
 </div>
 </div>
@@ -422,12 +432,30 @@ Only Creative skips the 100 ms floor.</div>
 </section>
 </li>
 <li>
-<section class="detail" id="armRelease(int,java.lang.String)">
+<section class="detail" id="armRelease(int,java.lang.String,java.lang.Integer)">
 <h3>armRelease</h3>
 <div class="horizontal-scroll">
 <div class="member-signature"><span class="modifiers">public</span>&nbsp;<span class="return-type">void</span>&nbsp;<span class="element-name">armRelease</span><wbr><span class="parameters">(int&nbsp;slot,
+ <a href="https://docs.oracle.com/en/java/javase/25/docs/api/java.base/java/lang/String.html" title="class or interface in java.lang" class="external-link">String</a>&nbsp;definition,
+ <a href="https://docs.oracle.com/en/java/javase/25/docs/api/java.base/java/lang/Integer.html" title="class or interface in java.lang" class="external-link">Integer</a>&nbsp;durationTicks)</span></div>
+<div class="block">A Java carrier may not start a use cycle. Shooters wait for release, timed uses can finish first.</div>
+</div>
+</section>
+</li>
+<li>
+<section class="detail" id="timedUseActive()">
+<h3>timedUseActive</h3>
+<div class="horizontal-scroll">
+<div class="member-signature"><span class="modifiers">public</span>&nbsp;<span class="return-type">boolean</span>&nbsp;<span class="element-name">timedUseActive</span>()</div>
+</div>
+</section>
+</li>
+<li>
+<section class="detail" id="tickUse(int,java.lang.String)">
+<h3>tickUse</h3>
+<div class="horizontal-scroll">
+<div class="member-signature"><span class="modifiers">public</span>&nbsp;<span class="return-type">void</span>&nbsp;<span class="element-name">tickUse</span><wbr><span class="parameters">(int&nbsp;slot,
  <a href="https://docs.oracle.com/en/java/javase/25/docs/api/java.base/java/lang/String.html" title="class or interface in java.lang" class="external-link">String</a>&nbsp;definition)</span></div>
-<div class="block">A native shooter can remain active even when its Java carrier has no use cycle.</div>
 </div>
 </section>
 </li>
