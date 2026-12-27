@@ -65,7 +65,7 @@ loadScripts(document, 'script');</script>
 </li>
 <li><a href="#constructor-detail" tabindex="0">Constructor Details</a>
 <ol class="toc-list">
-<li><a href="#%3Cinit%3E(int,int,float)" tabindex="0">ItemArmorData(int, int, float)</a></li>
+<li><a href="#%3Cinit%3E(int,int,float,int,boolean)" tabindex="0">ItemArmorData(int, int, float, int, boolean)</a></li>
 </ol>
 </li>
 <li><a href="#method-detail" tabindex="0">Method Details</a>
@@ -79,6 +79,8 @@ loadScripts(document, 'script');</script>
 <li><a href="#slot()" tabindex="0">slot()</a></li>
 <li><a href="#protection()" tabindex="0">protection()</a></li>
 <li><a href="#toughness()" tabindex="0">toughness()</a></li>
+<li><a href="#maxDurability()" tabindex="0">maxDurability()</a></li>
+<li><a href="#fireResistant()" tabindex="0">fireResistant()</a></li>
 </ol>
 </li>
 </ol>
@@ -96,7 +98,7 @@ loadScripts(document, 'script');</script>
 <section class="class-description" id="class-description">
 <hr>
 <div class="horizontal-scroll">
-<div class="type-signature"><span class="modifiers">public record </span><span class="element-name type-name-label">ItemArmorData</span>(int&nbsp;slot, int&nbsp;protection, float&nbsp;toughness)
+<div class="type-signature"><span class="modifiers">public record </span><span class="element-name type-name-label">ItemArmorData</span>(int&nbsp;slot, int&nbsp;protection, float&nbsp;toughness, int&nbsp;maxDurability, boolean&nbsp;fireResistant)
 <span class="extends-implements">extends <a href="https://docs.oracle.com/en/java/javase/25/docs/api/java.base/java/lang/Record.html" title="class or interface in java.lang" class="external-link">Record</a></span></div>
 <div class="block">Native equipment values, indexed in Bedrock's head, chest, legs, feet order.</div>
 </div>
@@ -141,9 +143,11 @@ loadScripts(document, 'script');</script>
 <div class="summary-table two-column-summary">
 <div class="table-header col-first">Constructor</div>
 <div class="table-header col-last">Description</div>
-<div class="col-constructor-name even-row-color"><code><a href="#%3Cinit%3E(int,int,float)" class="member-name-link">ItemArmorData</a><wbr>(int&nbsp;slot,
+<div class="col-constructor-name even-row-color"><code><a href="#%3Cinit%3E(int,int,float,int,boolean)" class="member-name-link">ItemArmorData</a><wbr>(int&nbsp;slot,
  int&nbsp;protection,
- float&nbsp;toughness)</code></div>
+ float&nbsp;toughness,
+ int&nbsp;maxDurability,
+ boolean&nbsp;fireResistant)</code></div>
 <div class="col-last even-row-color">
 <div class="block">Creates an instance of a <code>ItemArmorData</code> record class.</div>
 </div>
@@ -166,13 +170,23 @@ loadScripts(document, 'script');</script>
 <div class="col-last even-row-color method-summary-table method-summary-table-tab2 method-summary-table-tab4">
 <div class="block">Indicates whether some other object is "equal to" this one.</div>
 </div>
-<div class="col-first odd-row-color method-summary-table method-summary-table-tab1 method-summary-table-tab4"><code>static <a href="ItemArmorData.html" title="class in net.raphimc.viabedrock.protocol.model">ItemArmorData</a></code></div>
-<div class="col-second odd-row-color method-summary-table method-summary-table-tab1 method-summary-table-tab4"><code><a href="#fromNetworkComponents(com.viaversion.nbt.tag.CompoundTag)" class="member-name-link">fromNetworkComponents</a><wbr>(com.viaversion.nbt.tag.CompoundTag&nbsp;components)</code></div>
-<div class="col-last odd-row-color method-summary-table method-summary-table-tab1 method-summary-table-tab4">&nbsp;</div>
-<div class="col-first even-row-color method-summary-table method-summary-table-tab2 method-summary-table-tab4"><code>final int</code></div>
-<div class="col-second even-row-color method-summary-table method-summary-table-tab2 method-summary-table-tab4"><code><a href="#hashCode()" class="member-name-link">hashCode</a>()</code></div>
-<div class="col-last even-row-color method-summary-table method-summary-table-tab2 method-summary-table-tab4">
+<div class="col-first odd-row-color method-summary-table method-summary-table-tab2 method-summary-table-tab4"><code>boolean</code></div>
+<div class="col-second odd-row-color method-summary-table method-summary-table-tab2 method-summary-table-tab4"><code><a href="#fireResistant()" class="member-name-link">fireResistant</a>()</code></div>
+<div class="col-last odd-row-color method-summary-table method-summary-table-tab2 method-summary-table-tab4">
+<div class="block">Returns the value of the <code>fireResistant</code> record component.</div>
+</div>
+<div class="col-first even-row-color method-summary-table method-summary-table-tab1 method-summary-table-tab4"><code>static <a href="ItemArmorData.html" title="class in net.raphimc.viabedrock.protocol.model">ItemArmorData</a></code></div>
+<div class="col-second even-row-color method-summary-table method-summary-table-tab1 method-summary-table-tab4"><code><a href="#fromNetworkComponents(com.viaversion.nbt.tag.CompoundTag)" class="member-name-link">fromNetworkComponents</a><wbr>(com.viaversion.nbt.tag.CompoundTag&nbsp;components)</code></div>
+<div class="col-last even-row-color method-summary-table method-summary-table-tab1 method-summary-table-tab4">&nbsp;</div>
+<div class="col-first odd-row-color method-summary-table method-summary-table-tab2 method-summary-table-tab4"><code>final int</code></div>
+<div class="col-second odd-row-color method-summary-table method-summary-table-tab2 method-summary-table-tab4"><code><a href="#hashCode()" class="member-name-link">hashCode</a>()</code></div>
+<div class="col-last odd-row-color method-summary-table method-summary-table-tab2 method-summary-table-tab4">
 <div class="block">Returns a hash code value for this object.</div>
+</div>
+<div class="col-first even-row-color method-summary-table method-summary-table-tab2 method-summary-table-tab4"><code>int</code></div>
+<div class="col-second even-row-color method-summary-table method-summary-table-tab2 method-summary-table-tab4"><code><a href="#maxDurability()" class="member-name-link">maxDurability</a>()</code></div>
+<div class="col-last even-row-color method-summary-table method-summary-table-tab2 method-summary-table-tab4">
+<div class="block">Returns the value of the <code>maxDurability</code> record component.</div>
 </div>
 <div class="col-first odd-row-color method-summary-table method-summary-table-tab2 method-summary-table-tab4"><code>int</code></div>
 <div class="col-second odd-row-color method-summary-table method-summary-table-tab2 method-summary-table-tab4"><code><a href="#protection()" class="member-name-link">protection</a>()</code></div>
@@ -234,18 +248,22 @@ loadScripts(document, 'script');</script>
 <h2>Constructor Details</h2>
 <ul class="member-list">
 <li>
-<section class="detail" id="&lt;init&gt;(int,int,float)">
+<section class="detail" id="&lt;init&gt;(int,int,float,int,boolean)">
 <h3>ItemArmorData</h3>
 <div class="horizontal-scroll">
 <div class="member-signature"><span class="modifiers">public</span>&nbsp;<span class="element-name">ItemArmorData</span><wbr><span class="parameters">(int&nbsp;slot,
  int&nbsp;protection,
- float&nbsp;toughness)</span></div>
+ float&nbsp;toughness,
+ int&nbsp;maxDurability,
+ boolean&nbsp;fireResistant)</span></div>
 <div class="block">Creates an instance of a <code>ItemArmorData</code> record class.</div>
 <dl class="notes">
 <dt>Parameters:</dt>
 <dd><code>slot</code> - the value for the <code>slot</code> record component</dd>
 <dd><code>protection</code> - the value for the <code>protection</code> record component</dd>
 <dd><code>toughness</code> - the value for the <code>toughness</code> record component</dd>
+<dd><code>maxDurability</code> - the value for the <code>maxDurability</code> record component</dd>
+<dd><code>fireResistant</code> - the value for the <code>fireResistant</code> record component</dd>
 </dl>
 </div>
 </section>
@@ -364,6 +382,32 @@ loadScripts(document, 'script');</script>
 <dl class="notes">
 <dt>Returns:</dt>
 <dd>the value of the <code>toughness</code> record component</dd>
+</dl>
+</div>
+</section>
+</li>
+<li>
+<section class="detail" id="maxDurability()">
+<h3>maxDurability</h3>
+<div class="horizontal-scroll">
+<div class="member-signature"><span class="modifiers">public</span>&nbsp;<span class="return-type">int</span>&nbsp;<span class="element-name">maxDurability</span>()</div>
+<div class="block">Returns the value of the <code>maxDurability</code> record component.</div>
+<dl class="notes">
+<dt>Returns:</dt>
+<dd>the value of the <code>maxDurability</code> record component</dd>
+</dl>
+</div>
+</section>
+</li>
+<li>
+<section class="detail" id="fireResistant()">
+<h3>fireResistant</h3>
+<div class="horizontal-scroll">
+<div class="member-signature"><span class="modifiers">public</span>&nbsp;<span class="return-type">boolean</span>&nbsp;<span class="element-name">fireResistant</span>()</div>
+<div class="block">Returns the value of the <code>fireResistant</code> record component.</div>
+<dl class="notes">
+<dt>Returns:</dt>
+<dd>the value of the <code>fireResistant</code> record component</dd>
 </dl>
 </div>
 </section>

@@ -58,7 +58,7 @@ loadScripts(document, 'script');</script>
 <li><a href="#method-detail" tabindex="0">Method Details</a>
 <ol class="toc-list">
 <li><a href="#allows(java.lang.String%5B%5D,java.lang.String,java.util.function.Function)" tabindex="0">allows(String[], String, Function)</a></li>
-<li><a href="#addPredicates(net.raphimc.viabedrock.protocol.model.BedrockItem,com.viaversion.viaversion.api.minecraft.data.StructuredDataContainer,java.util.function.Function,java.util.function.Function)" tabindex="0">addPredicates(BedrockItem, StructuredDataContainer, Function, Function)</a></li>
+<li><a href="#addPredicates(net.raphimc.viabedrock.protocol.model.BedrockItem,com.viaversion.viaversion.api.minecraft.data.StructuredDataContainer,java.util.function.Function,java.util.function.Function,boolean)" tabindex="0">addPredicates(BedrockItem, StructuredDataContainer, Function, Function, boolean)</a></li>
 </ol>
 </li>
 </ol>
@@ -94,10 +94,11 @@ The native lists name Block types, so a predicate matches every Java state of th
 <div class="table-header col-second">Method</div>
 <div class="table-header col-last">Description</div>
 <div class="col-first even-row-color method-summary-table method-summary-table-tab1 method-summary-table-tab4"><code>static void</code></div>
-<div class="col-second even-row-color method-summary-table method-summary-table-tab1 method-summary-table-tab4"><code><a href="#addPredicates(net.raphimc.viabedrock.protocol.model.BedrockItem,com.viaversion.viaversion.api.minecraft.data.StructuredDataContainer,java.util.function.Function,java.util.function.Function)" class="member-name-link">addPredicates</a><wbr>(<a href="../../model/BedrockItem.html" title="class in net.raphimc.viabedrock.protocol.model">BedrockItem</a>&nbsp;item,
+<div class="col-second even-row-color method-summary-table method-summary-table-tab1 method-summary-table-tab4"><code><a href="#addPredicates(net.raphimc.viabedrock.protocol.model.BedrockItem,com.viaversion.viaversion.api.minecraft.data.StructuredDataContainer,java.util.function.Function,java.util.function.Function,boolean)" class="member-name-link">addPredicates</a><wbr>(<a href="../../model/BedrockItem.html" title="class in net.raphimc.viabedrock.protocol.model">BedrockItem</a>&nbsp;item,
  com.viaversion.viaversion.api.minecraft.data.StructuredDataContainer&nbsp;data,
  <a href="https://docs.oracle.com/en/java/javase/25/docs/api/java.base/java/util/function/Function.html" title="class or interface in java.util.function" class="external-link">Function</a>&lt;<a href="https://docs.oracle.com/en/java/javase/25/docs/api/java.base/java/lang/String.html" title="class or interface in java.lang" class="external-link">String</a>[], <a href="https://docs.oracle.com/en/java/javase/25/docs/api/java.base/java/util/Set.html" title="class or interface in java.util" class="external-link">Set</a>&lt;<a href="https://docs.oracle.com/en/java/javase/25/docs/api/java.base/java/lang/String.html" title="class or interface in java.lang" class="external-link">String</a>&gt;&gt;&nbsp;resolve,
- <a href="https://docs.oracle.com/en/java/javase/25/docs/api/java.base/java/util/function/Function.html" title="class or interface in java.util.function" class="external-link">Function</a>&lt;<a href="https://docs.oracle.com/en/java/javase/25/docs/api/java.base/java/lang/String.html" title="class or interface in java.lang" class="external-link">String</a>, com.viaversion.viaversion.libs.fastutil.ints.IntCollection&gt;&nbsp;javaBlocksOf)</code></div>
+ <a href="https://docs.oracle.com/en/java/javase/25/docs/api/java.base/java/util/function/Function.html" title="class or interface in java.util.function" class="external-link">Function</a>&lt;<a href="https://docs.oracle.com/en/java/javase/25/docs/api/java.base/java/lang/String.html" title="class or interface in java.lang" class="external-link">String</a>, com.viaversion.viaversion.libs.fastutil.ints.IntCollection&gt;&nbsp;javaBlocksOf,
+ boolean&nbsp;showTags)</code></div>
 <div class="col-last even-row-color method-summary-table method-summary-table-tab1 method-summary-table-tab4">&nbsp;</div>
 <div class="col-first odd-row-color method-summary-table method-summary-table-tab1 method-summary-table-tab4"><code>static boolean</code></div>
 <div class="col-second odd-row-color method-summary-table method-summary-table-tab1 method-summary-table-tab4"><code><a href="#allows(java.lang.String%5B%5D,java.lang.String,java.util.function.Function)" class="member-name-link">allows</a><wbr>(<a href="https://docs.oracle.com/en/java/javase/25/docs/api/java.base/java/lang/String.html" title="class or interface in java.lang" class="external-link">String</a>[]&nbsp;names,
@@ -136,13 +137,14 @@ CanDestroy entry admits mining when the player lacks the Mine ability, as in Bed
 </section>
 </li>
 <li>
-<section class="detail" id="addPredicates(net.raphimc.viabedrock.protocol.model.BedrockItem,com.viaversion.viaversion.api.minecraft.data.StructuredDataContainer,java.util.function.Function,java.util.function.Function)">
+<section class="detail" id="addPredicates(net.raphimc.viabedrock.protocol.model.BedrockItem,com.viaversion.viaversion.api.minecraft.data.StructuredDataContainer,java.util.function.Function,java.util.function.Function,boolean)">
 <h3>addPredicates</h3>
 <div class="horizontal-scroll">
 <div class="member-signature"><span class="modifiers">public static</span>&nbsp;<span class="return-type">void</span>&nbsp;<span class="element-name">addPredicates</span><wbr><span class="parameters">(<a href="../../model/BedrockItem.html" title="class in net.raphimc.viabedrock.protocol.model">BedrockItem</a>&nbsp;item,
  com.viaversion.viaversion.api.minecraft.data.StructuredDataContainer&nbsp;data,
  <a href="https://docs.oracle.com/en/java/javase/25/docs/api/java.base/java/util/function/Function.html" title="class or interface in java.util.function" class="external-link">Function</a>&lt;<a href="https://docs.oracle.com/en/java/javase/25/docs/api/java.base/java/lang/String.html" title="class or interface in java.lang" class="external-link">String</a>[], <a href="https://docs.oracle.com/en/java/javase/25/docs/api/java.base/java/util/Set.html" title="class or interface in java.util" class="external-link">Set</a>&lt;<a href="https://docs.oracle.com/en/java/javase/25/docs/api/java.base/java/lang/String.html" title="class or interface in java.lang" class="external-link">String</a>&gt;&gt;&nbsp;resolve,
- <a href="https://docs.oracle.com/en/java/javase/25/docs/api/java.base/java/util/function/Function.html" title="class or interface in java.util.function" class="external-link">Function</a>&lt;<a href="https://docs.oracle.com/en/java/javase/25/docs/api/java.base/java/lang/String.html" title="class or interface in java.lang" class="external-link">String</a>, com.viaversion.viaversion.libs.fastutil.ints.IntCollection&gt;&nbsp;javaBlocksOf)</span></div>
+ <a href="https://docs.oracle.com/en/java/javase/25/docs/api/java.base/java/util/function/Function.html" title="class or interface in java.util.function" class="external-link">Function</a>&lt;<a href="https://docs.oracle.com/en/java/javase/25/docs/api/java.base/java/lang/String.html" title="class or interface in java.lang" class="external-link">String</a>, com.viaversion.viaversion.libs.fastutil.ints.IntCollection&gt;&nbsp;javaBlocksOf,
+ boolean&nbsp;showTags)</span></div>
 </div>
 </section>
 </li>

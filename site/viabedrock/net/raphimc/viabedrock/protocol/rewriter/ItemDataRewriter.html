@@ -65,10 +65,15 @@ loadScripts(document, 'script');</script>
 <li><a href="#BEDROCK_BLOCK_PLACER_TAG" tabindex="0">BEDROCK_BLOCK_PLACER_TAG</a></li>
 <li><a href="#BEDROCK_AIR_USE_TAG" tabindex="0">BEDROCK_AIR_USE_TAG</a></li>
 <li><a href="#BEDROCK_USE_RELEASE_TAG" tabindex="0">BEDROCK_USE_RELEASE_TAG</a></li>
+<li><a href="#MAX_BOOK_PAGES" tabindex="0">MAX_BOOK_PAGES</a></li>
+<li><a href="#MAX_WRITABLE_PAGE_LENGTH" tabindex="0">MAX_WRITABLE_PAGE_LENGTH</a></li>
+<li><a href="#MAX_BOOK_TITLE_LENGTH" tabindex="0">MAX_BOOK_TITLE_LENGTH</a></li>
 </ol>
 </li>
 <li><a href="#method-detail" tabindex="0">Method Details</a>
 <ol class="toc-list">
+<li><a href="#writablePageText(java.lang.String)" tabindex="0">writablePageText(String)</a></li>
+<li><a href="#bookPage(com.viaversion.nbt.tag.Tag,java.util.function.Function)" tabindex="0">bookPage(Tag, Function)</a></li>
 <li><a href="#bannerPatterns(com.viaversion.nbt.tag.CompoundTag,com.viaversion.nbt.tag.CompoundTag,java.util.Map)" tabindex="0">bannerPatterns(CompoundTag, CompoundTag, Map)</a></li>
 <li><a href="#handleItem(com.viaversion.viaversion.api.connection.UserConnection,java.lang.String,net.raphimc.viabedrock.protocol.model.BedrockItem,com.viaversion.nbt.tag.CompoundTag,com.viaversion.viaversion.api.minecraft.item.Item)" tabindex="0">handleItem(UserConnection, String, BedrockItem, CompoundTag, Item)</a></li>
 </ol>
@@ -122,6 +127,15 @@ loadScripts(document, 'script');</script>
 <div class="col-first even-row-color"><code>static final <a href="https://docs.oracle.com/en/java/javase/25/docs/api/java.base/java/lang/String.html" title="class or interface in java.lang" class="external-link">String</a></code></div>
 <div class="col-second even-row-color"><code><a href="#BEDROCK_USE_RELEASE_TAG" class="member-name-link">BEDROCK_USE_RELEASE_TAG</a></code></div>
 <div class="col-last even-row-color">&nbsp;</div>
+<div class="col-first odd-row-color"><code>static final int</code></div>
+<div class="col-second odd-row-color"><code><a href="#MAX_BOOK_PAGES" class="member-name-link">MAX_BOOK_PAGES</a></code></div>
+<div class="col-last odd-row-color">&nbsp;</div>
+<div class="col-first even-row-color"><code>static final int</code></div>
+<div class="col-second even-row-color"><code><a href="#MAX_BOOK_TITLE_LENGTH" class="member-name-link">MAX_BOOK_TITLE_LENGTH</a></code></div>
+<div class="col-last even-row-color">&nbsp;</div>
+<div class="col-first odd-row-color"><code>static final int</code></div>
+<div class="col-second odd-row-color"><code><a href="#MAX_WRITABLE_PAGE_LENGTH" class="member-name-link">MAX_WRITABLE_PAGE_LENGTH</a></code></div>
+<div class="col-last odd-row-color">&nbsp;</div>
 </div>
 </section>
 </li>
@@ -141,12 +155,21 @@ loadScripts(document, 'script');</script>
  com.viaversion.nbt.tag.CompoundTag&nbsp;registry,
  <a href="https://docs.oracle.com/en/java/javase/25/docs/api/java.base/java/util/Map.html" title="class or interface in java.util" class="external-link">Map</a>&lt;<a href="https://docs.oracle.com/en/java/javase/25/docs/api/java.base/java/lang/String.html" title="class or interface in java.lang" class="external-link">String</a>,<wbr><a href="https://docs.oracle.com/en/java/javase/25/docs/api/java.base/java/lang/String.html" title="class or interface in java.lang" class="external-link">String</a>&gt;&nbsp;mappings)</code></div>
 <div class="col-last even-row-color method-summary-table method-summary-table-tab1 method-summary-table-tab4">&nbsp;</div>
-<div class="col-first odd-row-color method-summary-table method-summary-table-tab1 method-summary-table-tab4"><code>static void</code></div>
-<div class="col-second odd-row-color method-summary-table method-summary-table-tab1 method-summary-table-tab4"><code><a href="#handleItem(com.viaversion.viaversion.api.connection.UserConnection,java.lang.String,net.raphimc.viabedrock.protocol.model.BedrockItem,com.viaversion.nbt.tag.CompoundTag,com.viaversion.viaversion.api.minecraft.item.Item)" class="member-name-link">handleItem</a><wbr>(com.viaversion.viaversion.api.connection.UserConnection&nbsp;user,
+<div class="col-first odd-row-color method-summary-table method-summary-table-tab1 method-summary-table-tab4"><code>static com.viaversion.viaversion.api.minecraft.item.data.FilterableString</code></div>
+<div class="col-second odd-row-color method-summary-table method-summary-table-tab1 method-summary-table-tab4"><code><a href="#bookPage(com.viaversion.nbt.tag.Tag,java.util.function.Function)" class="member-name-link">bookPage</a><wbr>(com.viaversion.nbt.tag.Tag&nbsp;page,
+ <a href="https://docs.oracle.com/en/java/javase/25/docs/api/java.base/java/util/function/Function.html" title="class or interface in java.util.function" class="external-link">Function</a>&lt;<a href="https://docs.oracle.com/en/java/javase/25/docs/api/java.base/java/lang/String.html" title="class or interface in java.lang" class="external-link">String</a>,<wbr><a href="https://docs.oracle.com/en/java/javase/25/docs/api/java.base/java/lang/String.html" title="class or interface in java.lang" class="external-link">String</a>&gt;&nbsp;translator)</code></div>
+<div class="col-last odd-row-color method-summary-table method-summary-table-tab1 method-summary-table-tab4">
+<div class="block">Decode before truncation so the editor can compare its visible text without rewriting an untouched page.</div>
+</div>
+<div class="col-first even-row-color method-summary-table method-summary-table-tab1 method-summary-table-tab4"><code>static void</code></div>
+<div class="col-second even-row-color method-summary-table method-summary-table-tab1 method-summary-table-tab4"><code><a href="#handleItem(com.viaversion.viaversion.api.connection.UserConnection,java.lang.String,net.raphimc.viabedrock.protocol.model.BedrockItem,com.viaversion.nbt.tag.CompoundTag,com.viaversion.viaversion.api.minecraft.item.Item)" class="member-name-link">handleItem</a><wbr>(com.viaversion.viaversion.api.connection.UserConnection&nbsp;user,
  <a href="https://docs.oracle.com/en/java/javase/25/docs/api/java.base/java/lang/String.html" title="class or interface in java.lang" class="external-link">String</a>&nbsp;identifier,
  <a href="../model/BedrockItem.html" title="class in net.raphimc.viabedrock.protocol.model">BedrockItem</a>&nbsp;bedrockItem,
  com.viaversion.nbt.tag.CompoundTag&nbsp;bedrockTag,
  com.viaversion.viaversion.api.minecraft.item.Item&nbsp;javaItem)</code></div>
+<div class="col-last even-row-color method-summary-table method-summary-table-tab1 method-summary-table-tab4">&nbsp;</div>
+<div class="col-first odd-row-color method-summary-table method-summary-table-tab1 method-summary-table-tab4"><code>static <a href="https://docs.oracle.com/en/java/javase/25/docs/api/java.base/java/lang/String.html" title="class or interface in java.lang" class="external-link">String</a></code></div>
+<div class="col-second odd-row-color method-summary-table method-summary-table-tab1 method-summary-table-tab4"><code><a href="#writablePageText(java.lang.String)" class="member-name-link">writablePageText</a><wbr>(<a href="https://docs.oracle.com/en/java/javase/25/docs/api/java.base/java/lang/String.html" title="class or interface in java.lang" class="external-link">String</a>&nbsp;text)</code></div>
 <div class="col-last odd-row-color method-summary-table method-summary-table-tab1 method-summary-table-tab4">&nbsp;</div>
 </div>
 </div>
@@ -277,6 +300,54 @@ loadScripts(document, 'script');</script>
 </div>
 </section>
 </li>
+<li>
+<section class="detail" id="MAX_BOOK_PAGES">
+<h3>MAX_BOOK_PAGES</h3>
+<div class="horizontal-scroll">
+<div class="member-signature"><span class="modifiers">public static final</span>&nbsp;<span class="return-type">int</span>&nbsp;<span class="element-name">MAX_BOOK_PAGES</span></div>
+<dl class="notes">
+<dt>See Also:</dt>
+<dd>
+<ul class="tag-list">
+<li><a href="../../../../../constant-values.html#net.raphimc.viabedrock.protocol.rewriter.ItemDataRewriter.MAX_BOOK_PAGES">Constant Field Values</a></li>
+</ul>
+</dd>
+</dl>
+</div>
+</section>
+</li>
+<li>
+<section class="detail" id="MAX_WRITABLE_PAGE_LENGTH">
+<h3>MAX_WRITABLE_PAGE_LENGTH</h3>
+<div class="horizontal-scroll">
+<div class="member-signature"><span class="modifiers">public static final</span>&nbsp;<span class="return-type">int</span>&nbsp;<span class="element-name">MAX_WRITABLE_PAGE_LENGTH</span></div>
+<dl class="notes">
+<dt>See Also:</dt>
+<dd>
+<ul class="tag-list">
+<li><a href="../../../../../constant-values.html#net.raphimc.viabedrock.protocol.rewriter.ItemDataRewriter.MAX_WRITABLE_PAGE_LENGTH">Constant Field Values</a></li>
+</ul>
+</dd>
+</dl>
+</div>
+</section>
+</li>
+<li>
+<section class="detail" id="MAX_BOOK_TITLE_LENGTH">
+<h3>MAX_BOOK_TITLE_LENGTH</h3>
+<div class="horizontal-scroll">
+<div class="member-signature"><span class="modifiers">public static final</span>&nbsp;<span class="return-type">int</span>&nbsp;<span class="element-name">MAX_BOOK_TITLE_LENGTH</span></div>
+<dl class="notes">
+<dt>See Also:</dt>
+<dd>
+<ul class="tag-list">
+<li><a href="../../../../../constant-values.html#net.raphimc.viabedrock.protocol.rewriter.ItemDataRewriter.MAX_BOOK_TITLE_LENGTH">Constant Field Values</a></li>
+</ul>
+</dd>
+</dl>
+</div>
+</section>
+</li>
 </ul>
 </section>
 </li>
@@ -285,6 +356,24 @@ loadScripts(document, 'script');</script>
 <section class="method-details" id="method-detail">
 <h2>Method Details</h2>
 <ul class="member-list">
+<li>
+<section class="detail" id="writablePageText(java.lang.String)">
+<h3>writablePageText</h3>
+<div class="horizontal-scroll">
+<div class="member-signature"><span class="modifiers">public static</span>&nbsp;<span class="return-type"><a href="https://docs.oracle.com/en/java/javase/25/docs/api/java.base/java/lang/String.html" title="class or interface in java.lang" class="external-link">String</a></span>&nbsp;<span class="element-name">writablePageText</span><wbr><span class="parameters">(<a href="https://docs.oracle.com/en/java/javase/25/docs/api/java.base/java/lang/String.html" title="class or interface in java.lang" class="external-link">String</a>&nbsp;text)</span></div>
+</div>
+</section>
+</li>
+<li>
+<section class="detail" id="bookPage(com.viaversion.nbt.tag.Tag,java.util.function.Function)">
+<h3>bookPage</h3>
+<div class="horizontal-scroll">
+<div class="member-signature"><span class="modifiers">public static</span>&nbsp;<span class="return-type">com.viaversion.viaversion.api.minecraft.item.data.FilterableString</span>&nbsp;<span class="element-name">bookPage</span><wbr><span class="parameters">(com.viaversion.nbt.tag.Tag&nbsp;page,
+ <a href="https://docs.oracle.com/en/java/javase/25/docs/api/java.base/java/util/function/Function.html" title="class or interface in java.util.function" class="external-link">Function</a>&lt;<a href="https://docs.oracle.com/en/java/javase/25/docs/api/java.base/java/lang/String.html" title="class or interface in java.lang" class="external-link">String</a>,<wbr><a href="https://docs.oracle.com/en/java/javase/25/docs/api/java.base/java/lang/String.html" title="class or interface in java.lang" class="external-link">String</a>&gt;&nbsp;translator)</span></div>
+<div class="block">Decode before truncation so the editor can compare its visible text without rewriting an untouched page.</div>
+</div>
+</section>
+</li>
 <li>
 <section class="detail" id="bannerPatterns(com.viaversion.nbt.tag.CompoundTag,com.viaversion.nbt.tag.CompoundTag,java.util.Map)">
 <h3>bannerPatterns</h3>

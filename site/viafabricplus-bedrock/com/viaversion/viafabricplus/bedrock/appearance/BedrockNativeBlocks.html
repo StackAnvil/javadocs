@@ -62,6 +62,7 @@ loadScripts(document, 'script');</script>
 <li><a href="#baseGameVersion()" tabindex="0">baseGameVersion()</a></li>
 <li><a href="#state(int,int,int,int)" tabindex="0">state(int, int, int, int)</a></li>
 <li><a href="#geometry(net.minecraft.world.level.BlockGetter,net.minecraft.core.BlockPos)" tabindex="0">geometry(BlockGetter, BlockPos)</a></li>
+<li><a href="#snowloggedPlant(net.minecraft.world.level.BlockGetter,int,int,int,net.minecraft.world.level.block.state.BlockState)" tabindex="0">snowloggedPlant(BlockGetter, int, int, int, BlockState)</a></li>
 <li><a href="#fluidState(net.minecraft.world.level.Level,int,int,int)" tabindex="0">fluidState(Level, int, int, int)</a></li>
 </ol>
 </li>
@@ -122,17 +123,26 @@ loadScripts(document, 'script');</script>
 <div class="col-last even-row-color method-summary-table method-summary-table-tab1 method-summary-table-tab4">
 <div class="block">Known physical data for this accepted level; null leaves unresolved classes with the existing renderer.</div>
 </div>
-<div class="col-first odd-row-color method-summary-table method-summary-table-tab1 method-summary-table-tab4"><code>static net.raphimc.viabedrock.api.model.NativeBlockIdentifiers.Name</code></div>
-<div class="col-second odd-row-color method-summary-table method-summary-table-tab1 method-summary-table-tab4"><code><a href="#state(int,int,int,int)" class="member-name-link">state</a><wbr>(int&nbsp;x,
+<div class="col-first odd-row-color method-summary-table method-summary-table-tab1 method-summary-table-tab4"><code>static net.minecraft.world.level.block.state.BlockState</code></div>
+<div class="col-second odd-row-color method-summary-table method-summary-table-tab1 method-summary-table-tab4"><code><a href="#snowloggedPlant(net.minecraft.world.level.BlockGetter,int,int,int,net.minecraft.world.level.block.state.BlockState)" class="member-name-link">snowloggedPlant</a><wbr>(net.minecraft.world.level.BlockGetter&nbsp;region,
+ int&nbsp;x,
+ int&nbsp;y,
+ int&nbsp;z,
+ net.minecraft.world.level.block.state.BlockState&nbsp;primary)</code></div>
+<div class="col-last odd-row-color method-summary-table method-summary-table-tab1 method-summary-table-tab4">
+<div class="block">Extra terrain model for a snow cell in this level.</div>
+</div>
+<div class="col-first even-row-color method-summary-table method-summary-table-tab1 method-summary-table-tab4"><code>static net.raphimc.viabedrock.api.model.NativeBlockIdentifiers.Name</code></div>
+<div class="col-second even-row-color method-summary-table method-summary-table-tab1 method-summary-table-tab4"><code><a href="#state(int,int,int,int)" class="member-name-link">state</a><wbr>(int&nbsp;x,
  int&nbsp;y,
  int&nbsp;z,
  int&nbsp;layer)</code></div>
-<div class="col-last odd-row-color method-summary-table method-summary-table-tab1 method-summary-table-tab4">
+<div class="col-last even-row-color method-summary-table method-summary-table-tab1 method-summary-table-tab4">
 <div class="block">Exact native runtime identity and properties for either block layer on the client thread.</div>
 </div>
-<div class="col-first even-row-color method-summary-table method-summary-table-tab1 method-summary-table-tab4"><code>static net.raphimc.viabedrock.api.model.NativeBlockIdentifiers.Reset</code></div>
-<div class="col-second even-row-color method-summary-table method-summary-table-tab1 method-summary-table-tab4"><code><a href="#worldSettings()" class="member-name-link">worldSettings</a>()</code></div>
-<div class="col-last even-row-color method-summary-table method-summary-table-tab1 method-summary-table-tab4">
+<div class="col-first odd-row-color method-summary-table method-summary-table-tab1 method-summary-table-tab4"><code>static net.raphimc.viabedrock.api.model.NativeBlockIdentifiers.Reset</code></div>
+<div class="col-second odd-row-color method-summary-table method-summary-table-tab1 method-summary-table-tab4"><code><a href="#worldSettings()" class="member-name-link">worldSettings</a>()</code></div>
+<div class="col-last odd-row-color method-summary-table method-summary-table-tab1 method-summary-table-tab4">
 <div class="block">Immutable accepted world settings for this level, or null before its native reset.</div>
 </div>
 </div>
@@ -206,6 +216,19 @@ loadScripts(document, 'script');</script>
 <div class="member-signature"><span class="modifiers">public static</span>&nbsp;<span class="return-type">net.raphimc.viabedrock.api.model.NativeBlockGeometry</span>&nbsp;<span class="element-name">geometry</span><wbr><span class="parameters">(net.minecraft.world.level.BlockGetter&nbsp;owner,
  net.minecraft.core.BlockPos&nbsp;pos)</span></div>
 <div class="block">Known physical data for this accepted level; null leaves unresolved classes with the existing renderer.</div>
+</div>
+</section>
+</li>
+<li>
+<section class="detail" id="snowloggedPlant(net.minecraft.world.level.BlockGetter,int,int,int,net.minecraft.world.level.block.state.BlockState)">
+<h3>snowloggedPlant</h3>
+<div class="horizontal-scroll">
+<div class="member-signature"><span class="modifiers">public static</span>&nbsp;<span class="return-type">net.minecraft.world.level.block.state.BlockState</span>&nbsp;<span class="element-name">snowloggedPlant</span><wbr><span class="parameters">(net.minecraft.world.level.BlockGetter&nbsp;region,
+ int&nbsp;x,
+ int&nbsp;y,
+ int&nbsp;z,
+ net.minecraft.world.level.block.state.BlockState&nbsp;primary)</span></div>
+<div class="block">Extra terrain model for a snow cell in this level. Snow still owns collisions and targeting.</div>
 </div>
 </section>
 </li>
