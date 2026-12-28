@@ -24,6 +24,9 @@ jobs:
       url: ${{ steps.deployment.outputs.page_url }}
     steps:
       - uses: actions/checkout@v7
+        with:
+          # A queued run can start after a previous publish advanced the branch.
+          ref: ${{ github.ref }}
       - uses: oven-sh/setup-bun@v2
       - uses: actions/setup-java@v6
         with:
