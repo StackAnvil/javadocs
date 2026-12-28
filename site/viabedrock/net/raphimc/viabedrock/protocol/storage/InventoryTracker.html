@@ -95,6 +95,7 @@ loadScripts(document, 'script');</script>
 <li><a href="#getCurrentContainer()" tabindex="0">getCurrentContainer()</a></li>
 <li><a href="#craftingSources(net.raphimc.viabedrock.api.model.container.Container,boolean)" tabindex="0">craftingSources(Container, boolean)</a></li>
 <li><a href="#playerCraftingSources(boolean)" tabindex="0">playerCraftingSources(boolean)</a></li>
+<li><a href="#recordOpeningProperty(byte,int,int)" tabindex="0">recordOpeningProperty(byte, int, int)</a></li>
 <li><a href="#setCurrentContainer(net.raphimc.viabedrock.api.model.container.Container)" tabindex="0">setCurrentContainer(Container)</a></li>
 <li><a href="#setCurrentContainer(net.raphimc.viabedrock.api.model.container.Container,net.raphimc.viabedrock.api.model.container.ContainerOpenContext)" tabindex="0">setCurrentContainer(Container, ContainerOpenContext)</a></li>
 <li><a href="#currentContainerGeneration()" tabindex="0">currentContainerGeneration()</a></li>
@@ -283,36 +284,41 @@ loadScripts(document, 'script');</script>
 <div class="block">Read-only presentation data; item actions still require an acknowledged container owner.</div>
 </div>
 <div class="col-first odd-row-color method-summary-table method-summary-table-tab2 method-summary-table-tab4"><code>void</code></div>
-<div class="col-second odd-row-color method-summary-table method-summary-table-tab2 method-summary-table-tab4"><code><a href="#removeDynamicContainer(net.raphimc.viabedrock.protocol.model.FullContainerName)" class="member-name-link">removeDynamicContainer</a><wbr>(<a href="../model/FullContainerName.html" title="class in net.raphimc.viabedrock.protocol.model">FullContainerName</a>&nbsp;containerName)</code></div>
+<div class="col-second odd-row-color method-summary-table method-summary-table-tab2 method-summary-table-tab4"><code><a href="#recordOpeningProperty(byte,int,int)" class="member-name-link">recordOpeningProperty</a><wbr>(byte&nbsp;containerId,
+ int&nbsp;id,
+ int&nbsp;value)</code></div>
 <div class="col-last odd-row-color method-summary-table method-summary-table-tab2 method-summary-table-tab4">&nbsp;</div>
 <div class="col-first even-row-color method-summary-table method-summary-table-tab2 method-summary-table-tab4"><code>void</code></div>
-<div class="col-second even-row-color method-summary-table method-summary-table-tab2 method-summary-table-tab4"><code><a href="#retainCurrentContainerOpenContext(net.raphimc.viabedrock.api.model.container.Container,net.raphimc.viabedrock.api.model.container.ContainerOpenContext)" class="member-name-link">retainCurrentContainerOpenContext</a><wbr>(<a href="../../api/model/container/Container.html" title="class in net.raphimc.viabedrock.api.model.container">Container</a>&nbsp;container,
+<div class="col-second even-row-color method-summary-table method-summary-table-tab2 method-summary-table-tab4"><code><a href="#removeDynamicContainer(net.raphimc.viabedrock.protocol.model.FullContainerName)" class="member-name-link">removeDynamicContainer</a><wbr>(<a href="../model/FullContainerName.html" title="class in net.raphimc.viabedrock.protocol.model">FullContainerName</a>&nbsp;containerName)</code></div>
+<div class="col-last even-row-color method-summary-table method-summary-table-tab2 method-summary-table-tab4">&nbsp;</div>
+<div class="col-first odd-row-color method-summary-table method-summary-table-tab2 method-summary-table-tab4"><code>void</code></div>
+<div class="col-second odd-row-color method-summary-table method-summary-table-tab2 method-summary-table-tab4"><code><a href="#retainCurrentContainerOpenContext(net.raphimc.viabedrock.api.model.container.Container,net.raphimc.viabedrock.api.model.container.ContainerOpenContext)" class="member-name-link">retainCurrentContainerOpenContext</a><wbr>(<a href="../../api/model/container/Container.html" title="class in net.raphimc.viabedrock.api.model.container">Container</a>&nbsp;container,
  <a href="../../api/model/container/ContainerOpenContext.html" title="class in net.raphimc.viabedrock.api.model.container">ContainerOpenContext</a>&nbsp;openContext)</code></div>
-<div class="col-last even-row-color method-summary-table method-summary-table-tab2 method-summary-table-tab4">
+<div class="col-last odd-row-color method-summary-table method-summary-table-tab2 method-summary-table-tab4">
 <div class="block">Adds a later CONTAINER_OPEN to the same mount opened by UPDATE_EQUIP.</div>
 </div>
-<div class="col-first odd-row-color method-summary-table method-summary-table-tab2 method-summary-table-tab4"><code>void</code></div>
-<div class="col-second odd-row-color method-summary-table method-summary-table-tab2 method-summary-table-tab4"><code><a href="#setCurrentContainer(net.raphimc.viabedrock.api.model.container.Container)" class="member-name-link">setCurrentContainer</a><wbr>(<a href="../../api/model/container/Container.html" title="class in net.raphimc.viabedrock.api.model.container">Container</a>&nbsp;container)</code></div>
-<div class="col-last odd-row-color method-summary-table method-summary-table-tab2 method-summary-table-tab4">&nbsp;</div>
 <div class="col-first even-row-color method-summary-table method-summary-table-tab2 method-summary-table-tab4"><code>void</code></div>
-<div class="col-second even-row-color method-summary-table method-summary-table-tab2 method-summary-table-tab4"><code><a href="#setCurrentContainer(net.raphimc.viabedrock.api.model.container.Container,net.raphimc.viabedrock.api.model.container.ContainerOpenContext)" class="member-name-link">setCurrentContainer</a><wbr>(<a href="../../api/model/container/Container.html" title="class in net.raphimc.viabedrock.api.model.container">Container</a>&nbsp;container,
+<div class="col-second even-row-color method-summary-table method-summary-table-tab2 method-summary-table-tab4"><code><a href="#setCurrentContainer(net.raphimc.viabedrock.api.model.container.Container)" class="member-name-link">setCurrentContainer</a><wbr>(<a href="../../api/model/container/Container.html" title="class in net.raphimc.viabedrock.api.model.container">Container</a>&nbsp;container)</code></div>
+<div class="col-last even-row-color method-summary-table method-summary-table-tab2 method-summary-table-tab4">&nbsp;</div>
+<div class="col-first odd-row-color method-summary-table method-summary-table-tab2 method-summary-table-tab4"><code>void</code></div>
+<div class="col-second odd-row-color method-summary-table method-summary-table-tab2 method-summary-table-tab4"><code><a href="#setCurrentContainer(net.raphimc.viabedrock.api.model.container.Container,net.raphimc.viabedrock.api.model.container.ContainerOpenContext)" class="member-name-link">setCurrentContainer</a><wbr>(<a href="../../api/model/container/Container.html" title="class in net.raphimc.viabedrock.api.model.container">Container</a>&nbsp;container,
  <a href="../../api/model/container/ContainerOpenContext.html" title="class in net.raphimc.viabedrock.api.model.container">ContainerOpenContext</a>&nbsp;openContext)</code></div>
-<div class="col-last even-row-color method-summary-table method-summary-table-tab2 method-summary-table-tab4">&nbsp;</div>
-<div class="col-first odd-row-color method-summary-table method-summary-table-tab2 method-summary-table-tab4"><code>void</code></div>
-<div class="col-second odd-row-color method-summary-table method-summary-table-tab2 method-summary-table-tab4"><code><a href="#setCurrentContainerClosed(boolean)" class="member-name-link">setCurrentContainerClosed</a><wbr>(boolean&nbsp;serverInitiated)</code></div>
 <div class="col-last odd-row-color method-summary-table method-summary-table-tab2 method-summary-table-tab4">&nbsp;</div>
 <div class="col-first even-row-color method-summary-table method-summary-table-tab2 method-summary-table-tab4"><code>void</code></div>
-<div class="col-second even-row-color method-summary-table method-summary-table-tab2 method-summary-table-tab4"><code><a href="#setCurrentForm(com.viaversion.viaversion.libs.fastutil.ints.IntObjectPair)" class="member-name-link">setCurrentForm</a><wbr>(com.viaversion.viaversion.libs.fastutil.ints.IntObjectPair&lt;net.lenni0451.mcstructs_bedrock.forms.Form&gt;&nbsp;currentForm)</code></div>
+<div class="col-second even-row-color method-summary-table method-summary-table-tab2 method-summary-table-tab4"><code><a href="#setCurrentContainerClosed(boolean)" class="member-name-link">setCurrentContainerClosed</a><wbr>(boolean&nbsp;serverInitiated)</code></div>
 <div class="col-last even-row-color method-summary-table method-summary-table-tab2 method-summary-table-tab4">&nbsp;</div>
 <div class="col-first odd-row-color method-summary-table method-summary-table-tab2 method-summary-table-tab4"><code>void</code></div>
-<div class="col-second odd-row-color method-summary-table method-summary-table-tab2 method-summary-table-tab4"><code><a href="#setCurrentFormTextLimits(java.util.List)" class="member-name-link">setCurrentFormTextLimits</a><wbr>(<a href="https://docs.oracle.com/en/java/javase/25/docs/api/java.base/java/util/List.html" title="class or interface in java.util" class="external-link">List</a>&lt;<a href="https://docs.oracle.com/en/java/javase/25/docs/api/java.base/java/lang/Integer.html" title="class or interface in java.lang" class="external-link">Integer</a>&gt;&nbsp;limits)</code></div>
+<div class="col-second odd-row-color method-summary-table method-summary-table-tab2 method-summary-table-tab4"><code><a href="#setCurrentForm(com.viaversion.viaversion.libs.fastutil.ints.IntObjectPair)" class="member-name-link">setCurrentForm</a><wbr>(com.viaversion.viaversion.libs.fastutil.ints.IntObjectPair&lt;net.lenni0451.mcstructs_bedrock.forms.Form&gt;&nbsp;currentForm)</code></div>
 <div class="col-last odd-row-color method-summary-table method-summary-table-tab2 method-summary-table-tab4">&nbsp;</div>
 <div class="col-first even-row-color method-summary-table method-summary-table-tab2 method-summary-table-tab4"><code>void</code></div>
-<div class="col-second even-row-color method-summary-table method-summary-table-tab2 method-summary-table-tab4"><code><a href="#setCursorItemDrag(boolean)" class="member-name-link">setCursorItemDrag</a><wbr>(boolean&nbsp;dragging)</code></div>
+<div class="col-second even-row-color method-summary-table method-summary-table-tab2 method-summary-table-tab4"><code><a href="#setCurrentFormTextLimits(java.util.List)" class="member-name-link">setCurrentFormTextLimits</a><wbr>(<a href="https://docs.oracle.com/en/java/javase/25/docs/api/java.base/java/util/List.html" title="class or interface in java.util" class="external-link">List</a>&lt;<a href="https://docs.oracle.com/en/java/javase/25/docs/api/java.base/java/lang/Integer.html" title="class or interface in java.lang" class="external-link">Integer</a>&gt;&nbsp;limits)</code></div>
 <div class="col-last even-row-color method-summary-table method-summary-table-tab2 method-summary-table-tab4">&nbsp;</div>
 <div class="col-first odd-row-color method-summary-table method-summary-table-tab2 method-summary-table-tab4"><code>void</code></div>
-<div class="col-second odd-row-color method-summary-table method-summary-table-tab2 method-summary-table-tab4"><code><a href="#tick()" class="member-name-link">tick</a>()</code></div>
+<div class="col-second odd-row-color method-summary-table method-summary-table-tab2 method-summary-table-tab4"><code><a href="#setCursorItemDrag(boolean)" class="member-name-link">setCursorItemDrag</a><wbr>(boolean&nbsp;dragging)</code></div>
 <div class="col-last odd-row-color method-summary-table method-summary-table-tab2 method-summary-table-tab4">&nbsp;</div>
+<div class="col-first even-row-color method-summary-table method-summary-table-tab2 method-summary-table-tab4"><code>void</code></div>
+<div class="col-second even-row-color method-summary-table method-summary-table-tab2 method-summary-table-tab4"><code><a href="#tick()" class="member-name-link">tick</a>()</code></div>
+<div class="col-last even-row-color method-summary-table method-summary-table-tab2 method-summary-table-tab4">&nbsp;</div>
 </div>
 </div>
 </div>
@@ -617,6 +623,16 @@ loadScripts(document, 'script');</script>
 <div class="horizontal-scroll">
 <div class="member-signature"><span class="modifiers">public</span>&nbsp;<span class="return-type"><a href="https://docs.oracle.com/en/java/javase/25/docs/api/java.base/java/util/List.html" title="class or interface in java.util" class="external-link">List</a>&lt;<a href="../../api/model/container/NativeRecipeCounter.Source.html" title="class in net.raphimc.viabedrock.api.model.container">NativeRecipeCounter.Source</a>&gt;</span>&nbsp;<span class="element-name">playerCraftingSources</span><wbr><span class="parameters">(boolean&nbsp;includeCursor)</span></div>
 <div class="block">Read-only presentation data; item actions still require an acknowledged container owner.</div>
+</div>
+</section>
+</li>
+<li>
+<section class="detail" id="recordOpeningProperty(byte,int,int)">
+<h3>recordOpeningProperty</h3>
+<div class="horizontal-scroll">
+<div class="member-signature"><span class="modifiers">public</span>&nbsp;<span class="return-type">void</span>&nbsp;<span class="element-name">recordOpeningProperty</span><wbr><span class="parameters">(byte&nbsp;containerId,
+ int&nbsp;id,
+ int&nbsp;value)</span></div>
 </div>
 </section>
 </li>

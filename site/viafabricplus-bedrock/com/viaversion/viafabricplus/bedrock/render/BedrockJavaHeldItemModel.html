@@ -56,7 +56,7 @@ loadScripts(document, 'script');</script>
 <li><a href="#method-summary" tabindex="0">Method Summary</a></li>
 <li><a href="#method-detail" tabindex="0">Method Details</a>
 <ol class="toc-list">
-<li><a href="#select(net.minecraft.resources.Identifier,net.minecraft.resources.Identifier,net.minecraft.resources.Identifier,net.minecraft.world.item.ItemDisplayContext)" tabindex="0">select(Identifier, Identifier, Identifier, ItemDisplayContext)</a></li>
+<li><a href="#select(net.minecraft.resources.Identifier,net.minecraft.resources.Identifier,net.minecraft.resources.Identifier,net.minecraft.world.item.ItemDisplayContext,java.util.List)" tabindex="0">select(Identifier, Identifier, Identifier, ItemDisplayContext, List)</a></li>
 </ol>
 </li>
 </ol>
@@ -74,14 +74,12 @@ loadScripts(document, 'script');</script>
 <div class="horizontal-scroll">
 <div class="type-signature"><span class="modifiers">public final class </span><span class="element-name type-name-label">BedrockJavaHeldItemModel</span>
 <span class="extends-implements">extends <a href="https://docs.oracle.com/en/java/javase/25/docs/api/java.base/java/lang/Object.html" title="class or interface in java.lang" class="external-link">Object</a></span></div>
-<div class="block">Selects Java's own model for a vanilla item that Java draws in the first-person hand.
+<div class="block">Selects an inventory icon or a vanilla first-person model without replacing the equipped model.
 
 <p>A converted attachable model only scales the native geometry into the item box. It has none of the native hand
 placement, so with the Java hand an offhand shield covered the left of the screen and a trident stood across the
-right. The native hand selects attachables from the native item identity and does not read this model. Inventory,
-ground and frame contexts keep the converted model, which carries the native inventory icon. Native actors place
-held items at their own arm bones in third-person contexts, which this does not change. An item drawn as another Java
-item has no model of its own and keeps the converted one.</p></div>
+right. Custom items still need their converted geometry when the native renderer cannot bind it. Only slots use
+the separate icon supplied by the network item registry after pack conversion.</p></div>
 </div>
 </section>
 <section class="summary">
@@ -98,10 +96,11 @@ item has no model of its own and keeps the converted one.</p></div>
 <div class="table-header col-second">Method</div>
 <div class="table-header col-last">Description</div>
 <div class="col-first even-row-color method-summary-table method-summary-table-tab1 method-summary-table-tab4"><code>static net.minecraft.resources.Identifier</code></div>
-<div class="col-second even-row-color method-summary-table method-summary-table-tab1 method-summary-table-tab4"><code><a href="#select(net.minecraft.resources.Identifier,net.minecraft.resources.Identifier,net.minecraft.resources.Identifier,net.minecraft.world.item.ItemDisplayContext)" class="member-name-link">select</a><wbr>(net.minecraft.resources.Identifier&nbsp;model,
+<div class="col-second even-row-color method-summary-table method-summary-table-tab1 method-summary-table-tab4"><code><a href="#select(net.minecraft.resources.Identifier,net.minecraft.resources.Identifier,net.minecraft.resources.Identifier,net.minecraft.world.item.ItemDisplayContext,java.util.List)" class="member-name-link">select</a><wbr>(net.minecraft.resources.Identifier&nbsp;model,
  net.minecraft.resources.Identifier&nbsp;item,
  net.minecraft.resources.Identifier&nbsp;javaModel,
- net.minecraft.world.item.ItemDisplayContext&nbsp;context)</code></div>
+ net.minecraft.world.item.ItemDisplayContext&nbsp;context,
+ <a href="https://docs.oracle.com/en/java/javase/25/docs/api/java.base/java/util/List.html" title="class or interface in java.util" class="external-link">List</a>&lt;<a href="https://docs.oracle.com/en/java/javase/25/docs/api/java.base/java/lang/String.html" title="class or interface in java.lang" class="external-link">String</a>&gt;&nbsp;selectors)</code></div>
 <div class="col-last even-row-color method-summary-table method-summary-table-tab1 method-summary-table-tab4">&nbsp;</div>
 </div>
 </div>
@@ -121,13 +120,14 @@ item has no model of its own and keeps the converted one.</p></div>
 <h2>Method Details</h2>
 <ul class="member-list">
 <li>
-<section class="detail" id="select(net.minecraft.resources.Identifier,net.minecraft.resources.Identifier,net.minecraft.resources.Identifier,net.minecraft.world.item.ItemDisplayContext)">
+<section class="detail" id="select(net.minecraft.resources.Identifier,net.minecraft.resources.Identifier,net.minecraft.resources.Identifier,net.minecraft.world.item.ItemDisplayContext,java.util.List)">
 <h3>select</h3>
 <div class="horizontal-scroll">
 <div class="member-signature"><span class="modifiers">public static</span>&nbsp;<span class="return-type">net.minecraft.resources.Identifier</span>&nbsp;<span class="element-name">select</span><wbr><span class="parameters">(net.minecraft.resources.Identifier&nbsp;model,
  net.minecraft.resources.Identifier&nbsp;item,
  net.minecraft.resources.Identifier&nbsp;javaModel,
- net.minecraft.world.item.ItemDisplayContext&nbsp;context)</span></div>
+ net.minecraft.world.item.ItemDisplayContext&nbsp;context,
+ <a href="https://docs.oracle.com/en/java/javase/25/docs/api/java.base/java/util/List.html" title="class or interface in java.util" class="external-link">List</a>&lt;<a href="https://docs.oracle.com/en/java/javase/25/docs/api/java.base/java/lang/String.html" title="class or interface in java.lang" class="external-link">String</a>&gt;&nbsp;selectors)</span></div>
 </div>
 </section>
 </li>
