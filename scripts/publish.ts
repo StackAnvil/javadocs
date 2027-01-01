@@ -129,6 +129,47 @@ export async function dependencyArgs(sourceDir: string): Promise<string[]> {
   ];
 }
 
+interface ReleaseBuild {
+  prepareBuildInputs: (projectIds: string[], targets: unknown, repository: string) =>
+    Promise<ReadonlyMap<string, { gradleArguments: string[] }>>;
+}
+
+interface ReleaseModel {
+  getTargets: (repository: string) => Promise<unknown>;
+}
+
+function isReleaseBuild(value: unknown): value is ReleaseBuild {
+  return typeof value === "object" && value !== null
+    && "prepareBuildInputs" in value && typeof value.prepareBuildInputs === "function";
+}
+
+function isReleaseModel(value: unknown): value is ReleaseModel {
+  return typeof value === "object" && value !== null
+    && "getTargets" in value && typeof value.getTargets === "function";
+}
+
+export async function javadocArgs(sourceDir: string): Promise<ReadonlyMap<string, string[]>> {
+  const build: unknown = await import(join(sourceDir, "src", "build.ts"));
+  const model: unknown = await import(join(sourceDir, "src", "model.ts"));
+  if (!isReleaseBuild(build) || !isReleaseModel(model)) {
+    throw new Error("The StackAnvil release does not expose its build inputs");
+  }
+  const dependencies = await dependencyArgs(sourceDir);
+  // The release build resolves its Bedrock libraries through Gradle composite builds, not Maven.
+  // Reuse its inputs so Javadoc gets the same included builds, assets and native resources.
+  const inputs = await build.prepareBuildInputs(projects.map(({ id }) => id), await model.getTargets(sourceDir), sourceDir);
+  return new Map(projects.map(({ id }) => {
+    const input = inputs.get(id);
+    if (!input) throw new Error(`Missing release build inputs for ${id}`);
+    const args = ["./gradlew", "--no-daemon", ...dependencies, ...input.gradleArguments];
+    if (id === "viaproxy" || id === "cubeconverter") {
+      args.push("-I", join(root, "scripts", `${id}-javadoc.init.gradle`));
+    }
+    args.push(id === "cubeconverter" ? ":javadoc" : "javadoc");
+    return [id, args];
+  }));
+}
+
 async function publish(): Promise<void> {
   const tag = stringField(
     await capture("gh", ["release", "view", "--repo", sourceRepository, "--json", "tagName"]),
@@ -153,20 +194,17 @@ async function publish(): Promise<void> {
     await run("bun", ["install", "--frozen-lockfile"], source);
     await prepareOreUiShaper(tag);
     await run("bun", ["run", "build", "all"], source);
-    const dependencies = await dependencyArgs(source);
+    const commands = await javadocArgs(source);
     await mkdir(stage, { recursive: true });
-    for (const project of projects) {
-      const home = javaHome(project.java);
-      const dir = join(source, ".worktrees", project.id);
-      const args = ["./gradlew", "--no-daemon", ...dependencies];
-      if (project.id === "viaproxy" || project.id === "cubeconverter") {
-        args.push("-I", join(root, "scripts", `${project.id}-javadoc.init.gradle`));
-      }
-      args.push(project.id === "cubeconverter" ? ":javadoc" : "javadoc");
+    for (const { id, java } of projects) {
+      const args = commands.get(id);
+      if (!args) throw new Error(`Missing Javadoc command for ${id}`);
+      const home = javaHome(java);
+      const dir = join(source, ".worktrees", id);
       await run("bash", args, dir, { ...process.env, JAVA_HOME: home, PATH: `${join(home, "bin")}:${process.env["PATH"] ?? ""}` });
       const docs = join(dir, "build", "docs", "javadoc");
-      if (!existsSync(join(docs, "index.html"))) throw new Error(`No Javadocs generated for ${project.id}`);
-      await cp(docs, join(stage, project.id), { recursive: true });
+      if (!existsSync(join(docs, "index.html"))) throw new Error(`No Javadocs generated for ${id}`);
+      await cp(docs, join(stage, id), { recursive: true });
     }
     await copyFile(join(root, "logo.png"), join(stage, "logo.png"));
     await writeFile(join(stage, "index.html"), indexHtml(tag));
